@@ -1,0 +1,77 @@
+"""YouTube Data API v3 y YouTube Analytics API. Ambas gratuitas."""
+import os
+import re
+from functools import lru_cache
+
+from . import PublicacionDudosa
+from ..red import ErrorRed, pedir
+
+API = "https://www.googleapis.com/youtube/v3"
+LIMITE = 4500
+
+
+@lru_cache(1)
+def token():
+    return pedir("POST", "https://oauth2.googleapis.com/token", data={
+        "client_id": os.environ["YOUTUBE_CLIENT_ID"], "client_secret": os.environ["YOUTUBE_CLIENT_SECRET"],
+        "refresh_token": os.environ["YOUTUBE_REFRESH_TOKEN"], "grant_type": "refresh_token"}).json()["access_token"]
+
+
+def _cab():
+    return {"Authorization": f"Bearer {token()}"}
+
+
+def subir(video, titulo, descripcion, etiquetas):
+    contenido = open(video, "rb").read()
+    total = len(contenido)
+    r = pedir("POST", "https://www.googleapis.com/upload/youtube/v3/videos",
+              params={"uploadType": "resumable", "part": "snippet,status"},
+              headers={**_cab(), "X-Upload-Content-Length": str(total), "X-Upload-Content-Type": "video/mp4"},
+              json={"snippet": {"title": titulo[:100], "description": descripcion[:LIMITE], "tags": etiquetas,
+                                "categoryId": "27", "defaultLanguage": "es", "defaultAudioLanguage": "es"},
+                    "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}})
+    sesion, desde = r.headers["Location"], 0
+    for _ in range(4):
+        try:
+            r = pedir("PUT", sesion, intentos=1, timeout=600, allow_redirects=False, data=contenido[desde:],
+                      headers={"Content-Type": "video/mp4", "Content-Range": f"bytes {desde}-{total - 1}/{total}"})
+        except ErrorRed as e:
+            if e.codigo in (400, 401, 403):
+                raise
+            try:  # se cortó: preguntar cuánto llegó
+                r = pedir("PUT", sesion, espera=5, allow_redirects=False, headers={"Content-Range": f"bytes */{total}"})
+            except ErrorRed:
+                continue
+        if r.status_code in (200, 201):
+            return r.json()["id"]
+        if m := re.search(r"-(\d+)$", r.headers.get("Range", "")):
+            desde = int(m[1]) + 1
+    raise PublicacionDudosa("YouTube no confirmó la subida")
+
+
+def comentarios(video_id):
+    r, pagina = [], None
+    while True:
+        d = pedir("GET", f"{API}/commentThreads", headers=_cab(), params={
+            "part": "snippet", "videoId": video_id, "maxResults": 100, "textFormat": "plainText",
+            **({"pageToken": pagina} if pagina else {})}).json()
+        for h in d.get("items", []):
+            c = h["snippet"]["topLevelComment"]["snippet"]
+            autor = c.get("authorChannelId", {}).get("value") or c.get("authorDisplayName", "")
+            r.append(("youtube", autor, c["publishedAt"], c["textOriginal"]))
+        pagina = d.get("nextPageToken")
+        if not pagina:
+            return r
+
+
+def metricas(ids, desde, hasta):
+    """Por video: vistas, segundos vistos de media, porcentaje visto y seguidores ganados."""
+    d = pedir("GET", "https://youtubeanalytics.googleapis.com/v2/reports", headers=_cab(), params={
+        "ids": "channel==MINE", "startDate": desde, "endDate": hasta, "dimensions": "video", "filters": "video==" + ",".join(ids),
+        "metrics": "views,averageViewDuration,averageViewPercentage,subscribersGained"}).json()
+    return {f[0]: dict(zip(("vistas", "segundos", "porcentaje", "seguidores"), f[1:])) for f in d.get("rows", [])}
+
+
+def comprobar():
+    d = pedir("GET", f"{API}/channels", headers=_cab(), params={"part": "snippet,status", "mine": "true"}).json()
+    return "canal " + d["items"][0]["snippet"]["title"]

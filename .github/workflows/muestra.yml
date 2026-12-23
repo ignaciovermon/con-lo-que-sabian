@@ -1,0 +1,40 @@
+name: Video de muestra
+# Genera un video sin publicarlo. Se descarga al final de la página de la ejecución.
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: Episodio que ya tiene guion
+        default: californian-1912
+      parte:
+        type: choice
+        options: [parte_1, parte_2_real, parte_2_alternativa]
+      votos:
+        description: Votos A y B, solo para la parte 2
+        default: "0 0"
+
+permissions:
+  contents: read
+
+jobs:
+  muestra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/preparar-equipo
+      - env:
+          ID: ${{ inputs.id }}
+          PARTE: ${{ inputs.parte }}
+          VOTOS: ${{ inputs.votos }}
+        run: |
+          [ -f "datos/imagenes/$ID.json" ] || python -m clqs fotos "$ID"
+          python -m clqs render "$ID" "$PARTE" $VOTOS
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: muestra-${{ inputs.parte }}
+          path: |
+            salida/
+            datos/imagenes/
+          retention-days: 3

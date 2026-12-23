@@ -1,0 +1,41 @@
+name: Preparar
+on:
+  schedule:
+    - cron: "17 10 * * *"
+      timezone: America/Santiago
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Las tareas que cambian datos/ nunca corren a la vez
+concurrency:
+  group: datos
+  cancel-in-progress: false
+
+jobs:
+  preparar:
+    if: vars.ACTIVO == 'si' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/preparar-equipo
+      - run: python -m clqs preparar
+        env:
+          CLQS_GIT: "1"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: preparar-${{ github.run_id }}
+          path: salida/
+          retention-days: 3
+          if-no-files-found: ignore
