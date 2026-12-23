@@ -1,0 +1,112 @@
+# Con Lo Que Sabían
+
+Genera, publica y continúa videos verticales de historia real según lo que vota la audiencia. Todo usa software libre y cuotas gratuitas.
+
+## Qué hace cada día (hora de Chile)
+
+| Tarea | Cuándo | Qué hace |
+|---|---|---|
+| Preparar | 10:17 | Lee tus respuestas de Telegram, escribe guiones con Gemini hasta tener 3 en reserva, los valida, busca fotos y te los manda a revisar |
+| Publicar | 19:17 | Día 1: publica la parte 1 aprobada. Día 2: cuenta votos, elige la rama y publica la parte 2 |
+| Semanal | Domingo 11:17 | Te manda tiempo medio visto, porcentaje visto y seguidores por video |
+
+Las tareas programadas solo corren si existe la variable `ACTIVO` con valor `si` (Settings, Secrets and variables, Actions, Variables). Bórrala para pausar todo.
+
+Nada se publica sin que pulses **Aprobar** en Telegram.
+
+## Órdenes de Telegram
+
+El bot lee los mensajes cuando corre una tarea, no al instante. Telegram los guarda 24 horas.
+
+- Botones **Aprobar** y **Descartar** de cada guion.
+- Responder al mensaje del guion con texto: pide una nueva versión con ese cambio.
+- Responder con `/imagen 7 Moscow 1983`: cambia la foto 7.
+- `/tiktok 12 8`: suma 12 votos A y 8 votos B vistos en TikTok.
+- `/estado`: muestra los episodios.
+
+## Carpetas
+
+```
+clqs/            código (flujo.py une todo; cada archivo hace una sola cosa)
+prompts/         prompt maestro
+datos/           base de datos en JSON
+fuentes/         Barlow Condensed (licencia OFL)
+musica/          pistas libres opcionales; vacía, se usa un fondo generado
+tests/           pruebas automáticas
+.github/workflows/  tareas programadas
+```
+
+## Usarlo en un computador
+
+Necesita Python 3.13 y FFmpeg.
+
+```bash
+python -m venv .venv && . .venv/bin/activate     # Windows: .venv\Scripts\activate
+pip install -r requirements.txt -r requirements-dev.txt
+python -m pytest -q
+python -m clqs fotos californian-1912
+python -m clqs render californian-1912 parte_1
+python -m clqs render californian-1912 parte_2_alternativa 16 9
+python -m clqs comprobar      # prueba las claves sin publicar
+```
+
+Para salir de GitHub Actions, define los mismos secretos como variables de entorno y programa `python -m clqs preparar`, `publicar` y `semanal` con cron o el Programador de tareas.
+
+## Base de datos
+
+Son archivos JSON en `datos/`; cada cambio queda en el historial de Git.
+
+**`sucesos.json`**, una ficha verificada por suceso: `id`, `titulo`, `anio`, `sello`, `opcion_a`, `opcion_b`, `opcion_real`, `hechos[{id, texto, fuentes}]`, `disputas`, `fuentes[{id, nombre, url}]`, `consultas_imagen`, `articulos`, `estado`. Las que dicen `falta_segunda_fuente` nunca se usan.
+
+**`episodios/<id>.json`**, el guion: `parte_1`, `parte_2_real`, `parte_2_alternativa`, `seo_y_copy`. Cada escena cita los hechos que usa.
+
+**`imagenes/<id>.json`**, una foto por escena (`parte_1:3`): `url`, `pagina`, `titulo`, `autor`, `anio`, `licencia`.
+
+**`estado.json`**:
+
+```json
+{
+  "telegram_offset": 0,
+  "episodios": {
+    "californian-1912": {
+      "estado": "parte_1_publicada",
+      "version": 1,
+      "creado": "2027-01-02T13:20:00+00:00",
+      "tiktok": {"A": 12, "B": 8},
+      "piezas": [{
+        "parte": "parte_1",
+        "fecha": "2027-01-03T22:25:00+00:00",
+        "ids": {"youtube": "…", "instagram": "…"},
+        "telegram": true,
+        "duracion": 37.0
+      }]
+    }
+  }
+}
+```
+
+`estado` pasa por `en_revision`, `aprobado`, `parte_1_publicada` y `terminado`, o queda en `descartado`. En `ids`, `en_curso` significa subida empezada y `dudoso` que la red no confirmó.
+
+**`metricas.json`**, un resumen por semana.
+
+## Qué pasa cuando algo falla
+
+| Fallo | Qué hace el sistema | Qué haces tú |
+|---|---|---|
+| Cuota de Gemini, YouTube o Commons agotada | Reintenta con esperas crecientes y respeta la que pide el servicio | Nada; lo intenta mañana y te avisa |
+| Gemini inventa un dato, una cifra o cambia el formato | El validador lo rechaza y se lo devuelve corregido, hasta 3 veces | Leer los hechos antes de aprobar: el validador comprueba que cada escena cite la ficha, no que la interprete bien |
+| Subtítulo desfasado | Cada frase se sincroniza por separado, así que un error no se arrastra. Si no reconoce la voz, estima los tiempos | Nada |
+| Video con imagen y audio de distinta duración | No se publica y te avisa | Lanzar **Publicar** otra vez |
+| Una foto no baja | Usa otra del mismo episodio | Nada |
+| El buscador de Commons está saturado | Usa las fotos de los artículos de Wikipedia de la ficha (`articulos`) | Mirar con más atención la hoja de fotos |
+| Una red rechaza el video | Publica en las demás y te avisa | Corregir la clave y lanzar **Publicar** el mismo día |
+| Una red no confirma, o la máquina se corta a mitad de subida | Lo marca `dudoso` y no lo repite, para no duplicarlo | Mirar la red y subirlo a mano si falta |
+| No se pueden leer comentarios en ninguna red | No publica la parte 2: no inventa el resultado | Corregir la clave y lanzar **Publicar** |
+| Menos de 10 votos, o empate | Cuenta lo que pasó de verdad | Nada |
+| No hay guion aprobado | No publica y te lo recuerda | Aprobar uno |
+
+Los registros quedan 3 días en cada ejecución de la pestaña **Actions** (archivo `registro.log`), sin claves.
+
+## Licencias de las fotos
+
+Solo se aceptan dominio público, CC0 y CC BY. Las CC BY se citan solas en la descripción. Quedan fuera SA, NC y ND.

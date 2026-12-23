@@ -31,18 +31,64 @@ def test_sin_resultados():
     assert imagenes.candidatas({"batchcomplete": ""}) == []
 
 
-def test_elegir_no_repite_y_acorta_la_consulta():
+def foto(url, texto=""):
+    return {"url": url, "texto": texto}
+
+
+CAIDO = imagenes.ErrorRed("ocupado")
+
+
+def buscador(monkeypatch, busqueda, articulos=()):
     pedidas = []
 
     def buscar(q):
         pedidas.append(q)
-        return [{"url": "u1"}, {"url": "u2"}] if q == "Titanic 1912" else []
-    assert imagenes.elegir(["Titanic 1912 bridge night"], {"u1"}, buscar)["url"] == "u2"
+        r = busqueda(q) if callable(busqueda) else busqueda.get(q, [])
+        if isinstance(r, Exception):
+            raise r
+        return r
+    monkeypatch.setattr(imagenes, "buscar", buscar)
+    monkeypatch.setattr(imagenes, "de_articulos", lambda t: list(articulos))
+    return imagenes.buscador({"articulos": ["x"], "consultas_imagen": []}), pedidas
+
+
+def test_elegir_no_repite(monkeypatch):
+    elegir, _ = buscador(monkeypatch, {"Titanic bridge": [foto("u1"), foto("u2")]})
+    assert elegir(["Titanic bridge"], {"u1"})["url"] == "u2"
+
+
+def test_elegir_acorta_la_consulta_si_no_hay_nada(monkeypatch):
+    elegir, pedidas = buscador(monkeypatch, {"Titanic 1912 bridge": [foto("u1")]})
+    assert elegir(["Titanic 1912 bridge night"], set())["url"] == "u1"
     assert pedidas[0] == "Titanic 1912 bridge night"
 
 
-def test_elegir_devuelve_none_si_no_hay_nada():
-    assert imagenes.elegir(["nada"], set(), lambda q: []) is None
+def test_con_el_buscador_caido_usa_la_foto_del_articulo_que_mejor_coincide(monkeypatch):
+    elegir, _ = buscador(monkeypatch, lambda q: CAIDO, [foto("barco", "Titanic at sea"), foto("lord", "Captain Stanley Lord portrait")])
+    assert elegir(["Stanley Lord captain Californian"], set())["url"] == "lord"
+
+
+def test_deja_de_insistir_a_un_buscador_caido(monkeypatch):
+    elegir, pedidas = buscador(monkeypatch, lambda q: CAIDO, [foto(str(i)) for i in range(30)])
+    for i in range(20):
+        elegir([f"consulta {i} larga"], set())
+    assert len(pedidas) <= 3
+
+
+def test_elegir_devuelve_none_si_no_hay_nada(monkeypatch):
+    elegir, _ = buscador(monkeypatch, {})
+    assert elegir(["nada"], set()) is None
+
+
+def test_si_todo_esta_caido_es_un_error(monkeypatch):
+    elegir, _ = buscador(monkeypatch, lambda q: CAIDO)
+    with pytest.raises(imagenes.ErrorRed):
+        elegir(["nada"], set())
+
+
+def test_cada_suceso_tiene_articulos():
+    from clqs import datos
+    assert all(len(f["articulos"]) >= 2 for f in datos.fichas().values() if f["estado"] != "falta_segunda_fuente")
 
 
 def test_creditos_solo_los_que_se_deben_citar_sin_repetir():

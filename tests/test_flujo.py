@@ -56,7 +56,7 @@ def s(proyecto, ep):
         return 40.0
     s = flujo.Servicios(
         bot=Bot(), redes={"youtube": Red("youtube"), "instagram": Red("instagram")}, escribir=escribir, renderizar=renderizar,
-        elegir=lambda consultas, usadas: {"url": f"u{len(usadas)}", "licencia": "Public domain", "autor": "Z", "titulo": consultas[0]},
+        buscador=lambda ficha: lambda consultas, usadas: {"url": f"u{len(usadas)}", "licencia": "Public domain", "autor": "Z", "titulo": consultas[0]},
         hoja=lambda claves, fotos, salida: salida, persistir=lambda m: None)
     s.guiones, s.renders = [], []
     return s

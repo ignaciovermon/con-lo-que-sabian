@@ -54,7 +54,7 @@ class Servicios:
     redes: dict = None
     escribir: Callable = guion.escribir
     renderizar: Callable = montaje.renderizar
-    elegir: Callable = imagenes.elegir
+    buscador: Callable = imagenes.buscador
     hoja: Callable = montaje.hoja_contacto
     persistir: Callable = guardar_en_git
 
@@ -77,14 +77,14 @@ def _claves(ep):
 
 
 def _buscar_fotos(s, ep, ficha):
-    fotos, usadas = {}, set()
+    fotos, usadas, elegir = {}, set(), s.buscador(ficha)
     respaldo = ficha["consultas_imagen"]
     for n, clave in enumerate(_claves(ep)):
         parte, i = clave.split(":")
         propia = ep[parte]["escenas"][int(i) - 1]["consulta_imagen_dominio_publico"]
         giro = n % len(respaldo)
         consultas = ([propia] if propia else []) + respaldo[giro:] + respaldo[:giro]
-        foto = s.elegir(consultas, usadas) or s.elegir(consultas, set())
+        foto = elegir(consultas, usadas) or elegir(consultas, set())
         if foto:
             fotos[clave] = foto
             usadas.add(foto["url"])
@@ -175,7 +175,7 @@ def _cambiar(s, a, e):
         claves, fotos = _claves(ep), datos.leer(ruta, {})
         if not 1 <= a["n"] <= len(claves):
             return s.bot.enviar(f"La foto {a['n']} no existe: van de 1 a {len(claves)}.")
-        foto = s.elegir([a["consulta"]], {f["url"] for f in fotos.values()})
+        foto = s.buscador({})([a["consulta"]], {f["url"] for f in fotos.values()})
         if not foto:
             return s.bot.enviar(f"No encontré fotos libres para «{a['consulta']}». Prueba en inglés y con menos palabras.")
         fotos[claves[a["n"] - 1]] = foto

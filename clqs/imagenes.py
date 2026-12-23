@@ -1,4 +1,7 @@
-"""Fotos de archivo en Wikimedia Commons: solo dominio público, CC0 y CC BY."""
+"""Fotos de archivo de Wikimedia: solo dominio público, CC0 y CC BY.
+
+Dos vías: el buscador de Commons, que a menudo está saturado, y las fotos de los artículos de Wikipedia de cada ficha.
+"""
 import hashlib
 import html
 import logging
@@ -10,6 +13,9 @@ from .red import ErrorRed, pedir
 
 log = logging.getLogger("clqs")
 API = "https://commons.wikimedia.org/w/api.php"
+WIKIPEDIA = "https://en.wikipedia.org/w/api.php"
+DATOS_FOTO = {"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1600,
+              "iiextmetadatafilter": "LicenseShortName|Artist|DateTimeOriginal|ImageDescription", "maxlag": 5}
 PERMITIDA = re.compile(r"^(public domain|pd\b|cc0|cc[ -]by[ -]\d|no restrictions|no known copyright)", re.I)
 _buscadas = {}
 
@@ -36,35 +42,76 @@ def candidatas(respuesta):
             continue
         r.append({"url": info.get("thumburl") or info["url"], "pagina": info["descriptionurl"],
                   "titulo": p["title"].removeprefix("File:"), "autor": _texto(meta, "Artist")[:120] or "autor desconocido",
-                  "anio": _texto(meta, "DateTimeOriginal")[:40], "licencia": licencia})
+                  "anio": _texto(meta, "DateTimeOriginal")[:40], "licencia": licencia,
+                  "texto": _texto(meta, "ImageDescription")[:300]})
     return r
 
 
+def _consultar(url, **parametros):
+    for n in range(3):
+        time.sleep(1 + 8 * n)  # cortesía con un servicio gratuito
+        d = pedir("GET", url, espera=5, params={**DATOS_FOTO, **parametros}).json()
+        if "error" not in d:  # Wikimedia avisa que está ocupado con un código 200
+            return candidatas(d)
+        log.warning("Wikimedia, intento %d: %s", n + 1, d["error"].get("code"))
+    raise ErrorRed(f"Wikimedia no respondió: {d['error'].get('info')}")
+
+
 def buscar(consulta):
-    if consulta in _buscadas:
-        return _buscadas[consulta]
-    for n in range(5):
-        time.sleep(1.5 + 8 * n)  # cortesía con un servicio gratuito
-        d = pedir("GET", API, intentos=5, espera=5, params={
-            "action": "query", "format": "json", "generator": "search", "gsrnamespace": 6, "gsrlimit": 20,
-            "gsrsearch": f"{consulta} filetype:bitmap", "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata",
-            "iiurlwidth": 1600, "iiextmetadatafilter": "LicenseShortName|Artist|DateTimeOriginal", "maxlag": 5}).json()
-        if "error" not in d:  # Commons avisa que está ocupado con un código 200
-            _buscadas[consulta] = candidatas(d)
-            return _buscadas[consulta]
-        log.warning("Commons, intento %d: %s", n + 1, d["error"].get("code"))
-    raise ErrorRed(f"Wikimedia Commons no respondió: {d['error'].get('info')}")
+    if consulta not in _buscadas:
+        _buscadas[consulta] = _consultar(API, generator="search", gsrnamespace=6, gsrlimit=20, gsrsearch=f"{consulta} filetype:bitmap")
+    return _buscadas[consulta]
 
 
-def elegir(consultas, usadas, buscar=buscar):
-    """Primera foto sin usar. Si una consulta no da nada, la acorta palabra a palabra antes de pasar a la siguiente."""
-    for consulta in consultas:
-        palabras = consulta.split()
-        for n in range(len(palabras), max(1, len(palabras) - 3), -1):
-            for foto in buscar(" ".join(palabras[:n])):
-                if foto["url"] not in usadas:
-                    return foto
-    return None
+def de_articulos(titulos):
+    """Fotos usadas en esos artículos. No pasa por el buscador, así que casi nunca falla."""
+    r = {}
+    for t in titulos:
+        try:
+            for f in _consultar(WIKIPEDIA, generator="images", titles=t, gimlimit=50, redirects=1):
+                r.setdefault(f["url"], f)
+        except ErrorRed as e:
+            log.warning("Artículo %s: %s", t, str(e)[:200])
+    return list(r.values())
+
+
+def _palabras(texto):
+    return {p for p in re.findall(r"[a-z0-9]{3,}", texto.lower())}
+
+
+def buscador(ficha):
+    """Devuelve elegir(consultas, usadas) para un episodio: la foto más pertinente que no se haya usado."""
+    reserva, fallos = de_articulos(ficha.get("articulos", [])), 0
+
+    def probar(consulta, usadas):
+        nonlocal fallos
+        if fallos >= 2:
+            return None
+        try:
+            return next((f for f in buscar(consulta) if f["url"] not in usadas), None)
+        except ErrorRed as e:
+            fallos += 1
+            log.warning("Buscador de Commons caído: %s", str(e)[:200])
+            return None
+
+    def en_reserva(consulta, usadas, minimo):
+        libres = [f for f in reserva if f["url"] not in usadas]
+        puntos = [len(_palabras(consulta) & _palabras(f.get("titulo", "") + " " + f["texto"])) for f in libres]
+        return libres[puntos.index(max(puntos))] if libres and max(puntos) >= minimo else None
+
+    def elegir(consultas, usadas):
+        primera, *otras = consultas
+        corta = " ".join(primera.split()[:-1])
+        foto = probar(primera, usadas) or en_reserva(primera, usadas, 2)
+        if not foto and " " in corta:
+            foto = probar(corta, usadas)
+        foto = foto or en_reserva(primera, usadas, 0)
+        for c in otras:
+            foto = foto or probar(c, usadas)
+        if not foto and fallos and not reserva:
+            raise ErrorRed("Wikimedia no respondió: ni el buscador ni los artículos dieron fotos")
+        return foto
+    return elegir
 
 
 def descargar(foto):

@@ -1,1114 +1,1179 @@
 [
-  {
-    "id": "californian-1912",
-    "titulo": "El barco que vio los cohetes del Titanic",
-    "anio": 1912,
-    "sello": "01:10 · ATLÁNTICO NORTE · 1912",
-    "protagonista": "Herbert Stone, segundo oficial del Californian",
-    "lo_que_sabia": [
-      "Ha visto cinco cohetes blancos",
-      "El otro barco no responde a la lámpara Morse",
-      "Hay hielo alrededor y es de noche",
-      "El telegrafista ya se acostó"
-    ],
-    "opcion_a": "Despertar al telegrafista",
-    "opcion_b": "Seguir con la lámpara Morse",
-    "opcion_real": "B",
-    "hechos": [
-      {
-        "id": "h1",
-        "texto": "Hacia la 1:10 del 15 de abril de 1912, Stone había visto 5 cohetes blancos.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h2",
-        "texto": "El Californian estaba detenido por el hielo desde las 22:20 aproximadamente.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h3",
-        "texto": "Stone avisó al capitán Stanley Lord por el tubo acústico hacia la 1:10.",
-        "fuentes": [
-          "f1",
-          "f2"
-        ]
-      },
-      {
-        "id": "h4",
-        "texto": "Lord preguntó si eran señales de compañía; Stone no lo sabía. La lámpara Morse no obtuvo respuesta.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h5",
-        "texto": "El telegrafista Cyril Evans se acostó hacia las 11:30 de la noche.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h6",
-        "texto": "El Titanic se hundió a las 2:20.",
-        "fuentes": [
-          "f3"
-        ]
-      },
-      {
-        "id": "h7",
-        "texto": "Stone contó 8 cohetes en total hasta la 1:40 aproximadamente.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h8",
-        "texto": "El barco observado, que la investigación de 1912 identificó como el Titanic, desapareció de la vista entre las 2:00 y las 2:40.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h9",
-        "texto": "Lord se levantó a las 4:30; después despertaron a Evans, que supo por radio que el Titanic se había hundido.",
-        "fuentes": [
-          "f3"
-        ]
-      },
-      {
-        "id": "h10",
-        "texto": "El Californian llegó junto al Carpathia a las 8:30.",
-        "fuentes": [
-          "f3"
-        ]
-      },
-      {
-        "id": "h11",
-        "texto": "Murieron más de 1.500 personas.",
-        "fuentes": [
-          "f4"
-        ]
-      },
-      {
-        "id": "h12",
-        "texto": "La investigación de 1912 concluyó que el Californian pudo haber salvado muchas vidas.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h13",
-        "texto": "La revisión de 1992 concluyó que probablemente habría llegado después del hundimiento.",
-        "fuentes": [
-          "f2"
-        ]
-      },
-      {
-        "id": "h14",
-        "texto": "La investigación de 1912 calculó entre 8 y 10 millas de distancia; el informe de 1992 estimó unas 18 millas como lo más probable.",
-        "fuentes": [
-          "f1",
-          "f2"
-        ]
-      }
-    ],
-    "disputas": [
-      "La distancia entre los barcos y si el Californian habría llegado a tiempo.",
-      "Lord declaró recordar el aviso de un solo cohete."
-    ],
+ {
+  "id": "californian-1912",
+  "titulo": "El barco que vio los cohetes del Titanic",
+  "anio": 1912,
+  "sello": "01:10 · ATLÁNTICO NORTE · 1912",
+  "protagonista": "Herbert Stone, segundo oficial del Californian",
+  "lo_que_sabia": [
+   "Ha visto cinco cohetes blancos",
+   "El otro barco no responde a la lámpara Morse",
+   "Hay hielo alrededor y es de noche",
+   "El telegrafista ya se acostó"
+  ],
+  "opcion_a": "Despertar al telegrafista",
+  "opcion_b": "Seguir con la lámpara Morse",
+  "opcion_real": "B",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "Hacia la 1:10 del 15 de abril de 1912, Stone había visto 5 cohetes blancos.",
     "fuentes": [
-      {
-        "id": "f1",
-        "nombre": "Investigación británica de 1912",
-        "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepCalifornian.php"
-      },
-      {
-        "id": "f2",
-        "nombre": "Revisión oficial británica de 1992 (MAIB)",
-        "url": "https://assets.publishing.service.gov.uk/media/54c15bf240f0b6158d000027/MAIBReport_ReappraisalOfEvidence-SSCalifornian-Titanic-1992.pdf"
-      },
-      {
-        "id": "f3",
-        "nombre": "Wikipedia, SS Californian",
-        "url": "https://en.wikipedia.org/wiki/SS_Californian"
-      },
-      {
-        "id": "f4",
-        "nombre": "Naval History Magazine, 1992",
-        "url": "https://www.usni.org/magazines/naval-history/1992/march/case-captain-lord"
-      }
-    ],
-    "consultas_imagen": [
-      "SS Californian 1912 Carpathia photograph",
-      "RMS Titanic 1912",
-      "Stanley Lord captain 1912",
-      "Marconi wireless room ship 1912"
-    ],
-    "nota_derechos": "Fotos y prensa de 1912, casi todas de dominio público en EE. UU.",
-    "estado": "pendiente_revision_humana"
-  },
-  {
-    "id": "petrov-1983",
-    "titulo": "Cinco misiles en la pantalla: la alarma de 1983",
-    "anio": 1983,
-    "sello": "00:15 · CERCA DE MOSCÚ · 1983",
-    "protagonista": "Stanislav Petrov, teniente coronel soviético",
-    "lo_que_sabia": [
-      "El sistema marca cinco misiles",
-      "El sistema es nuevo",
-      "Los radares de tierra no confirman nada",
-      "Las órdenes son avisar"
-    ],
-    "opcion_a": "Informar de un ataque",
-    "opcion_b": "Declarar falsa alarma",
-    "opcion_real": "B",
-    "hechos": [
-      {
-        "id": "h1",
-        "texto": "El 26 de septiembre de 1983, poco después de medianoche, el sistema de satélites Oko avisó de un ataque.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h2",
-        "texto": "El sistema señaló 5 misiles lanzados desde Estados Unidos.",
-        "fuentes": [
-          "f1",
-          "f2"
-        ]
-      },
-      {
-        "id": "h3",
-        "texto": "Sus órdenes eran pasar la alerta a sus superiores.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h4",
-        "texto": "Petrov decidió que era una falsa alarma: 5 misiles parecían pocos para un primer ataque y los radares de tierra no confirmaban nada.",
-        "fuentes": [
-          "f1",
-          "f2"
-        ]
-      },
-      {
-        "id": "h5",
-        "texto": "Unas tres semanas antes, la URSS había derribado un avión surcoreano con 269 personas.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h6",
-        "texto": "El satélite confundió la luz del sol reflejada en las nubes con lanzamientos.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h7",
-        "texto": "Lo interrogaron, lo amonestaron por el papeleo y lo cambiaron de puesto.",
-        "fuentes": [
-          "f1"
-        ]
-      }
-    ],
-    "disputas": [
-      "Rusia sostuvo que una sola persona no podía iniciar ni impedir una guerra nuclear.",
-      "La hora del sello es aproximada: las fuentes solo dicen «poco después de medianoche»."
-    ],
+     "f1"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "El Californian estaba detenido por el hielo desde las 22:20 aproximadamente.",
     "fuentes": [
-      {
-        "id": "f1",
-        "nombre": "Radio Free Europe / Radio Liberty",
-        "url": "https://www.rferl.org/a/soviet-colonel-averted-nuclear-war/25118749.html"
-      },
-      {
-        "id": "f2",
-        "nombre": "Al Jazeera",
-        "url": "https://www.aljazeera.com/amp/news/2017/9/28/russian-officer-who-prevented-nuclear-disaster-in-1983"
-      }
-    ],
-    "consultas_imagen": [
-      "Minuteman III launch US Air Force",
-      "early warning satellite diagram",
-      "Moscow 1983"
-    ],
-    "nota_derechos": "Las fotos de Petrov tienen derechos: usar material del gobierno de EE. UU., mapas e ilustración.",
-    "estado": "pendiente_revision_humana"
-  },
-  {
-    "id": "apolo-13-1970",
-    "titulo": "Apolo 13: el camino corto o el largo",
-    "anio": 1970,
-    "sello": "CONTROL DE MISIÓN · HOUSTON · 1970",
-    "protagonista": "Gene Kranz, director de vuelo",
-    "lo_que_sabia": [
-      "Una explosión dañó la nave",
-      "El motor principal está junto a la zona dañada",
-      "El módulo lunar se diseñó para dos personas y dos días",
-      "Volver directo es lo más rápido"
-    ],
-    "opcion_a": "Rodear la Luna",
-    "opcion_b": "Dar la vuelta de inmediato",
-    "opcion_real": "A",
-    "hechos": [
-      {
-        "id": "h1",
-        "texto": "La explosión ocurrió el 13 de abril de 1970, a unas 205.000 millas de la Tierra.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h2",
-        "texto": "Volver directo exigía encender el motor principal, que estaba junto al tanque que explotó y podía estar dañado.",
-        "fuentes": [
-          "f2",
-          "f3"
-        ]
-      },
-      {
-        "id": "h3",
-        "texto": "El regreso directo tomaba cerca de un día y medio.",
-        "fuentes": [
-          "f3"
-        ]
-      },
-      {
-        "id": "h4",
-        "texto": "Rodear la Luna tomaba cerca de cuatro días.",
-        "fuentes": [
-          "f2",
-          "f3"
-        ]
-      },
-      {
-        "id": "h5",
-        "texto": "El módulo lunar estaba pensado para 2 personas durante 2 días, y debía mantener a 3 durante unos 4.",
-        "fuentes": [
-          "f2"
-        ]
-      },
-      {
-        "id": "h6",
-        "texto": "Kranz eligió rodear la Luna y usar el motor del módulo lunar.",
-        "fuentes": [
-          "f1",
-          "f2",
-          "f3"
-        ]
-      },
-      {
-        "id": "h7",
-        "texto": "Un segundo encendido adelantó el regreso unas 10 horas.",
-        "fuentes": [
-          "f1"
-        ]
-      }
-    ],
-    "disputas": [
-      "Las fuentes difieren en cuánto se adelantó el regreso: entre 10 y 12 horas."
-    ],
+     "f1"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "Stone avisó al capitán Stanley Lord por el tubo acústico hacia la 1:10.",
     "fuentes": [
-      {
-        "id": "f1",
-        "nombre": "NASA, Houston, We've Had a Problem",
-        "url": "https://www.nasa.gov/history/houston-weve-had-a-problem/"
-      },
-      {
-        "id": "f2",
-        "nombre": "IEEE Spectrum",
-        "url": "https://spectrum.ieee.org/amp/apollo-13-we-have-a-solution-part-2-2650248199"
-      },
-      {
-        "id": "f3",
-        "nombre": "Universe Today",
-        "url": "https://www.universetoday.com/articles/13-things-that-saved-apollo-13-part-4-using-the-lm-for-propulsion"
-      }
-    ],
-    "consultas_imagen": [
-      "Apollo 13 mission control 1970",
-      "Apollo 13 service module damage",
-      "Gene Kranz mission control"
-    ],
-    "nota_derechos": "Material de la NASA, sin mostrar su logo como marca del canal.",
-    "estado": "pendiente_revision_humana"
-  },
-  {
-    "id": "challenger-1986",
-    "titulo": "Challenger: la llamada de la noche anterior",
-    "anio": 1986,
-    "sello": "NOCHE PREVIA · FLORIDA Y UTAH · 1986",
-    "protagonista": "Bob Lund, vicepresidente de ingeniería de Thiokol",
-    "lo_que_sabia": [
-      "Se esperan 8 °C bajo cero",
-      "No hay datos por debajo de 12 °C",
-      "Sus ingenieros piden no lanzar",
-      "La NASA cuestiona el análisis"
-    ],
-    "opcion_a": "Mantener el «no lanzar»",
-    "opcion_b": "Aprobar el lanzamiento",
-    "opcion_real": "B",
-    "hechos": [
-      {
-        "id": "h1",
-        "texto": "La noche del 27 de enero de 1986, los ingenieros de Thiokol recomendaron no lanzar.",
-        "fuentes": [
-          "f1",
-          "f2"
-        ]
-      },
-      {
-        "id": "h2",
-        "texto": "No tenían datos de lanzamientos por debajo de 53 °F, unos 12 °C.",
-        "fuentes": [
-          "f1",
-          "f2"
-        ]
-      },
-      {
-        "id": "h3",
-        "texto": "El pronóstico era de 18 °F, unos 8 °C bajo cero.",
-        "fuentes": [
-          "f1",
-          "f2"
-        ]
-      },
-      {
-        "id": "h4",
-        "texto": "La empresa pidió una pausa que duró cerca de 30 minutos.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h5",
-        "texto": "A Lund le pidieron quitarse el sombrero de ingeniero y ponerse el de gerente.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h6",
-        "texto": "Thiokol cambió de postura y recomendó lanzar, en contra de sus ingenieros.",
-        "fuentes": [
-          "f1",
-          "f2"
-        ]
-      },
-      {
-        "id": "h7",
-        "texto": "El Challenger se desintegró 73 segundos después del despegue. Murieron 7 personas.",
-        "fuentes": [
-          "f3"
-        ]
-      }
-    ],
-    "disputas": [
-      "Los responsables finales del lanzamiento dijeron no conocer las objeciones de los ingenieros."
-    ],
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Lord preguntó si eran señales de compañía; Stone no lo sabía. La lámpara Morse no obtuvo respuesta.",
     "fuentes": [
-      {
-        "id": "f1",
-        "nombre": "Informe de la Comisión Rogers, capítulo 5",
-        "url": "https://www.nasa.gov/history/rogersrep/v1ch5.htm"
-      },
-      {
-        "id": "f2",
-        "nombre": "NPR, 40 años después",
-        "url": "https://npr.org/2026/01/25/g-s1-106940/40-years-after-challenger"
-      },
-      {
-        "id": "f3",
-        "nombre": "Wikipedia, accidente del Challenger",
-        "url": "https://en.wikipedia.org/wiki/Space_Shuttle_Challenger_disaster"
-      }
-    ],
-    "consultas_imagen": [
-      "Challenger STS-51-L launch pad ice",
-      "STS-51-L crew portrait",
-      "Rogers Commission O-ring"
-    ],
-    "nota_derechos": "Material de la NASA. Evitar la explosión como primer plano: sensibilidad y posible restricción de edad.",
-    "estado": "pendiente_revision_humana"
-  },
-  {
-    "id": "gemini-8-1966",
-    "titulo": "Neil Armstrong gira sin control",
-    "anio": 1966,
-    "sello": "ÓRBITA TERRESTRE · MARZO DE 1966",
-    "protagonista": "Neil Armstrong, comandante de Gemini 8",
-    "lo_que_sabia": [
-      "La nave gira cada vez más rápido",
-      "La vista empieza a nublarse",
-      "Separarse del otro vehículo empeoró el giro",
-      "Los de reentrada son para volver a casa"
-    ],
-    "opcion_a": "Usar los propulsores de reentrada",
-    "opcion_b": "Seguir buscando la falla",
-    "opcion_real": "A",
-    "hechos": [
-      {
-        "id": "h1",
-        "texto": "Gemini 8 despegó el 16 de marzo de 1966 con Neil Armstrong y David Scott.",
-        "fuentes": [
-          "f1",
-          "f2"
-        ]
-      },
-      {
-        "id": "h2",
-        "texto": "Tras separarse del Agena, el giro se aceleró hasta cerca de 1 vuelta por segundo y se les nubló la vista.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h3",
-        "texto": "Armstrong apagó el sistema principal y usó los propulsores de reentrada para frenar.",
-        "fuentes": [
-          "f1",
-          "f2"
-        ]
-      },
-      {
-        "id": "h4",
-        "texto": "Usarlos obligaba a terminar la misión, según las reglas.",
-        "fuentes": [
-          "f1",
-          "f2"
-        ]
-      },
-      {
-        "id": "h5",
-        "texto": "Gastó cerca del 75 % de ese combustible.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h6",
-        "texto": "La misión, prevista para 3 días, terminó 10 horas y 41 minutos después del despegue.",
-        "fuentes": [
-          "f1",
-          "f2"
-        ]
-      }
-    ],
-    "disputas": [
-      "Nunca se halló una causa concluyente; se sospecha de un cortocircuito en un propulsor."
-    ],
+     "f1"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "El telegrafista Cyril Evans se acostó hacia las 11:30 de la noche.",
     "fuentes": [
-      {
-        "id": "f1",
-        "nombre": "NASA, primer acoplamiento de Gemini",
-        "url": "https://www.nasa.gov/history/geminis-first-docking-turns-to-wild-ride-in-orbit/"
-      },
-      {
-        "id": "f2",
-        "nombre": "Space.com",
-        "url": "https://www.space.com/32290-gemini-space-docking-50-years.html"
-      }
-    ],
-    "consultas_imagen": [
-      "Gemini 8 Agena docking 1966",
-      "Neil Armstrong David Scott Gemini 8",
-      "Gemini 8 recovery USS Leonard F. Mason"
-    ],
-    "nota_derechos": "Material de la NASA.",
-    "estado": "pendiente_revision_humana"
-  },
-  {
-    "id": "nome-1925",
-    "titulo": "Perros o avión: el suero para Nome",
-    "anio": 1925,
-    "sello": "ENERO DE 1925 · ALASKA",
-    "protagonista": "Scott Bone, gobernador de Alaska",
-    "lo_que_sabia": [
-      "Hay difteria en Nome",
-      "Nadie ha volado con suero en pleno invierno",
-      "El correo tarda de 25 a 30 días",
-      "Hace un frío extremo"
-    ],
-    "opcion_a": "Trineos de perros",
-    "opcion_b": "Avión en pleno invierno",
-    "opcion_real": "A",
-    "hechos": [
-      {
-        "id": "h1",
-        "texto": "En enero de 1925 hubo un brote de difteria en Nome, Alaska.",
-        "fuentes": [
-          "f1",
-          "f2"
-        ]
-      },
-      {
-        "id": "h2",
-        "texto": "El gobernador Scott Bone eligió un relevo de trineos: nadie había llevado suero en avión en pleno invierno.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h3",
-        "texto": "20 conductores recorrieron 674 millas, unos 1.085 kilómetros.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h4",
-        "texto": "El suero llegó en 127 horas y media, algo más de 5 días.",
-        "fuentes": [
-          "f1",
-          "f2"
-        ]
-      },
-      {
-        "id": "h5",
-        "texto": "En el primer tramo hubo 54 °F bajo cero, unos 48 °C bajo cero.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h6",
-        "texto": "El correo normal tardaba de 25 a 30 días.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h7",
-        "texto": "Con el segundo envío, Bone aceptó probar también un avión; no logró despegar.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h8",
-        "texto": "Oficialmente murieron 5 o 6 personas; el doctor Welch creía que hubo muchos más casos entre la población nativa.",
-        "fuentes": [
-          "f1"
-        ]
-      }
-    ],
-    "disputas": [
-      "El número real de víctimas entre la población nativa."
-    ],
+     "f1"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "El Titanic se hundió a las 2:20.",
     "fuentes": [
-      {
-        "id": "f1",
-        "nombre": "National Endowment for the Humanities",
-        "url": "https://www.neh.gov/humanities/2013/novemberdecember/feature/dog-vs-airplane"
-      },
-      {
-        "id": "f2",
-        "nombre": "Archivos Estatales de Alaska",
-        "url": "https://archives.alaska.gov/education/serum.html"
-      }
-    ],
-    "consultas_imagen": [
-      "Leonhard Seppala sled dogs 1925",
-      "Gunnar Kaasen Balto 1925",
-      "Nome Alaska 1920s"
-    ],
-    "nota_derechos": "Fotos de 1925, en general de dominio público en EE. UU.; revisar cada una.",
-    "estado": "pendiente_revision_humana"
-  },
-  {
-    "id": "filadelfia-1918",
-    "titulo": "Filadelfia, 1918: un desfile en plena gripe",
-    "anio": 1918,
-    "sello": "28 DE SEPTIEMBRE DE 1918 · FILADELFIA",
-    "protagonista": "Wilmer Krusen, director de salud de la ciudad",
-    "lo_que_sabia": [
-      "Hay gripe en los cuarteles cercanos",
-      "Ya murieron marineros en la ciudad",
-      "Otros médicos le piden cancelar",
-      "El desfile financia la guerra"
-    ],
-    "opcion_a": "Cancelar el desfile",
-    "opcion_b": "Mantenerlo",
-    "opcion_real": "B",
-    "hechos": [
-      {
-        "id": "h1",
-        "texto": "El desfile fue el 28 de septiembre de 1918 y reunió a unas 200.000 personas.",
-        "fuentes": [
-          "f1",
-          "f2"
-        ]
-      },
-      {
-        "id": "h2",
-        "texto": "Krusen lo permitió pese a las advertencias de otros médicos.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h3",
-        "texto": "Temía causar pánico y había presión por vender bonos de guerra.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h4",
-        "texto": "En 72 horas, los 31 hospitales de la ciudad estaban llenos.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h5",
-        "texto": "El 3 de octubre se cerraron escuelas, iglesias y teatros.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h6",
-        "texto": "En pocas semanas murieron más de 12.000 personas en Filadelfia.",
-        "fuentes": [
-          "f1",
-          "f2"
-        ]
-      }
-    ],
-    "disputas": [
-      "El virus ya circulaba en la ciudad: no se puede atribuir todas las muertes al desfile."
-    ],
+     "f3"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "Stone contó 8 cohetes en total hasta la 1:40 aproximadamente.",
     "fuentes": [
-      {
-        "id": "f1",
-        "nombre": "Smithsonian Magazine",
-        "url": "https://www.smithsonianmag.com/history/philadelphia-threw-wwi-parade-gave-thousands-onlookers-flu-180970372/"
-      },
-      {
-        "id": "f2",
-        "nombre": "PBS, American Experience",
-        "url": "https://www.pbs.org/wgbh/americanexperience/features/influenza-philadelphia/"
-      }
-    ],
-    "consultas_imagen": [
-      "Philadelphia Liberty Loan parade 1918",
-      "influenza 1918 hospital ward",
-      "1918 influenza Philadelphia"
-    ],
-    "nota_derechos": "Fotos de 1918, muchas de la Marina de EE. UU.",
-    "estado": "pendiente_revision_humana"
-  },
-  {
-    "id": "halifax-1917",
-    "titulo": "Halifax: un barco en llamas y un tren en camino",
-    "anio": 1917,
-    "sello": "09:00 · HALIFAX · 1917",
-    "protagonista": "Vincent Coleman, despachador de trenes",
-    "lo_que_sabia": [
-      "Un marinero le avisa: el barco lleva explosivos",
-      "Está a unos 230 metros del barco",
-      "Se espera un tren con unas 300 personas",
-      "Quedan minutos"
-    ],
-    "opcion_a": "Huir",
-    "opcion_b": "Quedarse a avisar por telégrafo",
-    "opcion_real": "B",
-    "hechos": [
-      {
-        "id": "h1",
-        "texto": "El 6 de diciembre de 1917, el Mont-Blanc ardía en Halifax cargado de explosivos.",
-        "fuentes": [
-          "f1",
-          "f2"
-        ]
-      },
-      {
-        "id": "h2",
-        "texto": "Un marinero avisó a Coleman de que el barco iba a explotar.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h3",
-        "texto": "Se esperaba un tren de pasajeros con unas 300 personas a las 8:55.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h4",
-        "texto": "Coleman se quedó y avisó por telégrafo que detuvieran los trenes.",
-        "fuentes": [
-          "f1",
-          "f2"
-        ]
-      },
-      {
-        "id": "h5",
-        "texto": "La explosión fue poco después de las 9:04.",
-        "fuentes": [
-          "f1",
-          "f2"
-        ]
-      },
-      {
-        "id": "h6",
-        "texto": "Su estación estaba a unos 750 pies, cerca de 230 metros. Coleman murió.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h7",
-        "texto": "Hubo casi 2.000 muertos y unos 9.000 heridos.",
-        "fuentes": [
-          "f2"
-        ]
-      }
-    ],
-    "disputas": [
-      "No está claro que su mensaje salvara al tren 10: hay fuentes que dicen que se libró porque venía con retraso.",
-      "El texto exacto del mensaje varía según el periódico."
-    ],
+     "f1"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "El barco observado, que la investigación de 1912 identificó como el Titanic, desapareció de la vista entre las 2:00 y las 2:40.",
     "fuentes": [
-      {
-        "id": "f1",
-        "nombre": "Museo Marítimo del Atlántico",
-        "url": "https://maritimemuseum.novascotia.ca/stories/vincent-coleman-and-halifax-explosion"
-      },
-      {
-        "id": "f2",
-        "nombre": "The Canadian Encyclopedia",
-        "url": "https://thecanadianencyclopedia.ca/index.php/en/article/halifax-explosion"
-      }
-    ],
-    "consultas_imagen": [
-      "Halifax Explosion 1917",
-      "Halifax Explosion aftermath Richmond",
-      "Vincent Coleman dispatcher"
-    ],
-    "nota_derechos": "Fotos de 1917, en general de dominio público en Canadá y EE. UU.",
-    "estado": "pendiente_revision_humana"
-  },
-  {
-    "id": "yelcho-1916",
-    "titulo": "El barco chileno que no debía tocar el hielo",
-    "anio": 1916,
-    "sello": "25 DE AGOSTO DE 1916 · PUNTA ARENAS",
-    "protagonista": "Luis Pardo, piloto de la Armada de Chile",
-    "lo_que_sabia": [
-      "22 hombres esperan en isla Elefante",
-      "Tres rescates ya fracasaron por el hielo",
-      "La Yelcho no tiene radio ni calefacción",
-      "La orden es no arriesgarla en el hielo"
-    ],
-    "opcion_a": "Zarpar con la Yelcho",
-    "opcion_b": "Esperar un barco mejor",
-    "opcion_real": "A",
-    "hechos": [
-      {
-        "id": "h1",
-        "texto": "Tres intentos de rescate de Shackleton habían fracasado por el hielo.",
-        "fuentes": [
-          "f1",
-          "f2"
-        ]
-      },
-      {
-        "id": "h2",
-        "texto": "La Yelcho era un barco pequeño de la Armada, sin radio ni calefacción, que nunca se pensó para la Antártica.",
-        "fuentes": [
-          "f1",
-          "f3"
-        ]
-      },
-      {
-        "id": "h3",
-        "texto": "La Armada autorizó el viaje con la instrucción de no arriesgar la Yelcho en el hielo.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h4",
-        "texto": "Otra escampavía, la Toro, necesitaba unos 15 días de reparación.",
-        "fuentes": [
-          "f2"
-        ]
-      },
-      {
-        "id": "h5",
-        "texto": "La Yelcho zarpó de Punta Arenas el 25 de agosto de 1916.",
-        "fuentes": [
-          "f2",
-          "f3"
-        ]
-      },
-      {
-        "id": "h6",
-        "texto": "El 30 de agosto de 1916 rescató a los 22 hombres de isla Elefante.",
-        "fuentes": [
-          "f1",
-          "f2",
-          "f3"
-        ]
-      },
-      {
-        "id": "h7",
-        "texto": "Pardo escribió a su padre: «No volveré solo».",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h8",
-        "texto": "Pardo rechazó una recompensa de 25.000 libras del gobierno británico.",
-        "fuentes": [
-          "f1"
-        ]
-      }
-    ],
-    "disputas": [
-      "La frase de la carta está traducida del inglés: buscar el original en español antes de citarla."
-    ],
+     "f1"
+    ]
+   },
+   {
+    "id": "h9",
+    "texto": "Lord se levantó a las 4:30; después despertaron a Evans, que supo por radio que el Titanic se había hundido.",
     "fuentes": [
-      {
-        "id": "f1",
-        "nombre": "Artículo del UK Antarctic Heritage Trust",
-        "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/550934/Pardo_and_Shackleton_Article__UKAHT__Antarctic_Times.pdf"
-      },
-      {
-        "id": "f2",
-        "nombre": "El Mostrador, 110 años del rescate",
-        "url": "https://www.elmostrador.cl/cultura/2026/08/30/a-110-anos-del-rescate-del-piloto-pardouna-hazana-naval-y-humana/"
-      },
-      {
-        "id": "f3",
-        "nombre": "Wikipedia, Luis Pardo",
-        "url": "https://en.wikipedia.org/wiki/Luis_Pardo"
-      }
-    ],
-    "consultas_imagen": [
-      "Yelcho 1916 Punta Arenas",
-      "Elephant Island party 1916 Hurley",
-      "Luis Pardo Villalón"
-    ],
-    "nota_derechos": "Fotos de 1916. Las de Frank Hurley (murió en 1962) pueden seguir protegidas fuera de EE. UU.: revisar antes de usarlas.",
-    "estado": "pendiente_revision_humana"
-  },
-  {
-    "id": "texas-city-1947",
-    "titulo": "Texas City: fuego en la bodega del Grandcamp",
-    "anio": 1947,
-    "sello": "08:15 · TEXAS CITY · 1947",
-    "protagonista": "El capitán del Grandcamp",
-    "lo_que_sabia": [
-      "Sale humo de la bodega 4",
-      "El agua arruinaría la carga",
-      "La carga es fertilizante",
-      "Sellar y usar vapor podría salvar la carga"
-    ],
-    "opcion_a": "Apagar con agua y perder la carga",
-    "opcion_b": "Sellar la bodega y usar vapor",
-    "opcion_real": "B",
-    "hechos": [
-      {
-        "id": "h1",
-        "texto": "El 16 de abril de 1947, hacia las 8:00, apareció humo en la bodega 4 del Grandcamp.",
-        "fuentes": [
-          "f1",
-          "f2"
-        ]
-      },
-      {
-        "id": "h2",
-        "texto": "El barco llevaba unas 2.300 toneladas de nitrato de amonio.",
-        "fuentes": [
-          "f1",
-          "f2"
-        ]
-      },
-      {
-        "id": "h3",
-        "texto": "El capitán no quiso usar agua porque arruinaría la carga.",
-        "fuentes": [
-          "f1",
-          "f3"
-        ]
-      },
-      {
-        "id": "h4",
-        "texto": "Cerraron las escotillas y llenaron la bodega de vapor.",
-        "fuentes": [
-          "f1",
-          "f2",
-          "f3"
-        ]
-      },
-      {
-        "id": "h5",
-        "texto": "El vapor empeoró el incendio.",
-        "fuentes": [
-          "f2",
-          "f3"
-        ]
-      },
-      {
-        "id": "h6",
-        "texto": "El barco explotó poco después de las 9:00.",
-        "fuentes": [
-          "f1",
-          "f2"
-        ]
-      },
-      {
-        "id": "h7",
-        "texto": "Murieron al menos 581 personas.",
-        "fuentes": [
-          "f3"
-        ]
-      }
-    ],
-    "disputas": [
-      "El total de muertos: las estimaciones van de 500 a 600.",
-      "La hora del sello es aproximada."
-    ],
+     "f3"
+    ]
+   },
+   {
+    "id": "h10",
+    "texto": "El Californian llegó junto al Carpathia a las 8:30.",
     "fuentes": [
-      {
-        "id": "f1",
-        "nombre": "Asociación Internacional de Jefes de Bomberos",
-        "url": "https://www.iafc.org/docs/default-source/1haz/hazmat_history_texas_city_disaster.pdf"
-      },
-      {
-        "id": "f2",
-        "nombre": "NOAA",
-        "url": "https://response.restoration.noaa.gov/node/420"
-      },
-      {
-        "id": "f3",
-        "nombre": "Wikipedia, desastre de Texas City",
-        "url": "https://en.wikipedia.org/wiki/Texas_City_disaster"
-      }
-    ],
-    "consultas_imagen": [
-      "Texas City disaster 1947",
-      "SS Grandcamp",
-      "Texas City 1947 smoke aerial"
-    ],
-    "nota_derechos": "Fotos de 1947: revisar una a una; muchas de prensa siguen protegidas.",
-    "estado": "pendiente_revision_humana"
-  },
-  {
-    "id": "rinihue-1960",
-    "titulo": "Riñihue: 63 días contra un lago",
-    "anio": 1960,
-    "sello": "MAYO DE 1960 · SUR DE CHILE",
-    "protagonista": "Raúl Sáez, ingeniero a cargo",
-    "lo_que_sabia": [
-      "Los derrumbes taparon el desagüe del lago",
-      "El agua sube cada día",
-      "Río abajo está Valdivia",
-      "Las máquinas se hunden en el barro"
-    ],
-    "opcion_a": "Rebajar el tapón a mano",
-    "opcion_b": "Volarlo con explosivos",
-    "opcion_real": "A",
-    "hechos": [
-      {
-        "id": "h1",
-        "texto": "El terremoto del 22 de mayo de 1960 provocó derrumbes que taparon el desagüe del lago Riñihue.",
-        "fuentes": [
-          "f1",
-          "f2"
-        ]
-      },
-      {
-        "id": "h2",
-        "texto": "El tapón principal medía 24 metros de alto y 1,5 kilómetros de largo.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h3",
-        "texto": "El lago subía unos 50 centímetros diarios.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h4",
-        "texto": "Más de 100.000 personas estaban en riesgo.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h5",
-        "texto": "Se rechazó una propuesta estadounidense de volar los tapones desde un helicóptero.",
-        "fuentes": [
-          "f2"
-        ]
-      },
-      {
-        "id": "h6",
-        "texto": "Más de 450 hombres trabajaron con 27 máquinas y, donde estas se atascaban, a pala.",
-        "fuentes": [
-          "f1",
-          "f2"
-        ]
-      },
-      {
-        "id": "h7",
-        "texto": "La operación duró 63 días y el agua salió de forma controlada entre el 24 y el 26 de julio.",
-        "fuentes": [
-          "f1"
-        ]
-      },
-      {
-        "id": "h8",
-        "texto": "Valdivia se inundó unos dos metros, de forma gradual.",
-        "fuentes": [
-          "f1"
-        ]
-      }
-    ],
-    "disputas": [
-      "La propuesta de usar explosivos solo aparece en una de las fuentes consultadas: falta una segunda antes de publicar."
-    ],
+     "f3"
+    ]
+   },
+   {
+    "id": "h11",
+    "texto": "Murieron más de 1.500 personas.",
     "fuentes": [
-      {
-        "id": "f1",
-        "nombre": "Consejo de Políticas de Infraestructura",
-        "url": "https://cpichile.org/operacion-rinihue-los-heroes-de-ayer-y-hoy/"
-      },
-      {
-        "id": "f2",
-        "nombre": "Wikipedia, Riñihuazo",
-        "url": "https://en.wikipedia.org/wiki/Ri%C3%B1ihuazo"
-      },
-      {
-        "id": "f3",
-        "nombre": "Ministerio de las Culturas de Chile",
-        "url": "https://www.cultura.gob.cl/actualidad/palero-de-la-operacion-rinihue-revela-como-fue-lo-sucedido-en-los-lagos-en-1960/"
-      }
-    ],
-    "consultas_imagen": [
-      "Valdivia earthquake 1960",
-      "Valdivia 1960 USGS NOAA",
-      "Riñihue lake"
-    ],
-    "nota_derechos": "Las fotos de la operación suelen tener derechos en Chile. Usar NOAA/USGS, mapas e ilustración.",
-    "estado": "falta_segunda_fuente"
-  }
+     "f4"
+    ]
+   },
+   {
+    "id": "h12",
+    "texto": "La investigación de 1912 concluyó que el Californian pudo haber salvado muchas vidas.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h13",
+    "texto": "La revisión de 1992 concluyó que probablemente habría llegado después del hundimiento.",
+    "fuentes": [
+     "f2"
+    ]
+   },
+   {
+    "id": "h14",
+    "texto": "La investigación de 1912 calculó entre 8 y 10 millas de distancia; el informe de 1992 estimó unas 18 millas como lo más probable.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   }
+  ],
+  "disputas": [
+   "La distancia entre los barcos y si el Californian habría llegado a tiempo.",
+   "Lord declaró recordar el aviso de un solo cohete."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Investigación británica de 1912",
+    "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepCalifornian.php"
+   },
+   {
+    "id": "f2",
+    "nombre": "Revisión oficial británica de 1992 (MAIB)",
+    "url": "https://assets.publishing.service.gov.uk/media/54c15bf240f0b6158d000027/MAIBReport_ReappraisalOfEvidence-SSCalifornian-Titanic-1992.pdf"
+   },
+   {
+    "id": "f3",
+    "nombre": "Wikipedia, SS Californian",
+    "url": "https://en.wikipedia.org/wiki/SS_Californian"
+   },
+   {
+    "id": "f4",
+    "nombre": "Naval History Magazine, 1992",
+    "url": "https://www.usni.org/magazines/naval-history/1992/march/case-captain-lord"
+   }
+  ],
+  "consultas_imagen": [
+   "SS Californian 1912 Carpathia photograph",
+   "RMS Titanic 1912",
+   "Stanley Lord captain 1912",
+   "Marconi wireless room ship 1912"
+  ],
+  "nota_derechos": "Fotos y prensa de 1912, casi todas de dominio público en EE. UU.",
+  "estado": "pendiente_revision_humana",
+  "articulos": [
+   "SS Californian",
+   "Stanley Lord",
+   "Sinking of the Titanic",
+   "Titanic",
+   "RMS Carpathia"
+  ]
+ },
+ {
+  "id": "petrov-1983",
+  "titulo": "Cinco misiles en la pantalla: la alarma de 1983",
+  "anio": 1983,
+  "sello": "00:15 · CERCA DE MOSCÚ · 1983",
+  "protagonista": "Stanislav Petrov, teniente coronel soviético",
+  "lo_que_sabia": [
+   "El sistema marca cinco misiles",
+   "El sistema es nuevo",
+   "Los radares de tierra no confirman nada",
+   "Las órdenes son avisar"
+  ],
+  "opcion_a": "Informar de un ataque",
+  "opcion_b": "Declarar falsa alarma",
+  "opcion_real": "B",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "El 26 de septiembre de 1983, poco después de medianoche, el sistema de satélites Oko avisó de un ataque.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "El sistema señaló 5 misiles lanzados desde Estados Unidos.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "Sus órdenes eran pasar la alerta a sus superiores.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Petrov decidió que era una falsa alarma: 5 misiles parecían pocos para un primer ataque y los radares de tierra no confirmaban nada.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "Unas tres semanas antes, la URSS había derribado un avión surcoreano con 269 personas.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "El satélite confundió la luz del sol reflejada en las nubes con lanzamientos.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "Lo interrogaron, lo amonestaron por el papeleo y lo cambiaron de puesto.",
+    "fuentes": [
+     "f1"
+    ]
+   }
+  ],
+  "disputas": [
+   "Rusia sostuvo que una sola persona no podía iniciar ni impedir una guerra nuclear.",
+   "La hora del sello es aproximada: las fuentes solo dicen «poco después de medianoche»."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Radio Free Europe / Radio Liberty",
+    "url": "https://www.rferl.org/a/soviet-colonel-averted-nuclear-war/25118749.html"
+   },
+   {
+    "id": "f2",
+    "nombre": "Al Jazeera",
+    "url": "https://www.aljazeera.com/amp/news/2017/9/28/russian-officer-who-prevented-nuclear-disaster-in-1983"
+   }
+  ],
+  "consultas_imagen": [
+   "Minuteman III launch US Air Force",
+   "early warning satellite diagram",
+   "Moscow 1983"
+  ],
+  "nota_derechos": "Las fotos de Petrov tienen derechos: usar material del gobierno de EE. UU., mapas e ilustración.",
+  "estado": "pendiente_revision_humana",
+  "articulos": [
+   "Stanislav Petrov",
+   "1983 Soviet nuclear false alarm incident",
+   "Oko",
+   "LGM-30 Minuteman",
+   "Able Archer 83"
+  ]
+ },
+ {
+  "id": "apolo-13-1970",
+  "titulo": "Apolo 13: el camino corto o el largo",
+  "anio": 1970,
+  "sello": "CONTROL DE MISIÓN · HOUSTON · 1970",
+  "protagonista": "Gene Kranz, director de vuelo",
+  "lo_que_sabia": [
+   "Una explosión dañó la nave",
+   "El motor principal está junto a la zona dañada",
+   "El módulo lunar se diseñó para dos personas y dos días",
+   "Volver directo es lo más rápido"
+  ],
+  "opcion_a": "Rodear la Luna",
+  "opcion_b": "Dar la vuelta de inmediato",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "La explosión ocurrió el 13 de abril de 1970, a unas 205.000 millas de la Tierra.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "Volver directo exigía encender el motor principal, que estaba junto al tanque que explotó y podía estar dañado.",
+    "fuentes": [
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "El regreso directo tomaba cerca de un día y medio.",
+    "fuentes": [
+     "f3"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Rodear la Luna tomaba cerca de cuatro días.",
+    "fuentes": [
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "El módulo lunar estaba pensado para 2 personas durante 2 días, y debía mantener a 3 durante unos 4.",
+    "fuentes": [
+     "f2"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "Kranz eligió rodear la Luna y usar el motor del módulo lunar.",
+    "fuentes": [
+     "f1",
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "Un segundo encendido adelantó el regreso unas 10 horas.",
+    "fuentes": [
+     "f1"
+    ]
+   }
+  ],
+  "disputas": [
+   "Las fuentes difieren en cuánto se adelantó el regreso: entre 10 y 12 horas."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "NASA, Houston, We've Had a Problem",
+    "url": "https://www.nasa.gov/history/houston-weve-had-a-problem/"
+   },
+   {
+    "id": "f2",
+    "nombre": "IEEE Spectrum",
+    "url": "https://spectrum.ieee.org/amp/apollo-13-we-have-a-solution-part-2-2650248199"
+   },
+   {
+    "id": "f3",
+    "nombre": "Universe Today",
+    "url": "https://www.universetoday.com/articles/13-things-that-saved-apollo-13-part-4-using-the-lm-for-propulsion"
+   }
+  ],
+  "consultas_imagen": [
+   "Apollo 13 mission control 1970",
+   "Apollo 13 service module damage",
+   "Gene Kranz mission control"
+  ],
+  "nota_derechos": "Material de la NASA, sin mostrar su logo como marca del canal.",
+  "estado": "pendiente_revision_humana",
+  "articulos": [
+   "Apollo 13",
+   "Jim Lovell",
+   "Apollo Lunar Module",
+   "Christopher C. Kraft Jr. Mission Control Center"
+  ]
+ },
+ {
+  "id": "challenger-1986",
+  "titulo": "Challenger: la llamada de la noche anterior",
+  "anio": 1986,
+  "sello": "NOCHE PREVIA · FLORIDA Y UTAH · 1986",
+  "protagonista": "Bob Lund, vicepresidente de ingeniería de Thiokol",
+  "lo_que_sabia": [
+   "Se esperan 8 °C bajo cero",
+   "No hay datos por debajo de 12 °C",
+   "Sus ingenieros piden no lanzar",
+   "La NASA cuestiona el análisis"
+  ],
+  "opcion_a": "Mantener el «no lanzar»",
+  "opcion_b": "Aprobar el lanzamiento",
+  "opcion_real": "B",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "La noche del 27 de enero de 1986, los ingenieros de Thiokol recomendaron no lanzar.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "No tenían datos de lanzamientos por debajo de 53 °F, unos 12 °C.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "El pronóstico era de 18 °F, unos 8 °C bajo cero.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "La empresa pidió una pausa que duró cerca de 30 minutos.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "A Lund le pidieron quitarse el sombrero de ingeniero y ponerse el de gerente.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "Thiokol cambió de postura y recomendó lanzar, en contra de sus ingenieros.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "El Challenger se desintegró 73 segundos después del despegue. Murieron 7 personas.",
+    "fuentes": [
+     "f3"
+    ]
+   }
+  ],
+  "disputas": [
+   "Los responsables finales del lanzamiento dijeron no conocer las objeciones de los ingenieros."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Informe de la Comisión Rogers, capítulo 5",
+    "url": "https://www.nasa.gov/history/rogersrep/v1ch5.htm"
+   },
+   {
+    "id": "f2",
+    "nombre": "NPR, 40 años después",
+    "url": "https://npr.org/2026/01/25/g-s1-106940/40-years-after-challenger"
+   },
+   {
+    "id": "f3",
+    "nombre": "Wikipedia, accidente del Challenger",
+    "url": "https://en.wikipedia.org/wiki/Space_Shuttle_Challenger_disaster"
+   }
+  ],
+  "consultas_imagen": [
+   "Challenger STS-51-L launch pad ice",
+   "STS-51-L crew portrait",
+   "Rogers Commission O-ring"
+  ],
+  "nota_derechos": "Material de la NASA. Evitar la explosión como primer plano: sensibilidad y posible restricción de edad.",
+  "estado": "pendiente_revision_humana",
+  "articulos": [
+   "Space Shuttle Challenger disaster",
+   "STS-51-L",
+   "Space Shuttle Solid Rocket Booster",
+   "Rogers Commission Report"
+  ]
+ },
+ {
+  "id": "gemini-8-1966",
+  "titulo": "Neil Armstrong gira sin control",
+  "anio": 1966,
+  "sello": "ÓRBITA TERRESTRE · MARZO DE 1966",
+  "protagonista": "Neil Armstrong, comandante de Gemini 8",
+  "lo_que_sabia": [
+   "La nave gira cada vez más rápido",
+   "La vista empieza a nublarse",
+   "Separarse del otro vehículo empeoró el giro",
+   "Los de reentrada son para volver a casa"
+  ],
+  "opcion_a": "Usar los propulsores de reentrada",
+  "opcion_b": "Seguir buscando la falla",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "Gemini 8 despegó el 16 de marzo de 1966 con Neil Armstrong y David Scott.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "Tras separarse del Agena, el giro se aceleró hasta cerca de 1 vuelta por segundo y se les nubló la vista.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "Armstrong apagó el sistema principal y usó los propulsores de reentrada para frenar.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Usarlos obligaba a terminar la misión, según las reglas.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "Gastó cerca del 75 % de ese combustible.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "La misión, prevista para 3 días, terminó 10 horas y 41 minutos después del despegue.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   }
+  ],
+  "disputas": [
+   "Nunca se halló una causa concluyente; se sospecha de un cortocircuito en un propulsor."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "NASA, primer acoplamiento de Gemini",
+    "url": "https://www.nasa.gov/history/geminis-first-docking-turns-to-wild-ride-in-orbit/"
+   },
+   {
+    "id": "f2",
+    "nombre": "Space.com",
+    "url": "https://www.space.com/32290-gemini-space-docking-50-years.html"
+   }
+  ],
+  "consultas_imagen": [
+   "Gemini 8 Agena docking 1966",
+   "Neil Armstrong David Scott Gemini 8",
+   "Gemini 8 recovery USS Leonard F. Mason"
+  ],
+  "nota_derechos": "Material de la NASA.",
+  "estado": "pendiente_revision_humana",
+  "articulos": [
+   "Gemini 8",
+   "Agena target vehicle",
+   "David Scott",
+   "Neil Armstrong",
+   "Project Gemini"
+  ]
+ },
+ {
+  "id": "nome-1925",
+  "titulo": "Perros o avión: el suero para Nome",
+  "anio": 1925,
+  "sello": "ENERO DE 1925 · ALASKA",
+  "protagonista": "Scott Bone, gobernador de Alaska",
+  "lo_que_sabia": [
+   "Hay difteria en Nome",
+   "Nadie ha volado con suero en pleno invierno",
+   "El correo tarda de 25 a 30 días",
+   "Hace un frío extremo"
+  ],
+  "opcion_a": "Trineos de perros",
+  "opcion_b": "Avión en pleno invierno",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "En enero de 1925 hubo un brote de difteria en Nome, Alaska.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "El gobernador Scott Bone eligió un relevo de trineos: nadie había llevado suero en avión en pleno invierno.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "20 conductores recorrieron 674 millas, unos 1.085 kilómetros.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "El suero llegó en 127 horas y media, algo más de 5 días.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "En el primer tramo hubo 54 °F bajo cero, unos 48 °C bajo cero.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "El correo normal tardaba de 25 a 30 días.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "Con el segundo envío, Bone aceptó probar también un avión; no logró despegar.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "Oficialmente murieron 5 o 6 personas; el doctor Welch creía que hubo muchos más casos entre la población nativa.",
+    "fuentes": [
+     "f1"
+    ]
+   }
+  ],
+  "disputas": [
+   "El número real de víctimas entre la población nativa."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "National Endowment for the Humanities",
+    "url": "https://www.neh.gov/humanities/2013/novemberdecember/feature/dog-vs-airplane"
+   },
+   {
+    "id": "f2",
+    "nombre": "Archivos Estatales de Alaska",
+    "url": "https://archives.alaska.gov/education/serum.html"
+   }
+  ],
+  "consultas_imagen": [
+   "Leonhard Seppala sled dogs 1925",
+   "Gunnar Kaasen Balto 1925",
+   "Nome Alaska 1920s"
+  ],
+  "nota_derechos": "Fotos de 1925, en general de dominio público en EE. UU.; revisar cada una.",
+  "estado": "pendiente_revision_humana",
+  "articulos": [
+   "1925 serum run to Nome",
+   "Leonhard Seppala",
+   "Balto",
+   "Togo (dog)",
+   "Nome, Alaska"
+  ]
+ },
+ {
+  "id": "filadelfia-1918",
+  "titulo": "Filadelfia, 1918: un desfile en plena gripe",
+  "anio": 1918,
+  "sello": "28 DE SEPTIEMBRE DE 1918 · FILADELFIA",
+  "protagonista": "Wilmer Krusen, director de salud de la ciudad",
+  "lo_que_sabia": [
+   "Hay gripe en los cuarteles cercanos",
+   "Ya murieron marineros en la ciudad",
+   "Otros médicos le piden cancelar",
+   "El desfile financia la guerra"
+  ],
+  "opcion_a": "Cancelar el desfile",
+  "opcion_b": "Mantenerlo",
+  "opcion_real": "B",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "El desfile fue el 28 de septiembre de 1918 y reunió a unas 200.000 personas.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "Krusen lo permitió pese a las advertencias de otros médicos.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "Temía causar pánico y había presión por vender bonos de guerra.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "En 72 horas, los 31 hospitales de la ciudad estaban llenos.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "El 3 de octubre se cerraron escuelas, iglesias y teatros.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "En pocas semanas murieron más de 12.000 personas en Filadelfia.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   }
+  ],
+  "disputas": [
+   "El virus ya circulaba en la ciudad: no se puede atribuir todas las muertes al desfile."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Smithsonian Magazine",
+    "url": "https://www.smithsonianmag.com/history/philadelphia-threw-wwi-parade-gave-thousands-onlookers-flu-180970372/"
+   },
+   {
+    "id": "f2",
+    "nombre": "PBS, American Experience",
+    "url": "https://www.pbs.org/wgbh/americanexperience/features/influenza-philadelphia/"
+   }
+  ],
+  "consultas_imagen": [
+   "Philadelphia Liberty Loan parade 1918",
+   "influenza 1918 hospital ward",
+   "1918 influenza Philadelphia"
+  ],
+  "nota_derechos": "Fotos de 1918, muchas de la Marina de EE. UU.",
+  "estado": "pendiente_revision_humana",
+  "articulos": [
+   "Philadelphia Liberty Loans Parade",
+   "Spanish flu",
+   "Liberty bond",
+   "1918–1919 United States influenza epidemic"
+  ]
+ },
+ {
+  "id": "halifax-1917",
+  "titulo": "Halifax: un barco en llamas y un tren en camino",
+  "anio": 1917,
+  "sello": "09:00 · HALIFAX · 1917",
+  "protagonista": "Vincent Coleman, despachador de trenes",
+  "lo_que_sabia": [
+   "Un marinero le avisa: el barco lleva explosivos",
+   "Está a unos 230 metros del barco",
+   "Se espera un tren con unas 300 personas",
+   "Quedan minutos"
+  ],
+  "opcion_a": "Huir",
+  "opcion_b": "Quedarse a avisar por telégrafo",
+  "opcion_real": "B",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "El 6 de diciembre de 1917, el Mont-Blanc ardía en Halifax cargado de explosivos.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "Un marinero avisó a Coleman de que el barco iba a explotar.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "Se esperaba un tren de pasajeros con unas 300 personas a las 8:55.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Coleman se quedó y avisó por telégrafo que detuvieran los trenes.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "La explosión fue poco después de las 9:04.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "Su estación estaba a unos 750 pies, cerca de 230 metros. Coleman murió.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "Hubo casi 2.000 muertos y unos 9.000 heridos.",
+    "fuentes": [
+     "f2"
+    ]
+   }
+  ],
+  "disputas": [
+   "No está claro que su mensaje salvara al tren 10: hay fuentes que dicen que se libró porque venía con retraso.",
+   "El texto exacto del mensaje varía según el periódico."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Museo Marítimo del Atlántico",
+    "url": "https://maritimemuseum.novascotia.ca/stories/vincent-coleman-and-halifax-explosion"
+   },
+   {
+    "id": "f2",
+    "nombre": "The Canadian Encyclopedia",
+    "url": "https://thecanadianencyclopedia.ca/index.php/en/article/halifax-explosion"
+   }
+  ],
+  "consultas_imagen": [
+   "Halifax Explosion 1917",
+   "Halifax Explosion aftermath Richmond",
+   "Vincent Coleman dispatcher"
+  ],
+  "nota_derechos": "Fotos de 1917, en general de dominio público en Canadá y EE. UU.",
+  "estado": "pendiente_revision_humana",
+  "articulos": [
+   "Halifax Explosion",
+   "SS Mont-Blanc",
+   "Vince Coleman (train dispatcher)",
+   "SS Imo"
+  ]
+ },
+ {
+  "id": "yelcho-1916",
+  "titulo": "El barco chileno que no debía tocar el hielo",
+  "anio": 1916,
+  "sello": "25 DE AGOSTO DE 1916 · PUNTA ARENAS",
+  "protagonista": "Luis Pardo, piloto de la Armada de Chile",
+  "lo_que_sabia": [
+   "22 hombres esperan en isla Elefante",
+   "Tres rescates ya fracasaron por el hielo",
+   "La Yelcho no tiene radio ni calefacción",
+   "La orden es no arriesgarla en el hielo"
+  ],
+  "opcion_a": "Zarpar con la Yelcho",
+  "opcion_b": "Esperar un barco mejor",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "Tres intentos de rescate de Shackleton habían fracasado por el hielo.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "La Yelcho era un barco pequeño de la Armada, sin radio ni calefacción, que nunca se pensó para la Antártica.",
+    "fuentes": [
+     "f1",
+     "f3"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "La Armada autorizó el viaje con la instrucción de no arriesgar la Yelcho en el hielo.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Otra escampavía, la Toro, necesitaba unos 15 días de reparación.",
+    "fuentes": [
+     "f2"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "La Yelcho zarpó de Punta Arenas el 25 de agosto de 1916.",
+    "fuentes": [
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "El 30 de agosto de 1916 rescató a los 22 hombres de isla Elefante.",
+    "fuentes": [
+     "f1",
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "Pardo escribió a su padre: «No volveré solo».",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "Pardo rechazó una recompensa de 25.000 libras del gobierno británico.",
+    "fuentes": [
+     "f1"
+    ]
+   }
+  ],
+  "disputas": [
+   "La frase de la carta está traducida del inglés: buscar el original en español antes de citarla."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Artículo del UK Antarctic Heritage Trust",
+    "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/550934/Pardo_and_Shackleton_Article__UKAHT__Antarctic_Times.pdf"
+   },
+   {
+    "id": "f2",
+    "nombre": "El Mostrador, 110 años del rescate",
+    "url": "https://www.elmostrador.cl/cultura/2026/08/30/a-110-anos-del-rescate-del-piloto-pardouna-hazana-naval-y-humana/"
+   },
+   {
+    "id": "f3",
+    "nombre": "Wikipedia, Luis Pardo",
+    "url": "https://en.wikipedia.org/wiki/Luis_Pardo"
+   }
+  ],
+  "consultas_imagen": [
+   "Yelcho 1916 Punta Arenas",
+   "Elephant Island party 1916 Hurley",
+   "Luis Pardo Villalón"
+  ],
+  "nota_derechos": "Fotos de 1916. Las de Frank Hurley (murió en 1962) pueden seguir protegidas fuera de EE. UU.: revisar antes de usarlas.",
+  "estado": "pendiente_revision_humana",
+  "articulos": [
+   "Yelcho (1906)",
+   "Luis Pardo",
+   "Elephant Island",
+   "Imperial Trans-Antarctic Expedition",
+   "Ernest Shackleton"
+  ]
+ },
+ {
+  "id": "texas-city-1947",
+  "titulo": "Texas City: fuego en la bodega del Grandcamp",
+  "anio": 1947,
+  "sello": "08:15 · TEXAS CITY · 1947",
+  "protagonista": "El capitán del Grandcamp",
+  "lo_que_sabia": [
+   "Sale humo de la bodega 4",
+   "El agua arruinaría la carga",
+   "La carga es fertilizante",
+   "Sellar y usar vapor podría salvar la carga"
+  ],
+  "opcion_a": "Apagar con agua y perder la carga",
+  "opcion_b": "Sellar la bodega y usar vapor",
+  "opcion_real": "B",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "El 16 de abril de 1947, hacia las 8:00, apareció humo en la bodega 4 del Grandcamp.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "El barco llevaba unas 2.300 toneladas de nitrato de amonio.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "El capitán no quiso usar agua porque arruinaría la carga.",
+    "fuentes": [
+     "f1",
+     "f3"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Cerraron las escotillas y llenaron la bodega de vapor.",
+    "fuentes": [
+     "f1",
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "El vapor empeoró el incendio.",
+    "fuentes": [
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "El barco explotó poco después de las 9:00.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "Murieron al menos 581 personas.",
+    "fuentes": [
+     "f3"
+    ]
+   }
+  ],
+  "disputas": [
+   "El total de muertos: las estimaciones van de 500 a 600.",
+   "La hora del sello es aproximada."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Asociación Internacional de Jefes de Bomberos",
+    "url": "https://www.iafc.org/docs/default-source/1haz/hazmat_history_texas_city_disaster.pdf"
+   },
+   {
+    "id": "f2",
+    "nombre": "NOAA",
+    "url": "https://response.restoration.noaa.gov/node/420"
+   },
+   {
+    "id": "f3",
+    "nombre": "Wikipedia, desastre de Texas City",
+    "url": "https://en.wikipedia.org/wiki/Texas_City_disaster"
+   }
+  ],
+  "consultas_imagen": [
+   "Texas City disaster 1947",
+   "SS Grandcamp",
+   "Texas City 1947 smoke aerial"
+  ],
+  "nota_derechos": "Fotos de 1947: revisar una a una; muchas de prensa siguen protegidas.",
+  "estado": "pendiente_revision_humana",
+  "articulos": [
+   "Texas City disaster",
+   "SS Grandcamp",
+   "Texas City, Texas",
+   "Liberty ship"
+  ]
+ },
+ {
+  "id": "rinihue-1960",
+  "titulo": "Riñihue: 63 días contra un lago",
+  "anio": 1960,
+  "sello": "MAYO DE 1960 · SUR DE CHILE",
+  "protagonista": "Raúl Sáez, ingeniero a cargo",
+  "lo_que_sabia": [
+   "Los derrumbes taparon el desagüe del lago",
+   "El agua sube cada día",
+   "Río abajo está Valdivia",
+   "Las máquinas se hunden en el barro"
+  ],
+  "opcion_a": "Rebajar el tapón a mano",
+  "opcion_b": "Volarlo con explosivos",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "El terremoto del 22 de mayo de 1960 provocó derrumbes que taparon el desagüe del lago Riñihue.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "El tapón principal medía 24 metros de alto y 1,5 kilómetros de largo.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "El lago subía unos 50 centímetros diarios.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Más de 100.000 personas estaban en riesgo.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "Se rechazó una propuesta estadounidense de volar los tapones desde un helicóptero.",
+    "fuentes": [
+     "f2"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "Más de 450 hombres trabajaron con 27 máquinas y, donde estas se atascaban, a pala.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "La operación duró 63 días y el agua salió de forma controlada entre el 24 y el 26 de julio.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "Valdivia se inundó unos dos metros, de forma gradual.",
+    "fuentes": [
+     "f1"
+    ]
+   }
+  ],
+  "disputas": [
+   "La propuesta de usar explosivos solo aparece en una de las fuentes consultadas: falta una segunda antes de publicar."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Consejo de Políticas de Infraestructura",
+    "url": "https://cpichile.org/operacion-rinihue-los-heroes-de-ayer-y-hoy/"
+   },
+   {
+    "id": "f2",
+    "nombre": "Wikipedia, Riñihuazo",
+    "url": "https://en.wikipedia.org/wiki/Ri%C3%B1ihuazo"
+   },
+   {
+    "id": "f3",
+    "nombre": "Ministerio de las Culturas de Chile",
+    "url": "https://www.cultura.gob.cl/actualidad/palero-de-la-operacion-rinihue-revela-como-fue-lo-sucedido-en-los-lagos-en-1960/"
+   }
+  ],
+  "consultas_imagen": [
+   "Valdivia earthquake 1960",
+   "Valdivia 1960 USGS NOAA",
+   "Riñihue lake"
+  ],
+  "nota_derechos": "Las fotos de la operación suelen tener derechos en Chile. Usar NOAA/USGS, mapas e ilustración.",
+  "estado": "falta_segunda_fuente"
+ }
 ]
