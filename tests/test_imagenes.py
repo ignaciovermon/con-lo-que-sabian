@@ -31,8 +31,8 @@ def test_sin_resultados():
     assert imagenes.candidatas({"batchcomplete": ""}) == []
 
 
-def foto(url, texto=""):
-    return {"url": url, "texto": texto}
+def foto(url, texto="Titanic bridge 1912", **mas):
+    return {"url": url, "texto": texto, "titulo": url, "autor": "", "anio": "", **mas}
 
 
 CAIDO = imagenes.ErrorRed("ocupado")
@@ -49,7 +49,7 @@ def buscador(monkeypatch, busqueda, articulos=()):
         return r
     monkeypatch.setattr(imagenes, "buscar", buscar)
     monkeypatch.setattr(imagenes, "de_articulos", lambda t: list(articulos))
-    return imagenes.buscador({"articulos": ["x"], "consultas_imagen": []}), pedidas
+    return imagenes.buscador({"articulos": ["x"], "consultas_imagen": [], "anio": 1912}), pedidas
 
 
 def test_elegir_no_repite(monkeypatch):
@@ -149,7 +149,7 @@ def test_nunca_pide_originales_sino_miniaturas_de_la_lista(url, ancho, esperado)
 
 
 def test_prefiere_una_foto_pertinente_del_articulo_a_una_busqueda_recortada(monkeypatch):
-    elegir, _ = buscador(monkeypatch, {"Morse signal lamp": [foto("marineros")]}, [foto("lampara", "Morse lamp")])
+    elegir, _ = buscador(monkeypatch, {"Morse signal lamp": [foto("marineros", "Morse signal lamp")]}, [foto("lampara", "Morse lamp")])
     assert elegir(["Morse signal lamp ship"], set())["url"] == "lampara"
 
 
@@ -166,3 +166,18 @@ def test_una_foto_negada_no_se_vuelve_a_pedir(proyecto, monkeypatch):
         with pytest.raises(imagenes.ErrorRed):
             imagenes.descargar({"url": "https://x/negada.jpg"})
     assert len(pedidos) == 1
+
+
+@pytest.mark.parametrize("mala", [
+    foto("flores", "The American florist trade journal"),
+    foto("marinero", "Titanic bridge", anio="2002-06-23"),
+    foto("libro", "Titanic bridge", autor="Internet Archive Book Images"),
+])
+def test_descarta_resultados_ajenos_al_tema_o_a_la_epoca(monkeypatch, mala):
+    elegir, _ = buscador(monkeypatch, {"Titanic bridge": [mala, foto("buena")]})
+    assert elegir(["Titanic bridge"], set())["url"] == "buena"
+
+
+def test_las_fotos_modernas_del_articulo_tampoco_entran(monkeypatch):
+    elegir, _ = buscador(monkeypatch, {}, [foto("restos", "Titanic wreck", anio="2004"), foto("epoca", "deck", anio="1912")])
+    assert elegir(["Titanic wreck"], set())["url"] == "epoca"

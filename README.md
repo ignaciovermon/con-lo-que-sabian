@@ -10,6 +10,8 @@ Genera, publica y continúa videos verticales de historia real según lo que vot
 | Publicar | 19:17 | Día 1: publica la parte 1 aprobada. Día 2: cuenta votos, elige la rama y publica la parte 2 |
 | Semanal | Domingo 11:17 | Te manda tiempo medio visto, porcentaje visto y seguidores por video |
 
+Para ver un video sin publicarlo, lanza **Video de muestra** en Actions: queda en Releases, «Muestras».
+
 Las tareas programadas solo corren si existe la variable `ACTIVO` con valor `si` (Settings, Secrets and variables, Actions, Variables). Bórrala para pausar todo.
 
 Nada se publica sin que pulses **Aprobar** en Telegram.

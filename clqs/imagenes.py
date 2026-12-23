@@ -86,19 +86,32 @@ def de_articulos(titulos):
 
 
 def _palabras(texto):
-    return {p for p in re.findall(r"[a-z0-9]{3,}", texto.lower())}
+    return set(re.findall(r"[a-z]{3,}", texto.lower()))
+
+
+def _pertinencia(consulta, foto):
+    return len(_palabras(consulta) & _palabras(foto["titulo"] + " " + foto["texto"]))
+
+
+def _de_epoca(foto, anio):
+    """Fuera las fotos muy posteriores al suceso y los recortes de libros escaneados, que casi nunca vienen al caso."""
+    fechas = re.findall(r"\b(1[5-9]\d\d|20\d\d)\b", foto["anio"])
+    return "Internet Archive Book" not in foto["autor"] and not (anio and fechas and int(fechas[0]) > anio + 40)
 
 
 def buscador(ficha):
     """Devuelve elegir(consultas, usadas) para un episodio: la foto más pertinente que no se haya usado."""
-    reserva, fallos = de_articulos(ficha.get("articulos", [])), 0
+    anio, fallos = ficha.get("anio"), 0
+    reserva = [f for f in de_articulos(ficha.get("articulos", [])) if _de_epoca(f, anio)]
 
     def probar(consulta, usadas):
         nonlocal fallos
         if fallos >= 2:
             return None
+        minimo = min(2, len(_palabras(consulta)))
         try:
-            return next((f for f in buscar(consulta) if f["url"] not in usadas), None)
+            return next((f for f in buscar(consulta) if f["url"] not in usadas and _de_epoca(f, anio)
+                         and _pertinencia(consulta, f) >= minimo), None)
         except ErrorRed as e:
             fallos += 1
             log.warning("Buscador de Commons caído: %s", str(e)[:200])
@@ -106,15 +119,17 @@ def buscador(ficha):
 
     def en_reserva(consulta, usadas, minimo):
         libres = [f for f in reserva if f["url"] not in usadas]
-        puntos = [len(_palabras(consulta) & _palabras(f.get("titulo", "") + " " + f["texto"])) for f in libres]
-        return libres[puntos.index(max(puntos))] if libres and max(puntos) >= minimo else None
+        mejor = max(libres, key=lambda f: _pertinencia(consulta, f), default=None)
+        return mejor if mejor and _pertinencia(consulta, mejor) >= minimo else None
 
     def elegir(consultas, usadas):
         primera, *otras = consultas
         corta = " ".join(primera.split()[:-1])
-        foto = probar(primera, usadas) or en_reserva(primera, usadas, 1)
+        foto = en_reserva(primera, usadas, 2) or probar(primera, usadas) or en_reserva(primera, usadas, 1)
         if not foto and " " in corta:
             foto = probar(corta, usadas)
+        for c in otras:
+            foto = foto or en_reserva(c, usadas, 1)
         foto = foto or en_reserva(primera, usadas, 0)
         for c in otras:
             foto = foto or probar(c, usadas)
@@ -132,7 +147,7 @@ def descargar(foto):
         ruta.parent.mkdir(exist_ok=True)
         time.sleep(.5)
         try:
-            contenido = pedir("GET", foto["url"], intentos=2, timeout=40).content
+            contenido = pedir("GET", foto["url"], intentos=1, timeout=40).content
             if not contenido.startswith((b"\xff\xd8", b"\x89PNG")):
                 raise ErrorRed(f"No es una imagen: {foto['url']}")
         except ErrorRed:

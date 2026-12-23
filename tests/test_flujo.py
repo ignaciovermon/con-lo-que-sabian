@@ -259,3 +259,24 @@ def test_si_una_foto_no_baja_elige_la_siguiente(s, ep):
     s.descargar = bajar
     fotos = flujo.fotos(s, ID)
     assert len(fotos) == len(flujo._claves(ep)) and not {"u0", "u3"} & {f["url"] for f in fotos.values()}
+
+
+def test_las_escenas_con_consulta_propia_eligen_antes_y_cada_parte_puede_repetir(s, ep):
+    datos.guardar(f"datos/episodios/{ID}.json", ep)
+    orden = []
+
+    def buscador(ficha):
+        def elegir(consultas, usadas):
+            orden.append((consultas[0], len(usadas)))
+            return {"url": f"u{len(usadas)}", "titulo": "t", "licencia": "Public domain", "autor": "Z"}
+        return elegir
+    s.buscador = buscador
+    fotos = flujo.fotos(s, ID)
+    assert orden[0] == ("North Atlantic chart 1912 ice", 0)  # la escena 1 no tiene consulta propia
+    assert fotos["parte_1:2"]["url"] == fotos["parte_2_real:2"]["url"] == "u0"
+    assert len({f["url"] for c, f in fotos.items() if c.startswith("parte_1:")}) == 9
+
+
+def test_la_revision_dice_de_que_es_cada_foto(s):
+    flujo.preparar(s)
+    assert "Foto:" in "\n".join(s.bot.textos)

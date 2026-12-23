@@ -78,27 +78,29 @@ def _claves(ep):
 
 
 def _buscar_fotos(s, ep, ficha):
-    fotos, usadas, elegir = {}, set(), s.buscador(ficha)
-    respaldo = ficha["consultas_imagen"]
-    for n, clave in enumerate(_claves(ep)):
-        parte, i = clave.split(":")
-        propia = ep[parte]["escenas"][int(i) - 1]["consulta_imagen_dominio_publico"]
-        giro = n % len(respaldo)
-        consultas = ([propia] if propia else []) + respaldo[giro:] + respaldo[:giro]
-        foto = elegir(consultas, usadas)
-        while foto:  # se queda con la primera que de verdad se pueda bajar
-            usadas.add(foto["url"])
-            try:
-                s.descargar(foto)
-                break
-            except ErrorRed as e:
-                log.warning("Descarto una foto que no baja: %s", str(e)[:160])
-                foto = elegir(consultas, usadas)
-        if foto:
-            fotos[clave] = foto
-        elif fotos:  # se acabaron: repite una del mismo episodio
-            fotos[clave] = list(fotos.values())[n % len(fotos)]
-    return fotos
+    """Una foto por escena. No se repiten dentro de un video, pero sí entre partes: son videos distintos."""
+    fotos, elegir, respaldo = {}, s.buscador(ficha), ficha["consultas_imagen"]
+    for parte in ("parte_1", "parte_2_real", "parte_2_alternativa"):
+        usadas, propias = set(), {}
+        escenas = {f"{parte}:{i}": e["consulta_imagen_dominio_publico"] for i, e in enumerate(ep[parte]["escenas"], 1)}
+        for n, (clave, propia) in enumerate(sorted(escenas.items(), key=lambda x: not x[1])):  # primero las que piden algo concreto
+            giro = n % len(respaldo)
+            consultas = ([propia] if propia else []) + respaldo[giro:] + respaldo[:giro]
+            foto = elegir(consultas, usadas)
+            while foto:  # se queda con la primera que de verdad se pueda bajar
+                usadas.add(foto["url"])
+                try:
+                    s.descargar(foto)
+                    break
+                except ErrorRed as e:
+                    log.warning("Descarto una foto que no baja: %s", str(e)[:160])
+                    foto = elegir(consultas, usadas)
+            if foto:
+                propias[clave] = foto
+            elif propias:  # se acabaron: repite una de la misma parte
+                propias[clave] = list(propias.values())[n % len(propias)]
+        fotos |= propias
+    return {c: fotos[c] for c in _claves(ep) if c in fotos}
 
 
 def fotos(s, id_):
@@ -120,6 +122,8 @@ def _mandar_a_revisar(s, id_, version):
         t.append(nombre)
         for i, e in enumerate(ep[parte]["escenas"], 1):
             t.append(f"{claves.index(f'{parte}:{i}') + 1}. {e['texto_subtitulo']} [{', '.join(e['hechos']) or 'imaginado'}]")
+            if foto := fotos.get(f"{parte}:{i}"):
+                t.append(f"    Foto: {foto['titulo'][:80]}")
         t += ep[parte].get("cierre_votacion", []) + [""]
     t.append("HECHOS DE LA FICHA")
     t += [f"{h['id']}. {h['texto']} ({', '.join(h['fuentes'])})" for h in hechos.values()]
