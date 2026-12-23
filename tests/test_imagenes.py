@@ -181,3 +181,10 @@ def test_descarta_resultados_ajenos_al_tema_o_a_la_epoca(monkeypatch, mala):
 def test_las_fotos_modernas_del_articulo_tampoco_entran(monkeypatch):
     elegir, _ = buscador(monkeypatch, {}, [foto("restos", "Titanic wreck", anio="2004"), foto("epoca", "deck", anio="1912")])
     assert elegir(["Titanic wreck"], set())["url"] == "epoca"
+
+
+def test_gana_la_mas_pertinente_venga_de_donde_venga(monkeypatch):
+    consulta = "Marconi wireless room ship"
+    elegir, _ = buscador(monkeypatch, {consulta: [foto("sala", "Titanic Marconi wireless radio room")]},
+                         [foto("barco", "Ship with a room")])
+    assert elegir([consulta], set())["url"] == "sala"

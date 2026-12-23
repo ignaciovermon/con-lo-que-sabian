@@ -85,8 +85,11 @@ def de_articulos(titulos):
     return list(r.values())
 
 
+GENERICAS = {"ship", "photograph", "photo", "image", "file", "jpg", "png", "the", "and", "from", "with", "for", "new", "old"}
+
+
 def _palabras(texto):
-    return set(re.findall(r"[a-z]{3,}", texto.lower()))
+    return set(re.findall(r"[a-z]{3,}", texto.lower())) - GENERICAS
 
 
 def _pertinencia(consulta, foto):
@@ -104,35 +107,36 @@ def buscador(ficha):
     anio, fallos = ficha.get("anio"), 0
     reserva = [f for f in de_articulos(ficha.get("articulos", [])) if _de_epoca(f, anio)]
 
-    def probar(consulta, usadas):
+    def hallar(consulta):
         nonlocal fallos
         if fallos >= 2:
-            return None
-        minimo = min(2, len(_palabras(consulta)))
+            return []
         try:
-            return next((f for f in buscar(consulta) if f["url"] not in usadas and _de_epoca(f, anio)
-                         and _pertinencia(consulta, f) >= minimo), None)
+            return [f for f in buscar(consulta) if _de_epoca(f, anio)]
         except ErrorRed as e:
             fallos += 1
             log.warning("Buscador de Commons caído: %s", str(e)[:200])
-            return None
+            return []
 
-    def en_reserva(consulta, usadas, minimo):
-        libres = [f for f in reserva if f["url"] not in usadas]
-        mejor = max(libres, key=lambda f: _pertinencia(consulta, f), default=None)
-        return mejor if mejor and _pertinencia(consulta, mejor) >= minimo else None
+    def mejor(consulta, fotos, usadas, minimo):
+        libres = [f for f in fotos if f["url"] not in usadas]
+        f = max(libres, key=lambda f: _pertinencia(consulta, f), default=None)
+        return f if f and _pertinencia(consulta, f) >= minimo else None
 
     def elegir(consultas, usadas):
         primera, *otras = consultas
         corta = " ".join(primera.split()[:-1])
-        foto = en_reserva(primera, usadas, 2) or probar(primera, usadas) or en_reserva(primera, usadas, 1)
+        todas = hallar(primera) + reserva
+        pocas = min(2, len(_palabras(primera)))
+        foto = mejor(primera, todas, usadas, pocas)
         if not foto and " " in corta:
-            foto = probar(corta, usadas)
+            foto = mejor(corta, hallar(corta), usadas, pocas)
+        foto = foto or mejor(primera, reserva, usadas, 1)
         for c in otras:
-            foto = foto or en_reserva(c, usadas, 1)
-        foto = foto or en_reserva(primera, usadas, 0)
+            foto = foto or mejor(c, reserva, usadas, 1)
+        foto = foto or mejor(primera, reserva, usadas, 0)
         for c in otras:
-            foto = foto or probar(c, usadas)
+            foto = foto or mejor(c, hallar(c), usadas, min(2, len(_palabras(c))))
         if not foto and fallos and not reserva:
             raise ErrorRed("Wikimedia no respondió: ni el buscador ni los artículos dieron fotos")
         return foto
