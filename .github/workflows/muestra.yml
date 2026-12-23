@@ -1,5 +1,5 @@
 name: Video de muestra
-# Genera un video sin publicarlo. Se descarga al final de la página de la ejecución.
+# Genera un video sin publicarlo en ninguna red. Se descarga en Releases, «Muestras» (privado, como el repositorio).
 on:
   workflow_dispatch:
     inputs:
@@ -14,7 +14,7 @@ on:
         default: "0 0"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   muestra:
@@ -33,10 +33,10 @@ jobs:
           [ -f "datos/imagenes/$ID.json" ] || python -m clqs fotos "$ID"
           python -m clqs render "$ID" "$PARTE" $VOTOS
       - if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: muestra-${{ inputs.parte }}
-          path: |
-            salida/
-            datos/imagenes/
-          retention-days: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ID: ${{ inputs.id }}
+        run: |
+          cp "datos/imagenes/$ID.json" "salida/$ID-fotos.json" || true
+          gh release view muestras >/dev/null 2>&1 || gh release create muestras --prerelease --title "Muestras" --notes "Videos de prueba. No se publican en ninguna red."
+          gh release upload muestras salida/* --clobber
