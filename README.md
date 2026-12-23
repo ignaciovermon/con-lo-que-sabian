@@ -97,7 +97,7 @@ Son archivos JSON en `datos/`; cada cambio queda en el historial de Git.
 | Gemini inventa un dato, una cifra o cambia el formato | El validador lo rechaza y se lo devuelve corregido, hasta 3 veces | Leer los hechos antes de aprobar: el validador comprueba que cada escena cite la ficha, no que la interprete bien |
 | Subtítulo desfasado | Cada frase se sincroniza por separado, así que un error no se arrastra. Si no reconoce la voz, estima los tiempos | Nada |
 | Video con imagen y audio de distinta duración | No se publica y te avisa | Lanzar **Publicar** otra vez |
-| Una foto no baja | Usa otra del mismo episodio | Nada |
+| Una foto no baja | Usa otra del mismo episodio. Si más de un cuarto de las escenas queda sin foto, no publica | Nada, o lanzar **Publicar** más tarde |
 | El buscador de Commons está saturado | Usa las fotos de los artículos de Wikipedia de la ficha (`articulos`) | Mirar con más atención la hoja de fotos |
 | Una red rechaza el video | Publica en las demás y te avisa | Corregir la clave y lanzar **Publicar** el mismo día |
 | Una red no confirma, o la máquina se corta a mitad de subida | Lo marca `dudoso` y no lo repite, para no duplicarlo | Mirar la red y subirlo a mano si falta |

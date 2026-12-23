@@ -4,10 +4,14 @@ Cada escena se sincroniza por separado y su inicio es exacto (sale del audio gen
 error de reconocimiento nunca se arrastra al resto del video.
 """
 import logging
+import os
 import re
+import subprocess
 import unicodedata
 from difflib import SequenceMatcher
 from functools import lru_cache
+
+import numpy as np
 
 from .datos import CONFIG
 
@@ -62,6 +66,7 @@ def tiempos(oidas, voz, pantalla, inicio, fin):
 
 @lru_cache(1)
 def _whisper():
+    os.environ.setdefault("HF_HUB_DISABLE_XET", "1")  # sin esto, una descarga caída reintenta durante minutos
     from faster_whisper import WhisperModel
     from .datos import RAIZ
     return WhisperModel(CONFIG["modelo_whisper"], device="cpu", compute_type="int8", download_root=str(RAIZ / "modelos"))
@@ -70,7 +75,9 @@ def _whisper():
 def escuchar(wav):
     """Palabras reconocidas [(palabra, ini, fin)]. Si el modelo falla, devuelve [] y se usan estimaciones."""
     try:
-        partes, _ = _whisper().transcribe(str(wav), language="es", word_timestamps=True)
+        crudo = subprocess.run(["ffmpeg", "-v", "error", "-i", str(wav), "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],
+                               capture_output=True, check=True).stdout
+        partes, _ = _whisper().transcribe(np.frombuffer(crudo, "float32"), language="es", word_timestamps=True)
         return [(p.word.strip(), p.start, p.end) for s in partes for p in s.words]
     except Exception as e:  # red, memoria o modelo: el video sale igual con tiempos estimados
         log.warning("Reconocimiento no disponible, subtítulos estimados: %s", str(e)[:200])

@@ -170,7 +170,7 @@ def _musica():
 
 def _cuadros(partes, fotos, ficha, tmp):
     """Un archivo de imagen por plano. Si falta una foto, repite otra del mismo episodio."""
-    reserva = [f for f in fotos.values() if f]
+    reserva, vacias = [f for f in fotos.values() if f], 0
     for i, x in enumerate(partes):
         v = x["visual"]
         if v["tipo"] == "tarjeta":
@@ -183,7 +183,11 @@ def _cuadros(partes, fotos, ficha, tmp):
                     break
                 except Exception as e:
                     log.warning("No se pudo bajar una foto (%s): %s", x["clave"], str(e)[:200])
-            img = img or _neutro()
+            if not img:
+                vacias += 1
+                if vacias > len(partes) / 4:
+                    raise VideoDefectuoso("Demasiadas escenas sin fotos: no se pudieron bajar de Wikimedia")
+                img = _neutro()
         img.save(tmp / f"{i}.png", compress_level=1)
 
 

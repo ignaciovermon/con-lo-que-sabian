@@ -151,3 +151,18 @@ def test_nunca_pide_originales_sino_miniaturas_de_la_lista(url, ancho, esperado)
 def test_prefiere_una_foto_pertinente_del_articulo_a_una_busqueda_recortada(monkeypatch):
     elegir, _ = buscador(monkeypatch, {"Morse signal lamp": [foto("marineros")]}, [foto("lampara", "Morse lamp")])
     assert elegir(["Morse signal lamp ship"], set())["url"] == "lampara"
+
+
+def test_una_foto_negada_no_se_vuelve_a_pedir(proyecto, monkeypatch):
+    pedidos = []
+
+    def negar(*a, **k):
+        pedidos.append(1)
+        raise imagenes.ErrorRed("429", 429)
+    monkeypatch.setattr(imagenes, "RAIZ", proyecto)
+    monkeypatch.setattr(imagenes.time, "sleep", lambda s: None)
+    monkeypatch.setattr(imagenes, "pedir", negar)
+    for _ in range(3):
+        with pytest.raises(imagenes.ErrorRed):
+            imagenes.descargar({"url": "https://x/negada.jpg"})
+    assert len(pedidos) == 1

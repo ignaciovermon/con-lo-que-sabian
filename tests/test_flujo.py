@@ -57,7 +57,7 @@ def s(proyecto, ep):
     s = flujo.Servicios(
         bot=Bot(), redes={"youtube": Red("youtube"), "instagram": Red("instagram")}, escribir=escribir, renderizar=renderizar,
         buscador=lambda ficha: lambda consultas, usadas: {"url": f"u{len(usadas)}", "licencia": "Public domain", "autor": "Z", "titulo": consultas[0]},
-        hoja=lambda claves, fotos, salida: salida, persistir=lambda m: None)
+        descargar=lambda foto: None, hoja=lambda claves, fotos, salida: salida, persistir=lambda m: None)
     s.guiones, s.renders = [], []
     return s
 
@@ -248,3 +248,14 @@ def test_buscar_fotos_solo_para_un_episodio(s, ep):
     datos.guardar(f"datos/episodios/{ID}.json", ep)
     fotos = flujo.fotos(s, ID)
     assert datos.leer(f"datos/imagenes/{ID}.json") == fotos and len(fotos) == len(flujo._claves(ep))
+
+
+def test_si_una_foto_no_baja_elige_la_siguiente(s, ep):
+    datos.guardar(f"datos/episodios/{ID}.json", ep)
+
+    def bajar(foto):
+        if foto["url"] in ("u0", "u3"):
+            raise ErrorRed("429", 429)
+    s.descargar = bajar
+    fotos = flujo.fotos(s, ID)
+    assert len(fotos) == len(flujo._claves(ep)) and not {"u0", "u3"} & {f["url"] for f in fotos.values()}

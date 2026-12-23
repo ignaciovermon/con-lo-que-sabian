@@ -29,6 +29,7 @@ jobs:
           PARTE: ${{ inputs.parte }}
           VOTOS: ${{ inputs.votos }}
         run: |
+          set -o noglob
           [ -f "datos/imagenes/$ID.json" ] || python -m clqs fotos "$ID"
           python -m clqs render "$ID" "$PARTE" $VOTOS
       - if: always()

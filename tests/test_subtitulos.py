@@ -53,3 +53,20 @@ def test_ass_resalta_la_palabra_activa_y_marca_lo_hipotetico():
 
 def test_ass_no_deja_que_el_texto_inyecte_ordenes():
     assert "{\\b1}" not in ass([("{\\b1}hola", [(0, 1)])], [])
+
+
+def test_el_reconocimiento_recibe_audio_a_16_khz(tmp_path, monkeypatch):
+    """Se le pasa el audio ya leído: el lector propio de faster-whisper falla con versiones nuevas de PyAV."""
+    import numpy as np
+    import soundfile as sf
+    from types import SimpleNamespace as N
+    from clqs import subtitulos
+    sf.write(tmp_path / "v.wav", np.zeros(48000, "float32"), 24000)
+    recibido = []
+
+    def transcribir(audio, **k):
+        recibido.append(audio)
+        return [N(words=[N(word=" hola", start=0.1, end=0.4)])], None
+    monkeypatch.setattr(subtitulos, "_whisper", lambda: N(transcribe=transcribir))
+    assert subtitulos.escuchar(tmp_path / "v.wav") == [("hola", 0.1, 0.4)]
+    assert recibido[0].dtype == np.float32 and len(recibido[0]) == 32000

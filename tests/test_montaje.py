@@ -76,3 +76,13 @@ def test_comprobar_rechaza_un_video_con_duracion_distinta(tmp_path):
                     tmp_path / "v.mp4"], check=True)
     with pytest.raises(montaje.VideoDefectuoso):
         montaje.comprobar(tmp_path / "v.mp4", 3.0)
+
+
+def test_no_sale_un_video_sin_fotos(ep, ficha, proyecto, monkeypatch):
+    def sin_red(f):
+        raise RuntimeError("caído")
+    monkeypatch.setattr(montaje.voz, "decir", lambda t: (np.ones(2400, "float32") * .1, 24000))
+    monkeypatch.setattr(montaje.subtitulos, "escuchar", lambda w: [])
+    monkeypatch.setattr(montaje.imagenes, "descargar", sin_red)
+    with pytest.raises(montaje.VideoDefectuoso, match="fotos"):
+        montaje.renderizar(ep, ficha, {"parte": "parte_1"}, {"parte_1:1": {"url": "x"}}, proyecto / "v.mp4")

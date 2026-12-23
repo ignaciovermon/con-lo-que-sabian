@@ -11,7 +11,13 @@ runs:
     - uses: actions/cache@v5
       with:
         path: modelos
-        key: modelos-v1
+        key: modelos-v2
+    # Las fotos bajadas al preparar se reutilizan al publicar
+    - uses: actions/cache@v5
+      with:
+        path: cache
+        key: fotos-${{ github.run_id }}
+        restore-keys: fotos-
     - shell: bash
       run: |
         # Los servidores de paquetes a veces se quedan colgados: tres intentos con límite de tiempo

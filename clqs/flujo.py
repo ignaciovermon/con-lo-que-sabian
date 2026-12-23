@@ -55,6 +55,7 @@ class Servicios:
     escribir: Callable = guion.escribir
     renderizar: Callable = montaje.renderizar
     buscador: Callable = imagenes.buscador
+    descargar: Callable = imagenes.descargar
     hoja: Callable = montaje.hoja_contacto
     persistir: Callable = guardar_en_git
 
@@ -84,10 +85,19 @@ def _buscar_fotos(s, ep, ficha):
         propia = ep[parte]["escenas"][int(i) - 1]["consulta_imagen_dominio_publico"]
         giro = n % len(respaldo)
         consultas = ([propia] if propia else []) + respaldo[giro:] + respaldo[:giro]
-        foto = elegir(consultas, usadas) or elegir(consultas, set())
+        foto = elegir(consultas, usadas)
+        while foto:  # se queda con la primera que de verdad se pueda bajar
+            usadas.add(foto["url"])
+            try:
+                s.descargar(foto)
+                break
+            except ErrorRed as e:
+                log.warning("Descarto una foto que no baja: %s", str(e)[:160])
+                foto = elegir(consultas, usadas)
         if foto:
             fotos[clave] = foto
-            usadas.add(foto["url"])
+        elif fotos:  # se acabaron: repite una del mismo episodio
+            fotos[clave] = list(fotos.values())[n % len(fotos)]
     return fotos
 
 

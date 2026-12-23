@@ -17,7 +17,7 @@ WIKIPEDIA = "https://en.wikipedia.org/w/api.php"
 DATOS_FOTO = {"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1280,
               "iiextmetadatafilter": "LicenseShortName|Artist|DateTimeOriginal|ImageDescription", "maxlag": 5}
 PERMITIDA = re.compile(r"^(public domain|pd\b|cc0|cc[ -]by[ -]\d|no restrictions|no known copyright)", re.I)
-_buscadas = {}
+_buscadas, _negadas = {}, set()
 
 
 def licencia_permitida(nombre):
@@ -126,12 +126,18 @@ def buscador(ficha):
 
 def descargar(foto):
     ruta = RAIZ / "cache" / (hashlib.sha256(foto["url"].encode()).hexdigest()[:20] + ".img")
+    if foto["url"] in _negadas:
+        raise ErrorRed("Wikimedia ya negó esta foto")
     if not ruta.exists():
         ruta.parent.mkdir(exist_ok=True)
         time.sleep(.5)
-        contenido = pedir("GET", foto["url"], timeout=40).content
-        if not contenido.startswith((b"\xff\xd8", b"\x89PNG")):
-            raise ErrorRed(f"No es una imagen: {foto['url']}")
+        try:
+            contenido = pedir("GET", foto["url"], intentos=2, timeout=40).content
+            if not contenido.startswith((b"\xff\xd8", b"\x89PNG")):
+                raise ErrorRed(f"No es una imagen: {foto['url']}")
+        except ErrorRed:
+            _negadas.add(foto["url"])
+            raise
         ruta.write_bytes(contenido)
     return ruta
 
