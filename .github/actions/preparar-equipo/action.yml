@@ -14,7 +14,12 @@ runs:
         key: modelos-v1
     - shell: bash
       run: |
-        command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ffmpeg)
+        # Los servidores de paquetes a veces se quedan colgados: tres intentos con límite de tiempo
+        for n in 1 2 3; do
+          command -v ffmpeg >/dev/null && break
+          sudo timeout 60 apt-get update -qq && sudo timeout 120 apt-get install -y -qq --no-install-recommends ffmpeg || true
+        done
+        ffmpeg -version | head -1
         pip install -q -r requirements.txt
         git config user.name "clqs-bot"
         git config user.email "clqs-bot@users.noreply.github.com"
