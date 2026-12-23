@@ -119,3 +119,35 @@ def test_buscador_siempre_ocupado_es_un_error_y_no_cero_fotos(monkeypatch):
     monkeypatch.setattr(imagenes.time, "sleep", lambda s: None)
     with pytest.raises(imagenes.ErrorRed):
         imagenes.buscar("ocupado")
+
+
+def test_pide_un_tamano_que_wikimedia_acepta():
+    # Los demás anchos responden 400; ver mediawiki.org/wiki/Common_thumbnail_sizes
+    assert imagenes.DATOS_FOTO["iiurlwidth"] in (960, 1280, 1920)
+
+
+def test_una_descarga_que_no_es_imagen_no_queda_guardada(proyecto, monkeypatch):
+    monkeypatch.setattr(imagenes, "RAIZ", proyecto)
+    monkeypatch.setattr(imagenes.time, "sleep", lambda s: None)
+    monkeypatch.setattr(imagenes, "pedir", lambda *a, **k: type("R", (), {"content": b"<html>error"})())
+    with pytest.raises(imagenes.ErrorRed):
+        imagenes.descargar({"url": "https://x/y.jpg"})
+    assert not list((proyecto / "cache").glob("*"))
+
+
+O = "https://upload.wikimedia.org/wikipedia/commons/7/78/Lord%2C_1912.jpg"
+
+
+@pytest.mark.parametrize("url,ancho,esperado", [
+    (O + "?utm_source=x", 1100, "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Lord%2C_1912.jpg/960px-Lord%2C_1912.jpg"),
+    (O, 700, "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Lord%2C_1912.jpg/500px-Lord%2C_1912.jpg"),
+    (O.replace("commons/", "commons/thumb/") + "/1280px-Lord%2C_1912.jpg?utm=1", 4000,
+     "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Lord%2C_1912.jpg/1280px-Lord%2C_1912.jpg"),
+])
+def test_nunca_pide_originales_sino_miniaturas_de_la_lista(url, ancho, esperado):
+    assert imagenes.miniatura(url, ancho) == esperado
+
+
+def test_prefiere_una_foto_pertinente_del_articulo_a_una_busqueda_recortada(monkeypatch):
+    elegir, _ = buscador(monkeypatch, {"Morse signal lamp": [foto("marineros")]}, [foto("lampara", "Morse lamp")])
+    assert elegir(["Morse signal lamp ship"], set())["url"] == "lampara"

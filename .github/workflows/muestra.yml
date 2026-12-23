@@ -24,6 +24,7 @@ jobs:
       - uses: actions/checkout@v6
       - uses: ./.github/actions/preparar-equipo
       - env:
+          CONTACTO: ${{ vars.CONTACTO }}
           ID: ${{ inputs.id }}
           PARTE: ${{ inputs.parte }}
           VOTOS: ${{ inputs.votos }}

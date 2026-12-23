@@ -1,12 +1,12 @@
 """Peticiones HTTP con reintentos y sin dejar claves en los registros."""
 import logging
+import os
 import re
 import time
 
 import requests
 
 log = logging.getLogger("clqs")
-AGENTE = "clqs-bot/1.0 (videos educativos de historia)"
 REINTENTAR = {429, 500, 502, 503, 504}
 
 
@@ -14,6 +14,12 @@ class ErrorRed(RuntimeError):
     def __init__(self, mensaje, codigo=None):
         super().__init__(mensaje)
         self.codigo = codigo
+
+
+def agente():
+    """Wikimedia exige que los programas se identifiquen con un contacto. Se define en la variable CONTACTO."""
+    contacto = os.environ.get("CONTACTO", "").strip()
+    return "clqs-bot/1.0" + (f" ({contacto})" if contacto else "")
 
 
 def limpiar(texto):
@@ -25,7 +31,7 @@ def limpiar(texto):
 def pedir(metodo, url, intentos=4, espera=3, **kw):
     """Repite ante cortes y cuotas. Usa intentos=1 en llamadas que publican, para no duplicar."""
     kw.setdefault("timeout", 60)
-    kw["headers"] = {"User-Agent": AGENTE, **kw.get("headers", {})}
+    kw["headers"] = {"User-Agent": agente(), **kw.get("headers", {})}
     for n in range(1, intentos + 1):
         try:
             r = requests.request(metodo, url, **kw)

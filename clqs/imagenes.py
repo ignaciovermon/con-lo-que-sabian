@@ -14,7 +14,7 @@ from .red import ErrorRed, pedir
 log = logging.getLogger("clqs")
 API = "https://commons.wikimedia.org/w/api.php"
 WIKIPEDIA = "https://en.wikipedia.org/w/api.php"
-DATOS_FOTO = {"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1600,
+DATOS_FOTO = {"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1280,
               "iiextmetadatafilter": "LicenseShortName|Artist|DateTimeOriginal|ImageDescription", "maxlag": 5}
 PERMITIDA = re.compile(r"^(public domain|pd\b|cc0|cc[ -]by[ -]\d|no restrictions|no known copyright)", re.I)
 _buscadas = {}
@@ -30,6 +30,16 @@ def _texto(meta, campo):
     return " ".join(t.split())
 
 
+def miniatura(url, ancho):
+    """Dirección de una miniatura de tamaño estándar: Wikimedia limita los originales y los demás tamaños."""
+    url = url.split("?")[0]
+    if "/thumb/" in url:
+        return url
+    base, a, b, nombre = url.rsplit("/", 3)
+    lado = next(n for n in (1280, 960, 500, 330) if n <= max(ancho, 330))
+    return f"{base}/thumb/{a}/{b}/{nombre}/{lado}px-{nombre}"
+
+
 def candidatas(respuesta):
     r = []
     paginas = respuesta.get("query", {}).get("pages", {}).values()
@@ -37,10 +47,10 @@ def candidatas(respuesta):
         info = (p.get("imageinfo") or [{}])[0]
         meta = info.get("extmetadata", {})
         licencia = _texto(meta, "LicenseShortName")
-        if (info.get("mime") not in ("image/jpeg", "image/png") or max(info.get("width", 0), info.get("height", 0)) < 800
+        if (info.get("mime") not in ("image/jpeg", "image/png") or info.get("width", 0) < 500 or max(info["width"], info.get("height", 0)) < 800
                 or not licencia_permitida(licencia)):
             continue
-        r.append({"url": info.get("thumburl") or info["url"], "pagina": info["descriptionurl"],
+        r.append({"url": miniatura(info.get("thumburl") or info["url"], info["width"]), "pagina": info["descriptionurl"],
                   "titulo": p["title"].removeprefix("File:"), "autor": _texto(meta, "Artist")[:120] or "autor desconocido",
                   "anio": _texto(meta, "DateTimeOriginal")[:40], "licencia": licencia,
                   "texto": _texto(meta, "ImageDescription")[:300]})
@@ -102,7 +112,7 @@ def buscador(ficha):
     def elegir(consultas, usadas):
         primera, *otras = consultas
         corta = " ".join(primera.split()[:-1])
-        foto = probar(primera, usadas) or en_reserva(primera, usadas, 2)
+        foto = probar(primera, usadas) or en_reserva(primera, usadas, 1)
         if not foto and " " in corta:
             foto = probar(corta, usadas)
         foto = foto or en_reserva(primera, usadas, 0)
@@ -118,7 +128,11 @@ def descargar(foto):
     ruta = RAIZ / "cache" / (hashlib.sha256(foto["url"].encode()).hexdigest()[:20] + ".img")
     if not ruta.exists():
         ruta.parent.mkdir(exist_ok=True)
-        ruta.write_bytes(pedir("GET", foto["url"], timeout=90).content)
+        time.sleep(.5)
+        contenido = pedir("GET", foto["url"], timeout=40).content
+        if not contenido.startswith((b"\xff\xd8", b"\x89PNG")):
+            raise ErrorRed(f"No es una imagen: {foto['url']}")
+        ruta.write_bytes(contenido)
     return ruta
 
 
