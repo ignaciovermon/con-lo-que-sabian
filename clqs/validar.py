@@ -77,7 +77,7 @@ def validar_dibujo(d, ficha):
     for x in d["objetos"]:
         if x not in f["objetos"]:
             r.append(f"objeto «{x}» no permitido, usa {f['objetos']}")
-        elif not es_mapa and (objetos.OBJETOS[x].capa not in ("agua", "suelo") or getattr(sitio, objetos.OBJETOS[x].capa) is None):
+        elif not es_mapa and not escenarios.admite(d["lugar"], x):
             r.append(f"«{x}» no puede estar en {d['lugar']}; quizás sirva como icono")
     iconos = d.get("iconos") or []
     if len(iconos) > 3 or any(set(i) != {"objeto", "tachado"} or i["objeto"] not in f["objetos"] for i in iconos):

@@ -67,3 +67,11 @@ def test_un_escenario_de_futuro_se_declara_en_las_dos_ramas(ep):
     assert errores(ep, ficha) == ""
     ep["parte_2_real"]["escenas"][0]["texto_voz"] = "Todo cambia en pocos años."
     assert "predicción" in errores(ep, ficha)
+
+
+@pytest.mark.parametrize("lugar,objeto,cabe", [("oficina", "caballo", False), ("casa_actual", "camion_aljibe", False), ("oficina", "cajas", True),
+                                               ("mina", "capsula", True), ("cubierta", "canon", True), ("puerto", "vapor", True), ("campo", "vapor", False),
+                                               ("campo", "caballo", True), ("costa", "desaladora", True), ("ciudad", "desaladora", False), ("oficina", "radio", False)])
+def test_cada_objeto_va_donde_puede_estar(lugar, objeto, cabe):
+    from clqs.escenarios import admite
+    assert admite(lugar, objeto) is cabe

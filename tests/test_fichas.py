@@ -25,10 +25,9 @@ def test_ficha_lista_para_dibujar(f):
     assert len(d["titulo"]) <= 14 and set(d["lugares"]) <= set(escenarios.LUGARES) - {"mapa"} and set(d["objetos"]) <= set(objetos.OBJETOS)
     assert all(personajes.crear(p) for p in d["elenco"].values()) and all(2 <= p["grupo"] <= 5 for p in d["elenco"].values() if "grupo" in p)
     assert validar_dibujo(d["portada"], f) == [] and len(d["portada"]["personajes"]) == 1
-    sitios = [escenarios.LUGARES[x] for x in d["lugares"]]
     for o in d["objetos"]:
         capa = objetos.OBJETOS[o].capa
-        assert capa in ("mano", "icono") or any(getattr(s, capa) for s in sitios), f"{o} no cabe en ningún lugar"
+        assert capa in ("mano", "icono") or any(escenarios.admite(x, o) for x in d["lugares"]), f"{o} no cabe en ningún lugar"
     for opcion in (f["opcion_a"], f["opcion_b"]):
         tam, lineas = animacion.ajustar(opcion.upper(), 66, animacion.OPCION_ANCHO_PCT, 2)
         assert tam >= 42, f"no cabe en la tarjeta: {opcion}"

@@ -5,7 +5,7 @@ import os
 import re
 
 from .datos import CONFIG, RAIZ
-from .escenarios import CLIMAS, LUGARES, TONOS
+from .escenarios import CLIMAS, LUGARES, TONOS, admite
 from .objetos import OBJETOS
 from .personajes import CARAS, GESTOS
 from .red import pedir
@@ -46,8 +46,7 @@ def catalogo(ficha):
     capas = {n: OBJETOS[n].capa for n in d["objetos"]}
     r = ["Lugares, con lo que admite cada uno:"]
     for n in d["lugares"]:
-        lugar = LUGARES[n]
-        cabe = (["personajes"] if lugar.suelo else []) + [o for o, c in capas.items() if c in ("suelo", "agua") and getattr(lugar, c)]
+        cabe = (["personajes"] if LUGARES[n].suelo else []) + [o for o in capas if admite(n, o)]
         r.append(f"- {n}: {', '.join(cabe) or 'solo iconos o cartel'}")
     if d.get("puntos"):
         r.append(f"- mapa: sin personajes ni objetos, con `ruta` entre {', '.join(d['puntos'])}")

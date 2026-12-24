@@ -8,7 +8,7 @@ import skia
 
 from . import datos
 from .dibujo import AMARILLO, H, W, ancho_texto, bloque, caja, camino, circulo, claro, degradado, elipse, en, forma, linea, oscuro, poli, relleno, resplandor, rgb, salto, suave, texto, trazo
-from .objetos import tempano
+from .objetos import OBJETOS, tempano
 
 
 class Lugar(NamedTuple):
@@ -664,3 +664,17 @@ LUGARES["lago"] = LUGARES["lago"]._replace(frente=lambda c, t: olas(c, 1340, 0x3
 LUGARES["costa_rocosa"] = LUGARES["costa_rocosa"]._replace(frente=_rocas_frente)
 LUGARES["puerto"] = LUGARES["puerto"]._replace(frente=_muelle)
 LUGARES["puerto_1939"] = LUGARES["puerto_1939"]._replace(frente=_muelle)
+
+# ---------- Qué cabe en cada lugar ----------
+
+_BAJO_TECHO = {"cajas", "barriles", "bandera_chile", "banca"}
+_INTERIORES = {"oficina": _BAJO_TECHO, "tienda": _BAJO_TECHO, "sala_control": _BAJO_TECHO, "casa_actual": _BAJO_TECHO, "escuela": _BAJO_TECHO,
+               "mina": _BAJO_TECHO | {"capsula"}, "cubierta": _BAJO_TECHO | {"canon"}}
+_SOLO_EN = {"desaladora": {"costa"}, "botes_refugio": {"isla_helada", "costa"}}
+
+
+def admite(lugar, objeto):
+    """¿Puede verse este objeto en este lugar? Evita un caballo en una oficina o un barco en el campo."""
+    capa = OBJETOS[objeto].capa
+    return (capa in ("agua", "suelo") and getattr(LUGARES[lugar], capa) is not None
+            and objeto in _INTERIORES.get(lugar, {objeto}) and lugar in _SOLO_EN.get(objeto, {lugar}))
