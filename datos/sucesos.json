@@ -258,601 +258,6 @@
   ]
  },
  {
-  "id": "apolo-13-1970",
-  "titulo": "Apolo 13: el camino corto o el largo",
-  "anio": 1970,
-  "sello": "CONTROL DE MISIÓN · HOUSTON · 1970",
-  "protagonista": "Gene Kranz, director de vuelo",
-  "lo_que_sabia": [
-   "Una explosión dañó la nave",
-   "El motor principal está junto a la zona dañada",
-   "El módulo lunar se diseñó para dos personas y dos días",
-   "Volver directo es lo más rápido"
-  ],
-  "opcion_a": "Rodear la Luna",
-  "opcion_b": "Dar la vuelta de inmediato",
-  "opcion_real": "A",
-  "hechos": [
-   {
-    "id": "h1",
-    "texto": "La explosión ocurrió el 13 de abril de 1970, a unas 205.000 millas de la Tierra.",
-    "fuentes": [
-     "f1"
-    ]
-   },
-   {
-    "id": "h2",
-    "texto": "Volver directo exigía encender el motor principal, que estaba junto al tanque que explotó y podía estar dañado.",
-    "fuentes": [
-     "f2",
-     "f3"
-    ]
-   },
-   {
-    "id": "h3",
-    "texto": "El regreso directo tomaba cerca de un día y medio.",
-    "fuentes": [
-     "f3"
-    ]
-   },
-   {
-    "id": "h4",
-    "texto": "Rodear la Luna tomaba cerca de cuatro días.",
-    "fuentes": [
-     "f2",
-     "f3"
-    ]
-   },
-   {
-    "id": "h5",
-    "texto": "El módulo lunar estaba pensado para 2 personas durante 2 días, y debía mantener a 3 durante unos 4.",
-    "fuentes": [
-     "f2"
-    ]
-   },
-   {
-    "id": "h6",
-    "texto": "Kranz eligió rodear la Luna y usar el motor del módulo lunar.",
-    "fuentes": [
-     "f1",
-     "f2",
-     "f3"
-    ]
-   },
-   {
-    "id": "h7",
-    "texto": "Un segundo encendido adelantó el regreso unas 10 horas.",
-    "fuentes": [
-     "f1"
-    ]
-   }
-  ],
-  "disputas": [
-   "Las fuentes difieren en cuánto se adelantó el regreso: entre 10 y 12 horas."
-  ],
-  "fuentes": [
-   {
-    "id": "f1",
-    "nombre": "NASA, Houston, We've Had a Problem",
-    "url": "https://www.nasa.gov/history/houston-weve-had-a-problem/"
-   },
-   {
-    "id": "f2",
-    "nombre": "IEEE Spectrum",
-    "url": "https://spectrum.ieee.org/amp/apollo-13-we-have-a-solution-part-2-2650248199"
-   },
-   {
-    "id": "f3",
-    "nombre": "Universe Today",
-    "url": "https://www.universetoday.com/articles/13-things-that-saved-apollo-13-part-4-using-the-lm-for-propulsion"
-   }
-  ],
-  "consultas_imagen": [
-   "Apollo 13 mission control 1970",
-   "Apollo 13 service module damage",
-   "Gene Kranz mission control"
-  ],
-  "nota_derechos": "Material de la NASA, sin mostrar su logo como marca del canal.",
-  "estado": "pendiente_revision_humana",
-  "articulos": [
-   "Apollo 13",
-   "Jim Lovell",
-   "Apollo Lunar Module",
-   "Christopher C. Kraft Jr. Mission Control Center"
-  ]
- },
- {
-  "id": "challenger-1986",
-  "titulo": "Challenger: la llamada de la noche anterior",
-  "anio": 1986,
-  "sello": "NOCHE PREVIA · FLORIDA Y UTAH · 1986",
-  "protagonista": "Bob Lund, vicepresidente de ingeniería de Thiokol",
-  "lo_que_sabia": [
-   "Se esperan 8 °C bajo cero",
-   "No hay datos por debajo de 12 °C",
-   "Sus ingenieros piden no lanzar",
-   "La NASA cuestiona el análisis"
-  ],
-  "opcion_a": "Mantener el «no lanzar»",
-  "opcion_b": "Aprobar el lanzamiento",
-  "opcion_real": "B",
-  "hechos": [
-   {
-    "id": "h1",
-    "texto": "La noche del 27 de enero de 1986, los ingenieros de Thiokol recomendaron no lanzar.",
-    "fuentes": [
-     "f1",
-     "f2"
-    ]
-   },
-   {
-    "id": "h2",
-    "texto": "No tenían datos de lanzamientos por debajo de 53 °F, unos 12 °C.",
-    "fuentes": [
-     "f1",
-     "f2"
-    ]
-   },
-   {
-    "id": "h3",
-    "texto": "El pronóstico era de 18 °F, unos 8 °C bajo cero.",
-    "fuentes": [
-     "f1",
-     "f2"
-    ]
-   },
-   {
-    "id": "h4",
-    "texto": "La empresa pidió una pausa que duró cerca de 30 minutos.",
-    "fuentes": [
-     "f1"
-    ]
-   },
-   {
-    "id": "h5",
-    "texto": "A Lund le pidieron quitarse el sombrero de ingeniero y ponerse el de gerente.",
-    "fuentes": [
-     "f1"
-    ]
-   },
-   {
-    "id": "h6",
-    "texto": "Thiokol cambió de postura y recomendó lanzar, en contra de sus ingenieros.",
-    "fuentes": [
-     "f1",
-     "f2"
-    ]
-   },
-   {
-    "id": "h7",
-    "texto": "El Challenger se desintegró 73 segundos después del despegue. Murieron 7 personas.",
-    "fuentes": [
-     "f3"
-    ]
-   }
-  ],
-  "disputas": [
-   "Los responsables finales del lanzamiento dijeron no conocer las objeciones de los ingenieros."
-  ],
-  "fuentes": [
-   {
-    "id": "f1",
-    "nombre": "Informe de la Comisión Rogers, capítulo 5",
-    "url": "https://www.nasa.gov/history/rogersrep/v1ch5.htm"
-   },
-   {
-    "id": "f2",
-    "nombre": "NPR, 40 años después",
-    "url": "https://npr.org/2026/01/25/g-s1-106940/40-years-after-challenger"
-   },
-   {
-    "id": "f3",
-    "nombre": "Wikipedia, accidente del Challenger",
-    "url": "https://en.wikipedia.org/wiki/Space_Shuttle_Challenger_disaster"
-   }
-  ],
-  "consultas_imagen": [
-   "Challenger STS-51-L launch pad ice",
-   "STS-51-L crew portrait",
-   "Rogers Commission O-ring"
-  ],
-  "nota_derechos": "Material de la NASA. Evitar la explosión como primer plano: sensibilidad y posible restricción de edad.",
-  "estado": "pendiente_revision_humana",
-  "articulos": [
-   "Space Shuttle Challenger disaster",
-   "STS-51-L",
-   "Space Shuttle Solid Rocket Booster",
-   "Rogers Commission Report"
-  ]
- },
- {
-  "id": "gemini-8-1966",
-  "titulo": "Neil Armstrong gira sin control",
-  "anio": 1966,
-  "sello": "ÓRBITA TERRESTRE · MARZO DE 1966",
-  "protagonista": "Neil Armstrong, comandante de Gemini 8",
-  "lo_que_sabia": [
-   "La nave gira cada vez más rápido",
-   "La vista empieza a nublarse",
-   "Separarse del otro vehículo empeoró el giro",
-   "Los de reentrada son para volver a casa"
-  ],
-  "opcion_a": "Usar los propulsores de reentrada",
-  "opcion_b": "Seguir buscando la falla",
-  "opcion_real": "A",
-  "hechos": [
-   {
-    "id": "h1",
-    "texto": "Gemini 8 despegó el 16 de marzo de 1966 con Neil Armstrong y David Scott.",
-    "fuentes": [
-     "f1",
-     "f2"
-    ]
-   },
-   {
-    "id": "h2",
-    "texto": "Tras separarse del Agena, el giro se aceleró hasta cerca de 1 vuelta por segundo y se les nubló la vista.",
-    "fuentes": [
-     "f1"
-    ]
-   },
-   {
-    "id": "h3",
-    "texto": "Armstrong apagó el sistema principal y usó los propulsores de reentrada para frenar.",
-    "fuentes": [
-     "f1",
-     "f2"
-    ]
-   },
-   {
-    "id": "h4",
-    "texto": "Usarlos obligaba a terminar la misión, según las reglas.",
-    "fuentes": [
-     "f1",
-     "f2"
-    ]
-   },
-   {
-    "id": "h5",
-    "texto": "Gastó cerca del 75 % de ese combustible.",
-    "fuentes": [
-     "f1"
-    ]
-   },
-   {
-    "id": "h6",
-    "texto": "La misión, prevista para 3 días, terminó 10 horas y 41 minutos después del despegue.",
-    "fuentes": [
-     "f1",
-     "f2"
-    ]
-   }
-  ],
-  "disputas": [
-   "Nunca se halló una causa concluyente; se sospecha de un cortocircuito en un propulsor."
-  ],
-  "fuentes": [
-   {
-    "id": "f1",
-    "nombre": "NASA, primer acoplamiento de Gemini",
-    "url": "https://www.nasa.gov/history/geminis-first-docking-turns-to-wild-ride-in-orbit/"
-   },
-   {
-    "id": "f2",
-    "nombre": "Space.com",
-    "url": "https://www.space.com/32290-gemini-space-docking-50-years.html"
-   }
-  ],
-  "consultas_imagen": [
-   "Gemini 8 Agena docking 1966",
-   "Neil Armstrong David Scott Gemini 8",
-   "Gemini 8 recovery USS Leonard F. Mason"
-  ],
-  "nota_derechos": "Material de la NASA.",
-  "estado": "pendiente_revision_humana",
-  "articulos": [
-   "Gemini 8",
-   "Agena target vehicle",
-   "David Scott",
-   "Neil Armstrong",
-   "Project Gemini"
-  ]
- },
- {
-  "id": "nome-1925",
-  "titulo": "Perros o avión: el suero para Nome",
-  "anio": 1925,
-  "sello": "ENERO DE 1925 · ALASKA",
-  "protagonista": "Scott Bone, gobernador de Alaska",
-  "lo_que_sabia": [
-   "Hay difteria en Nome",
-   "Nadie ha volado con suero en pleno invierno",
-   "El correo tarda de 25 a 30 días",
-   "Hace un frío extremo"
-  ],
-  "opcion_a": "Trineos de perros",
-  "opcion_b": "Avión en pleno invierno",
-  "opcion_real": "A",
-  "hechos": [
-   {
-    "id": "h1",
-    "texto": "En enero de 1925 hubo un brote de difteria en Nome, Alaska.",
-    "fuentes": [
-     "f1",
-     "f2"
-    ]
-   },
-   {
-    "id": "h2",
-    "texto": "El gobernador Scott Bone eligió un relevo de trineos: nadie había llevado suero en avión en pleno invierno.",
-    "fuentes": [
-     "f1"
-    ]
-   },
-   {
-    "id": "h3",
-    "texto": "20 conductores recorrieron 674 millas, unos 1.085 kilómetros.",
-    "fuentes": [
-     "f1"
-    ]
-   },
-   {
-    "id": "h4",
-    "texto": "El suero llegó en 127 horas y media, algo más de 5 días.",
-    "fuentes": [
-     "f1",
-     "f2"
-    ]
-   },
-   {
-    "id": "h5",
-    "texto": "En el primer tramo hubo 54 °F bajo cero, unos 48 °C bajo cero.",
-    "fuentes": [
-     "f1"
-    ]
-   },
-   {
-    "id": "h6",
-    "texto": "El correo normal tardaba de 25 a 30 días.",
-    "fuentes": [
-     "f1"
-    ]
-   },
-   {
-    "id": "h7",
-    "texto": "Con el segundo envío, Bone aceptó probar también un avión; no logró despegar.",
-    "fuentes": [
-     "f1"
-    ]
-   },
-   {
-    "id": "h8",
-    "texto": "Oficialmente murieron 5 o 6 personas; el doctor Welch creía que hubo muchos más casos entre la población nativa.",
-    "fuentes": [
-     "f1"
-    ]
-   }
-  ],
-  "disputas": [
-   "El número real de víctimas entre la población nativa."
-  ],
-  "fuentes": [
-   {
-    "id": "f1",
-    "nombre": "National Endowment for the Humanities",
-    "url": "https://www.neh.gov/humanities/2013/novemberdecember/feature/dog-vs-airplane"
-   },
-   {
-    "id": "f2",
-    "nombre": "Archivos Estatales de Alaska",
-    "url": "https://archives.alaska.gov/education/serum.html"
-   }
-  ],
-  "consultas_imagen": [
-   "Leonhard Seppala sled dogs 1925",
-   "Gunnar Kaasen Balto 1925",
-   "Nome Alaska 1920s"
-  ],
-  "nota_derechos": "Fotos de 1925, en general de dominio público en EE. UU.; revisar cada una.",
-  "estado": "pendiente_revision_humana",
-  "articulos": [
-   "1925 serum run to Nome",
-   "Leonhard Seppala",
-   "Balto",
-   "Togo (dog)",
-   "Nome, Alaska"
-  ]
- },
- {
-  "id": "filadelfia-1918",
-  "titulo": "Filadelfia, 1918: un desfile en plena gripe",
-  "anio": 1918,
-  "sello": "28 DE SEPTIEMBRE DE 1918 · FILADELFIA",
-  "protagonista": "Wilmer Krusen, director de salud de la ciudad",
-  "lo_que_sabia": [
-   "Hay gripe en los cuarteles cercanos",
-   "Ya murieron marineros en la ciudad",
-   "Otros médicos le piden cancelar",
-   "El desfile financia la guerra"
-  ],
-  "opcion_a": "Cancelar el desfile",
-  "opcion_b": "Mantenerlo",
-  "opcion_real": "B",
-  "hechos": [
-   {
-    "id": "h1",
-    "texto": "El desfile fue el 28 de septiembre de 1918 y reunió a unas 200.000 personas.",
-    "fuentes": [
-     "f1",
-     "f2"
-    ]
-   },
-   {
-    "id": "h2",
-    "texto": "Krusen lo permitió pese a las advertencias de otros médicos.",
-    "fuentes": [
-     "f1"
-    ]
-   },
-   {
-    "id": "h3",
-    "texto": "Temía causar pánico y había presión por vender bonos de guerra.",
-    "fuentes": [
-     "f1"
-    ]
-   },
-   {
-    "id": "h4",
-    "texto": "En 72 horas, los 31 hospitales de la ciudad estaban llenos.",
-    "fuentes": [
-     "f1"
-    ]
-   },
-   {
-    "id": "h5",
-    "texto": "El 3 de octubre se cerraron escuelas, iglesias y teatros.",
-    "fuentes": [
-     "f1"
-    ]
-   },
-   {
-    "id": "h6",
-    "texto": "En pocas semanas murieron más de 12.000 personas en Filadelfia.",
-    "fuentes": [
-     "f1",
-     "f2"
-    ]
-   }
-  ],
-  "disputas": [
-   "El virus ya circulaba en la ciudad: no se puede atribuir todas las muertes al desfile."
-  ],
-  "fuentes": [
-   {
-    "id": "f1",
-    "nombre": "Smithsonian Magazine",
-    "url": "https://www.smithsonianmag.com/history/philadelphia-threw-wwi-parade-gave-thousands-onlookers-flu-180970372/"
-   },
-   {
-    "id": "f2",
-    "nombre": "PBS, American Experience",
-    "url": "https://www.pbs.org/wgbh/americanexperience/features/influenza-philadelphia/"
-   }
-  ],
-  "consultas_imagen": [
-   "Philadelphia Liberty Loan parade 1918",
-   "influenza 1918 hospital ward",
-   "1918 influenza Philadelphia"
-  ],
-  "nota_derechos": "Fotos de 1918, muchas de la Marina de EE. UU.",
-  "estado": "pendiente_revision_humana",
-  "articulos": [
-   "Philadelphia Liberty Loans Parade",
-   "Spanish flu",
-   "Liberty bond",
-   "1918–1919 United States influenza epidemic"
-  ]
- },
- {
-  "id": "halifax-1917",
-  "titulo": "Halifax: un barco en llamas y un tren en camino",
-  "anio": 1917,
-  "sello": "09:00 · HALIFAX · 1917",
-  "protagonista": "Vincent Coleman, despachador de trenes",
-  "lo_que_sabia": [
-   "Un marinero le avisa: el barco lleva explosivos",
-   "Está a unos 230 metros del barco",
-   "Se espera un tren con unas 300 personas",
-   "Quedan minutos"
-  ],
-  "opcion_a": "Huir",
-  "opcion_b": "Quedarse a avisar por telégrafo",
-  "opcion_real": "B",
-  "hechos": [
-   {
-    "id": "h1",
-    "texto": "El 6 de diciembre de 1917, el Mont-Blanc ardía en Halifax cargado de explosivos.",
-    "fuentes": [
-     "f1",
-     "f2"
-    ]
-   },
-   {
-    "id": "h2",
-    "texto": "Un marinero avisó a Coleman de que el barco iba a explotar.",
-    "fuentes": [
-     "f1"
-    ]
-   },
-   {
-    "id": "h3",
-    "texto": "Se esperaba un tren de pasajeros con unas 300 personas a las 8:55.",
-    "fuentes": [
-     "f1"
-    ]
-   },
-   {
-    "id": "h4",
-    "texto": "Coleman se quedó y avisó por telégrafo que detuvieran los trenes.",
-    "fuentes": [
-     "f1",
-     "f2"
-    ]
-   },
-   {
-    "id": "h5",
-    "texto": "La explosión fue poco después de las 9:04.",
-    "fuentes": [
-     "f1",
-     "f2"
-    ]
-   },
-   {
-    "id": "h6",
-    "texto": "Su estación estaba a unos 750 pies, cerca de 230 metros. Coleman murió.",
-    "fuentes": [
-     "f1"
-    ]
-   },
-   {
-    "id": "h7",
-    "texto": "Hubo casi 2.000 muertos y unos 9.000 heridos.",
-    "fuentes": [
-     "f2"
-    ]
-   }
-  ],
-  "disputas": [
-   "No está claro que su mensaje salvara al tren 10: hay fuentes que dicen que se libró porque venía con retraso.",
-   "El texto exacto del mensaje varía según el periódico."
-  ],
-  "fuentes": [
-   {
-    "id": "f1",
-    "nombre": "Museo Marítimo del Atlántico",
-    "url": "https://maritimemuseum.novascotia.ca/stories/vincent-coleman-and-halifax-explosion"
-   },
-   {
-    "id": "f2",
-    "nombre": "The Canadian Encyclopedia",
-    "url": "https://thecanadianencyclopedia.ca/index.php/en/article/halifax-explosion"
-   }
-  ],
-  "consultas_imagen": [
-   "Halifax Explosion 1917",
-   "Halifax Explosion aftermath Richmond",
-   "Vincent Coleman dispatcher"
-  ],
-  "nota_derechos": "Fotos de 1917, en general de dominio público en Canadá y EE. UU.",
-  "estado": "pendiente_revision_humana",
-  "articulos": [
-   "Halifax Explosion",
-   "SS Mont-Blanc",
-   "Vince Coleman (train dispatcher)",
-   "SS Imo"
-  ]
- },
- {
   "id": "yelcho-1916",
   "titulo": "El barco chileno que no debía tocar el hielo",
   "anio": 1916,
@@ -963,6 +368,601 @@
    "Elephant Island",
    "Imperial Trans-Antarctic Expedition",
    "Ernest Shackleton"
+  ]
+ },
+ {
+  "id": "challenger-1986",
+  "titulo": "Challenger: la llamada de la noche anterior",
+  "anio": 1986,
+  "sello": "NOCHE PREVIA · FLORIDA Y UTAH · 1986",
+  "protagonista": "Bob Lund, vicepresidente de ingeniería de Thiokol",
+  "lo_que_sabia": [
+   "Se esperan 8 °C bajo cero",
+   "No hay datos por debajo de 12 °C",
+   "Sus ingenieros piden no lanzar",
+   "La NASA cuestiona el análisis"
+  ],
+  "opcion_a": "Mantener el «no lanzar»",
+  "opcion_b": "Aprobar el lanzamiento",
+  "opcion_real": "B",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "La noche del 27 de enero de 1986, los ingenieros de Thiokol recomendaron no lanzar.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "No tenían datos de lanzamientos por debajo de 53 °F, unos 12 °C.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "El pronóstico era de 18 °F, unos 8 °C bajo cero.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "La empresa pidió una pausa que duró cerca de 30 minutos.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "A Lund le pidieron quitarse el sombrero de ingeniero y ponerse el de gerente.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "Thiokol cambió de postura y recomendó lanzar, en contra de sus ingenieros.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "El Challenger se desintegró 73 segundos después del despegue. Murieron 7 personas.",
+    "fuentes": [
+     "f3"
+    ]
+   }
+  ],
+  "disputas": [
+   "Los responsables finales del lanzamiento dijeron no conocer las objeciones de los ingenieros."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Informe de la Comisión Rogers, capítulo 5",
+    "url": "https://www.nasa.gov/history/rogersrep/v1ch5.htm"
+   },
+   {
+    "id": "f2",
+    "nombre": "NPR, 40 años después",
+    "url": "https://npr.org/2026/01/25/g-s1-106940/40-years-after-challenger"
+   },
+   {
+    "id": "f3",
+    "nombre": "Wikipedia, accidente del Challenger",
+    "url": "https://en.wikipedia.org/wiki/Space_Shuttle_Challenger_disaster"
+   }
+  ],
+  "consultas_imagen": [
+   "Challenger STS-51-L launch pad ice",
+   "STS-51-L crew portrait",
+   "Rogers Commission O-ring"
+  ],
+  "nota_derechos": "Material de la NASA. Evitar la explosión como primer plano: sensibilidad y posible restricción de edad.",
+  "estado": "pendiente_revision_humana",
+  "articulos": [
+   "Space Shuttle Challenger disaster",
+   "STS-51-L",
+   "Space Shuttle Solid Rocket Booster",
+   "Rogers Commission Report"
+  ]
+ },
+ {
+  "id": "nome-1925",
+  "titulo": "Perros o avión: el suero para Nome",
+  "anio": 1925,
+  "sello": "ENERO DE 1925 · ALASKA",
+  "protagonista": "Scott Bone, gobernador de Alaska",
+  "lo_que_sabia": [
+   "Hay difteria en Nome",
+   "Nadie ha volado con suero en pleno invierno",
+   "El correo tarda de 25 a 30 días",
+   "Hace un frío extremo"
+  ],
+  "opcion_a": "Trineos de perros",
+  "opcion_b": "Avión en pleno invierno",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "En enero de 1925 hubo un brote de difteria en Nome, Alaska.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "El gobernador Scott Bone eligió un relevo de trineos: nadie había llevado suero en avión en pleno invierno.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "20 conductores recorrieron 674 millas, unos 1.085 kilómetros.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "El suero llegó en 127 horas y media, algo más de 5 días.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "En el primer tramo hubo 54 °F bajo cero, unos 48 °C bajo cero.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "El correo normal tardaba de 25 a 30 días.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "Con el segundo envío, Bone aceptó probar también un avión; no logró despegar.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "Oficialmente murieron 5 o 6 personas; el doctor Welch creía que hubo muchos más casos entre la población nativa.",
+    "fuentes": [
+     "f1"
+    ]
+   }
+  ],
+  "disputas": [
+   "El número real de víctimas entre la población nativa."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "National Endowment for the Humanities",
+    "url": "https://www.neh.gov/humanities/2013/novemberdecember/feature/dog-vs-airplane"
+   },
+   {
+    "id": "f2",
+    "nombre": "Archivos Estatales de Alaska",
+    "url": "https://archives.alaska.gov/education/serum.html"
+   }
+  ],
+  "consultas_imagen": [
+   "Leonhard Seppala sled dogs 1925",
+   "Gunnar Kaasen Balto 1925",
+   "Nome Alaska 1920s"
+  ],
+  "nota_derechos": "Fotos de 1925, en general de dominio público en EE. UU.; revisar cada una.",
+  "estado": "pendiente_revision_humana",
+  "articulos": [
+   "1925 serum run to Nome",
+   "Leonhard Seppala",
+   "Balto",
+   "Togo (dog)",
+   "Nome, Alaska"
+  ]
+ },
+ {
+  "id": "apolo-13-1970",
+  "titulo": "Apolo 13: el camino corto o el largo",
+  "anio": 1970,
+  "sello": "CONTROL DE MISIÓN · HOUSTON · 1970",
+  "protagonista": "Gene Kranz, director de vuelo",
+  "lo_que_sabia": [
+   "Una explosión dañó la nave",
+   "El motor principal está junto a la zona dañada",
+   "El módulo lunar se diseñó para dos personas y dos días",
+   "Volver directo es lo más rápido"
+  ],
+  "opcion_a": "Rodear la Luna",
+  "opcion_b": "Dar la vuelta de inmediato",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "La explosión ocurrió el 13 de abril de 1970, a unas 205.000 millas de la Tierra.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "Volver directo exigía encender el motor principal, que estaba junto al tanque que explotó y podía estar dañado.",
+    "fuentes": [
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "El regreso directo tomaba cerca de un día y medio.",
+    "fuentes": [
+     "f3"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Rodear la Luna tomaba cerca de cuatro días.",
+    "fuentes": [
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "El módulo lunar estaba pensado para 2 personas durante 2 días, y debía mantener a 3 durante unos 4.",
+    "fuentes": [
+     "f2"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "Kranz eligió rodear la Luna y usar el motor del módulo lunar.",
+    "fuentes": [
+     "f1",
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "Un segundo encendido adelantó el regreso unas 10 horas.",
+    "fuentes": [
+     "f1"
+    ]
+   }
+  ],
+  "disputas": [
+   "Las fuentes difieren en cuánto se adelantó el regreso: entre 10 y 12 horas."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "NASA, Houston, We've Had a Problem",
+    "url": "https://www.nasa.gov/history/houston-weve-had-a-problem/"
+   },
+   {
+    "id": "f2",
+    "nombre": "IEEE Spectrum",
+    "url": "https://spectrum.ieee.org/amp/apollo-13-we-have-a-solution-part-2-2650248199"
+   },
+   {
+    "id": "f3",
+    "nombre": "Universe Today",
+    "url": "https://www.universetoday.com/articles/13-things-that-saved-apollo-13-part-4-using-the-lm-for-propulsion"
+   }
+  ],
+  "consultas_imagen": [
+   "Apollo 13 mission control 1970",
+   "Apollo 13 service module damage",
+   "Gene Kranz mission control"
+  ],
+  "nota_derechos": "Material de la NASA, sin mostrar su logo como marca del canal.",
+  "estado": "pendiente_revision_humana",
+  "articulos": [
+   "Apollo 13",
+   "Jim Lovell",
+   "Apollo Lunar Module",
+   "Christopher C. Kraft Jr. Mission Control Center"
+  ]
+ },
+ {
+  "id": "halifax-1917",
+  "titulo": "Halifax: un barco en llamas y un tren en camino",
+  "anio": 1917,
+  "sello": "09:00 · HALIFAX · 1917",
+  "protagonista": "Vincent Coleman, despachador de trenes",
+  "lo_que_sabia": [
+   "Un marinero le avisa: el barco lleva explosivos",
+   "Está a unos 230 metros del barco",
+   "Se espera un tren con unas 300 personas",
+   "Quedan minutos"
+  ],
+  "opcion_a": "Huir",
+  "opcion_b": "Quedarse a avisar por telégrafo",
+  "opcion_real": "B",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "El 6 de diciembre de 1917, el Mont-Blanc ardía en Halifax cargado de explosivos.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "Un marinero avisó a Coleman de que el barco iba a explotar.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "Se esperaba un tren de pasajeros con unas 300 personas a las 8:55.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Coleman se quedó y avisó por telégrafo que detuvieran los trenes.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "La explosión fue poco después de las 9:04.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "Su estación estaba a unos 750 pies, cerca de 230 metros. Coleman murió.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "Hubo casi 2.000 muertos y unos 9.000 heridos.",
+    "fuentes": [
+     "f2"
+    ]
+   }
+  ],
+  "disputas": [
+   "No está claro que su mensaje salvara al tren 10: hay fuentes que dicen que se libró porque venía con retraso.",
+   "El texto exacto del mensaje varía según el periódico."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Museo Marítimo del Atlántico",
+    "url": "https://maritimemuseum.novascotia.ca/stories/vincent-coleman-and-halifax-explosion"
+   },
+   {
+    "id": "f2",
+    "nombre": "The Canadian Encyclopedia",
+    "url": "https://thecanadianencyclopedia.ca/index.php/en/article/halifax-explosion"
+   }
+  ],
+  "consultas_imagen": [
+   "Halifax Explosion 1917",
+   "Halifax Explosion aftermath Richmond",
+   "Vincent Coleman dispatcher"
+  ],
+  "nota_derechos": "Fotos de 1917, en general de dominio público en Canadá y EE. UU.",
+  "estado": "pendiente_revision_humana",
+  "articulos": [
+   "Halifax Explosion",
+   "SS Mont-Blanc",
+   "Vince Coleman (train dispatcher)",
+   "SS Imo"
+  ]
+ },
+ {
+  "id": "gemini-8-1966",
+  "titulo": "Neil Armstrong gira sin control",
+  "anio": 1966,
+  "sello": "ÓRBITA TERRESTRE · MARZO DE 1966",
+  "protagonista": "Neil Armstrong, comandante de Gemini 8",
+  "lo_que_sabia": [
+   "La nave gira cada vez más rápido",
+   "La vista empieza a nublarse",
+   "Separarse del otro vehículo empeoró el giro",
+   "Los de reentrada son para volver a casa"
+  ],
+  "opcion_a": "Usar los propulsores de reentrada",
+  "opcion_b": "Seguir buscando la falla",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "Gemini 8 despegó el 16 de marzo de 1966 con Neil Armstrong y David Scott.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "Tras separarse del Agena, el giro se aceleró hasta cerca de 1 vuelta por segundo y se les nubló la vista.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "Armstrong apagó el sistema principal y usó los propulsores de reentrada para frenar.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Usarlos obligaba a terminar la misión, según las reglas.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "Gastó cerca del 75 % de ese combustible.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "La misión, prevista para 3 días, terminó 10 horas y 41 minutos después del despegue.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   }
+  ],
+  "disputas": [
+   "Nunca se halló una causa concluyente; se sospecha de un cortocircuito en un propulsor."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "NASA, primer acoplamiento de Gemini",
+    "url": "https://www.nasa.gov/history/geminis-first-docking-turns-to-wild-ride-in-orbit/"
+   },
+   {
+    "id": "f2",
+    "nombre": "Space.com",
+    "url": "https://www.space.com/32290-gemini-space-docking-50-years.html"
+   }
+  ],
+  "consultas_imagen": [
+   "Gemini 8 Agena docking 1966",
+   "Neil Armstrong David Scott Gemini 8",
+   "Gemini 8 recovery USS Leonard F. Mason"
+  ],
+  "nota_derechos": "Material de la NASA.",
+  "estado": "pendiente_revision_humana",
+  "articulos": [
+   "Gemini 8",
+   "Agena target vehicle",
+   "David Scott",
+   "Neil Armstrong",
+   "Project Gemini"
+  ]
+ },
+ {
+  "id": "filadelfia-1918",
+  "titulo": "Filadelfia, 1918: un desfile en plena gripe",
+  "anio": 1918,
+  "sello": "28 DE SEPTIEMBRE DE 1918 · FILADELFIA",
+  "protagonista": "Wilmer Krusen, director de salud de la ciudad",
+  "lo_que_sabia": [
+   "Hay gripe en los cuarteles cercanos",
+   "Ya murieron marineros en la ciudad",
+   "Otros médicos le piden cancelar",
+   "El desfile financia la guerra"
+  ],
+  "opcion_a": "Cancelar el desfile",
+  "opcion_b": "Mantenerlo",
+  "opcion_real": "B",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "El desfile fue el 28 de septiembre de 1918 y reunió a unas 200.000 personas.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "Krusen lo permitió pese a las advertencias de otros médicos.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "Temía causar pánico y había presión por vender bonos de guerra.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "En 72 horas, los 31 hospitales de la ciudad estaban llenos.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "El 3 de octubre se cerraron escuelas, iglesias y teatros.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "En pocas semanas murieron más de 12.000 personas en Filadelfia.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   }
+  ],
+  "disputas": [
+   "El virus ya circulaba en la ciudad: no se puede atribuir todas las muertes al desfile."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Smithsonian Magazine",
+    "url": "https://www.smithsonianmag.com/history/philadelphia-threw-wwi-parade-gave-thousands-onlookers-flu-180970372/"
+   },
+   {
+    "id": "f2",
+    "nombre": "PBS, American Experience",
+    "url": "https://www.pbs.org/wgbh/americanexperience/features/influenza-philadelphia/"
+   }
+  ],
+  "consultas_imagen": [
+   "Philadelphia Liberty Loan parade 1918",
+   "influenza 1918 hospital ward",
+   "1918 influenza Philadelphia"
+  ],
+  "nota_derechos": "Fotos de 1918, muchas de la Marina de EE. UU.",
+  "estado": "pendiente_revision_humana",
+  "articulos": [
+   "Philadelphia Liberty Loans Parade",
+   "Spanish flu",
+   "Liberty bond",
+   "1918–1919 United States influenza epidemic"
   ]
  },
  {
