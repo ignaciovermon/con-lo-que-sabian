@@ -37,7 +37,7 @@ def test_nadie_queda_fuera_del_cuadro_ni_encima_de_otro(ficha, pers, objs, ancho
     esperadas = sum(ficha["dibujo"]["elenco"][q].get("grupo", 1) for q in pers)
     assert len(figuras) == esperadas and len(cosas) == len(objs)
     for f in figuras:
-        assert 80 - margen <= f.x <= 1000 + margen and 1400 < f.y <= 1850
+        assert 80 - margen <= f.x <= 1000 + margen and 1400 < f.y <= 1900
     for a in figuras:
         for b in figuras:
             assert a is b or abs(a.x - b.x) > 60 or abs(a.y - b.y) > 60
@@ -170,3 +170,8 @@ def test_la_tarjeta_no_deja_franjas(ficha, fmt):
     v = video(ficha, {"tipo": "tarjeta", "pregunta": False, "titulo_tarjeta": "X", "pcts": None, "activa": "A", "pie": "x", "marcas": [0]}, fmt=fmt)
     img = imagen(v, 1.5)
     assert np.abs(np.diff(img[:560 if fmt.h > fmt.w else 60, 8].sum(-1))).max() < 25 and img[:, -3].sum(-1).min() > 6
+
+
+def test_el_subtitulo_no_tapa_las_caras_de_un_grupo_junto_a_un_barco(ficha):
+    figuras, _ = animacion.colocar(escena(pers=["marineros"], objetos=["vapor"]), ficha["dibujo"], False)
+    assert all(f.y - 900 * f.escala > animacion.VERTICAL.subtitulo + 45 for f in figuras)

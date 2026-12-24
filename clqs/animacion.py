@@ -90,7 +90,7 @@ def colocar(d, ficha, horizontal):
     for p in grupos:
         gente = personajes.grupo(ficha["elenco"][p["quien"]])
         con_barco = any(OBJETOS[o].capa == "agua" for o in objetos)
-        filas = _filas_atras(len(gente)) if solos else [(x, y + 230, .6) for x, y, _ in _filas_atras(len(gente))] if con_barco else _FILAS[len(gente)]
+        filas = _filas_atras(len(gente)) if solos else [(x, y + 350, .5) for x, y, _ in _filas_atras(len(gente))] if con_barco else _FILAS[len(gente)]
         if len(solos) == 1:
             sitios = ((740, 1810, .98),)
             filas = [(80 + (x - 130) * .56, y, s) for x, y, s in filas]
