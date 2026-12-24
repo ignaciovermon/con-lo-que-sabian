@@ -204,12 +204,17 @@ def _cambiar(s, a, e):
 
 # ---------- Preparar ----------
 
+def disponibles(usadas):
+    """Fichas verificadas que aún no se usan. Las que están en pausa o sin segunda fuente no se producen."""
+    return [f for f in datos.fichas().values() if f["id"] not in usadas and f["estado"] == "pendiente_revision_humana"]
+
+
 def preparar(s):
     estado = datos.leer_estado()
     atender_telegram(s, estado)
     eps = estado["episodios"]
     reserva = sum(e["estado"] in ("en_revision", "aprobado") for e in eps.values())
-    libres = [f for f in datos.fichas().values() if f["id"] not in eps and f["estado"] != "falta_segunda_fuente"]
+    libres = disponibles(eps)
     for ficha in libres[:max(0, CONFIG["reserva_aprobados"] - reserva)]:
         id_ = ficha["id"]
         try:

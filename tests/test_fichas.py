@@ -33,3 +33,15 @@ def test_cuenta_las_fotos_utiles_de_cada_ficha(monkeypatch):
     fotos = [{"url": str(i), "titulo": "", "texto": "", "autor": "", "anio": a} for i, a in enumerate(("1912", "2004", ""))]
     monkeypatch.setattr(imagenes, "de_articulos", lambda t: fotos)
     assert len(imagenes.utiles({"anio": 1912, "articulos": ["x"]})) == 2
+
+
+def test_solo_se_producen_fichas_activas(monkeypatch):
+    from clqs import flujo
+    monkeypatch.setattr(datos, "fichas", lambda: {k: {"id": k, "estado": e} for k, e in (
+        ("a", "pendiente_revision_humana"), ("b", "en_pausa"), ("c", "falta_segunda_fuente"))})
+    assert [f["id"] for f in flujo.disponibles({})] == ["a"]
+
+
+def test_las_historias_extranjeras_estan_en_pausa():
+    activas = [k for k, f in datos.fichas().items() if f["estado"] == "pendiente_revision_humana"]
+    assert activas == ["yelcho-1916"]
