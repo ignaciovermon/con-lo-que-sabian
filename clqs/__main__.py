@@ -1,4 +1,4 @@
-"""Órdenes: python -m clqs preparar | publicar | semanal | compilar | comprobar | fotos ID | render ID PARTE [A B] (PARTE puede ser saga)"""
+"""Órdenes: python -m clqs preparar | publicar | semanal | compilar | comprobar | fichas | fotos ID | render ID PARTE [A B] (PARTE puede ser saga)"""
 import argparse
 import logging
 import os
@@ -52,7 +52,7 @@ def render(id_, parte, a, b):
 def main():
     p = argparse.ArgumentParser(prog="clqs")
     sub = p.add_subparsers(dest="orden", required=True)
-    for o in ("preparar", "publicar", "semanal", "compilar", "comprobar"):
+    for o in ("preparar", "publicar", "semanal", "compilar", "comprobar", "fichas"):
         sub.add_parser(o)
     sub.add_parser("fotos").add_argument("id")
     r = sub.add_parser("render")
@@ -65,6 +65,13 @@ def main():
                         handlers=[logging.StreamHandler(), logging.FileHandler(datos.RAIZ / "salida" / "registro.log", encoding="utf-8")])
     if x.orden == "comprobar":
         return comprobar()
+    if x.orden == "fichas":
+        for f in datos.fichas().values():
+            fotos = imagenes.utiles(f)
+            print(f"{'BIEN  ' if len(fotos) >= 12 else 'POCAS '} {f['id']}: {len(fotos)} fotos libres")
+            for g in fotos[:40]:
+                print("        ", g["anio"][:12].ljust(12), g["titulo"][:90])
+        return 0
     if x.orden == "fotos":
         r = flujo.fotos(flujo.Servicios(), x.id)
         claves = flujo._claves(datos.episodio(x.id))

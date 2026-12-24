@@ -96,23 +96,28 @@ def _pertinencia(consulta, foto):
     return len(_palabras(consulta) & _palabras(foto["titulo"] + " " + foto["texto"]))
 
 
-def _de_epoca(foto, anio):
-    """Fuera las fotos muy posteriores al suceso y los recortes de libros escaneados, que casi nunca vienen al caso."""
+def _de_epoca(foto, ficha):
+    """Fuera las fotos muy posteriores al suceso (o a `imagenes_hasta`, si la ficha lo trae) y los recortes de libros escaneados, que casi nunca vienen al caso."""
     fechas = re.findall(r"\b(1[5-9]\d\d|20\d\d)\b", foto["anio"])
-    return "Internet Archive Book" not in foto["autor"] and not (anio and fechas and int(fechas[0]) > anio + 40)
+    tope = ficha.get("imagenes_hasta") or (ficha["anio"] + 40 if ficha.get("anio") else None)
+    return "Internet Archive Book" not in foto["autor"] and not (tope and fechas and int(fechas[0]) > tope)
+
+
+def utiles(ficha):
+    """Fotos libres y de la época que dan los artículos de la ficha."""
+    return [f for f in de_articulos(ficha.get("articulos", [])) if _de_epoca(f, ficha)]
 
 
 def buscador(ficha):
     """Devuelve elegir(consultas, usadas) para un episodio: la foto más pertinente que no se haya usado."""
-    anio, fallos = ficha.get("anio"), 0
-    reserva = [f for f in de_articulos(ficha.get("articulos", [])) if _de_epoca(f, anio)]
+    fallos, reserva = 0, utiles(ficha)
 
     def hallar(consulta):
         nonlocal fallos
         if fallos >= 2:
             return []
         try:
-            return [f for f in buscar(consulta) if _de_epoca(f, anio)]
+            return [f for f in buscar(consulta) if _de_epoca(f, ficha)]
         except ErrorRed as e:
             fallos += 1
             log.warning("Buscador de Commons caído: %s", str(e)[:200])

@@ -1074,6 +1074,1148 @@
   ]
  },
  {
+  "id": "dia-d-1944",
+  "titulo": "El Día D: 36 horas de buen tiempo",
+  "anio": 1944,
+  "sello": "5 DE JUNIO DE 1944 · SUR DE INGLATERRA",
+  "protagonista": "Dwight Eisenhower, comandante supremo aliado",
+  "lo_que_sabia": [
+   "El mal tiempo ya obligó a aplazar un día",
+   "El meteorólogo anuncia una mejora de unas 36 horas, sin garantías",
+   "Solo el 5, 6 y 7 de junio sirven ese mes",
+   "La siguiente fecha posible es el 19 de junio"
+  ],
+  "opcion_a": "Lanzar la invasión",
+  "opcion_b": "Aplazarla otra vez",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "La invasión de Normandía estaba prevista para el 5 de junio de 1944.",
+    "fuentes": [
+     "f1",
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "Eisenhower la aplazó por el mal pronóstico.",
+    "fuentes": [
+     "f1",
+     "f3"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "La noche del 4 de junio, el meteorólogo James Stagg anunció una mejora breve para el día 6.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Stagg habló de unas 36 horas de cielo más despejado y viento más débil, sin dar garantías.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "Los días 5, 6 y 7 eran los únicos adecuados de ese mes. La siguiente opción era el 19 de junio.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "En la madrugada del 5 de junio, Eisenhower dio la orden de seguir.",
+    "fuentes": [
+     "f1",
+     "f3"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "Escribió una nota en la que asumía la responsabilidad si el desembarco fracasaba.",
+    "fuentes": [
+     "f1",
+     "f3"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "El 6 de junio desembarcaron más de 150.000 soldados aliados en cinco playas de Normandía.",
+    "fuentes": [
+     "f2",
+     "f3"
+    ]
+   }
+  ],
+  "disputas": [
+   "Las palabras exactas con que dio la orden no se conocen: hay al menos cinco versiones suyas. No ponerlas entre comillas.",
+   "Los testigos no coinciden en la hora de la reunión (entre 4:00 y 4:30) ni en cuánto tardó en decidir.",
+   "La cifra de tropas varía: más de 150.000 según los Archivos Nacionales británicos y más de 160.000 según el Servicio de Parques de EE. UU."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Archivos Nacionales de EE. UU., revista Prologue",
+    "url": "https://www.archives.gov/publications/prologue/2014/spring/d-day-ok-well-go"
+   },
+   {
+    "id": "f2",
+    "nombre": "Archivos Nacionales del Reino Unido, James Stagg",
+    "url": "https://www.nationalarchives.gov.uk/explore-the-collection/stories/james-stagg-the-weatherman-who-turned-the-tide-of-d-day/"
+   },
+   {
+    "id": "f3",
+    "nombre": "Servicio de Parques Nacionales de EE. UU.",
+    "url": "https://www.nps.gov/articles/000/eisenhower-plans-for-d-day.htm"
+   }
+  ],
+  "consultas_imagen": [
+   "Eisenhower D-Day 1944",
+   "Normandy landings 1944 beach",
+   "Southwick House map"
+  ],
+  "nota_derechos": "Fotos del gobierno de EE. UU. y del Reino Unido, en general de dominio público. Revisar cada una.",
+  "estado": "pendiente_revision_humana",
+  "articulos": [
+   "Dwight D. Eisenhower",
+   "Normandy landings",
+   "James Stagg",
+   "Southwick House",
+   "Omaha Beach"
+  ]
+ },
+ {
+  "id": "londres-1666",
+  "titulo": "Londres, 1666: derribar casas o esperar",
+  "anio": 1666,
+  "sello": "2 DE SEPTIEMBRE DE 1666 · LONDRES",
+  "protagonista": "Thomas Bludworth, alcalde de Londres",
+  "lo_que_sabia": [
+   "Arde una panadería en Pudding Lane",
+   "El fuego avanza hacia las casas vecinas",
+   "Le aconsejan derribarlas para cortar el paso",
+   "Los dueños no están y muchas casas son alquiladas"
+  ],
+  "opcion_a": "Derribar las casas ya",
+  "opcion_b": "Esperar a los dueños",
+  "opcion_real": "B",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "El incendio empezó de madrugada, el domingo 2 de septiembre de 1666, en la panadería de Thomas Farriner, en Pudding Lane.",
+    "fuentes": [
+     "f2",
+     "f3",
+     "f4"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "El alcalde Bludworth fue a verlo, lo juzgó poco grave y volvió a la cama.",
+    "fuentes": [
+     "f2",
+     "f4"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "Bludworth se resistió a derribar casas para cortar el fuego.",
+    "fuentes": [
+     "f2",
+     "f5"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Alegó que la mayoría de los locales eran alquilados y que no se encontraba a los dueños.",
+    "fuentes": [
+     "f5"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "Ese mismo día, Samuel Pepys dijo al rey que solo derribar casas detendría el fuego, y el rey dio la orden.",
+    "fuentes": [
+     "f1",
+     "f2",
+     "f4"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "Pepys encontró al alcalde agotado. Le dijo que la gente no le obedecía y que el fuego avanzaba más rápido que los derribos.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "Ardieron unas 13.200 casas y 87 iglesias parroquiales.",
+    "fuentes": [
+     "f3",
+     "f4"
+    ]
+   }
+  ],
+  "disputas": [
+   "La frase grosera que se atribuye al alcalde aparece en historias posteriores: no usarla como cita segura.",
+   "Los muertos registrados son menos de diez, pero algunos historiadores creen que fueron muchos más.",
+   "No se sabe si derribar casas en la primera hora habría detenido el incendio: presentarlo como hipótesis."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Diario de Samuel Pepys, 2 de septiembre de 1666",
+    "url": "https://pepysdiary.com/diary/1666/09/02"
+   },
+   {
+    "id": "f2",
+    "nombre": "Royal Museums Greenwich",
+    "url": "https://www.rmg.co.uk/stories/royal-history/great-fire-london"
+   },
+   {
+    "id": "f3",
+    "nombre": "Museo de los Bomberos de Londres",
+    "url": "https://www.london-fire.gov.uk/museum/history-and-stories/the-great-fire-of-london"
+   },
+   {
+    "id": "f4",
+    "nombre": "London Museum",
+    "url": "https://www.londonmuseum.org.uk/collections/london-stories/great-fire-of-london/"
+   },
+   {
+    "id": "f5",
+    "nombre": "Wikipedia, Gran Incendio de Londres",
+    "url": "https://en.wikipedia.org/wiki/Great_Fire_of_London"
+   }
+  ],
+  "consultas_imagen": [
+   "Great Fire of London 1666",
+   "Old St Paul's Cathedral fire",
+   "Samuel Pepys portrait"
+  ],
+  "nota_derechos": "Pinturas y grabados de los siglos XVII a XIX, de dominio público por antigüedad.",
+  "estado": "pendiente_revision_humana",
+  "articulos": [
+   "Great Fire of London",
+   "Samuel Pepys",
+   "Old St Paul's Cathedral",
+   "Thomas Bloodworth",
+   "Pudding Lane"
+  ],
+  "imagenes_hasta": 1900
+ },
+ {
+  "id": "apolo-11-1969",
+  "titulo": "Apolo 11: la alarma que nadie esperaba",
+  "anio": 1969,
+  "sello": "CONTROL DE MISIÓN · JULIO DE 1969",
+  "protagonista": "Steve Bales, oficial de guiado, 26 años",
+  "lo_que_sabia": [
+   "Faltan unos cinco o seis minutos para alunizar",
+   "La computadora muestra la alarma 1202",
+   "En un ensayo, una alarma parecida lo llevó a abortar sin necesidad",
+   "Los astronautas esperan respuesta"
+  ],
+  "opcion_a": "Abortar el alunizaje",
+  "opcion_b": "Seguir bajando",
+  "opcion_real": "B",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "El 20 de julio de 1969, el módulo Eagle bajaba hacia la Luna cuando apareció la alarma 1202.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "Steve Bales, de 26 años, era el oficial de guiado en el control de misión.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "Semanas antes, en una simulación, alarmas parecidas llevaron a abortar. El análisis posterior dijo que no hacía falta.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Tras ese ensayo, Jack Garman tenía una lista de los códigos de alarma.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "Bales tuvo 19 segundos para decidir.",
+    "fuentes": [
+     "f2"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "Garman, de 24 años, le dijo que no había problema si la alarma no se repetía de forma continua.",
+    "fuentes": [
+     "f2"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "La 1202 indicaba que la computadora estaba sobrecargada.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "Hubo más alarmas durante el descenso y Bales volvió a dar el visto bueno.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h9",
+    "texto": "El Eagle se posó en la Luna con muy poco combustible.",
+    "fuentes": [
+     "f2"
+    ]
+   }
+  ],
+  "disputas": [
+   "El combustible que quedaba es una estimación: esta fuente habla de 7 a 12 segundos según Kranz, y otros cálculos dan más. No dar una cifra cerrada."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Space.com, entrevista a Steve Bales",
+    "url": "https://www.space.com/apollo-11-guidance-officer-remembers-moon-landing-drama.html"
+   },
+   {
+    "id": "f2",
+    "nombre": "CBS News, 45 años del Apolo 11",
+    "url": "https://www.cbsnews.com/network/news/space/home/spacenews/files/071814_apollo11_45th.html"
+   }
+  ],
+  "consultas_imagen": [
+   "Apollo 11 mission control 1969",
+   "Apollo 11 lunar module Eagle",
+   "Apollo Guidance Computer DSKY"
+  ],
+  "nota_derechos": "Fotos de la NASA, en general de dominio público.",
+  "estado": "pendiente_revision_humana",
+  "articulos": [
+   "Apollo 11",
+   "Apollo Guidance Computer",
+   "Steve Bales",
+   "Jack Garman",
+   "Apollo Lunar Module"
+  ]
+ },
+ {
+  "id": "johnstown-1889",
+  "titulo": "Johnstown: el aviso de siempre",
+  "anio": 1889,
+  "sello": "31 DE MAYO DE 1889 · JOHNSTOWN",
+  "protagonista": "Frank Deckert, agente de carga del ferrocarril",
+  "lo_que_sabia": [
+   "Llueve sin parar y el río ya inunda parte de la ciudad",
+   "Un telegrama dice que la presa quizá ceda",
+   "Ese aviso se repite con cada crecida",
+   "Nunca se ha cumplido"
+  ],
+  "opcion_a": "Dar la alarma en la ciudad",
+  "opcion_b": "Solo pasar el mensaje",
+  "opcion_real": "B",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "El 31 de mayo de 1889 llegaron avisos por telégrafo de que la presa South Fork podía romperse.",
+    "fuentes": [
+     "f1",
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "Deckert supo de un primer aviso cerca del mediodía y no lo leyó.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "El segundo, de las 2:44 de la tarde, decía que la presa estaba grave y que posiblemente cedería.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Deckert lo pasó por teléfono a la central de la ciudad y pidió que lo difundieran.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "Contó que oían ese aviso en cada crecida, y que no mandó recado por la ciudad porque sabía cómo lo recibirían.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "En la presa, los hombres de Elias Unger intentaron reforzarla y desviar agua, sin éxito.",
+    "fuentes": [
+     "f4"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "La presa se rompió poco después de las 3 de la tarde.",
+    "fuentes": [
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "El agua llegó a Johnstown a las 4:07.",
+    "fuentes": [
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h9",
+    "texto": "La lista oficial cuenta 2.209 muertos.",
+    "fuentes": [
+     "f3"
+    ]
+   }
+  ],
+  "disputas": [
+   "La hora de la rotura varía: 3:10 o 3:15 según el Servicio de Parques, y entre 2:50 y 2:55 según otros estudios.",
+   "El total de muertos puede ser mayor que la lista oficial.",
+   "Varias personas recibieron los avisos: no culpar solo a Deckert, que estaba en su casa y también tuvo que huir con su familia."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Declaración de Frank Deckert, Servicio de Parques Nacionales",
+    "url": "https://www.nps.gov/jofl/learn/historyculture/deckert.htm"
+   },
+   {
+    "id": "f2",
+    "nombre": "Cronología del 31 de mayo de 1889, Servicio de Parques Nacionales",
+    "url": "https://www.nps.gov/jofl/learn/historyculture/johnstown-flood-timeline.htm"
+   },
+   {
+    "id": "f3",
+    "nombre": "Preguntas frecuentes, Servicio de Parques Nacionales",
+    "url": "https://www.nps.gov/jofl/faqs.htm"
+   },
+   {
+    "id": "f4",
+    "nombre": "Wikipedia, inundación de Johnstown",
+    "url": "https://www.wikiwand.com/en/articles/Johnstown_Flood"
+   }
+  ],
+  "consultas_imagen": [
+   "Johnstown Flood 1889",
+   "South Fork Dam ruins",
+   "Johnstown stone bridge debris"
+  ],
+  "nota_derechos": "Fotos de 1889, de dominio público por antigüedad.",
+  "estado": "pendiente_revision_humana",
+  "articulos": [
+   "Johnstown Flood",
+   "South Fork Fishing and Hunting Club",
+   "South Fork Dam",
+   "Johnstown, Pennsylvania"
+  ]
+ },
+ {
+  "id": "muro-1989",
+  "titulo": "La noche en que se abrió el Muro",
+  "anio": 1989,
+  "sello": "23:00 · BERLÍN ESTE · 1989",
+  "protagonista": "Harald Jäger, guardia del paso de Bornholmer Straße",
+  "lo_que_sabia": [
+   "La televisión anunció que se puede cruzar de inmediato",
+   "Nadie le ha dado esa orden",
+   "La multitud no para de crecer",
+   "Teme una estampida y tiene 14 hombres"
+  ],
+  "opcion_a": "Abrir la barrera",
+  "opcion_b": "Seguir esperando órdenes",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "El 9 de noviembre de 1989, un dirigente anunció por televisión que se podía viajar de inmediato, sin demora.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "Jäger estaba a cargo de 14 hombres en el paso de Bornholmer Straße.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "Llamó varias veces para pedir instrucciones. Su superior le dijo que no tenía órdenes para él.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Dejó pasar primero a los más exaltados, y eso agitó más a la multitud.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "Hacia las 11:30 de la noche ordenó abrir la barrera, sin permiso.",
+    "fuentes": [
+     "f1",
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "La gente cruzó de forma pacífica.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "Al menos 251 personas habían muerto intentando cruzar la frontera.",
+    "fuentes": [
+     "f1"
+    ]
+   }
+  ],
+  "disputas": [
+   "Gran parte del relato viene del propio Jäger, en entrevistas posteriores.",
+   "El número de muertos en la frontera varía según qué se cuente: citarlo siempre con su fuente.",
+   "Se discute si otro paso abrió antes esa noche: no decir que fue el primero."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "The Irish Times, 7 de noviembre de 2014",
+    "url": "https://www.irishtimes.com/news/world/europe/border-guard-s-snap-decision-ensured-joyful-end-to-wall-1.1992745"
+   },
+   {
+    "id": "f2",
+    "nombre": "AFP en Taipei Times, 7 de noviembre de 2014",
+    "url": "https://www.taipeitimes.com/News/world/archives/2014/11/07/2003603899"
+   },
+   {
+    "id": "f3",
+    "nombre": "Wikipedia, Harald Jäger",
+    "url": "https://en.wikipedia.org/wiki/Harald_J%C3%A4ger"
+   }
+  ],
+  "consultas_imagen": [
+   "Berlin Wall November 1989",
+   "Bornholmer Straße border crossing 1989",
+   "Bösebrücke Berlin"
+  ],
+  "nota_derechos": "Muchas fotos son del Archivo Federal alemán con licencia CC BY-SA: conservar los créditos.",
+  "estado": "pendiente_revision_humana",
+  "articulos": [
+   "Fall of the Berlin Wall",
+   "Bornholmer Straße border crossing",
+   "Berlin Wall",
+   "Harald Jäger",
+   "Günter Schabowski"
+  ]
+ },
+ {
+  "id": "pasteur-1885",
+  "titulo": "Pasteur y el niño mordido 14 veces",
+  "anio": 1885,
+  "sello": "JULIO DE 1885 · PARÍS",
+  "protagonista": "Louis Pasteur, químico",
+  "lo_que_sabia": [
+   "Un niño de 9 años tiene 14 mordeduras",
+   "Se teme que el perro tuviera rabia",
+   "La vacuna solo se ha probado en animales",
+   "Pasteur no es médico"
+  ],
+  "opcion_a": "Probar la vacuna en el niño",
+  "opcion_b": "Negarse por el riesgo",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "En julio de 1885 llegó a ver a Pasteur Joseph Meister, un niño alsaciano de 9 años con 14 mordeduras.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "La vacuna contra la rabia no se había usado antes en una persona, según el Instituto Pasteur.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "Pasteur era químico y no podía ejercer como médico.",
+    "fuentes": [
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Consultó a los médicos Alfred Vulpian y Jacques-Joseph Grancher.",
+    "fuentes": [
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "Émile Roux, su colaborador, era reacio a probarla en una persona.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "La primera inyección fue el 6 de julio de 1885, unas 60 horas después del ataque.",
+    "fuentes": [
+     "f2"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "El niño no enfermó de rabia.",
+    "fuentes": [
+     "f1",
+     "f2",
+     "f3"
+    ]
+   }
+  ],
+  "disputas": [
+   "El número de dosis y de días cambia según la fuente (12 en diez días, o 13 en tres semanas): decir «una serie de inyecciones».",
+   "No hay prueba segura de que el perro tuviera rabia, así que no se sabe si el niño habría enfermado.",
+   "Hay investigaciones sobre ensayos previos en personas: atribuir al Instituto Pasteur la afirmación de que fue la primera vez."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Instituto Pasteur",
+    "url": "https://www.pasteur.fr/en/research-journal/news/history-first-rabies-vaccination-1885"
+   },
+   {
+    "id": "f2",
+    "nombre": "PBS NewsHour",
+    "url": "https://www.pbs.org/newshour/health/louis-pasteurs-risky-move-to-save-a-boy-from-almost"
+   },
+   {
+    "id": "f3",
+    "nombre": "Wikipedia, Joseph Meister",
+    "url": "https://en.wikipedia.org/wiki/Joseph_Meister"
+   }
+  ],
+  "consultas_imagen": [
+   "Louis Pasteur 1885 rabies",
+   "Joseph Meister",
+   "Pasteur laboratory vaccination"
+  ],
+  "nota_derechos": "Fotos y grabados del siglo XIX, de dominio público por antigüedad.",
+  "estado": "pendiente_revision_humana",
+  "articulos": [
+   "Louis Pasteur",
+   "Joseph Meister",
+   "Rabies vaccine",
+   "Émile Roux",
+   "Pasteur Institute"
+  ]
+ },
+ {
+  "id": "andrea-doria-1956",
+  "titulo": "El barco que dio la vuelta en la niebla",
+  "anio": 1956,
+  "sello": "25 DE JULIO DE 1956 · ATLÁNTICO NORTE",
+  "protagonista": "Raoul de Beaudéan, capitán del Île de France",
+  "lo_que_sabia": [
+   "El Andrea Doria chocó y pide ayuda",
+   "Está a unas 45 millas, ya a su espalda",
+   "El Île de France va lleno, rumbo a Francia",
+   "Hay niebla en la zona del choque"
+  ],
+  "opcion_a": "Dar la vuelta para ayudar",
+  "opcion_b": "Seguir hacia Francia",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "La noche del 25 de julio de 1956, el Andrea Doria y el Stockholm chocaron con niebla al sur de Nantucket.",
+    "fuentes": [
+     "f1",
+     "f3"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "El Île de France ya había pasado Nantucket, rumbo al este, cuando recibió el SOS.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "Estaba a unas 45 millas.",
+    "fuentes": [
+     "f2"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "El capitán Raoul de Beaudéan hizo dar la vuelta al barco, que iba lleno.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "El Andrea Doria se inclinó tanto que no pudo usar los botes de un lado.",
+    "fuentes": [
+     "f3"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "El Île de France llegó hacia las 2 de la madrugada e iluminó la escena.",
+    "fuentes": [
+     "f3"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "Rescató a 753 personas, más que ningún otro barco.",
+    "fuentes": [
+     "f1",
+     "f3"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "Murieron 51 personas en total, y el Andrea Doria se hundió a las 10:09 de la mañana.",
+    "fuentes": [
+     "f3"
+    ]
+   }
+  ],
+  "disputas": [
+   "La distancia exacta varía según la fuente: decir «unas 45 millas».",
+   "Las causas del choque se discutieron durante años: no señalar culpables."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Administración Marítima de EE. UU., premio Gallant Ship",
+    "url": "https://www.maritime.dot.gov/history/gallant-ship-award/ss-%C3%AEle-de-france"
+   },
+   {
+    "id": "f2",
+    "nombre": "Revista Time, 1956",
+    "url": "https://content.time.com/time/subscriber/article/0,33009,862291-3,00.html"
+   },
+   {
+    "id": "f3",
+    "nombre": "History.com",
+    "url": "https://www.history.com/articles/the-sinking-of-andrea-doria"
+   }
+  ],
+  "consultas_imagen": [
+   "SS Andrea Doria sinking 1956",
+   "SS Ile de France ship",
+   "MS Stockholm 1956 bow"
+  ],
+  "nota_derechos": "Las fotos de prensa de 1956 pueden tener derechos: usar solo las que Commons marca como libres.",
+  "estado": "pendiente_revision_humana",
+  "articulos": [
+   "SS Andrea Doria",
+   "SS Île de France",
+   "MS Astoria",
+   "Andrea Doria-class cruiser"
+  ]
+ },
+ {
+  "id": "plinio-79",
+  "titulo": "Plinio navega hacia el Vesubio",
+  "anio": 79,
+  "sello": "AÑO 79 · BAHÍA DE NÁPOLES",
+  "protagonista": "Plinio el Viejo, comandante de la flota de Miseno",
+  "lo_que_sabia": [
+   "Una nube enorme sale de una montaña",
+   "Rectina pide ayuda: solo puede huir por mar",
+   "Hay más gente atrapada en esa costa",
+   "Tiene barcos de guerra a su mando"
+  ],
+  "opcion_a": "Navegar hacia la erupción",
+  "opcion_b": "Mantener la flota a salvo",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "En el año 79, Plinio el Viejo estaba en Miseno cuando se vio la nube del Vesubio.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "Primero pensaba ir en un barco solo a observar el fenómeno.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "Recibió un mensaje de Rectina, que vivía al pie del Vesubio y solo podía escapar por mar.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Mandó sacar los cuatrirremes, grandes barcos de guerra, para rescatar a la gente de la costa.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "El timonel le aconsejó volver. Plinio ordenó seguir hacia la casa de Pomponiano, en Estabia.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "Murió en la costa de Estabia. Su cuerpo se encontró dos días después.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "Todo se sabe por una carta de su sobrino, Plinio el Joven.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   }
+  ],
+  "disputas": [
+   "La fecha tradicional es el 24 de agosto, pero se discute: decir solo «año 79».",
+   "No se sabe si los barcos salvaron a alguien ni qué pasó con Rectina.",
+   "La causa de la muerte es dudosa: gases, ceniza o un problema de salud."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Carta 6.16 de Plinio el Joven, Universidad de York (Canadá)",
+    "url": "https://www.yorku.ca/pswarney/2100/pliny-6-16-20.htm"
+   },
+   {
+    "id": "f2",
+    "nombre": "Museo Marítimo Nacional de Australia",
+    "url": "https://www.anmm.gov.au/2017/04/04/pompeii-and-the-roman-navy"
+   }
+  ],
+  "consultas_imagen": [
+   "Vesuvius eruption painting",
+   "Pliny the Elder",
+   "Pompeii destruction painting"
+  ],
+  "nota_derechos": "Pinturas y grabados antiguos, de dominio público por antigüedad. Presentarlos como recreaciones, no como imágenes de la época.",
+  "estado": "pendiente_revision_humana",
+  "articulos": [
+   "Eruption of Mount Vesuvius in 79 AD",
+   "Pliny the Elder",
+   "Mount Vesuvius",
+   "Stabiae",
+   "Misenum"
+  ],
+  "imagenes_hasta": 1920
+ },
+ {
+  "id": "carpathia-1912",
+  "titulo": "El Carpathia corre entre el hielo",
+  "anio": 1912,
+  "sello": "15 DE ABRIL DE 1912 · ATLÁNTICO NORTE",
+  "protagonista": "Arthur Rostron, capitán del Carpathia",
+  "lo_que_sabia": [
+   "El Titanic chocó con hielo y pide ayuda",
+   "Está a unas 58 millas",
+   "Es de noche y hay témpanos en la ruta",
+   "Lleva cientos de pasajeros a bordo"
+  ],
+  "opcion_a": "Ir a toda máquina",
+  "opcion_b": "Avanzar despacio por el hielo",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "El Carpathia, al mando de Arthur Rostron, recibió la llamada del Titanic la madrugada del 15 de abril de 1912.",
+    "fuentes": [
+     "f2",
+     "f4"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "Estaba a unas 58 millas.",
+    "fuentes": [
+     "f4"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "Llevaba unos 740 pasajeros y 325 tripulantes.",
+    "fuentes": [
+     "f2"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Rostron dio la vuelta y ordenó la máxima velocidad: unos 17 nudos y medio.",
+    "fuentes": [
+     "f2",
+     "f4"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "Reforzó la vigilancia con más hombres.",
+    "fuentes": [
+     "f3"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "Esquivó témpanos desde cerca de las 2:45 hasta las 4 de la mañana.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "Recogió el primer bote a las 4:10.",
+    "fuentes": [
+     "f2"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "Rescató a unas 700 personas.",
+    "fuentes": [
+     "f2",
+     "f4"
+    ]
+   },
+   {
+    "id": "h9",
+    "texto": "Después declaró que no habría ido a toda velocidad de noche si hubiera sabido cuánto hielo había.",
+    "fuentes": [
+     "f3"
+    ]
+   }
+  ],
+  "disputas": [
+   "El número de rescatados varía entre 705 y 712: decir «unas 700».",
+   "Se discute si el barco alcanzó de verdad los 17 nudos y medio: decir «ordenó la máxima velocidad»."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Investigación británica, declaración de Rostron",
+    "url": "https://www.titanicinquiry.org/BOTInq/BOTInq28Rostron02.php"
+   },
+   {
+    "id": "f2",
+    "nombre": "Informe final de la investigación británica",
+    "url": "https://www.titanicinquiry.org/BOTInq/BOTReport/botRepRescue.php"
+   },
+   {
+    "id": "f3",
+    "nombre": "Senado de EE. UU., declaración de Rostron",
+    "url": "https://www.titanicinquiry.org/USInq/AmInq01Rostron03.php"
+   },
+   {
+    "id": "f4",
+    "nombre": "History.com",
+    "url": "https://www.history.com/articles/5-things-you-may-not-know-about-titanics-rescue-ship"
+   }
+  ],
+  "consultas_imagen": [
+   "RMS Carpathia 1912",
+   "Titanic lifeboat Carpathia",
+   "Arthur Rostron captain"
+  ],
+  "nota_derechos": "Fotos de 1912, en general de dominio público.",
+  "estado": "pendiente_revision_humana",
+  "articulos": [
+   "RMS Carpathia",
+   "Arthur Rostron",
+   "Lifeboats of the Titanic",
+   "Sinking of the Titanic"
+  ]
+ },
+ {
+  "id": "vasa-1628",
+  "titulo": "El Vasa: 30 hombres corriendo en cubierta",
+  "anio": 1628,
+  "sello": "VERANO DE 1628 · ESTOCOLMO",
+  "protagonista": "Klas Fleming, vicealmirante",
+  "lo_que_sabia": [
+   "Treinta hombres corren de lado a lado para probar el barco",
+   "Se inclina tanto que manda parar",
+   "El rey exige que zarpe cuanto antes",
+   "El rey está lejos, en la guerra"
+  ],
+  "opcion_a": "Frenar el estreno",
+  "opcion_b": "Dejar que zarpe",
+  "opcion_real": "B",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "En el verano de 1628, treinta hombres corrieron de lado a lado de la cubierta para probar la estabilidad del Vasa.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "El vicealmirante Klas Fleming paró la prueba por temor a que el barco volcara allí mismo.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "El rey Gustavo Adolfo mandaba cartas para que el barco saliera cuanto antes.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "El rey estaba en Polonia, en la guerra.",
+    "fuentes": [
+     "f2"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "El 10 de agosto de 1628 el Vasa zarpó y se hundió a unos 1.300 metros, aún en el puerto de Estocolmo.",
+    "fuentes": [
+     "f1",
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "Murieron unas 30 personas.",
+    "fuentes": [
+     "f1",
+     "f3"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "La investigación no declaró culpable a nadie.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   }
+  ],
+  "disputas": [
+   "La decisión de zarpar no fue solo de Fleming: presentarlo como quien pudo dar la alarma.",
+   "El número de muertos varía: el Museo Vasa habla de unos 30."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Wikipedia, Vasa",
+    "url": "https://en.wikipedia.org/wiki/Vasa_(ship)"
+   },
+   {
+    "id": "f2",
+    "nombre": "The Irish Times, 16 de mayo de 2023",
+    "url": "https://www.irishtimes.com/world/europe/2023/05/16/the-vasa-was-one-of-the-most-powerful-ships-in-the-world-for-about-20-minutes"
+   },
+   {
+    "id": "f3",
+    "nombre": "Museo Vasa",
+    "url": "https://www.vasamuseet.se/en/vasa-history/disaster"
+   }
+  ],
+  "consultas_imagen": [
+   "Vasa ship museum Stockholm",
+   "Vasa warship 1628",
+   "Gustavus Adolphus portrait"
+  ],
+  "nota_derechos": "El barco se conserva y hay fotos actuales con licencia CC: conservar los créditos.",
+  "estado": "pendiente_revision_humana",
+  "articulos": [
+   "Vasa (ship)",
+   "Vasa Museum",
+   "Gustavus Adolphus",
+   "Klas Fleming (admiral)"
+  ],
+  "imagenes_hasta": 2100
+ },
+ {
   "id": "rinihue-1960",
   "titulo": "Riñihue: 63 días contra un lago",
   "anio": 1960,
