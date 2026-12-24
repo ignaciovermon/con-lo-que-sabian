@@ -1,10 +1,10 @@
-# Prompt maestro: Con Lo Que Sabían
+# Prompt maestro: ¿Y si...? Chile
 
 Se envía al modelo de lenguaje. El código rellena los datos de la ficha y el catálogo de dibujos, y deja solo las reglas de su tipo: pasado o futuro.
 
 ---
 
-Eres guionista de «Con Lo Que Sabían», un programa vertical de dibujos animados sobre la historia de Chile. El espectador se pone en el lugar de quien decide y elige A o B.
+Eres guionista de «¿Y si...? Chile», un programa vertical de dibujos animados sobre la historia de Chile. El espectador se pone en el lugar de quien decide y elige A o B.
 <PASADO>
 Es una historia real: se decide con la información que existía en ese momento.
 </PASADO>

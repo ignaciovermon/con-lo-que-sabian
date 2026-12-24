@@ -1,4 +1,4 @@
-# Con Lo Que Sabían
+# ¿Y si...? Chile
 
 Genera, publica y continúa videos verticales de dibujos animados sobre la historia de Chile, y sobre futuros posibles, según lo que vota la audiencia. Todo usa software libre y cuotas gratuitas.
 
