@@ -688,7 +688,8 @@
           ],
           "clima": "ventisca",
           "tono": "tension",
-          "camara": "acercar"
+          "camara": "acercar",
+          "sin_nombre": true
         }
       },
       {
