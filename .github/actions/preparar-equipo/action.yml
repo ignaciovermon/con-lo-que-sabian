@@ -12,18 +12,12 @@ runs:
       with:
         path: modelos
         key: modelos-v2
-    # Las fotos bajadas al preparar se reutilizan al publicar
-    - uses: actions/cache@v5
-      with:
-        path: cache
-        key: fotos-${{ github.run_id }}
-        restore-keys: fotos-
     - shell: bash
       run: |
         # Los servidores de paquetes a veces se quedan colgados: tres intentos con límite de tiempo
         for n in 1 2 3; do
-          command -v ffmpeg >/dev/null && break
-          sudo timeout 60 apt-get update -qq && sudo timeout 120 apt-get install -y -qq --no-install-recommends ffmpeg || true
+          command -v ffmpeg >/dev/null && ldconfig -p | grep -q libEGL.so.1 && ldconfig -p | grep -q libGL.so.1 && break
+          sudo timeout 60 apt-get update -qq && sudo timeout 120 apt-get install -y -qq --no-install-recommends ffmpeg libegl1 libgl1 || true
         done
         ffmpeg -version | head -1
         pip install -q -r requirements.txt

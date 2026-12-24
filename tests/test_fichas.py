@@ -1,9 +1,11 @@
 """Reglas de rigor que toda ficha debe cumplir antes de producirse."""
 import pytest
 
-from clqs import datos, imagenes, montaje
+from clqs import animacion, datos, escenarios, objetos, personajes
+from clqs.validar import validar_dibujo
 
 LISTAS = [f for f in datos.fichas().values() if f["estado"] != "falta_segunda_fuente"]
+ACTIVAS = [f for f in LISTAS if f["estado"] == "pendiente_revision_humana"]
 
 
 @pytest.mark.parametrize("f", LISTAS, ids=lambda f: f["id"])
@@ -14,25 +16,29 @@ def test_ficha_completa_y_con_fuentes(f):
     assert all(h["fuentes"] and set(h["fuentes"]) <= ids for h in f["hechos"])
     assert ids == {x for h in f["hechos"] for x in h["fuentes"]}
     assert sum(len(h["fuentes"]) > 1 for h in f["hechos"]) >= 2, "lo esencial, en dos fuentes"
-    assert f["opcion_real"] in "AB" and len(f["lo_que_sabia"]) >= 3 and f["disputas"] and f["consultas_imagen"]
+    assert f["opcion_real"] in "AB" and len(f["lo_que_sabia"]) >= 3 and f["disputas"]
+
+
+@pytest.mark.parametrize("f", ACTIVAS, ids=lambda f: f["id"])
+def test_ficha_lista_para_dibujar(f):
+    d = f["dibujo"]
+    assert len(d["titulo"]) <= 14 and set(d["lugares"]) <= set(escenarios.LUGARES) - {"mapa"} and set(d["objetos"]) <= set(objetos.OBJETOS)
+    assert all(personajes.crear(p) for p in d["elenco"].values()) and all(2 <= p["grupo"] <= 5 for p in d["elenco"].values() if "grupo" in p)
+    assert validar_dibujo(d["portada"], f) == [] and len(d["portada"]["personajes"]) == 1
+    sitios = [escenarios.LUGARES[x] for x in d["lugares"]]
+    for o in d["objetos"]:
+        capa = objetos.OBJETOS[o].capa
+        assert capa in ("mano", "icono") or any(getattr(s, capa) for s in sitios), f"{o} no cabe en ningún lugar"
     for opcion in (f["opcion_a"], f["opcion_b"]):
-        fuente, texto = montaje._ajustar(opcion, 92, 520, 180)
-        assert fuente.size >= 52, f"no cabe en la tarjeta: {opcion}"
+        tam, lineas = animacion.ajustar(opcion.upper(), 66, animacion.OPCION_ANCHO_PCT, 2)
+        assert tam >= 42, f"no cabe en la tarjeta: {opcion}"
 
 
-def test_una_ficha_antigua_puede_usar_imagenes_posteriores(monkeypatch):
-    foto = {"url": "u", "titulo": "Vesuvius painting", "texto": "", "autor": "", "anio": "1821"}
-    monkeypatch.setattr(imagenes, "de_articulos", lambda t: [foto])
-    monkeypatch.setattr(imagenes, "buscar", lambda q: [])
-    ficha = {"anio": 79, "articulos": ["x"]}
-    assert imagenes.buscador(ficha)(["Vesuvius painting"], set()) is None
-    assert imagenes.buscador({**ficha, "imagenes_hasta": 1920})(["Vesuvius painting"], set()) == foto
-
-
-def test_cuenta_las_fotos_utiles_de_cada_ficha(monkeypatch):
-    fotos = [{"url": str(i), "titulo": "", "texto": "", "autor": "", "anio": a} for i, a in enumerate(("1912", "2004", ""))]
-    monkeypatch.setattr(imagenes, "de_articulos", lambda t: fotos)
-    assert len(imagenes.utiles({"anio": 1912, "articulos": ["x"]})) == 2
+def test_los_escenarios_de_futuro_se_apoyan_en_proyecciones_y_lo_dicen():
+    futuros = [f for f in ACTIVAS if f.get("tipo") == "futuro"]
+    assert len(futuros) == 2
+    for f in futuros:
+        assert f["anio"] > 2026 and any("proyec" in h["texto"] for h in f["hechos"]) and "predicción" in " ".join(f["disputas"])
 
 
 def test_solo_se_producen_fichas_activas(monkeypatch):
@@ -42,6 +48,7 @@ def test_solo_se_producen_fichas_activas(monkeypatch):
     assert [f["id"] for f in flujo.disponibles({})] == ["a"]
 
 
-def test_las_historias_extranjeras_estan_en_pausa():
-    activas = [k for k, f in datos.fichas().items() if f["estado"] == "pendiente_revision_humana"]
-    assert activas == ["yelcho-1916"]
+def test_solo_quedan_activas_las_historias_de_chile():
+    ids = [f["id"] for f in ACTIVAS]
+    assert len(ids) == 12 and ids[0] == "yelcho-1916" and "californian-1912" not in ids
+    assert not {f["anio"] for f in ACTIVAS} & {1973, 1988, 2019}  # la política reciente queda para más adelante

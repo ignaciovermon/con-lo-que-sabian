@@ -48,10 +48,3 @@ def test_los_registros_no_muestran_claves(servidor):
     with pytest.raises(red.ErrorRed) as e:
         red.pedir("GET", "https://api.telegram.org/bot123:SECRETO/getMe?key=SECRETO")
     assert "SECRETO" not in str(e.value)
-
-
-def test_se_identifica_con_el_contacto_configurado(monkeypatch):
-    monkeypatch.setenv("CONTACTO", "canal@example.org")
-    assert red.agente() == "clqs-bot/1.0 (canal@example.org)"
-    monkeypatch.setenv("CONTACTO", "")
-    assert red.agente() == "clqs-bot/1.0"

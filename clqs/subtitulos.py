@@ -1,4 +1,4 @@
-"""Subtítulos .ass palabra por palabra.
+"""Tiempos de los subtítulos, palabra por palabra.
 
 Cada escena se sincroniza por separado y su inicio es exacto (sale del audio generado), así que un
 error de reconocimiento nunca se arrastra al resto del video.
@@ -10,29 +10,12 @@ import subprocess
 import unicodedata
 from difflib import SequenceMatcher
 from functools import lru_cache
-from typing import NamedTuple
 
 import numpy as np
 
 from .datos import CONFIG
 
 log = logging.getLogger("clqs")
-TINTA, HUESO, AMBAR, HIELO = (14, 17, 22), (242, 233, 216), (242, 169, 59), (126, 200, 212)
-W, H = 1080, 1920
-
-
-class Formato(NamedTuple):
-    """Tamaño del video y lugar del subtítulo y del sello."""
-    w: int
-    h: int
-    sub: tuple
-    sub_tam: int
-    sello: tuple
-    sello_tam: int
-
-
-VERTICAL = Formato(W, H, (525, 1370), 104, (104, 284), 50)
-HORIZONTAL = Formato(1920, 1080, (960, 930), 88, (90, 74), 46)
 
 
 def normal(palabra):
@@ -97,60 +80,3 @@ def escuchar(wav):
     except Exception as e:  # red, memoria o modelo: el video sale igual con tiempos estimados
         log.warning("Reconocimiento no disponible, subtítulos estimados: %s", str(e)[:200])
         return []
-
-
-def agrupar(palabras):
-    grupos, g = [], []
-    for i, p in enumerate(palabras):
-        if g and sum(len(palabras[j]) + 1 for j in g) + len(p) > 20:
-            grupos.append(g)
-            g = []
-        g.append(i)
-        if len(g) == 4 or p.endswith((".", ",", ":", "?", "…")):
-            grupos.append(g)
-            g = []
-    return grupos + [g] if g else grupos
-
-
-def reloj(s):
-    c = round(s * 100)
-    return f"{c // 360000}:{c // 6000 % 60:02}:{c // 100 % 60:02}.{c % 100:02}"
-
-
-def _color(c):
-    return "&H00%02X%02X%02X&" % c[::-1]
-
-
-def _limpio(t):
-    return t.replace("\\", "/").replace("{", "(").replace("}", ")")
-
-
-def ass(lineas, sellos, fmt=VERTICAL):
-    """lineas: [(texto en pantalla, [(ini, fin) por palabra])]. sellos: [(texto, ini, fin, hipotético)]."""
-    c = {k: _color(v).rstrip("&") for k, v in (("t", TINTA), ("h", HUESO), ("a", AMBAR), ("i", HIELO))}
-    cab = f"""[Script Info]
-ScriptType: v4.00+
-PlayResX: {fmt.w}
-PlayResY: {fmt.h}
-WrapStyle: 2
-
-[V4+ Styles]
-Format: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV
-Style: Sub,Barlow Condensed,{fmt.sub_tam},{c['h']},{c['t']},{c['t']},1,1,7,0,5,90,120,0
-Style: Sello,Barlow Condensed,{fmt.sello_tam},{c['t']},{c['a']},{c['a']},1,3,14,0,7,0,0,0
-Style: SelloHip,Barlow Condensed,{fmt.sello_tam},{c['t']},{c['i']},{c['i']},1,3,14,0,7,0,0,0
-
-[Events]
-Format: Layer,Start,End,Style,Text
-"""
-    ev = [f"Dialogue: 1,{reloj(a)},{reloj(b)},{'SelloHip' if hip else 'Sello'},{{\\pos({fmt.sello[0]},{fmt.sello[1]})}}{_limpio(t)}"
-          for t, a, b, hip in sellos]
-    for texto, marcas in lineas:
-        pal = [_limpio(p) for p in texto.split()]
-        for g in agrupar(pal):
-            for i in g:
-                hasta = marcas[i + 1][0] if i + 1 < len(pal) else marcas[i][1]
-                t = " ".join(f"{{\\c{_color(AMBAR)}}}{pal[j]}{{\\c{_color(HUESO)}}}" if j == i else pal[j] for j in g)
-                if hasta > marcas[i][0]:
-                    ev.append(f"Dialogue: 0,{reloj(marcas[i][0])},{reloj(hasta)},Sub,{{\\pos({fmt.sub[0]},{fmt.sub[1]})}}{t}")
-    return cab + "\n".join(ev) + "\n"

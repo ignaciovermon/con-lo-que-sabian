@@ -11,7 +11,7 @@ from datetime import date, timedelta
 from statistics import median
 from typing import Any, Callable
 
-from . import datos, guion, imagenes, montaje, telegram
+from . import animacion, datos, guion, montaje, telegram
 from .datos import CONFIG, ahora, horas_desde
 from .guion import GuionInvalido
 from .red import ErrorRed, limpiar
@@ -21,6 +21,7 @@ from .votos import contar, elegir_rama
 log = logging.getLogger("clqs")
 SEO = {"youtube": "shorts", "instagram": "reels", "tiktok": "tiktok"}
 SIN_ID = ("en_curso", "dudoso")
+AVISO_IA = "Guion y voz hechos con ayuda de IA. Los dibujos animados son una recreación, no imágenes reales."
 
 
 class SinVotos(RuntimeError):
@@ -57,9 +58,7 @@ class Servicios:
     renderizar: Callable = montaje.renderizar
     renderizar_largo: Callable = montaje.renderizar_largo
     unir: Callable = montaje.unir
-    buscador: Callable = imagenes.buscador
-    descargar: Callable = imagenes.descargar
-    hoja: Callable = montaje.hoja_contacto
+    hoja: Callable = animacion.hoja
     persistir: Callable = guardar_en_git
 
     def __post_init__(self):
@@ -75,66 +74,28 @@ def _guardar(s, estado, mensaje):
 
 # ---------- Telegram ----------
 
-def _claves(ep):
-    """Orden de las fotos en la hoja de contacto: el número que se usa en /imagen."""
-    return [f"{p}:{i}" for p in ("parte_1", "parte_2_real", "parte_2_alternativa") for i in range(1, len(ep[p]["escenas"]) + 1)]
-
-
-def _buscar_fotos(s, ep, ficha):
-    """Una foto por escena. No se repiten dentro de un video, pero sí entre partes: son videos distintos."""
-    fotos, elegir, respaldo = {}, s.buscador(ficha), ficha["consultas_imagen"]
-    for parte in ("parte_1", "parte_2_real", "parte_2_alternativa"):
-        usadas, propias = set(), {}
-        escenas = {f"{parte}:{i}": e["consulta_imagen_dominio_publico"] for i, e in enumerate(ep[parte]["escenas"], 1)}
-        for n, (clave, propia) in enumerate(sorted(escenas.items(), key=lambda x: not x[1])):  # primero las que piden algo concreto
-            giro = n % len(respaldo)
-            consultas = ([propia] if propia else []) + respaldo[giro:] + respaldo[:giro]
-            foto = elegir(consultas, usadas)
-            while foto:  # se queda con la primera que de verdad se pueda bajar
-                usadas.add(foto["url"])
-                try:
-                    s.descargar(foto)
-                    break
-                except ErrorRed as e:
-                    log.warning("Descarto una foto que no baja: %s", str(e)[:160])
-                    foto = elegir(consultas, usadas)
-            if foto:
-                propias[clave] = foto
-            elif propias:  # se acabaron: repite una de la misma parte
-                propias[clave] = list(propias.values())[n % len(propias)]
-        fotos |= propias
-    return {c: fotos[c] for c in _claves(ep) if c in fotos}
-
-
-def fotos(s, id_):
-    """Busca y guarda las fotos de un episodio ya escrito."""
-    r = _buscar_fotos(s, datos.episodio(id_), datos.fichas()[id_])
-    datos.guardar(f"datos/imagenes/{id_}.json", r)
-    return r
-
-
 def _mandar_a_revisar(s, id_, version):
     ep, ficha = datos.episodio(id_), datos.fichas()[id_]
-    fotos = datos.leer(f"datos/imagenes/{id_}.json", {})
-    claves = _claves(ep)
-    s.bot.enviar_foto(s.hoja(claves, fotos, datos.RAIZ / "salida" / f"{id_}.jpg"), f"Fotos de «{ficha['titulo']}»")
+    s.bot.enviar_foto(s.hoja(ep, ficha, datos.RAIZ / "salida" / f"{id_}.jpg"), f"Dibujos de «{ficha['titulo']}», en el orden del guion")
     hechos = {h["id"]: h for h in ficha["hechos"]}
-    nombres = {"parte_1": "PARTE 1", "parte_2_real": "PARTE 2, LO QUE PASÓ", "parte_2_alternativa": "PARTE 2, HIPOTÉTICA"}
+    futuro = ficha.get("tipo") == "futuro"
+    nombres = {"parte_1": "PARTE 1", "parte_2_real": f"PARTE 2, SI GANA {ficha['opcion_real']}" if futuro else "PARTE 2, LO QUE PASÓ",
+               "parte_2_alternativa": "PARTE 2, LA OTRA OPCIÓN" if futuro else "PARTE 2, HIPOTÉTICA"}
+    n = 0
     t = [f"Guion para revisar: {ficha['titulo']}", ""]
     for parte, nombre in nombres.items():
         t.append(nombre)
-        for i, e in enumerate(ep[parte]["escenas"], 1):
-            t.append(f"{claves.index(f'{parte}:{i}') + 1}. {e['texto_subtitulo']} [{', '.join(e['hechos']) or 'imaginado'}]")
-            if foto := fotos.get(f"{parte}:{i}"):
-                t.append(f"    Foto: {foto['titulo'][:80]}")
+        for e in ep[parte]["escenas"]:
+            n += 1
+            t.append(f"{n}. {e['texto_subtitulo']} [{', '.join(e['hechos']) or 'imaginado'}]")
         t += ep[parte].get("cierre_votacion", []) + [""]
     t.append("HECHOS DE LA FICHA")
     t += [f"{h['id']}. {h['texto']} ({', '.join(h['fuentes'])})" for h in hechos.values()]
     t += ["", "PUNTOS EN DISPUTA"] + [f"· {d}" for d in ficha["disputas"]]
     t += ["", "FUENTES"] + [f"{f['id']}. {f['nombre']}: {f['url']}" for f in ficha["fuentes"]]
     s.bot.enviar("\n".join(t))
-    s.bot.enviar(f"¿Apruebas «{ficha['titulo']}»?\nPara pedir cambios, responde a este mensaje. Para cambiar una foto, responde "
-                 f"/imagen NÚMERO y qué buscar.\nID: {id_} · v{version}",
+    s.bot.enviar(f"¿Apruebas «{ficha['titulo']}»?\nPara pedir cambios en el texto o en un dibujo, responde a este mensaje y di "
+                 f"el número de la escena.\nID: {id_} · v{version}",
                  [("Aprobar", f"ok:{id_}:{version}"), ("Descartar", f"no:{id_}:{version}")])
 
 
@@ -158,7 +119,7 @@ def atender_telegram(s, estado):
                     continue
                 e["estado"] = "aprobado" if a["accion"] == "aprobar" else "descartado"
                 s.bot.enviar(f"{a['id']}: {e['estado']}.")
-            elif a["accion"] in ("corregir", "imagen"):
+            elif a["accion"] == "corregir":
                 if not e or e["estado"] not in ("en_revision", "aprobado") or e["piezas"]:
                     s.bot.enviar(f"{a['id']} ya no se puede cambiar.")
                     continue
@@ -182,21 +143,9 @@ def atender_telegram(s, estado):
 
 
 def _cambiar(s, a, e):
-    id_, ficha = a["id"], datos.fichas()[a["id"]]
-    ep, ruta = datos.episodio(id_), f"datos/imagenes/{id_}.json"
-    if a["accion"] == "corregir":
-        ep = s.escribir(ficha, a["texto"], ep)
-        fotos = _buscar_fotos(s, ep, ficha)
-        datos.guardar(f"datos/episodios/{id_}.json", ep)
-    else:
-        claves, fotos = _claves(ep), datos.leer(ruta, {})
-        if not 1 <= a["n"] <= len(claves):
-            return s.bot.enviar(f"La foto {a['n']} no existe: van de 1 a {len(claves)}.")
-        foto = s.buscador({})([a["consulta"]], {f["url"] for f in fotos.values()})
-        if not foto:
-            return s.bot.enviar(f"No encontré fotos libres para «{a['consulta']}». Prueba en inglés y con menos palabras.")
-        fotos[claves[a["n"] - 1]] = foto
-    datos.guardar(ruta, fotos)
+    id_ = a["id"]
+    ep = s.escribir(datos.fichas()[id_], a["texto"], datos.episodio(id_))
+    datos.guardar(f"datos/episodios/{id_}.json", ep)
     e["version"] += 1
     e["estado"] = "en_revision"
     _mandar_a_revisar(s, id_, e["version"])
@@ -218,11 +167,10 @@ def preparar(s):
     for ficha in libres[:max(0, CONFIG["reserva_aprobados"] - reserva)]:
         id_ = ficha["id"]
         try:
-            ep = datos.episodio(id_)  # existe si ayer falló la búsqueda de fotos
+            ep = datos.episodio(id_)  # puede venir escrito a mano
             if not ep:
                 ep = s.escribir(ficha)
                 datos.guardar(f"datos/episodios/{id_}.json", ep)
-            fotos(s, id_)
         except (GuionInvalido, ErrorRed) as e:
             log.error("%s: %s", id_, e)
             s.bot.enviar(f"No pude preparar {id_}: {limpiar(str(e))[:600]}\nLo intento de nuevo mañana.")
@@ -237,23 +185,24 @@ def preparar(s):
 
 # ---------- Publicar ----------
 
-def copia(ep, ficha, pieza, red, fotos, enlace):
+def copia(ep, ficha, pieza, red, enlace):
     """Título y texto que acompañan al video en cada red."""
-    seo = ep["seo_y_copy"]
+    seo, futuro = ep["seo_y_copy"], ficha.get("tipo") == "futuro"
     propio = seo[SEO[red]]
     if pieza["parte"] == "parte_1":
         titulo, lineas = seo["titulo_parte_1"], [propio["descripcion"]]
     else:
         titulo = seo["titulo_parte_2"]
         lineas = [f"{titulo}. Segunda parte de «{seo['titulo_parte_1']}», según lo que votó la audiencia."]
-        if pieza["parte"] == "parte_2_alternativa":
+        if pieza["parte"] == "parte_2_alternativa" and not futuro:
             lineas.append("Incluye un escenario hipotético, señalado en pantalla, y termina con lo que pasó de verdad.")
         if enlace:
             lineas.append(f"Parte 1: {enlace}")
+    if futuro:
+        lineas.append("Es un escenario posible, basado en estudios publicados: no es una predicción.")
     if red == "youtube":
         lineas.append("Fuentes:\n" + "\n".join(f"{f['nombre']}: {f['url']}" for f in ficha["fuentes"]))
-    lineas.append("Narración generada con IA. " + imagenes.creditos(
-        [f for c, f in fotos.items() if c.startswith(pieza["parte"] + ":")]))
+    lineas.append(AVISO_IA)
     lineas.append(" ".join(propio["hashtags"]))
     return {"titulo": titulo, "descripcion": "\n\n".join(x.strip() for x in lineas),
             "etiquetas": [h.lstrip("#") for h in propio["hashtags"]]}
@@ -321,13 +270,12 @@ def _nueva(e, pieza):
 
 def _publicar_pieza(s, estado, id_, p):
     e, ep, ficha = estado["episodios"][id_], datos.episodio(id_), datos.fichas()[id_]
-    fotos = datos.leer(f"datos/imagenes/{id_}.json", {})
     for red, v in p["ids"].items():
         if v == "en_curso":  # la tarea anterior se cortó en plena subida
             p["ids"][red] = "dudoso"
             s.bot.enviar(f"La subida anterior a {red} se cortó y no sé si salió. No la repito: revísalo y, si falta, súbelo a mano.")
     video = datos.RAIZ / "salida" / f"{id_}-{p['parte']}.mp4"
-    p["duracion"] = round(s.renderizar(ep, ficha, p, fotos, video), 1)
+    p["duracion"] = round(s.renderizar(ep, ficha, p, video), 1)
     yt = e["piezas"][0]["ids"].get("youtube")
     enlace = f"https://youtu.be/{yt}" if yt and yt not in SIN_ID and p["parte"] != "parte_1" else None
     if not _publicada(p):
@@ -336,7 +284,7 @@ def _publicar_pieza(s, estado, id_, p):
     for red, modulo in s.redes.items():
         if red in p["ids"]:
             continue
-        c = copia(ep, ficha, p, red, fotos, enlace)
+        c = copia(ep, ficha, p, red, enlace)
         p["ids"][red] = "en_curso"
         _guardar(s, estado, f"{id_} {p['parte']}: subiendo a {red}")
         try:
@@ -352,7 +300,7 @@ def _publicar_pieza(s, estado, id_, p):
     if _publicada(p):
         e["estado"] = "parte_1_publicada" if p["parte"] == "parte_1" else "terminado"
         if not p["telegram"]:
-            c = copia(ep, ficha, p, "tiktok", fotos, None)
+            c = copia(ep, ficha, p, "tiktok", None)
             try:
                 s.bot.enviar_video(video, "Video para TikTok. Activa la etiqueta de contenido generado por IA.")
                 s.bot.enviar(f"{c['titulo']}\n\n{c['descripcion']}")
@@ -431,22 +379,20 @@ def compilar(s):
     ids = _para_compilar(estado)[:MAXIMO_LARGO]
     if len(ids) < MINIMO_LARGO:
         return s.bot.enviar(f"Faltan {MINIMO_LARGO - len(ids)} sagas terminadas para un video largo.")
-    videos, sagas, todas = [], [], []
+    videos, sagas = [], []
     for n, id_ in enumerate(ids, 1):
-        fotos = datos.leer(f"datos/imagenes/{id_}.json", {})
         videos.append(datos.RAIZ / "salida" / f"largo-{id_}.mp4")
-        dur = s.renderizar_largo(datos.episodio(id_), fichas[id_], estado["episodios"][id_]["piezas"][1], fotos, videos[-1], n)
+        dur = s.renderizar_largo(datos.episodio(id_), fichas[id_], estado["episodios"][id_]["piezas"][1], videos[-1], n)
         sagas.append((fichas[id_]["titulo"], dur))
-        todas += fotos.values()
     final = datos.RAIZ / "salida" / "largo.mp4"
     total = s.unir(videos, final)
     fuentes = dict.fromkeys(f"{f['nombre']}: {f['url']}" for id_ in ids for f in fichas[id_]["fuentes"])
     descripcion = "\n\n".join([
-        f"{len(ids)} decisiones contrarreloj, contadas con lo que sabían a esa hora. Incluye lo que pasó y la opción que no ocurrió, "
+        f"{len(ids)} decisiones de la historia de Chile, contadas con lo que se sabía en ese momento. Incluye lo que pasó y la opción que no ocurrió, "
         "señalada en pantalla como escenario hipotético.", capitulos(sagas), "Fuentes:\n" + "\n".join(fuentes),
-        "Narración generada con IA. " + imagenes.creditos(todas)])
-    video_id = s.redes["youtube"].subir(final, f"{len(ids)} decisiones contrarreloj que cambiaron la historia", descripcion,
-                                        ["historia", "decisiones", "historia real"], privacidad="private")
+        AVISO_IA])
+    video_id = s.redes["youtube"].subir(final, f"{len(ids)} decisiones que cambiaron la historia de Chile", descripcion,
+                                        ["historia de chile", "chile", "historia real"], privacidad="private")
     for id_ in ids:
         estado["episodios"][id_]["compilado"] = video_id
     _guardar(s, estado, f"Video largo con {len(ids)} sagas")

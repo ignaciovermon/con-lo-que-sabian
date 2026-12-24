@@ -1,7 +1,5 @@
 __pycache__/
 .venv/
-.pytest_cache/
-modelos/
+.pytest_modelos/
 salida/
-cache/
 .env

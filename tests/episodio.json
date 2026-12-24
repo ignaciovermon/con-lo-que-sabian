@@ -1,388 +1,794 @@
 {
-  "id": "californian-1912",
+  "id": "yelcho-1916",
   "parte_1": {
     "escenas": [
       {
-        "texto_voz": "Un oficial cuenta cinco cohetes blancos en plena noche.",
-        "texto_subtitulo": "Un oficial cuenta 5 cohetes blancos en plena noche.",
+        "texto_voz": "Veintidós hombres esperan en una isla helada.",
+        "texto_subtitulo": "22 hombres esperan en una isla helada.",
+        "hechos": [
+          "h6"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "isla_helada",
+          "personajes": [
+            {
+              "quien": "naufragos",
+              "gesto": "tiembla",
+              "cara": "triste"
+            }
+          ],
+          "objetos": [
+            "botes_refugio"
+          ],
+          "clima": "nieve",
+          "tono": "neutro",
+          "camara": "acercar"
+        }
+      },
+      {
+        "texto_voz": "Tres barcos ya fueron por ellos. El hielo los detuvo.",
+        "texto_subtitulo": "Tres barcos ya fueron por ellos. El hielo los detuvo.",
         "hechos": [
           "h1"
         ],
         "hipotetica": false,
-        "tipo_plano": "lugar",
-        "consulta_imagen_dominio_publico": null,
-        "prompt_visual": "painted illustration, muted blue and amber palette, 1912, white distress rocket bursting over a calm dark ocean, distant ship lights"
+        "dibujo": {
+          "lugar": "mar_hielo",
+          "personajes": [],
+          "objetos": [
+            "tempano"
+          ],
+          "clima": "ventisca",
+          "tono": "frio",
+          "camara": "derecha"
+        }
       },
       {
-        "texto_voz": "Es el quince de abril de mil novecientos doce.",
-        "texto_subtitulo": "Es el 15 de abril de 1912.",
+        "texto_voz": "Su jefe, Ernest Shackleton, sigue buscando otro barco.",
+        "texto_subtitulo": "Su jefe, Ernest Shackleton, sigue buscando otro barco.",
         "hechos": [
           "h1"
         ],
         "hipotetica": false,
-        "tipo_plano": "mapa",
-        "consulta_imagen_dominio_publico": "North Atlantic chart 1912 ice",
-        "prompt_visual": null
+        "dibujo": {
+          "lugar": "oficina",
+          "personajes": [
+            {
+              "quien": "shackleton",
+              "gesto": "habla",
+              "cara": "preocupado"
+            }
+          ],
+          "objetos": [],
+          "clima": "despejado",
+          "tono": "calido",
+          "camara": "acercar"
+        }
       },
       {
-        "texto_voz": "Su barco, el Californian, está detenido entre el hielo.",
-        "texto_subtitulo": "Su barco, el Californian, está detenido entre el hielo.",
+        "texto_voz": "En Punta Arenas queda uno pequeño, la Yelcho.",
+        "texto_subtitulo": "En Punta Arenas queda uno pequeño, la Yelcho.",
+        "hechos": [
+          "h2",
+          "h5"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "puerto",
+          "personajes": [
+            {
+              "quien": "marineros",
+              "gesto": "trabaja",
+              "cara": "serio"
+            }
+          ],
+          "objetos": [
+            "vapor"
+          ],
+          "clima": "despejado",
+          "tono": "neutro",
+          "camara": "derecha"
+        }
+      },
+      {
+        "texto_voz": "No tiene radio ni calefacción.",
+        "texto_subtitulo": "No tiene radio ni calefacción.",
         "hechos": [
           "h2"
         ],
         "hipotetica": false,
-        "tipo_plano": "lugar",
-        "consulta_imagen_dominio_publico": "SS Californian 1912",
-        "prompt_visual": null
+        "dibujo": {
+          "lugar": "puerto",
+          "personajes": [],
+          "objetos": [
+            "vapor"
+          ],
+          "clima": "despejado",
+          "tono": "neutro",
+          "camara": "acercar",
+          "iconos": [
+            {
+              "objeto": "radio",
+              "tachado": true
+            },
+            {
+              "objeto": "estufa",
+              "tachado": true
+            }
+          ]
+        }
       },
       {
-        "texto_voz": "Herbert Stone avisa a su capitán por el tubo acústico.",
-        "texto_subtitulo": "Herbert Stone avisa a su capitán por el tubo acústico.",
+        "texto_voz": "Nunca se pensó para navegar en la Antártica.",
+        "texto_subtitulo": "Nunca se pensó para navegar en la Antártica.",
+        "hechos": [
+          "h2"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "mapa",
+          "personajes": [],
+          "objetos": [],
+          "clima": "despejado",
+          "tono": "neutro",
+          "camara": "acercar",
+          "ruta": [
+            "Punta Arenas",
+            "Isla Elefante"
+          ]
+        }
+      },
+      {
+        "texto_voz": "La Armada autoriza el viaje, pero pone una condición.",
+        "texto_subtitulo": "La Armada autoriza el viaje, pero pone una condición.",
         "hechos": [
           "h3"
         ],
         "hipotetica": false,
-        "tipo_plano": "objeto",
-        "consulta_imagen_dominio_publico": "ship speaking tube bridge",
-        "prompt_visual": null
+        "dibujo": {
+          "lugar": "oficina",
+          "personajes": [
+            {
+              "quien": "jefe",
+              "gesto": "señala",
+              "cara": "decidido"
+            },
+            {
+              "quien": "pardo",
+              "gesto": "quieto",
+              "cara": "serio"
+            }
+          ],
+          "objetos": [],
+          "clima": "despejado",
+          "tono": "calido",
+          "camara": "acercar"
+        }
       },
       {
-        "texto_voz": "Stanley Lord pregunta si son señales de compañía.",
-        "texto_subtitulo": "Stanley Lord pregunta si son señales de compañía.",
+        "texto_voz": "No debe arriesgar el barco en el hielo.",
+        "texto_subtitulo": "No debe arriesgar el barco en el hielo.",
         "hechos": [
-          "h4"
+          "h3"
         ],
         "hipotetica": false,
-        "tipo_plano": "rostro",
-        "consulta_imagen_dominio_publico": "Stanley Lord captain Californian",
-        "prompt_visual": null
+        "dibujo": {
+          "lugar": "mar_hielo",
+          "personajes": [],
+          "objetos": [
+            "vapor"
+          ],
+          "clima": "despejado",
+          "tono": "tension",
+          "camara": "alejar"
+        }
       },
       {
-        "texto_voz": "Stone no lo sabe. La lámpara Morse no recibe respuesta.",
-        "texto_subtitulo": "Stone no lo sabe. La lámpara Morse no recibe respuesta.",
+        "texto_voz": "Al mando irá un piloto chileno, Luis Pardo.",
+        "texto_subtitulo": "Al mando irá un piloto chileno, Luis Pardo.",
         "hechos": [
-          "h4"
+          "h5",
+          "h6"
         ],
         "hipotetica": false,
-        "tipo_plano": "objeto",
-        "consulta_imagen_dominio_publico": "Morse signal lamp ship",
-        "prompt_visual": null
+        "dibujo": {
+          "lugar": "puerto",
+          "personajes": [
+            {
+              "quien": "pardo",
+              "gesto": "sostiene",
+              "cara": "decidido",
+              "lleva": "carta"
+            }
+          ],
+          "objetos": [
+            "vapor"
+          ],
+          "clima": "despejado",
+          "tono": "calido",
+          "camara": "acercar"
+        }
       },
       {
-        "texto_voz": "El telegrafista se acostó hacia las once y media.",
-        "texto_subtitulo": "El telegrafista se acostó hacia las 11:30.",
+        "texto_voz": "Si zarpa, puede quedar atrapado con su tripulación.",
+        "texto_subtitulo": "Si zarpa, puede quedar atrapado con su tripulación.",
         "hechos": [
-          "h5"
+          "h3"
         ],
         "hipotetica": false,
-        "tipo_plano": "objeto",
-        "consulta_imagen_dominio_publico": "Marconi wireless room ship 1912",
-        "prompt_visual": null
+        "dibujo": {
+          "lugar": "mar_hielo",
+          "personajes": [],
+          "objetos": [
+            "vapor",
+            "tempano"
+          ],
+          "clima": "ventisca",
+          "tono": "tension",
+          "camara": "acercar"
+        }
       },
       {
-        "texto_voz": "Lo que ellos no saben: esos cohetes son del Titanic.",
-        "texto_subtitulo": "Lo que ellos no saben: esos cohetes son del Titanic.",
-        "hechos": [
-          "h8"
-        ],
-        "hipotetica": false,
-        "tipo_plano": "lugar",
-        "consulta_imagen_dominio_publico": "RMS Titanic at sea 1912",
-        "prompt_visual": null
-      },
-      {
-        "texto_voz": "Le queda poco más de una hora a flote.",
-        "texto_subtitulo": "Le queda poco más de una hora a flote.",
+        "texto_voz": "Si espera, ellos siguen allá, en pleno invierno.",
+        "texto_subtitulo": "Si espera, ellos siguen allá, en pleno invierno.",
         "hechos": [
           "h1",
           "h6"
         ],
         "hipotetica": false,
-        "tipo_plano": "lugar",
-        "consulta_imagen_dominio_publico": null,
-        "prompt_visual": "painted illustration, muted blue and amber palette, 1912, ocean liner with four funnels low at the bow, lights on, seen from far away"
+        "dibujo": {
+          "lugar": "isla_helada",
+          "personajes": [
+            {
+              "quien": "naufragos",
+              "gesto": "abatido",
+              "cara": "triste"
+            }
+          ],
+          "objetos": [
+            "fogata"
+          ],
+          "clima": "ventisca",
+          "tono": "noche",
+          "camara": "alejar"
+        }
       }
     ],
     "cierre_votacion": [
       "¿Qué habrías hecho tú?",
-      "A: despertar al telegrafista.",
-      "B: seguir con la lámpara Morse.",
+      "A: zarpar con la Yelcho.",
+      "B: esperar un barco mejor.",
       "Deja tu letra y dime por qué."
     ]
   },
   "parte_2_real": {
     "aperturas": {
-      "porcentaje": "El {{pct}} eligió seguir con la lámpara. Eso fue lo que pasó.",
-      "pocos_votos": "Con {{votos_total}} votos, esto fue lo que pasó de verdad.",
-      "empate": "Empate. Entonces manda lo que pasó de verdad."
+      "porcentaje": "El {{pct}} eligió zarpar con la Yelcho. Pardo hizo lo mismo.",
+      "pocos_votos": "Con {{votos_total}} votos, esto fue lo que hizo Pardo.",
+      "empate": "Empate. Entonces manda lo que hizo Pardo."
     },
     "escenas": [
       {
-        "texto_voz": "A la una y cuarenta, Stone ya había contado ocho cohetes.",
-        "texto_subtitulo": "A la 1:40, Stone ya había contado 8 cohetes.",
+        "texto_voz": "El veinticinco de agosto, la Yelcho deja Punta Arenas.",
+        "texto_subtitulo": "El 25 de agosto, la Yelcho deja Punta Arenas.",
+        "hechos": [
+          "h5"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "puerto",
+          "personajes": [
+            {
+              "quien": "marineros",
+              "gesto": "saluda",
+              "cara": "serio"
+            }
+          ],
+          "objetos": [
+            "vapor"
+          ],
+          "clima": "despejado",
+          "tono": "neutro",
+          "camara": "derecha"
+        }
+      },
+      {
+        "texto_voz": "Antes, Pardo le escribe una carta a su padre.",
+        "texto_subtitulo": "Antes, Pardo le escribe una carta a su padre.",
         "hechos": [
           "h7"
         ],
         "hipotetica": false,
-        "tipo_plano": "lugar",
-        "consulta_imagen_dominio_publico": null,
-        "prompt_visual": "painted illustration, muted blue and amber palette, 1912, officer silhouette on a ship bridge watching a far white flare"
+        "dibujo": {
+          "lugar": "oficina",
+          "personajes": [
+            {
+              "quien": "pardo",
+              "gesto": "sostiene",
+              "cara": "serio",
+              "lleva": "carta"
+            }
+          ],
+          "objetos": [],
+          "clima": "despejado",
+          "tono": "calido",
+          "camara": "acercar"
+        }
       },
       {
-        "texto_voz": "Después, el otro barco desapareció de su vista.",
-        "texto_subtitulo": "Después, el otro barco desapareció de su vista.",
+        "texto_voz": "En ella promete que no volverá solo.",
+        "texto_subtitulo": "En ella promete que no volverá solo.",
         "hechos": [
-          "h8"
+          "h7"
         ],
         "hipotetica": false,
-        "tipo_plano": "lugar",
-        "consulta_imagen_dominio_publico": "North Atlantic night sea 1912",
-        "prompt_visual": null
+        "dibujo": {
+          "lugar": "puerto",
+          "personajes": [
+            {
+              "quien": "pardo",
+              "gesto": "quieto",
+              "cara": "decidido"
+            }
+          ],
+          "objetos": [
+            "bandera_chile"
+          ],
+          "clima": "despejado",
+          "tono": "calido",
+          "camara": "acercar"
+        }
       },
       {
-        "texto_voz": "El Titanic se hundió a las dos y veinte.",
-        "texto_subtitulo": "El Titanic se hundió a las 2:20.",
+        "texto_voz": "El barco avanza hacia el sur, entre los hielos.",
+        "texto_subtitulo": "El barco avanza hacia el sur, entre los hielos.",
+        "hechos": [
+          "h1",
+          "h5"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "mar_hielo",
+          "personajes": [],
+          "objetos": [
+            "vapor"
+          ],
+          "clima": "nieve",
+          "tono": "frio",
+          "camara": "derecha"
+        }
+      },
+      {
+        "texto_voz": "Shackleton viaja a bordo y busca la isla.",
+        "texto_subtitulo": "Shackleton viaja a bordo y busca la isla.",
+        "hechos": [
+          "h1",
+          "h6"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "mar",
+          "personajes": [],
+          "objetos": [
+            "vapor"
+          ],
+          "clima": "nieve",
+          "tono": "gris",
+          "camara": "acercar",
+          "iconos": [
+            {
+              "objeto": "catalejo",
+              "tachado": false
+            }
+          ]
+        }
+      },
+      {
+        "texto_voz": "El treinta de agosto, la isla aparece por fin.",
+        "texto_subtitulo": "El 30 de agosto, la isla aparece por fin.",
         "hechos": [
           "h6"
         ],
         "hipotetica": false,
-        "tipo_plano": "documento",
-        "consulta_imagen_dominio_publico": "Titanic sinking newspaper front page April 1912",
-        "prompt_visual": null
+        "dibujo": {
+          "lugar": "mapa",
+          "personajes": [],
+          "objetos": [],
+          "clima": "despejado",
+          "tono": "neutro",
+          "camara": "acercar",
+          "ruta": [
+            "Punta Arenas",
+            "Isla Elefante"
+          ]
+        }
       },
       {
-        "texto_voz": "El capitán Lord se levantó a las cuatro y media.",
-        "texto_subtitulo": "El capitán Lord se levantó a las 4:30.",
+        "texto_voz": "En la playa, los hombres ven llegar el barco.",
+        "texto_subtitulo": "En la playa, los hombres ven llegar el barco.",
         "hechos": [
-          "h9"
+          "h6"
         ],
         "hipotetica": false,
-        "tipo_plano": "rostro",
-        "consulta_imagen_dominio_publico": "Stanley Lord captain Californian",
-        "prompt_visual": null
+        "dibujo": {
+          "lugar": "isla_helada",
+          "personajes": [
+            {
+              "quien": "naufragos",
+              "gesto": "celebra",
+              "cara": "feliz"
+            }
+          ],
+          "objetos": [
+            "botes_refugio"
+          ],
+          "clima": "despejado",
+          "tono": "calido",
+          "camara": "acercar"
+        }
       },
       {
-        "texto_voz": "Solo entonces despertaron al telegrafista, Cyril Evans.",
-        "texto_subtitulo": "Solo entonces despertaron al telegrafista, Cyril Evans.",
+        "texto_voz": "Los veintidós suben a la Yelcho. Están todos vivos.",
+        "texto_subtitulo": "Los 22 suben a la Yelcho. Están todos vivos.",
         "hechos": [
-          "h9"
+          "h6"
         ],
         "hipotetica": false,
-        "tipo_plano": "objeto",
-        "consulta_imagen_dominio_publico": "Marconi wireless operator 1912",
-        "prompt_visual": null
+        "dibujo": {
+          "lugar": "mar_hielo",
+          "personajes": [],
+          "objetos": [
+            "vapor"
+          ],
+          "clima": "despejado",
+          "tono": "calido",
+          "camara": "acercar",
+          "cartel": "22 VIVOS"
+        }
       },
       {
-        "texto_voz": "Por radio supo que el Titanic ya no estaba a flote.",
-        "texto_subtitulo": "Por radio supo que el Titanic ya no estaba a flote.",
+        "texto_voz": "El gobierno británico le ofrece una fortuna a Pardo.",
+        "texto_subtitulo": "El gobierno británico le ofrece una fortuna a Pardo.",
         "hechos": [
-          "h9"
+          "h8"
         ],
         "hipotetica": false,
-        "tipo_plano": "documento",
-        "consulta_imagen_dominio_publico": "Marconi telegram Titanic 1912",
-        "prompt_visual": null
+        "dibujo": {
+          "lugar": "oficina",
+          "personajes": [
+            {
+              "quien": "jefe",
+              "gesto": "habla",
+              "cara": "feliz"
+            },
+            {
+              "quien": "pardo",
+              "gesto": "quieto",
+              "cara": "serio"
+            }
+          ],
+          "objetos": [],
+          "clima": "despejado",
+          "tono": "calido",
+          "camara": "acercar",
+          "iconos": [
+            {
+              "objeto": "oro",
+              "tachado": false
+            }
+          ]
+        }
       },
       {
-        "texto_voz": "El Californian llegó junto al Carpathia a las ocho y media.",
-        "texto_subtitulo": "El Californian llegó junto al Carpathia a las 8:30.",
+        "texto_voz": "Son veinticinco mil libras. Pardo dice que no.",
+        "texto_subtitulo": "Son 25.000 libras. Pardo dice que no.",
         "hechos": [
-          "h10"
+          "h8"
         ],
         "hipotetica": false,
-        "tipo_plano": "lugar",
-        "consulta_imagen_dominio_publico": "SS Californian from Carpathia 15 April 1912",
-        "prompt_visual": null
+        "dibujo": {
+          "lugar": "puerto",
+          "personajes": [
+            {
+              "quien": "pardo",
+              "gesto": "quieto",
+              "cara": "serio"
+            }
+          ],
+          "objetos": [
+            "vapor"
+          ],
+          "clima": "despejado",
+          "tono": "calido",
+          "camara": "acercar"
+        }
       },
       {
-        "texto_voz": "Habían muerto más de mil quinientas personas.",
-        "texto_subtitulo": "Habían muerto más de 1.500 personas.",
+        "texto_voz": "Y aquel barco sin radio volvió con todos.",
+        "texto_subtitulo": "Y aquel barco sin radio volvió con todos.",
         "hechos": [
-          "h11"
+          "h2",
+          "h6"
         ],
         "hipotetica": false,
-        "tipo_plano": "lugar",
-        "consulta_imagen_dominio_publico": "Titanic lifeboats Carpathia 1912",
-        "prompt_visual": null
-      },
-      {
-        "texto_voz": "En mil novecientos doce dijeron que pudo salvar a muchas.",
-        "texto_subtitulo": "En 1912 dijeron que pudo salvar a muchas.",
-        "hechos": [
-          "h12"
-        ],
-        "hipotetica": false,
-        "tipo_plano": "documento",
-        "consulta_imagen_dominio_publico": "British Titanic inquiry 1912",
-        "prompt_visual": null
-      },
-      {
-        "texto_voz": "En mil novecientos noventa y dos, otro informe lo dudó.",
-        "texto_subtitulo": "En 1992, otro informe lo dudó.",
-        "hechos": [
-          "h13"
-        ],
-        "hipotetica": false,
-        "tipo_plano": "documento",
-        "consulta_imagen_dominio_publico": "Titanic inquiry report document",
-        "prompt_visual": null
-      },
-      {
-        "texto_voz": "Según ese informe, habría llegado demasiado tarde.",
-        "texto_subtitulo": "Según ese informe, habría llegado demasiado tarde.",
-        "hechos": [
-          "h13"
-        ],
-        "hipotetica": false,
-        "tipo_plano": "mapa",
-        "consulta_imagen_dominio_publico": "Titanic Californian position map",
-        "prompt_visual": null
+        "dibujo": {
+          "lugar": "puerto",
+          "personajes": [
+            {
+              "quien": "naufragos",
+              "gesto": "saluda",
+              "cara": "feliz"
+            }
+          ],
+          "objetos": [
+            "vapor"
+          ],
+          "clima": "despejado",
+          "tono": "neutro",
+          "camara": "alejar"
+        }
       }
     ]
   },
   "parte_2_alternativa": {
     "aperturas": {
-      "porcentaje": "El {{pct}} eligió despertar al telegrafista."
+      "porcentaje": "El {{pct}} eligió esperar un barco mejor."
     },
     "escenas": [
       {
-        "texto_voz": "En la realidad no ocurrió esto, pero si hubieran elegido A…",
-        "texto_subtitulo": "En la realidad no ocurrió esto, pero si hubieran elegido A…",
+        "texto_voz": "En la realidad no ocurrió esto, pero si hubieran elegido B…",
+        "texto_subtitulo": "En la realidad no ocurrió esto, pero si hubieran elegido B…",
         "hechos": [],
         "hipotetica": false,
-        "tipo_plano": "objeto",
-        "consulta_imagen_dominio_publico": "Marconi wireless operator 1912",
-        "prompt_visual": null
+        "dibujo": {
+          "lugar": "puerto",
+          "personajes": [
+            {
+              "quien": "pardo",
+              "gesto": "piensa",
+              "cara": "preocupado"
+            }
+          ],
+          "objetos": [
+            "vapor"
+          ],
+          "clima": "despejado",
+          "tono": "gris",
+          "camara": "acercar"
+        }
       },
       {
-        "texto_voz": "Cyril Evans se habría puesto los auriculares.",
-        "texto_subtitulo": "Cyril Evans se habría puesto los auriculares.",
+        "texto_voz": "La Yelcho se habría quedado amarrada en el puerto.",
+        "texto_subtitulo": "La Yelcho se habría quedado amarrada en el puerto.",
         "hechos": [],
         "hipotetica": true,
-        "tipo_plano": "objeto",
-        "consulta_imagen_dominio_publico": "Marconi headphones wireless 1912",
-        "prompt_visual": null
+        "dibujo": {
+          "lugar": "puerto",
+          "personajes": [
+            {
+              "quien": "marineros",
+              "gesto": "abatido",
+              "cara": "serio"
+            }
+          ],
+          "objetos": [
+            "vapor"
+          ],
+          "clima": "despejado",
+          "tono": "gris",
+          "camara": "alejar"
+        }
       },
       {
-        "texto_voz": "Quizás habría oído la llamada de auxilio del Titanic.",
-        "texto_subtitulo": "Quizás habría oído la llamada de auxilio del Titanic.",
+        "texto_voz": "Había otro barco, la Toro, pero estaba en reparación.",
+        "texto_subtitulo": "Había otro barco, la Toro, pero estaba en reparación.",
+        "hechos": [
+          "h4"
+        ],
+        "hipotetica": true,
+        "dibujo": {
+          "lugar": "oficina",
+          "personajes": [
+            {
+              "quien": "jefe",
+              "gesto": "habla",
+              "cara": "preocupado"
+            },
+            {
+              "quien": "shackleton",
+              "gesto": "quieto",
+              "cara": "triste"
+            }
+          ],
+          "objetos": [],
+          "clima": "despejado",
+          "tono": "gris",
+          "camara": "acercar"
+        }
+      },
+      {
+        "texto_voz": "Necesitaba unos quince días para poder salir.",
+        "texto_subtitulo": "Necesitaba unos 15 días para poder salir.",
+        "hechos": [
+          "h4"
+        ],
+        "hipotetica": true,
+        "dibujo": {
+          "lugar": "puerto",
+          "personajes": [
+            {
+              "quien": "shackleton",
+              "gesto": "abatido",
+              "cara": "preocupado"
+            }
+          ],
+          "objetos": [],
+          "clima": "despejado",
+          "tono": "gris",
+          "camara": "acercar",
+          "iconos": [
+            {
+              "objeto": "reloj",
+              "tachado": false
+            }
+          ]
+        }
+      },
+      {
+        "texto_voz": "En la isla, el invierno habría seguido igual.",
+        "texto_subtitulo": "En la isla, el invierno habría seguido igual.",
         "hechos": [],
         "hipotetica": true,
-        "tipo_plano": "documento",
-        "consulta_imagen_dominio_publico": "Titanic distress telegram CQD",
-        "prompt_visual": null
+        "dibujo": {
+          "lugar": "isla_helada",
+          "personajes": [
+            {
+              "quien": "naufragos",
+              "gesto": "tiembla",
+              "cara": "triste"
+            }
+          ],
+          "objetos": [
+            "botes_refugio"
+          ],
+          "clima": "ventisca",
+          "tono": "noche",
+          "camara": "acercar"
+        }
       },
       {
-        "texto_voz": "El capitán tendría que cruzar el hielo de noche.",
-        "texto_subtitulo": "El capitán tendría que cruzar el hielo de noche.",
+        "texto_voz": "Quizás la Toro habría encontrado un paso libre.",
+        "texto_subtitulo": "Quizás la Toro habría encontrado un paso libre.",
         "hechos": [],
         "hipotetica": true,
-        "tipo_plano": "lugar",
-        "consulta_imagen_dominio_publico": "North Atlantic ice field ship",
-        "prompt_visual": null
+        "dibujo": {
+          "lugar": "mar",
+          "personajes": [],
+          "objetos": [
+            "vapor"
+          ],
+          "clima": "nieve",
+          "tono": "gris",
+          "camara": "derecha",
+          "sin_nombre": true
+        }
       },
       {
-        "texto_voz": "Y todo dependería de una pregunta: ¿a qué distancia estaban?",
-        "texto_subtitulo": "Y todo dependería de una pregunta: ¿a qué distancia estaban?",
+        "texto_voz": "O quizás el hielo habría cerrado el camino otra vez.",
+        "texto_subtitulo": "O quizás el hielo habría cerrado el camino otra vez.",
         "hechos": [],
         "hipotetica": true,
-        "tipo_plano": "mapa",
-        "consulta_imagen_dominio_publico": "Titanic Californian position map",
-        "prompt_visual": null
+        "dibujo": {
+          "lugar": "mar_hielo",
+          "personajes": [],
+          "objetos": [
+            "vapor",
+            "tempano"
+          ],
+          "clima": "ventisca",
+          "tono": "tension",
+          "camara": "acercar"
+        }
       },
       {
-        "texto_voz": "En mil novecientos doce calcularon entre ocho y diez millas.",
-        "texto_subtitulo": "En 1912 calcularon entre 8 y 10 millas.",
-        "hechos": [
-          "h14"
-        ],
-        "hipotetica": false,
-        "tipo_plano": "documento",
-        "consulta_imagen_dominio_publico": "British Titanic inquiry 1912",
-        "prompt_visual": null
-      },
-      {
-        "texto_voz": "Así de cerca, quizás habría salvado a mucha gente.",
-        "texto_subtitulo": "Así de cerca, quizás habría salvado a mucha gente.",
-        "hechos": [
-          "h12"
-        ],
+        "texto_voz": "Y cada día de espera podría haber costado una vida.",
+        "texto_subtitulo": "Y cada día de espera podría haber costado una vida.",
+        "hechos": [],
         "hipotetica": true,
-        "tipo_plano": "lugar",
-        "consulta_imagen_dominio_publico": "Titanic lifeboats Carpathia 1912",
-        "prompt_visual": null
+        "dibujo": {
+          "lugar": "isla_helada",
+          "personajes": [
+            {
+              "quien": "naufragos",
+              "gesto": "abatido",
+              "cara": "triste"
+            }
+          ],
+          "objetos": [
+            "fogata"
+          ],
+          "clima": "nieve",
+          "tono": "noche",
+          "camara": "alejar"
+        }
       },
       {
-        "texto_voz": "El informe de mil novecientos noventa y dos habló de dieciocho.",
-        "texto_subtitulo": "El informe de 1992 habló de 18.",
+        "texto_voz": "Pardo no esperó. Zarpó el veinticinco de agosto.",
+        "texto_subtitulo": "Pardo no esperó. Zarpó el 25 de agosto.",
         "hechos": [
-          "h14"
+          "h5"
         ],
         "hipotetica": false,
-        "tipo_plano": "mapa",
-        "consulta_imagen_dominio_publico": "North Atlantic chart 1912 ice",
-        "prompt_visual": null
+        "dibujo": {
+          "lugar": "puerto",
+          "personajes": [
+            {
+              "quien": "pardo",
+              "gesto": "señala",
+              "cara": "decidido"
+            }
+          ],
+          "objetos": [
+            "vapor"
+          ],
+          "clima": "despejado",
+          "tono": "calido",
+          "camara": "acercar"
+        }
       },
       {
-        "texto_voz": "Así de lejos, habría llegado después del hundimiento.",
-        "texto_subtitulo": "Así de lejos, habría llegado después del hundimiento.",
+        "texto_voz": "Días después, los veintidós estaban a salvo.",
+        "texto_subtitulo": "Días después, los 22 estaban a salvo.",
         "hechos": [
-          "h13"
-        ],
-        "hipotetica": true,
-        "tipo_plano": "lugar",
-        "consulta_imagen_dominio_publico": null,
-        "prompt_visual": "painted illustration, muted blue and amber palette, 1912, steamship moving slowly through ice at dawn, empty sea ahead"
-      },
-      {
-        "texto_voz": "En la realidad, Evans durmió hasta después de las cuatro.",
-        "texto_subtitulo": "En la realidad, Evans durmió hasta después de las 4:30.",
-        "hechos": [
-          "h9"
-        ],
-        "hipotetica": false,
-        "tipo_plano": "objeto",
-        "consulta_imagen_dominio_publico": "Marconi wireless room ship 1912",
-        "prompt_visual": null
-      },
-      {
-        "texto_voz": "Murieron más de mil quinientas personas.",
-        "texto_subtitulo": "Murieron más de 1.500 personas.",
-        "hechos": [
-          "h11"
+          "h5",
+          "h6"
         ],
         "hipotetica": false,
-        "tipo_plano": "documento",
-        "consulta_imagen_dominio_publico": "Titanic newspaper April 1912 lost",
-        "prompt_visual": null
+        "dibujo": {
+          "lugar": "isla_helada",
+          "personajes": [
+            {
+              "quien": "naufragos",
+              "gesto": "celebra",
+              "cara": "feliz"
+            }
+          ],
+          "objetos": [
+            "botes_refugio"
+          ],
+          "clima": "despejado",
+          "tono": "calido",
+          "camara": "acercar"
+        }
       }
     ]
   },
   "seo_y_copy": {
-    "palabra_clave": "Titanic",
-    "titulo_parte_1": "El barco que vio los cohetes del Titanic",
-    "titulo_parte_2": "Titanic: qué hizo el Californian aquella noche",
+    "palabra_clave": "Yelcho",
+    "titulo_parte_1": "Yelcho: el barco chileno que desafió a la Antártica",
+    "titulo_parte_2": "Yelcho: qué hizo el piloto Pardo",
     "tiktok": {
-      "descripcion": "La noche del Titanic, otro barco vio cohetes blancos en el horizonte. Esto es lo que sabía su oficial de guardia, y nada más. Narración con voz sintética.",
+      "descripcion": "Agosto de 1916. La Yelcho es pequeña, no tiene radio y 22 hombres esperan en isla Elefante. Esto es lo que sabía el piloto Pardo. Animación y voz generadas con IA.",
       "hashtags": [
         "#historia",
-        "#titanic",
-        "#historiareal"
+        "#chile",
+        "#yelcho"
       ]
     },
     "reels": {
-      "descripcion": "15 de abril de 1912. El Californian estaba detenido entre el hielo cuando su oficial vio cohetes del Titanic sin saberlo. Fuentes: investigación británica de 1912 y revisión oficial de 1992. Voz sintética.",
+      "descripcion": "Luis Pardo, la Yelcho y una orden: no arriesgar el barco en el hielo. Una historia real de Punta Arenas, en 1916. Animación y voz generadas con IA.",
       "hashtags": [
-        "#historia",
-        "#titanic",
-        "#1912"
+        "#historiadechile",
+        "#antartica",
+        "#puntaarenas"
       ]
     },
     "shorts": {
-      "descripcion": "El caso del Californian y el Titanic, contado solo con lo que se sabía a la 1:10 de la madrugada. Fuentes: investigación británica de 1912 y revisión oficial de 1992. Voz sintética.",
+      "descripcion": "La Yelcho, el barco chileno que buscó a los hombres de Shackleton en 1916, contada con lo que se sabía antes de zarpar.",
       "hashtags": [
-        "#Titanic",
         "#Historia",
+        "#Chile",
         "#Shorts"
       ]
     }

@@ -1,12 +1,12 @@
 # Con Lo Que Sabían
 
-Genera, publica y continúa videos verticales de historia real según lo que vota la audiencia. Todo usa software libre y cuotas gratuitas.
+Genera, publica y continúa videos verticales de dibujos animados sobre la historia de Chile, y sobre futuros posibles, según lo que vota la audiencia. Todo usa software libre y cuotas gratuitas.
 
 ## Qué hace cada día (hora de Chile)
 
 | Tarea | Cuándo | Qué hace |
 |---|---|---|
-| Preparar | 10:17 | Lee tus respuestas de Telegram, escribe guiones con Gemini hasta tener 3 en reserva, los valida, busca fotos y te los manda a revisar |
+| Preparar | 10:17 | Lee tus respuestas de Telegram, escribe guiones con Gemini hasta tener 3 en reserva, los valida, dibuja una hoja con todas las escenas y te los manda a revisar |
 | Publicar | 19:17 | Día 1: publica la parte 1 aprobada. Día 2: cuenta votos, elige la rama y publica la parte 2 |
 | Semanal | Domingo 11:17 | Te manda tiempo medio visto, porcentaje visto y seguidores por video, con la mediana de la semana |
 | Compilar | A mano, con 4 sagas terminadas o más | Une hasta 8 sagas en un video horizontal con capítulos y lo sube a YouTube en privado, para que lo revises |
@@ -22,8 +22,7 @@ Nada se publica sin que pulses **Aprobar** en Telegram.
 El bot lee los mensajes cuando corre una tarea, no al instante. Telegram los guarda 24 horas.
 
 - Botones **Aprobar** y **Descartar** de cada guion.
-- Responder al mensaje del guion con texto: pide una nueva versión con ese cambio.
-- Responder con `/imagen 7 Moscow 1983`: cambia la foto 7.
+- Responder al mensaje del guion con texto: pide una nueva versión con ese cambio. Sirve también para los dibujos: «en la escena 7 muestra el mapa».
 - `/tiktok 12 8`: suma 12 votos A y 8 votos B vistos en TikTok.
 - `/estado`: muestra los episodios.
 
@@ -33,7 +32,7 @@ El bot lee los mensajes cuando corre una tarea, no al instante. Telegram los gua
 clqs/            código (flujo.py une todo; cada archivo hace una sola cosa)
 prompts/         prompt maestro
 datos/           base de datos en JSON
-fuentes/         Barlow Condensed (licencia OFL)
+fuentes/         Lilita One (licencia OFL)
 musica/          pistas libres opcionales; vacía, se usa un fondo generado
 tests/           pruebas automáticas
 .github/workflows/  tareas programadas
@@ -41,15 +40,15 @@ tests/           pruebas automáticas
 
 ## Usarlo en un computador
 
-Necesita Python 3.13 y FFmpeg.
+Necesita Python 3.13 y FFmpeg. En Linux, también `libegl1` y `libgl1`.
 
 ```bash
 python -m venv .venv && . .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements.txt -r requirements-dev.txt
 python -m pytest -q
-python -m clqs fotos californian-1912
-python -m clqs render californian-1912 parte_1
-python -m clqs render californian-1912 parte_2_alternativa 16 9
+python -m clqs dibujos yelcho-1916      # hoja con todas las escenas
+python -m clqs render yelcho-1916 parte_1
+python -m clqs render yelcho-1916 parte_2_alternativa 16 9
 python -m clqs comprobar      # prueba las claves sin publicar
 ```
 
@@ -59,11 +58,11 @@ Para salir de GitHub Actions, define los mismos secretos como variables de entor
 
 Son archivos JSON en `datos/`; cada cambio queda en el historial de Git.
 
-**`sucesos.json`**, una ficha verificada por suceso: `id`, `titulo`, `anio`, `sello`, `opcion_a`, `opcion_b`, `opcion_real`, `hechos[{id, texto, fuentes}]`, `disputas`, `fuentes[{id, nombre, url}]`, `consultas_imagen`, `articulos`, `estado`. Las que dicen `falta_segunda_fuente` nunca se usan.
+**`sucesos.json`**, una ficha verificada por suceso: `id`, `titulo`, `anio`, `sello`, `opcion_a`, `opcion_b`, `opcion_real`, `hechos[{id, texto, fuentes}]`, `disputas`, `fuentes[{id, nombre, url}]`, `dibujo`, `estado`. Solo se usan las que dicen `pendiente_revision_humana`; las que dicen `en_pausa` o `falta_segunda_fuente` se saltan. Con `"tipo": "futuro"`, las dos opciones se tratan como escenarios y se rotulan así en pantalla.
 
-**`episodios/<id>.json`**, el guion: `parte_1`, `parte_2_real`, `parte_2_alternativa`, `seo_y_copy`. Cada escena cita los hechos que usa.
+El campo `dibujo` fija lo que puede aparecer en pantalla, para que nada quede fuera de época: `titulo`, `elenco` (cada personaje con su traje), `lugares`, `objetos`, `puntos` del mapa, `barco` y `portada`. Los nombres válidos están en `clqs/personajes.py`, `clqs/objetos.py` y `clqs/escenarios.py`.
 
-**`imagenes/<id>.json`**, una foto por escena (`parte_1:3`): `url`, `pagina`, `titulo`, `autor`, `anio`, `licencia`.
+**`episodios/<id>.json`**, el guion: `parte_1`, `parte_2_real`, `parte_2_alternativa`, `seo_y_copy`. Cada escena cita los hechos que usa y describe su dibujo.
 
 **`estado.json`**:
 
@@ -71,7 +70,7 @@ Son archivos JSON en `datos/`; cada cambio queda en el historial de Git.
 {
   "telegram_offset": 0,
   "episodios": {
-    "californian-1912": {
+    "yelcho-1916": {
       "estado": "parte_1_publicada",
       "version": 1,
       "creado": "2027-01-02T13:20:00+00:00",
@@ -96,12 +95,10 @@ Son archivos JSON en `datos/`; cada cambio queda en el historial de Git.
 
 | Fallo | Qué hace el sistema | Qué haces tú |
 |---|---|---|
-| Cuota de Gemini, YouTube o Commons agotada | Reintenta con esperas crecientes y respeta la que pide el servicio | Nada; lo intenta mañana y te avisa |
+| Cuota de Gemini o YouTube agotada | Reintenta con esperas crecientes y respeta la que pide el servicio | Nada; lo intenta mañana y te avisa |
 | Gemini inventa un dato, una cifra o cambia el formato | El validador lo rechaza y se lo devuelve corregido, hasta 3 veces | Leer los hechos antes de aprobar: el validador comprueba que cada escena cite la ficha, no que la interprete bien |
 | Subtítulo desfasado | Cada frase se sincroniza por separado, así que un error no se arrastra. Si no reconoce la voz, estima los tiempos | Nada |
 | Video con imagen y audio de distinta duración | No se publica y te avisa | Lanzar **Publicar** otra vez |
-| Una foto no baja | Usa otra del mismo episodio. Si más de un cuarto de las escenas queda sin foto, no publica | Nada, o lanzar **Publicar** más tarde |
-| El buscador de Commons está saturado | Usa las fotos de los artículos de Wikipedia de la ficha (`articulos`) | Mirar con más atención la hoja de fotos |
 | Una red rechaza el video | Publica en las demás y te avisa | Corregir la clave y lanzar **Publicar** el mismo día |
 | Una red no confirma, o la máquina se corta a mitad de subida | Lo marca `dudoso` y no lo repite, para no duplicarlo | Mirar la red y subirlo a mano si falta |
 | No se pueden leer comentarios en ninguna red | No publica la parte 2: no inventa el resultado | Corregir la clave y lanzar **Publicar** |
@@ -110,6 +107,6 @@ Son archivos JSON en `datos/`; cada cambio queda en el historial de Git.
 
 Los registros quedan 3 días en cada ejecución de la pestaña **Actions** (archivo `registro.log`), sin claves.
 
-## Licencias de las fotos
+## Licencias
 
-Solo se aceptan dominio público, CC0 y CC BY. Las CC BY se citan solas en la descripción. Quedan fuera SA, NC y ND.
+Los dibujos se generan con el código de este repositorio. El mapa usa costas de Natural Earth (dominio público) y las letras son Lilita One (OFL). Las pistas que pongas en `musica/` deben permitir uso comercial.

@@ -110,7 +110,7 @@ GESTOS = {
     "señala": lambda t: (12, 10, 78 + 3 * math.sin(t * 4), 6),
     "piensa": lambda t: (22, -88, 28, 132 + 3 * math.sin(t * 2)),
     "saluda": lambda t: (12, 8, 128, 26 + 16 * math.sin(t * 9)),
-    "celebra": lambda t: (142 + 8 * math.sin(t * 8), 14, 142 + 8 * math.sin(t * 8 + 1), 14),
+    "celebra": lambda t: (158 + 6 * math.sin(t * 8), 8, 158 + 6 * math.sin(t * 8 + 1), 8),
     "sostiene": lambda t: (14, 10, 30, 78 + 3 * math.sin(t * 2.2)),
     "tiembla": lambda t: (24, -76 + 2 * math.sin(t * 40), 24, -76 + 2 * math.sin(t * 40 + 1)),
     "trabaja": lambda t: (30 + 22 * math.sin(t * 5), 40, 38 + 22 * math.sin(t * 5), 46),

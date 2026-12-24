@@ -7,8 +7,7 @@ from .red import ErrorRed, pedir
 
 AYUDA = """No entendí ese mensaje. Puedes:
 · Pulsar Aprobar o Descartar en un guion.
-· Responder a un guion con lo que quieres cambiar.
-· Responder a un guion con /imagen 7 Moscow 1983 para cambiar la foto 7.
+· Responder a un guion con lo que quieres cambiar, por ejemplo: en la escena 7 muestra el mapa.
 · Escribir /tiktok 12 8 con los votos A y B que viste en TikTok.
 · Escribir /estado."""
 
@@ -85,8 +84,6 @@ def interpretar(u, chat):
     if v := re.fullmatch(r"/tiktok\s+(\d+)\s+(\d+)", texto):
         return {"accion": "tiktok", "A": int(v[1]), "B": int(v[2])}
     if citado := re.search(r"ID: ([a-z0-9-]+)", (m.get("reply_to_message") or {}).get("text", "")):
-        if v := re.fullmatch(r"/imagen\s+(\d+)\s+(.+)", texto):
-            return {"accion": "imagen", "id": citado[1], "n": int(v[1]), "consulta": v[2]}
         if not texto.startswith("/"):
             return {"accion": "corregir", "id": citado[1], "texto": texto}
     return {"accion": "ayuda"}

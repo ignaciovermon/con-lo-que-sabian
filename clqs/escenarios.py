@@ -7,7 +7,7 @@ from typing import Callable, NamedTuple
 import skia
 
 from . import datos
-from .dibujo import AMARILLO, H, W, bloque, caja, camino, circulo, claro, degradado, elipse, en, forma, linea, oscuro, poli, relleno, resplandor, rgb, salto, suave, texto, trazo
+from .dibujo import AMARILLO, H, W, ancho_texto, bloque, caja, camino, circulo, claro, degradado, elipse, en, forma, linea, oscuro, poli, relleno, resplandor, rgb, salto, suave, texto, trazo
 from .objetos import tempano
 
 
@@ -619,8 +619,8 @@ def mapa(c, t, k, puntos, ruta):
         while any(abs(arriba - q) < 58 and abs(x - p) < 420 for p, q in dibujadas):
             arriba += 62 if n % 2 else -62
         dibujadas.append((x, arriba))
-        ancho = 26 * len(nombre)
-        texto(c, nombre.upper(), max(40 + ancho / 2, min(1040 - ancho / 2, x)), arriba, 50, 0xFFFFFF, 13, escala=s)
+        ancho = ancho_texto(nombre.upper(), 50)
+        texto(c, nombre.upper(), max(80 + ancho / 2, min(1000 - ancho / 2, x)), arriba, 50, 0xFFFFFF, 13, escala=s)
 
 
 # ---------- Clima ----------

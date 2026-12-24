@@ -7,7 +7,7 @@ from clqs import datos, flujo
 from clqs.red import ErrorRed
 from clqs.redes import PublicacionDudosa
 
-ID = "californian-1912"
+ID = "yelcho-1916"
 
 
 class Red:
@@ -51,13 +51,12 @@ def s(proyecto, ep):
         s.guiones.append((ficha["id"], correccion))
         return {**json.loads(json.dumps(ep)), "id": ficha["id"]}
 
-    def renderizar(ep, ficha, pieza, fotos, salida):
+    def renderizar(ep, ficha, pieza, salida):
         s.renders.append(dict(pieza))
         return 40.0
     s = flujo.Servicios(
         bot=Bot(), redes={"youtube": Red("youtube"), "instagram": Red("instagram")}, escribir=escribir, renderizar=renderizar,
-        buscador=lambda ficha: lambda consultas, usadas: {"url": f"u{len(usadas)}", "licencia": "Public domain", "autor": "Z", "titulo": consultas[0]},
-        descargar=lambda foto: None, hoja=lambda claves, fotos, salida: salida, persistir=lambda m: None)
+        hoja=lambda ep, ficha, salida: salida, persistir=lambda m: None)
     s.guiones, s.renders = [], []
     return s
 
@@ -80,13 +79,16 @@ def test_preparar_escribe_guiones_y_los_manda_a_revisar(s):
     assert e[ID]["estado"] == "en_revision" and datos.episodio(ID)
     assert s.bot.botones[0] or any(s.bot.botones)
     t = "\n".join(s.bot.textos)
-    assert f"ID: {ID}" in t and "titanicinquiry.org" in t
+    assert f"ID: {ID}" in t and datos.fichas()[ID]["fuentes"][0]["url"] in t
 
 
 def test_preparar_nunca_usa_un_suceso_sin_segunda_fuente(s):
-    for _ in range(15):
+    fichas = datos.leer("datos/sucesos.json")
+    fichas[0]["estado"] = "falta_segunda_fuente"
+    datos.guardar("datos/sucesos.json", fichas)
+    for _ in range(5):
         flujo.preparar(s)
-    assert "rinihue-1960" not in datos.leer_estado()["episodios"]
+    assert fichas[0]["id"] not in datos.leer_estado()["episodios"]
 
 
 def test_preparar_no_acumula_guiones_sin_revisar(s):
@@ -120,7 +122,7 @@ def test_ciclo_completo_de_dos_dias(s):
     s.bot.cola = [{"accion": "tiktok", "A": 3, "B": 4}]
     envejecer(24)
     flujo.publicar(s)
-    assert s.renders[-1]["parte"] == "parte_2_alternativa" and s.renders[-1]["votos"] == {"A": 12, "B": 6} and s.renders[-1]["pct"] == 67
+    assert s.renders[-1]["parte"] == "parte_2_real" and s.renders[-1]["votos"] == {"A": 12, "B": 6} and s.renders[-1]["pct"] == 67
     assert "youtu.be/youtube1" in s.redes["youtube"].subidos[1][1]
     assert datos.leer_estado()["episodios"][ID]["estado"] == "terminado"
 
@@ -196,16 +198,6 @@ def test_un_video_defectuoso_no_se_publica(s):
     assert not s.redes["youtube"].subidos
 
 
-def test_cambiar_una_foto_vuelve_a_pedir_aprobacion(s):
-    aprobar_uno(s)
-    flujo.preparar(s)
-    s.bot.cola = [{"accion": "imagen", "id": ID, "n": 2, "consulta": "Marconi room"}]
-    flujo.preparar(s)
-    e = datos.leer_estado()["episodios"][ID]
-    assert e["estado"] == "en_revision" and e["version"] == 2
-    assert datos.leer(f"datos/imagenes/{ID}.json")["parte_1:2"]["titulo"] == "Marconi room"
-
-
 def test_descartar(s):
     flujo.preparar(s)
     s.bot.cola = [{"accion": "descartar", "id": ID, "version": 1}]
@@ -222,9 +214,9 @@ def test_un_fallo_del_guion_se_avisa_y_no_detiene_el_resto(s):
 
 
 def test_copia_para_cada_red(ep, ficha):
-    c = flujo.copia(ep, ficha, {"parte": "parte_2_alternativa"}, "instagram", {}, None)
+    c = flujo.copia(ep, ficha, {"parte": "parte_2_alternativa"}, "instagram", None)
     assert "hipotétic" in c["descripcion"] and "IA" in c["descripcion"] and c["titulo"] == ep["seo_y_copy"]["titulo_parte_2"]
-    y = flujo.copia(ep, ficha, {"parte": "parte_1"}, "youtube", {}, None)
+    y = flujo.copia(ep, ficha, {"parte": "parte_1"}, "youtube", None)
     assert ficha["fuentes"][0]["url"] in y["descripcion"]
 
 
@@ -244,39 +236,19 @@ def test_un_guion_guardado_se_aprovecha_sin_volver_a_pedirlo(s, ep):
     assert ID not in [g[0] for g in s.guiones] and datos.leer_estado()["episodios"][ID]["estado"] == "en_revision"
 
 
-def test_buscar_fotos_solo_para_un_episodio(s, ep):
-    datos.guardar(f"datos/episodios/{ID}.json", ep)
-    fotos = flujo.fotos(s, ID)
-    assert datos.leer(f"datos/imagenes/{ID}.json") == fotos and len(fotos) == len(flujo._claves(ep))
-
-
-def test_si_una_foto_no_baja_elige_la_siguiente(s, ep):
-    datos.guardar(f"datos/episodios/{ID}.json", ep)
-
-    def bajar(foto):
-        if foto["url"] in ("u0", "u3"):
-            raise ErrorRed("429", 429)
-    s.descargar = bajar
-    fotos = flujo.fotos(s, ID)
-    assert len(fotos) == len(flujo._claves(ep)) and not {"u0", "u3"} & {f["url"] for f in fotos.values()}
-
-
-def test_las_escenas_con_consulta_propia_eligen_antes_y_cada_parte_puede_repetir(s, ep):
-    datos.guardar(f"datos/episodios/{ID}.json", ep)
-    orden = []
-
-    def buscador(ficha):
-        def elegir(consultas, usadas):
-            orden.append((consultas[0], len(usadas)))
-            return {"url": f"u{len(usadas)}", "titulo": "t", "licencia": "Public domain", "autor": "Z"}
-        return elegir
-    s.buscador = buscador
-    fotos = flujo.fotos(s, ID)
-    assert orden[0] == ("North Atlantic chart 1912 ice", 0)  # la escena 1 no tiene consulta propia
-    assert fotos["parte_1:2"]["url"] == fotos["parte_2_real:2"]["url"] == "u0"
-    assert len({f["url"] for c, f in fotos.items() if c.startswith("parte_1:")}) == 9
-
-
-def test_la_revision_dice_de_que_es_cada_foto(s):
+def test_la_revision_trae_la_hoja_de_dibujos_y_numera_las_escenas(s, ep):
     flujo.preparar(s)
-    assert "Foto:" in "\n".join(s.bot.textos)
+    t = "\n".join(s.bot.textos)
+    total = sum(len(ep[p]["escenas"]) for p in ("parte_1", "parte_2_real", "parte_2_alternativa"))
+    assert s.bot.fotos and f"\n{total}. " in t and "/imagen" not in t
+
+
+def test_la_copia_de_un_futuro_no_lo_presenta_como_hecho(ep, ficha):
+    f = {**ficha, "tipo": "futuro"}
+    for parte in ("parte_1", "parte_2_real", "parte_2_alternativa"):
+        t = flujo.copia(ep, f, {"parte": parte}, "youtube", None)["descripcion"]
+        assert "no es una predicción" in t and "pasó de verdad" not in t
+
+
+def test_la_copia_declara_los_dibujos(ep, ficha):
+    assert "dibujos animados" in flujo.copia(ep, ficha, {"parte": "parte_1"}, "tiktok", None)["descripcion"]

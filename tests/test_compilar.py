@@ -3,12 +3,11 @@ from types import SimpleNamespace as N
 
 import numpy as np
 import pytest
-from PIL import Image
 
 from clqs import datos, flujo, montaje
 from test_flujo import ID, s  # noqa: F401
 
-VOTOS = {"parte": "parte_2_alternativa", "apertura": "porcentaje", "pct": 64, "votos": {"A": 16, "B": 9}}
+VOTOS = {"parte": "parte_2_alternativa", "apertura": "porcentaje", "pct": 64, "votos": {"A": 9, "B": 16}}
 
 
 def test_el_video_largo_trae_lo_real_y_tambien_la_rama_imaginada(ep, ficha):
@@ -19,20 +18,18 @@ def test_el_video_largo_trae_lo_real_y_tambien_la_rama_imaginada(ep, ficha):
     assert partes == ["parte_1", "parte_2_real", "parte_2_alternativa"]
     voces = [x["voz"] for x in t]
     assert ep["parte_1"]["cierre_votacion"][3] not in voces  # la votación ya terminó
-    assert "El sesenta y cuatro por ciento eligió despertar al telegrafista." in voces
+    assert "El sesenta y cuatro por ciento eligió esperar un barco mejor." in voces
 
 
 def test_render_horizontal(ep, ficha, proyecto, monkeypatch):
     monkeypatch.setattr(montaje.voz, "decir", lambda t: (np.ones(4800, "float32") * .1, 24000))
     monkeypatch.setattr(montaje.subtitulos, "escuchar", lambda w: [])
-    Image.effect_noise((700, 1000), 80).convert("RGB").save(proyecto / "f.jpg")
-    monkeypatch.setattr(montaje.imagenes, "descargar", lambda f: proyecto / "f.jpg")
     for p in ("parte_1", "parte_2_real", "parte_2_alternativa"):
         ep[p]["escenas"] = ep[p]["escenas"][:1]
     videos = []
     for n in (1, 2):
         videos.append(proyecto / f"{n}.mp4")
-        montaje.renderizar_largo(ep, ficha, VOTOS, {"parte_1:1": {"url": "x"}}, videos[-1], n)
+        montaje.renderizar_largo(ep, ficha, VOTOS, videos[-1], n)
     total = montaje.unir(videos, proyecto / "largo.mp4")
     uno = montaje.duracion(videos[0])
     assert abs(total - 2 * uno) < .2

@@ -1,5 +1,2306 @@
 [
  {
+  "id": "yelcho-1916",
+  "titulo": "El barco chileno que no debía tocar el hielo",
+  "anio": 1916,
+  "sello": "AGOSTO DE 1916 · HISTORIA REAL",
+  "protagonista": "Luis Pardo, piloto de la Armada de Chile",
+  "lo_que_sabia": [
+   "22 hombres esperan en isla Elefante",
+   "Tres rescates ya fracasaron por el hielo",
+   "La Yelcho no tiene radio ni calefacción",
+   "La orden es no arriesgarla en el hielo"
+  ],
+  "opcion_a": "Zarpar con la Yelcho",
+  "opcion_b": "Esperar un barco mejor",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "Tres intentos de rescate de Shackleton habían fracasado por el hielo.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "La Yelcho era un barco pequeño de la Armada, sin radio ni calefacción, que nunca se pensó para la Antártica.",
+    "fuentes": [
+     "f1",
+     "f3"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "La Armada autorizó el viaje con la instrucción de no arriesgar la Yelcho en el hielo.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Otra escampavía, la Toro, necesitaba unos 15 días de reparación.",
+    "fuentes": [
+     "f2"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "La Yelcho zarpó de Punta Arenas el 25 de agosto de 1916.",
+    "fuentes": [
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "El 30 de agosto de 1916 rescató a los 22 hombres de isla Elefante.",
+    "fuentes": [
+     "f1",
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "Pardo escribió a su padre: «No volveré solo».",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "Pardo rechazó una recompensa de 25.000 libras del gobierno británico.",
+    "fuentes": [
+     "f1"
+    ]
+   }
+  ],
+  "disputas": [
+   "La frase de la carta está traducida del inglés: buscar el original en español antes de citarla.",
+   "El rostro de Pardo, los uniformes y la Yelcho son dibujos aproximados, no retratos."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Artículo del UK Antarctic Heritage Trust",
+    "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/550934/Pardo_and_Shackleton_Article__UKAHT__Antarctic_Times.pdf"
+   },
+   {
+    "id": "f2",
+    "nombre": "El Mostrador, 110 años del rescate",
+    "url": "https://www.elmostrador.cl/cultura/2026/08/30/a-110-anos-del-rescate-del-piloto-pardouna-hazana-naval-y-humana/"
+   },
+   {
+    "id": "f3",
+    "nombre": "Wikipedia, Luis Pardo",
+    "url": "https://en.wikipedia.org/wiki/Luis_Pardo"
+   }
+  ],
+  "estado": "pendiente_revision_humana",
+  "dibujo": {
+   "titulo": "LA YELCHO",
+   "elenco": {
+    "pardo": {
+     "traje": "marino_1916",
+     "nombre": "Luis Pardo"
+    },
+    "shackleton": {
+     "traje": "explorador",
+     "nombre": "Shackleton"
+    },
+    "jefe": {
+     "traje": "almirante"
+    },
+    "naufragos": {
+     "traje": "naufrago",
+     "grupo": 5
+    },
+    "marineros": {
+     "traje": "marinero_1916",
+     "grupo": 3
+    }
+   },
+   "lugares": [
+    "isla_helada",
+    "mar_hielo",
+    "mar",
+    "puerto",
+    "oficina"
+   ],
+   "objetos": [
+    "vapor",
+    "tempano",
+    "botes_refugio",
+    "bandera_chile",
+    "fogata",
+    "carta",
+    "catalejo",
+    "radio",
+    "estufa",
+    "reloj",
+    "oro",
+    "casa"
+   ],
+   "portada": {
+    "lugar": "puerto",
+    "personajes": [
+     {
+      "quien": "pardo",
+      "gesto": "piensa",
+      "cara": "preocupado"
+     }
+    ],
+    "objetos": [
+     "vapor"
+    ],
+    "clima": "despejado",
+    "tono": "calido",
+    "camara": "acercar"
+   },
+   "puntos": {
+    "Punta Arenas": [
+     -53.16,
+     -70.91
+    ],
+    "Isla Elefante": [
+     -61.1,
+     -55.2
+    ]
+   },
+   "barco": "YELCHO"
+  }
+ },
+ {
+  "id": "punta-gruesa-1879",
+  "titulo": "Condell: la goleta contra el blindado",
+  "anio": 1879,
+  "sello": "21 DE MAYO DE 1879 · IQUIQUE",
+  "protagonista": "Carlos Condell, comandante de la Covadonga",
+  "lo_que_sabia": [
+   "Los persigue un blindado enorme y más rápido",
+   "La Covadonga es pequeña y no tiene blindaje",
+   "Cerca de la costa hay rocas",
+   "La Covadonga necesita menos agua para flotar"
+  ],
+  "opcion_a": "Huir mar adentro",
+  "opcion_b": "Pegarse a la costa",
+  "opcion_real": "B",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "El 21 de mayo de 1879 dos blindados peruanos llegaron a Iquique.",
+    "fuentes": [
+     "f1",
+     "f3"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "La Independencia persiguió hacia el sur a la Covadonga, al mando de Carlos Condell.",
+    "fuentes": [
+     "f1",
+     "f3"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "La Covadonga desplazaba 412 toneladas. La Independencia, más de 3.000.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "La Independencia era más rápida y tenía blindaje. La Covadonga no.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "La Independencia necesitaba más de 6 metros de profundidad. La Covadonga, unos 3.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "Condell navegó pegado a la costa, donde el agua era poco profunda.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "La persecución duró más de tres horas.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "La Independencia intentó embestirla y chocó con las rocas en Punta Gruesa.",
+    "fuentes": [
+     "f1",
+     "f3"
+    ]
+   },
+   {
+    "id": "h9",
+    "texto": "La quilla de la Covadonga raspó la roca al pasar.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h10",
+    "texto": "El Huáscar recogió a los sobrevivientes de la Independencia.",
+    "fuentes": [
+     "f4"
+    ]
+   },
+   {
+    "id": "h11",
+    "texto": "El historiador Rafael Mellafe calcula que Perú perdió ahí el 38 % de su poder naval.",
+    "fuentes": [
+     "f2"
+    ]
+   }
+  ],
+  "disputas": [
+   "Un relato dice que la Independencia encalló después de que hirieran a su timonel. No afirmar una sola causa.",
+   "Hubo muertos de los dos países: contarlo con respeto y sin burla."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Wikipedia, batalla de Punta Gruesa",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_Punta_Gruesa"
+   },
+   {
+    "id": "f2",
+    "nombre": "La Tercera, Carlos Condell",
+    "url": "https://www.latercera.com/culto/2022/05/20/un-discolo-en-la-armada-carlos-condell-el-heroe-olvidado-del-21-de-mayo/"
+   },
+   {
+    "id": "f3",
+    "nombre": "El Mostrador, Punta Gruesa",
+    "url": "https://www.elmostrador.cl/noticias/opinion/columnas/2024/05/21/punta-gruesa-la-batalla-olvidada/"
+   },
+   {
+    "id": "f4",
+    "nombre": "Wikipedia, fragata Independencia",
+    "url": "https://en.wikipedia.org/wiki/Peruvian_ironclad_Independencia"
+   }
+  ],
+  "dibujo": {
+   "titulo": "PUNTA GRUESA",
+   "elenco": {
+    "condell": {
+     "traje": "marino_1879",
+     "nombre": "Condell"
+    },
+    "marineros": {
+     "traje": "marinero_1879",
+     "grupo": 4
+    },
+    "more": {
+     "traje": "marino_1879",
+     "barba": "barba",
+     "pelo": "0x4A2C1C"
+    }
+   },
+   "lugares": [
+    "costa_rocosa",
+    "mar",
+    "cubierta"
+   ],
+   "objetos": [
+    "goleta",
+    "blindado",
+    "canon",
+    "barriles",
+    "municion",
+    "explosion",
+    "catalejo",
+    "reloj",
+    "persona"
+   ],
+   "portada": {
+    "lugar": "cubierta",
+    "personajes": [
+     {
+      "quien": "condell",
+      "gesto": "piensa",
+      "cara": "preocupado"
+     }
+    ],
+    "objetos": [
+     "canon"
+    ],
+    "clima": "despejado",
+    "tono": "calido",
+    "camara": "acercar"
+   },
+   "puntos": {
+    "Iquique": [
+     -20.21,
+     -70.15
+    ],
+    "Punta Gruesa": [
+     -20.36,
+     -70.18
+    ]
+   }
+  },
+  "estado": "pendiente_revision_humana"
+ },
+ {
+  "id": "rinihue-1960",
+  "titulo": "Riñihue: 63 días contra un lago",
+  "anio": 1960,
+  "sello": "MAYO DE 1960 · SUR DE CHILE",
+  "protagonista": "Raúl Sáez, ingeniero a cargo",
+  "lo_que_sabia": [
+   "Los derrumbes taparon la salida del lago",
+   "El agua sube cerca de medio metro cada día",
+   "Río abajo está Valdivia",
+   "Las máquinas se hunden en el barro"
+  ],
+  "opcion_a": "Abrir un canal a mano",
+  "opcion_b": "Evacuar y esperar el agua",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "El terremoto del 22 de mayo de 1960 provocó derrumbes que taparon el desagüe del lago Riñihue.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "Los tapones, llamados tacos, eran tres. El principal medía 24 metros de alto y 1,5 kilómetros de largo.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "El lago subía unos 50 centímetros diarios.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Cada metro de crecida sumaba unos 20 millones de metros cúbicos de agua.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "Unas 100.000 personas vivían en la zona de riesgo.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "Había 27 máquinas, pero el barro las atascaba y hubo que cavar con palas.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "Se preparó la evacuación de Valdivia y mucha gente se fue.",
+    "fuentes": [
+     "f2"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "Trabajaron más de 450 hombres, entre obreros, soldados y bomberos.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h9",
+    "texto": "El ingeniero Raúl Sáez dirigió la operación.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h10",
+    "texto": "La operación duró 63 días y el agua salió de forma controlada entre el 24 y el 26 de julio.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h11",
+    "texto": "Valdivia se inundó unos dos metros, de forma gradual.",
+    "fuentes": [
+     "f1"
+    ]
+   }
+  ],
+  "disputas": [
+   "La altura del tapón principal cambia según la fuente: 24 metros en dos de ellas y unos 60 en un artículo de El Mostrador.",
+   "Evacuar y esperar es la opción hipotética: ninguna fuente dice que se propusiera como plan único.",
+   "Hay testimonios de un obrero muerto por una carga explosiva en el tercer taco. No se usa: falta confirmarlo."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Consejo de Políticas de Infraestructura",
+    "url": "https://cpichile.org/operacion-rinihue-los-heroes-de-ayer-y-hoy/"
+   },
+   {
+    "id": "f2",
+    "nombre": "Wikipedia, Riñihuazo",
+    "url": "https://en.wikipedia.org/wiki/Ri%C3%B1ihuazo"
+   }
+  ],
+  "dibujo": {
+   "titulo": "RIÑIHUE",
+   "elenco": {
+    "saez": {
+     "traje": "ingeniero_1960",
+     "nombre": "Raúl Sáez"
+    },
+    "obreros": {
+     "traje": "obrero_1960",
+     "grupo": 5
+    },
+    "obrero": {
+     "traje": "obrero_1960",
+     "piel": "0xC68A5C"
+    },
+    "vecinos": {
+     "traje": "vecina_1960",
+     "grupo": 3
+    }
+   },
+   "lugares": [
+    "lago",
+    "barrial",
+    "ribera",
+    "oficina",
+    "puerto"
+   ],
+   "objetos": [
+    "bulldozer",
+    "tronco",
+    "pala",
+    "carta",
+    "casa",
+    "reloj",
+    "gota",
+    "persona",
+    "telefono"
+   ],
+   "portada": {
+    "lugar": "barrial",
+    "personajes": [
+     {
+      "quien": "saez",
+      "gesto": "piensa",
+      "cara": "preocupado"
+     }
+    ],
+    "objetos": [
+     "bulldozer"
+    ],
+    "clima": "despejado",
+    "tono": "calido",
+    "camara": "acercar"
+   },
+   "puntos": {
+    "Lago Riñihue": [
+     -39.83,
+     -72.3
+    ],
+    "Valdivia": [
+     -39.81,
+     -73.25
+    ]
+   }
+  },
+  "estado": "pendiente_revision_humana"
+ },
+ {
+  "id": "tucapel-1553",
+  "titulo": "Lautaro: el plan de Tucapel",
+  "anio": 1553,
+  "sello": "DICIEMBRE DE 1553 · TUCAPEL",
+  "protagonista": "Lautaro, jefe militar mapuche",
+  "lo_que_sabia": [
+   "Vivió años entre los españoles y conoce sus caballos",
+   "Valdivia viene a recuperar el fuerte",
+   "Los jinetes se cansan si no pueden parar",
+   "Si atacan todos juntos, se agotan a la vez"
+  ],
+  "opcion_a": "Atacar por turnos",
+  "opcion_b": "Atacar todos juntos",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "Los españoles capturaron a Lautaro cuando tenía unos 11 años.",
+    "fuentes": [
+     "f3"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "Lautaro sirvió en la caballeriza de Pedro de Valdivia.",
+    "fuentes": [
+     "f3"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "Lautaro contó a los suyos las ventajas y los puntos débiles de los caballos.",
+    "fuentes": [
+     "f3"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "En diciembre de 1553 los mapuche tomaron el fuerte de Tucapel.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "Valdivia llegó con unos 50 jinetes españoles y muchos auxiliares indígenas.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "En vez de atacar en masa, Lautaro envió grupos sucesivos que combatían por turnos.",
+    "fuentes": [
+     "f1",
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "Cada grupo descansaba mientras otro seguía la lucha.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "Los guerreros usaron lanzas, mazas y lazos contra los jinetes.",
+    "fuentes": [
+     "f2"
+    ]
+   },
+   {
+    "id": "h9",
+    "texto": "Los mapuche ganaron la batalla y Valdivia murió después de ser capturado.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h10",
+    "texto": "La victoria animó levantamientos en otras zonas.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h11",
+    "texto": "Lautaro murió el 29 de abril de 1557, a orillas del río Mataquito.",
+    "fuentes": [
+     "f3"
+    ]
+   }
+  ],
+  "disputas": [
+   "El número de guerreros cambia mucho: varios miles según Memoria Chilena y hasta 50.000 o más en crónicas españolas.",
+   "Hay varias versiones de la muerte de Valdivia, algunas legendarias. No se describe cómo murió."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Memoria Chilena, batalla de Tucapel",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-95492.html"
+   },
+   {
+    "id": "f2",
+    "nombre": "Wikipedia, batalla de Tucapel",
+    "url": "https://en.wikipedia.org/wiki/Battle_of_Tucapel"
+   },
+   {
+    "id": "f3",
+    "nombre": "Memoria Chilena, el toqui Lautaro",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-721.html"
+   }
+  ],
+  "dibujo": {
+   "titulo": "LAUTARO",
+   "elenco": {
+    "lautaro": {
+     "traje": "guerrero_mapuche",
+     "nombre": "Lautaro",
+     "abrigo": "0x54391F",
+     "color_gorro": "0xB5352C"
+    },
+    "guerreros": {
+     "traje": "guerrero_mapuche",
+     "grupo": 5
+    },
+    "jefe": {
+     "traje": "mapuche"
+    },
+    "valdivia": {
+     "traje": "conquistador",
+     "nombre": "Valdivia"
+    },
+    "jinetes": {
+     "traje": "conquistador",
+     "grupo": 3
+    }
+   },
+   "lugares": [
+    "bosque",
+    "campo"
+   ],
+   "objetos": [
+    "caballo",
+    "fuerte_quemado",
+    "ruca",
+    "fogata",
+    "lanza",
+    "espada",
+    "reloj",
+    "persona"
+   ],
+   "portada": {
+    "lugar": "bosque",
+    "personajes": [
+     {
+      "quien": "lautaro",
+      "gesto": "piensa",
+      "cara": "decidido"
+     }
+    ],
+    "objetos": [
+     "fogata"
+    ],
+    "clima": "despejado",
+    "tono": "calido",
+    "camara": "acercar"
+   },
+   "puntos": {
+    "Concepción": [
+     -36.83,
+     -73.05
+    ],
+    "Tucapel": [
+     -37.8,
+     -73.4
+    ]
+   }
+  },
+  "estado": "pendiente_revision_humana"
+ },
+ {
+  "id": "agua-futuro",
+  "titulo": "Santiago con la mitad del agua",
+  "anio": 2050,
+  "sello": "ENTRE 2030 Y 2060 · SANTIAGO",
+  "protagonista": "Las personas que viven en Santiago",
+  "lo_que_sabia": [
+   "El Maipo da la mayor parte del agua potable",
+   "Un estudio proyecta mucha menos agua",
+   "Racionar empieza de inmediato",
+   "Una desaladora demora y cuesta mucho"
+  ],
+  "opcion_a": "Racionar el agua ya",
+  "opcion_b": "Traer agua del mar",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "Un estudio para la Dirección General de Aguas proyecta que entre 2030 y 2060 el agua del norte y centro de Chile podría bajar hasta más de 50 %.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "El escenario más optimista del estudio habla de una baja cercana al 20 %.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "El estudio proyecta entre 1 y 2,5 grados más de temperatura.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Cerca del 80 % del agua potable del Gran Santiago depende de la cuenca del Maipo.",
+    "fuentes": [
+     "f3"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "Desde 2010 hay una megasequía, con cerca de 25 a 30 % menos lluvia que en el siglo XX.",
+    "fuentes": [
+     "f3"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "Ya existe un plan de cortes para Santiago: hasta 24 horas, por turnos, cada 4, 6 o 12 días.",
+    "fuentes": [
+     "f4"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "En ese plan, hospitales y hogares de ancianos reciben agua de emergencia.",
+    "fuentes": [
+     "f4"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "Antofagasta se abastece por completo con agua de mar desalada.",
+    "fuentes": [
+     "f5",
+     "f6"
+    ]
+   },
+   {
+    "id": "h9",
+    "texto": "La planta de Antofagasta empezó en 2003 con el 15 % de la demanda.",
+    "fuentes": [
+     "f5"
+    ]
+   },
+   {
+    "id": "h10",
+    "texto": "La última ampliación de esa planta costó 130 millones de dólares.",
+    "fuentes": [
+     "f5"
+    ]
+   }
+  ],
+  "disputas": [
+   "Es una proyección con varios modelos, no una predicción. Decir siempre «podría».",
+   "Santiago está lejos del mar y a más altura que Antofagasta. No dar costos para Santiago: no hay fuente en esta ficha."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Universidad de Chile, balance hídrico",
+    "url": "https://uchile.cl/noticias/169509/agua-en-norte-y-centro-de-chile-disminuiria-hasta-mas-de-50-por-ciento"
+   },
+   {
+    "id": "f2",
+    "nombre": "El Desconcierto, balance hídrico nacional",
+    "url": "https://eldesconcierto.cl/2020/10/14/balance-hidrico-nacional-disponibilidad-de-agua-en-el-norte-y-centro-de-chile-podria-disminuir-mas-de-un-50-por-ciento"
+   },
+   {
+    "id": "f3",
+    "nombre": "Universidad Católica, seguridad del agua",
+    "url": "https://www.uc.cl/academia-en-los-medios/la-crisis-hidrica-esta-redefiniendo-la-seguridad-del-agua-en-la-region-metropolitana/"
+   },
+   {
+    "id": "f4",
+    "nombre": "CNN Chile, protocolo de racionamiento",
+    "url": "https://www.cnnchile.com/pais/protocolo-racionamiento-agua-region-metropolitana/"
+   },
+   {
+    "id": "f5",
+    "nombre": "24 Horas, Antofagasta y el agua desalada",
+    "url": "https://www.24horas.cl/conciencia-24-7/sostenibilidad/antofagasta-primera-ciudad-latinoamerica-agua-desalada"
+   },
+   {
+    "id": "f6",
+    "nombre": "El Rancagüino, desalación en Chile",
+    "url": "https://www.elrancaguino.cl/2025/05/05/la-desalacion-en-chile-una-tecnologia-que-llego-para-quedarse/"
+   }
+  ],
+  "dibujo": {
+   "titulo": "SIN AGUA",
+   "elenco": {
+    "vecina": {
+     "traje": "vecina"
+    },
+    "joven": {
+     "traje": "joven"
+    },
+    "cientifica": {
+     "traje": "cientifica"
+    },
+    "abuela": {
+     "traje": "abuela"
+    },
+    "vecinos": {
+     "traje": "joven",
+     "grupo": 4
+    }
+   },
+   "lugares": [
+    "ciudad",
+    "ciudad_seca",
+    "embalse_seco",
+    "casa_actual",
+    "sala_control",
+    "costa"
+   ],
+   "objetos": [
+    "camion_aljibe",
+    "desaladora",
+    "gota",
+    "vaso",
+    "reloj",
+    "casa",
+    "persona",
+    "banca"
+   ],
+   "portada": {
+    "lugar": "ciudad_seca",
+    "personajes": [
+     {
+      "quien": "vecina",
+      "gesto": "piensa",
+      "cara": "preocupado"
+     }
+    ],
+    "objetos": [
+     "camion_aljibe"
+    ],
+    "clima": "despejado",
+    "tono": "calido",
+    "camara": "acercar"
+   },
+   "puntos": {
+    "Santiago": [
+     -33.45,
+     -70.66
+    ],
+    "Antofagasta": [
+     -23.65,
+     -70.4
+    ]
+   }
+  },
+  "estado": "pendiente_revision_humana",
+  "tipo": "futuro"
+ },
+ {
+  "id": "mineros-2010",
+  "titulo": "Los 33: una máquina o tres",
+  "anio": 2010,
+  "sello": "AGOSTO DE 2010 · ATACAMA",
+  "protagonista": "André Sougarret, ingeniero a cargo del rescate",
+  "lo_que_sabia": [
+   "33 hombres están vivos a unos 700 metros",
+   "Llegar hasta ellos puede tomar meses",
+   "Perforar puede causar otro derrumbe",
+   "Hay tres máquinas posibles, cada una con riesgos"
+  ],
+  "opcion_a": "Apostar por una máquina",
+  "opcion_b": "Perforar con tres planes",
+  "opcion_real": "B",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "El 5 de agosto de 2010 un derrumbe dejó atrapados a 33 mineros en la mina San José.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "Estaban a unos 700 metros de profundidad.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "Tras 17 días, el 22 de agosto, una sonda subió con una nota que decía que los 33 estaban vivos.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "El presidente prometió tenerlos en casa para Navidad.",
+    "fuentes": [
+     "f3"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "Perforar a través del bloque caído podía provocar otro derrumbe.",
+    "fuentes": [
+     "f3"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "El equipo usó tres planes a la vez, llamados A, B y C, cada uno con una máquina distinta.",
+    "fuentes": [
+     "f1",
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "Sougarret explicó que la única forma de bajar el riesgo era tener alternativas.",
+    "fuentes": [
+     "f3"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "El 6 de septiembre el plan B se detuvo por un daño en la broca.",
+    "fuentes": [
+     "f2"
+    ]
+   },
+   {
+    "id": "h9",
+    "texto": "El 9 de octubre el plan B llegó hasta los mineros.",
+    "fuentes": [
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h10",
+    "texto": "El 13 de octubre sacaron a los 33 en una cápsula llamada Fénix.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h11",
+    "texto": "La cápsula medía 4 metros de largo.",
+    "fuentes": [
+     "f1"
+    ]
+   }
+  ],
+  "disputas": [
+   "Según la fuente, la profundidad se da en 688 metros, 700 metros o 2.300 pies. Decir «unos 700 metros».",
+   "Los protagonistas están vivos: no inventar frases, emociones ni conflictos."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Minería Chilena, hitos del rescate",
+    "url": "https://www.mch.cl/los-hitos-en-el-rescate-de-san-jose/"
+   },
+   {
+    "id": "f2",
+    "nombre": "CNN en WRAL, cronología del rescate",
+    "url": "https://www.wral.com/2010-chilean-mine-rescue-fast-facts/17356351/"
+   },
+   {
+    "id": "f3",
+    "nombre": "AP en Arizona Daily Star, el ingeniero del rescate",
+    "url": "https://tucson.com/news/world/cool-headed-engineer-masterminded-chile-rescue/article_2e87add4-9a7c-5b39-894c-6a6927f4b2df.html"
+   }
+  ],
+  "dibujo": {
+   "titulo": "LOS 33",
+   "elenco": {
+    "sougarret": {
+     "traje": "ingeniero_2010",
+     "nombre": "Sougarret"
+    },
+    "mineros": {
+     "traje": "minero",
+     "grupo": 5
+    },
+    "minero": {
+     "traje": "minero"
+    },
+    "rescatistas": {
+     "traje": "rescatista",
+     "grupo": 3
+    },
+    "familia": {
+     "traje": "vecina",
+     "grupo": 3
+    }
+   },
+   "lugares": [
+    "faena",
+    "mina",
+    "sala_control"
+   ],
+   "objetos": [
+    "perforadora",
+    "capsula",
+    "carpa",
+    "bandera_chile",
+    "sonda",
+    "carta",
+    "reloj",
+    "persona",
+    "pan",
+    "casa"
+   ],
+   "portada": {
+    "lugar": "faena",
+    "personajes": [
+     {
+      "quien": "sougarret",
+      "gesto": "piensa",
+      "cara": "preocupado"
+     }
+    ],
+    "objetos": [
+     "perforadora"
+    ],
+    "clima": "despejado",
+    "tono": "calido",
+    "camara": "acercar"
+   },
+   "puntos": {
+    "Copiapó": [
+     -27.37,
+     -70.33
+    ],
+    "Mina San José": [
+     -27.16,
+     -70.5
+    ]
+   }
+  },
+  "estado": "pendiente_revision_humana"
+ },
+ {
+  "id": "estrecho-1520",
+  "titulo": "Magallanes: seguir o volver",
+  "anio": 1520,
+  "sello": "OCTUBRE DE 1520 · EXTREMO SUR",
+  "protagonista": "Fernando de Magallanes, capitán general",
+  "lo_que_sabia": [
+   "Encontraron un paso, pero no saben adónde sale",
+   "Quedan víveres para dos o tres meses",
+   "Un piloto pide volver a España",
+   "Nadie conoce el tamaño del mar que sigue"
+  ],
+  "opcion_a": "Seguir hacia el oeste",
+  "opcion_b": "Volver a España",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "El 21 de octubre de 1520 la flota llegó a la entrada oriental del estrecho.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "Magallanes calculaba que quedaban víveres para dos o tres meses.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "El piloto Esteban Gómez pidió volver a España por la misma ruta.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Magallanes rechazó la idea y ordenó seguir.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "Lo llamaron estrecho de Todos los Santos.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "La nave San Antonio se amotinó, volvió a España y llegó a Sevilla el 6 de mayo de 1521.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "Las otras tres naves salieron al Pacífico el 28 de noviembre de 1520.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "Cruzar el Pacífico tomó más de tres meses.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h9",
+    "texto": "El cronista Pigafetta contó que comieron polvo de galleta y cueros ablandados.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h10",
+    "texto": "De los 166 hombres que empezaron ese cruce, murieron 19.",
+    "fuentes": [
+     "f1"
+    ]
+   }
+  ],
+  "disputas": [
+   "Los amotinados dieron otra versión: que esperaron a las demás naves y no las encontraron.",
+   "No presentar la zona como tierra vacía ni decir que Magallanes la descubrió para sus habitantes: allí ya vivían pueblos originarios.",
+   "Las naves y los trajes son dibujos de época aproximados."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Wikipedia, expedición de Magallanes",
+    "url": "https://en.wikipedia.org/wiki/Magellan_expedition"
+   },
+   {
+    "id": "f2",
+    "nombre": "Boletín del Centro Naval, Argentina",
+    "url": "https://mail.centronaval.org.ar/boletin/BCN852/852-CONFERENCIA-MERINO.pdf"
+   }
+  ],
+  "dibujo": {
+   "titulo": "EL ESTRECHO",
+   "elenco": {
+    "magallanes": {
+     "traje": "capitan_1520",
+     "nombre": "Magallanes"
+    },
+    "gomez": {
+     "traje": "capitan_1520",
+     "nombre": "Esteban Gómez",
+     "abrigo": "0x5A3A26",
+     "detalle": "0xD8D2C2",
+     "gorro": "",
+     "barba": "bigote",
+     "pelo": "0x6B4426"
+    },
+    "marineros": {
+     "traje": "marinero_1520",
+     "grupo": 4
+    }
+   },
+   "lugares": [
+    "estrecho",
+    "cubierta",
+    "mar",
+    "costa"
+   ],
+   "objetos": [
+    "nao",
+    "barriles",
+    "cajas",
+    "mapa_ruta",
+    "pan",
+    "reloj",
+    "catalejo",
+    "farol"
+   ],
+   "portada": {
+    "lugar": "cubierta",
+    "personajes": [
+     {
+      "quien": "magallanes",
+      "gesto": "piensa",
+      "cara": "preocupado"
+     }
+    ],
+    "objetos": [
+     "barriles"
+    ],
+    "clima": "despejado",
+    "tono": "calido",
+    "camara": "acercar"
+   },
+   "puntos": {
+    "Sevilla": [
+     37.38,
+     -5.99
+    ],
+    "El estrecho": [
+     -53.5,
+     -71.0
+    ],
+    "Guam": [
+     13.44,
+     144.79
+    ]
+   }
+  },
+  "estado": "pendiente_revision_humana"
+ },
+ {
+  "id": "rancagua-1814",
+  "titulo": "O'Higgins: atrapado en Rancagua",
+  "anio": 1814,
+  "sello": "2 DE OCTUBRE DE 1814 · RANCAGUA",
+  "protagonista": "Bernardo O'Higgins, jefe patriota",
+  "lo_que_sabia": [
+   "La plaza está rodeada",
+   "Cortaron el agua",
+   "Casi no quedan municiones",
+   "La ayuda de Carrera se acercó y se retiró"
+  ],
+  "opcion_a": "Romper el cerco a caballo",
+  "opcion_b": "Resistir y esperar ayuda",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "El 1 y 2 de octubre de 1814 las tropas realistas de Osorio rodearon a los patriotas en Rancagua.",
+    "fuentes": [
+     "f1",
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "Los realistas cortaron la acequia que llevaba agua a la villa.",
+    "fuentes": [
+     "f1",
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "Dentro había unos 1.700 defensores. Los atacantes eran cerca de 5.000.",
+    "fuentes": [
+     "f1",
+     "f3"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "O'Higgins escribió a Carrera: «Si vienen municiones y carga la tercera división, todo está hecho».",
+    "fuentes": [
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "Carrera respondió que las municiones solo podían llegar en la punta de las bayonetas.",
+    "fuentes": [
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "La tercera división se acercó el día 2 y luego se retiró.",
+    "fuentes": [
+     "f3"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "Al final casi no quedaban municiones.",
+    "fuentes": [
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "O'Higgins reunió unos 280 caballos y salió por la trinchera de La Merced.",
+    "fuentes": [
+     "f2"
+    ]
+   },
+   {
+    "id": "h9",
+    "texto": "O'Higgins logró romper el cerco a caballo.",
+    "fuentes": [
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h10",
+    "texto": "Más de dos tercios de los defensores quedaron muertos, heridos o prisioneros.",
+    "fuentes": [
+     "f2"
+    ]
+   },
+   {
+    "id": "h11",
+    "texto": "Los sobrevivientes se refugiaron en Mendoza y terminó la Patria Vieja.",
+    "fuentes": [
+     "f1"
+    ]
+   }
+  ],
+  "disputas": [
+   "La duración del combate cambia según la fuente: 33 horas o más de 36.",
+   "El papel de Carrera y las cifras de tropas se discuten desde entonces. No culpar a nadie."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Memoria Chilena, batalla de Rancagua",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-94412.html"
+   },
+   {
+    "id": "f2",
+    "nombre": "El Rancagüino",
+    "url": "https://www.elrancaguino.cl/2009/10/02/la-batalla-de-rancagua/"
+   },
+   {
+    "id": "f3",
+    "nombre": "Hispanopedia, batalla de Rancagua",
+    "url": "https://es.hispanopedia.com/wiki/Batalla_de_Rancagua"
+   }
+  ],
+  "dibujo": {
+   "titulo": "RANCAGUA",
+   "elenco": {
+    "ohiggins": {
+     "traje": "oficial_1814",
+     "nombre": "O'Higgins",
+     "pelo": "0x7A4A2A",
+     "barba": ""
+    },
+    "patriotas": {
+     "traje": "soldado_1814",
+     "grupo": 4
+    },
+    "realistas": {
+     "traje": "realista",
+     "grupo": 4
+    },
+    "mensajero": {
+     "traje": "arriero"
+    }
+   },
+   "lugares": [
+    "plaza_colonial",
+    "campo",
+    "cordillera",
+    "tienda"
+   ],
+   "objetos": [
+    "barricada",
+    "canon",
+    "caballo",
+    "explosion",
+    "fogata",
+    "municion",
+    "gota",
+    "carta",
+    "espada",
+    "reloj",
+    "persona"
+   ],
+   "portada": {
+    "lugar": "plaza_colonial",
+    "personajes": [
+     {
+      "quien": "ohiggins",
+      "gesto": "piensa",
+      "cara": "preocupado"
+     }
+    ],
+    "objetos": [
+     "barricada"
+    ],
+    "clima": "humo",
+    "tono": "tension",
+    "camara": "acercar"
+   },
+   "puntos": {
+    "Rancagua": [
+     -34.17,
+     -70.74
+    ],
+    "Mendoza": [
+     -32.89,
+     -68.84
+    ],
+    "Santiago": [
+     -33.45,
+     -70.66
+    ]
+   }
+  },
+  "estado": "pendiente_revision_humana"
+ },
+ {
+  "id": "winnipeg-1939",
+  "titulo": "El Winnipeg: cancelar o dejar que vengan",
+  "anio": 1939,
+  "sello": "JULIO DE 1939 · SANTIAGO",
+  "protagonista": "Pedro Aguirre Cerda, presidente de Chile",
+  "lo_que_sabia": [
+   "Más de 2.000 refugiados esperan en Francia",
+   "La prensa opositora ataca el viaje",
+   "Su canciller ya presentó la renuncia",
+   "El país se recupera del terremoto de Chillán"
+  ],
+  "opcion_a": "Cancelar el viaje",
+  "opcion_b": "Dejar que vengan",
+  "opcion_real": "B",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "El presidente Aguirre Cerda encargó a Pablo Neruda traer refugiados españoles desde Francia.",
+    "fuentes": [
+     "f1",
+     "f5"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "Diarios y políticos conservadores atacaron la llegada de los refugiados.",
+    "fuentes": [
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "Según las memorias de Neruda, recibió un telegrama que pedía desmentir la noticia o cancelar el viaje.",
+    "fuentes": [
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "El canciller Abraham Ortega presentó su renuncia el 4 de julio de 1939.",
+    "fuentes": [
+     "f2"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "Ortega renunció porque no estaba de acuerdo con cancelar el plan.",
+    "fuentes": [
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "El gobierno no aceptó la renuncia y el viaje siguió adelante.",
+    "fuentes": [
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "El Winnipeg era un carguero que se adaptó para llevar pasajeros.",
+    "fuentes": [
+     "f1",
+     "f4"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "El 4 de agosto de 1939 zarpó de Pauillac, en Francia, con más de 2.000 personas.",
+    "fuentes": [
+     "f1",
+     "f3",
+     "f4"
+    ]
+   },
+   {
+    "id": "h9",
+    "texto": "Llegó a Valparaíso a comienzos de septiembre de 1939.",
+    "fuentes": [
+     "f1",
+     "f3",
+     "f4"
+    ]
+   },
+   {
+    "id": "h10",
+    "texto": "Chile necesitaba mano de obra después del terremoto de Chillán.",
+    "fuentes": [
+     "f5"
+    ]
+   }
+  ],
+  "disputas": [
+   "El telegrama se conoce por las memorias de Neruda, escritas mucho después.",
+   "El número de pasajeros va de 2.072 a unos 2.350. Decir «más de 2.000».",
+   "No decir que el presidente quería cancelar: las fuentes hablan de dudas y presiones."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Memoria Chilena, cónsul para la inmigración española",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-96360.html"
+   },
+   {
+    "id": "f2",
+    "nombre": "Foro por la Memoria, las dificultades del Winnipeg",
+    "url": "https://www.foroporlamemoria.info/documentos/dificultades_winnipeg.htm"
+   },
+   {
+    "id": "f3",
+    "nombre": "Wikipedia, viaje del Winnipeg",
+    "url": "https://es.wikipedia.org/wiki/Viaje_del_Winnipeg_de_1939"
+   },
+   {
+    "id": "f4",
+    "nombre": "The Clinic, el Winnipeg",
+    "url": "https://www.theclinic.cl/2019/08/31/el-winnipeg-la-primera-accion-politica-de-pablo-neruda/"
+   },
+   {
+    "id": "f5",
+    "nombre": "Equipo Nizkor, Neruda y el Winnipeg",
+    "url": "https://derechos.org/nizkor/espana/doc/neruda.html"
+   }
+  ],
+  "dibujo": {
+   "titulo": "EL WINNIPEG",
+   "elenco": {
+    "presidente": {
+     "traje": "presidente_1939",
+     "nombre": "Aguirre Cerda"
+    },
+    "ortega": {
+     "traje": "civil_1900",
+     "nombre": "Abraham Ortega",
+     "gorro": "",
+     "peinado": "raya",
+     "barba": ""
+    },
+    "neruda": {
+     "traje": "poeta_1939",
+     "nombre": "Neruda"
+    },
+    "refugiados": {
+     "traje": "refugiado_1939",
+     "grupo": 5
+    },
+    "madre": {
+     "traje": "refugiada_1939"
+    }
+   },
+   "lugares": [
+    "oficina",
+    "puerto_1939",
+    "mar",
+    "cubierta"
+   ],
+   "objetos": [
+    "carguero",
+    "cajas",
+    "carta",
+    "telegrama",
+    "telefono",
+    "bandera_chile",
+    "casa",
+    "reloj",
+    "persona",
+    "pan"
+   ],
+   "portada": {
+    "lugar": "oficina",
+    "personajes": [
+     {
+      "quien": "presidente",
+      "gesto": "piensa",
+      "cara": "preocupado"
+     }
+    ],
+    "objetos": [],
+    "clima": "despejado",
+    "tono": "calido",
+    "camara": "acercar"
+   },
+   "puntos": {
+    "Pauillac": [
+     45.2,
+     -0.75
+    ],
+    "Valparaíso": [
+     -33.04,
+     -71.63
+    ]
+   },
+   "barco": "WINNIPEG"
+  },
+  "estado": "pendiente_revision_humana"
+ },
+ {
+  "id": "andes-1817",
+  "titulo": "San Martín: el engaño de los Andes",
+  "anio": 1817,
+  "sello": "ENERO DE 1817 · MENDOZA",
+  "protagonista": "José de San Martín, jefe del Ejército de los Andes",
+  "lo_que_sabia": [
+   "Unos 4.000 soldados deben cruzar los Andes",
+   "El enemigo no sabe por dónde vendrán",
+   "Un solo ejército avanza más protegido",
+   "Dividirse confunde, pero también debilita"
+  ],
+  "opcion_a": "Cruzar por un solo paso",
+  "opcion_b": "Dividir el ejército",
+  "opcion_real": "B",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "El Ejército de los Andes partió de Mendoza en enero de 1817.",
+    "fuentes": [
+     "f1",
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "Llevaba unos 4.000 soldados y cerca de 1.400 auxiliares.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "También llevaba unas 10.000 mulas y 1.600 caballos.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "El ejército se dividió en seis columnas.",
+    "fuentes": [
+     "f1",
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "La columna principal cruzó por Los Patos y la segunda por Uspallata.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "Las otras cuatro columnas buscaban confundir al enemigo.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "En 1816 San Martín se reunió con jefes pehuenches y dejó correr la idea de que cruzaría por el sur.",
+    "fuentes": [
+     "f4"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "De noche helaba y de día hacía mucho calor.",
+    "fuentes": [
+     "f2"
+    ]
+   },
+   {
+    "id": "h9",
+    "texto": "Bernardo O'Higgins iba en la columna principal.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h10",
+    "texto": "El 12 de febrero de 1817 los patriotas ganaron la batalla de Chacabuco.",
+    "fuentes": [
+     "f2",
+     "f5"
+    ]
+   },
+   {
+    "id": "h11",
+    "texto": "Después de Chacabuco, los patriotas tomaron Santiago.",
+    "fuentes": [
+     "f2"
+    ]
+   }
+  ],
+  "disputas": [
+   "La fecha exacta de salida va del 5 al 19 de enero según la columna y la fuente.",
+   "Las cifras de tropas, mulas y pérdidas cambian entre autores. No dar número de muertos en el cruce."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "La Capital, cruce de los Andes",
+    "url": "https://www.lacapital.com.ar/informacion-general/cruce-los-andes-la-historia-del-paso-san-martin-la-cordillera-n10112457.html"
+   },
+   {
+    "id": "f2",
+    "nombre": "Perfil, estrategia del cruce",
+    "url": "https://www.perfil.com/noticias/cultura/jose-de-san-martin-y-la-estrategia-del-cruce-de-los-andes-que-transformo-el-continente.phtml"
+   },
+   {
+    "id": "f3",
+    "nombre": "Los Andes, agentes secretos del cruce",
+    "url": "https://www.losandes.com.ar/los-agentes-secretos-del-cruce-de-los-andes-por-juan-marcelo-calabria/"
+   },
+   {
+    "id": "f4",
+    "nombre": "Canal 26, el encuentro con los pehuenches",
+    "url": "https://www.canal26.com/historia/2026/10/18/en-septiembre-de-1816-san-martin-llego-a-un-fuerte-de-mendoza-y-reunio-a-los-caciques-pehuenches-les-pidio-permiso-para-cruzar-los-andes-y-preparo-una-trampa-contra-los-espanoles/"
+   },
+   {
+    "id": "f5",
+    "nombre": "Billiken, cruce de los Andes",
+    "url": "https://billiken.lat/interesante/la-gran-hazana-del-cruce-de-los-andes-el-primer-paso-de-san-martin-para-liberar-medio-continente/"
+   }
+  ],
+  "dibujo": {
+   "titulo": "LOS ANDES",
+   "elenco": {
+    "sanmartin": {
+     "traje": "oficial_1814",
+     "nombre": "San Martín",
+     "pelo": "0x17130F",
+     "abrigo": "0x1F2E52",
+     "barba": ""
+    },
+    "ohiggins": {
+     "traje": "oficial_1814",
+     "nombre": "O'Higgins",
+     "pelo": "0x7A4A2A",
+     "gorro": ""
+    },
+    "granaderos": {
+     "traje": "granadero_andes",
+     "grupo": 4
+    },
+    "arrieros": {
+     "traje": "arriero",
+     "grupo": 3
+    },
+    "cacique": {
+     "traje": "mapuche"
+    }
+   },
+   "lugares": [
+    "campamento",
+    "cordillera",
+    "tienda",
+    "campo"
+   ],
+   "objetos": [
+    "mula",
+    "caballo",
+    "canon",
+    "carpa",
+    "fogata",
+    "mapa_ruta",
+    "carta",
+    "espada",
+    "reloj",
+    "municion",
+    "persona",
+    "catalejo"
+   ],
+   "portada": {
+    "lugar": "campamento",
+    "personajes": [
+     {
+      "quien": "sanmartin",
+      "gesto": "piensa",
+      "cara": "serio"
+     }
+    ],
+    "objetos": [
+     "mula"
+    ],
+    "clima": "despejado",
+    "tono": "calido",
+    "camara": "acercar"
+   },
+   "puntos": {
+    "Mendoza": [
+     -32.89,
+     -68.84
+    ],
+    "Los Patos": [
+     -32.45,
+     -70.1
+    ],
+    "Uspallata": [
+     -32.6,
+     -69.35
+    ],
+    "Santiago": [
+     -33.45,
+     -70.66
+    ]
+   }
+  },
+  "estado": "pendiente_revision_humana"
+ },
+ {
+  "id": "almagro-1536",
+  "titulo": "Almagro: la nieve o el desierto",
+  "anio": 1536,
+  "sello": "1536 · COPIAPÓ",
+  "protagonista": "Diego de Almagro, jefe de la expedición",
+  "lo_que_sabia": [
+   "La cordillera ya mató a cientos de los suyos",
+   "El desierto casi no tiene agua",
+   "Jefes locales hablan de pozos en el camino",
+   "En Cuzco hay un gran levantamiento"
+  ],
+  "opcion_a": "Volver por la cordillera",
+  "opcion_b": "Cruzar el desierto",
+  "opcion_real": "B",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "La expedición de Almagro salió de Cuzco en 1535.",
+    "fuentes": [
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "En la cordillera murieron de frío y hambre muchos soldados, indígenas y animales.",
+    "fuentes": [
+     "f2",
+     "f4"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "El cronista Rosales habló de más de 500 muertos y 100 caballos congelados.",
+    "fuentes": [
+     "f2"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Almagro llegó al valle de Copiapó en 1536.",
+    "fuentes": [
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "No encontraron el oro que buscaban.",
+    "fuentes": [
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "En Perú estalló el levantamiento de Manco Inca.",
+    "fuentes": [
+     "f1",
+     "f3"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "Sus hombres temían volver a cruzar la cordillera.",
+    "fuentes": [
+     "f1",
+     "f4"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "Jefes locales le dijeron que en el camino del desierto había pozos de agua dulce.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h9",
+    "texto": "Unos 400 hombres marcharon con calabazas y bolsas de cuero para llevar agua.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h10",
+    "texto": "La expedición cruzó el desierto de Atacama y volvió al Perú.",
+    "fuentes": [
+     "f1",
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h11",
+    "texto": "A comienzos de 1537 llegaron al valle de Arequipa.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h12",
+    "texto": "El cronista Molina escribió que en el desierto murieron muchos indígenas.",
+    "fuentes": [
+     "f4"
+    ]
+   }
+  ],
+  "disputas": [
+   "La cifra de 500 muertos viene de un solo cronista, que escribió un siglo después.",
+   "La mayoría de los muertos eran indígenas y africanos esclavizados, llevados a la fuerza. Hay que decirlo."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Museo Chileno de Arte Precolombino",
+    "url": "https://chileprecolombino.cl/en/el-encuentro/norte-arido/"
+   },
+   {
+    "id": "f2",
+    "nombre": "Currículum Nacional, Ministerio de Educación",
+    "url": "https://www.curriculumnacional.cl/614/articles-30083_recurso_pdf.pdf"
+   },
+   {
+    "id": "f3",
+    "nombre": "Memoria Chilena, Diego de Almagro",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-584.html"
+   },
+   {
+    "id": "f4",
+    "nombre": "Biblioteca Nacional Digital, expedición de Almagro",
+    "url": "https://www.bibliotecanacionaldigital.gob.cl/pywb/dibam/20190102013601mp_/http://www.memoriachilena.cl/archivos2/pdfs/MC0012622.pdf"
+   }
+  ],
+  "dibujo": {
+   "titulo": "ALMAGRO",
+   "elenco": {
+    "almagro": {
+     "traje": "conquistador",
+     "nombre": "Almagro",
+     "pelo": "0x6B6560",
+     "arrugas": true,
+     "gorro": ""
+    },
+    "soldados": {
+     "traje": "conquistador",
+     "grupo": 3
+    },
+    "cargadores": {
+     "traje": "andino",
+     "grupo": 4
+    },
+    "jefe": {
+     "traje": "andino",
+     "abrigo": "0x4F6E8C",
+     "detalle": "0xE9E2D0"
+    }
+   },
+   "lugares": [
+    "cordillera",
+    "desierto",
+    "campo",
+    "tienda"
+   ],
+   "objetos": [
+    "llama",
+    "caballo",
+    "fogata",
+    "carpa",
+    "cajas",
+    "gota",
+    "oro",
+    "mapa_ruta",
+    "lanza",
+    "carta",
+    "persona"
+   ],
+   "portada": {
+    "lugar": "desierto",
+    "personajes": [
+     {
+      "quien": "almagro",
+      "gesto": "piensa",
+      "cara": "preocupado"
+     }
+    ],
+    "objetos": [
+     "llama"
+    ],
+    "clima": "despejado",
+    "tono": "calido",
+    "camara": "acercar"
+   },
+   "puntos": {
+    "Cuzco": [
+     -13.52,
+     -71.97
+    ],
+    "Copiapó": [
+     -27.37,
+     -70.33
+    ],
+    "Arequipa": [
+     -16.4,
+     -71.54
+    ]
+   }
+  },
+  "estado": "pendiente_revision_humana"
+ },
+ {
+  "id": "poblacion-futuro",
+  "titulo": "Chile en 2070: más abuelos que niños",
+  "anio": 2070,
+  "sello": "HACIA 2070 · CHILE",
+  "protagonista": "Las personas que vivirán en Chile en 2070",
+  "lo_que_sabia": [
+   "Desde 2036 habría menos habitantes cada año",
+   "Cuatro de cada diez tendrían 65 años o más",
+   "Trabajar más años alivia pronto",
+   "Apoyar la crianza tarda décadas en notarse"
+  ],
+  "opcion_a": "Trabajar más años",
+  "opcion_b": "Apoyar la crianza",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "El INE proyecta que la población de Chile llegará a su máximo en 2035, con unos 20,6 millones.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "Desde 2036 la población empezaría a bajar.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "En 2070 habría cerca de 17 millones de habitantes.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "En 2070, el 42,6 % tendría 65 años o más.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "Desde 2028 habría más muertes que nacimientos.",
+    "fuentes": [
+     "f1",
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "En 2070 los menores de 15 años serían el 7,2 %.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "En 2026 nacerían 0,92 hijos por mujer. Para mantener la población hacen falta 2,1.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "En 2009 nacieron 252.691 niños. En 2024, 155.123.",
+    "fuentes": [
+     "f3"
+    ]
+   },
+   {
+    "id": "h9",
+    "texto": "El gasto en salud podría subir de 5,6 % a cerca de 12 % del PIB en 25 años.",
+    "fuentes": [
+     "f4"
+    ]
+   },
+   {
+    "id": "h10",
+    "texto": "La esperanza de vida subiría a 88,4 años en 2070.",
+    "fuentes": [
+     "f1"
+    ]
+   }
+  ],
+  "disputas": [
+   "Es una proyección basada en supuestos, no una predicción. El INE la actualiza cada pocos años.",
+   "No culpar a las mujeres, a los mayores ni a los migrantes. No dar por hecho que alguna medida funciona: no hay fuente en esta ficha."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "INE, proyecciones de población",
+    "url": "https://www.ine.gob.cl/sala-de-prensa/prensa/general/noticia/2026/01/28/el-ine-proyecta-que-en-2026-la-poblaci%C3%B3n-de-chile-alcanzar%C3%A1-las-20.150.948-personas-llegando-a-su-nivel-m%C3%A1ximo-a-mediados-de-la-pr%C3%B3xima-d%C3%A9cada"
+   },
+   {
+    "id": "f2",
+    "nombre": "CNN Chile, proyección del INE",
+    "url": "https://www.cnnchile.com/pais/ine-proyecta-que-en-2036-la-poblacion-en-chile-dejara-de-crecer-y-comenzara-una-disminucion-gradual/"
+   },
+   {
+    "id": "f3",
+    "nombre": "24 Horas, natalidad y envejecimiento",
+    "url": "https://www.24horas.cl/actualidad/nacional/chile-mas-muertes-nacimientos-envejecimiento"
+   },
+   {
+    "id": "f4",
+    "nombre": "Diario Financiero, envejecimiento y gasto",
+    "url": "https://www.df.cl/economia-y-politica/macro/acelerado-envejecimiento-de-la-poblacion-presionara-el-crecimiento-y"
+   }
+  ],
+  "dibujo": {
+   "titulo": "CHILE 2070",
+   "elenco": {
+    "abuela": {
+     "traje": "abuela"
+    },
+    "abuelo": {
+     "traje": "abuelo"
+    },
+    "abuelos": {
+     "traje": "abuelo",
+     "grupo": 4
+    },
+    "joven": {
+     "traje": "joven"
+    },
+    "madre": {
+     "traje": "vecina"
+    },
+    "cientifica": {
+     "traje": "cientifica"
+    }
+   },
+   "lugares": [
+    "ciudad",
+    "escuela",
+    "casa_actual",
+    "sala_control",
+    "costa"
+   ],
+   "objetos": [
+    "columpio",
+    "banca",
+    "cuna",
+    "reloj",
+    "casa",
+    "persona",
+    "oro"
+   ],
+   "portada": {
+    "lugar": "ciudad",
+    "personajes": [
+     {
+      "quien": "abuela",
+      "gesto": "piensa",
+      "cara": "serio"
+     }
+    ],
+    "objetos": [
+     "columpio"
+    ],
+    "clima": "despejado",
+    "tono": "calido",
+    "camara": "acercar"
+   }
+  },
+  "estado": "pendiente_revision_humana",
+  "tipo": "futuro"
+ },
+ {
   "id": "californian-1912",
   "titulo": "El barco que vio los cohetes del Titanic",
   "anio": 1912,
@@ -255,119 +2556,6 @@
    "Oko",
    "LGM-30 Minuteman",
    "Able Archer 83"
-  ]
- },
- {
-  "id": "yelcho-1916",
-  "titulo": "El barco chileno que no debía tocar el hielo",
-  "anio": 1916,
-  "sello": "25 DE AGOSTO DE 1916 · PUNTA ARENAS",
-  "protagonista": "Luis Pardo, piloto de la Armada de Chile",
-  "lo_que_sabia": [
-   "22 hombres esperan en isla Elefante",
-   "Tres rescates ya fracasaron por el hielo",
-   "La Yelcho no tiene radio ni calefacción",
-   "La orden es no arriesgarla en el hielo"
-  ],
-  "opcion_a": "Zarpar con la Yelcho",
-  "opcion_b": "Esperar un barco mejor",
-  "opcion_real": "A",
-  "hechos": [
-   {
-    "id": "h1",
-    "texto": "Tres intentos de rescate de Shackleton habían fracasado por el hielo.",
-    "fuentes": [
-     "f1",
-     "f2"
-    ]
-   },
-   {
-    "id": "h2",
-    "texto": "La Yelcho era un barco pequeño de la Armada, sin radio ni calefacción, que nunca se pensó para la Antártica.",
-    "fuentes": [
-     "f1",
-     "f3"
-    ]
-   },
-   {
-    "id": "h3",
-    "texto": "La Armada autorizó el viaje con la instrucción de no arriesgar la Yelcho en el hielo.",
-    "fuentes": [
-     "f1"
-    ]
-   },
-   {
-    "id": "h4",
-    "texto": "Otra escampavía, la Toro, necesitaba unos 15 días de reparación.",
-    "fuentes": [
-     "f2"
-    ]
-   },
-   {
-    "id": "h5",
-    "texto": "La Yelcho zarpó de Punta Arenas el 25 de agosto de 1916.",
-    "fuentes": [
-     "f2",
-     "f3"
-    ]
-   },
-   {
-    "id": "h6",
-    "texto": "El 30 de agosto de 1916 rescató a los 22 hombres de isla Elefante.",
-    "fuentes": [
-     "f1",
-     "f2",
-     "f3"
-    ]
-   },
-   {
-    "id": "h7",
-    "texto": "Pardo escribió a su padre: «No volveré solo».",
-    "fuentes": [
-     "f1"
-    ]
-   },
-   {
-    "id": "h8",
-    "texto": "Pardo rechazó una recompensa de 25.000 libras del gobierno británico.",
-    "fuentes": [
-     "f1"
-    ]
-   }
-  ],
-  "disputas": [
-   "La frase de la carta está traducida del inglés: buscar el original en español antes de citarla."
-  ],
-  "fuentes": [
-   {
-    "id": "f1",
-    "nombre": "Artículo del UK Antarctic Heritage Trust",
-    "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/550934/Pardo_and_Shackleton_Article__UKAHT__Antarctic_Times.pdf"
-   },
-   {
-    "id": "f2",
-    "nombre": "El Mostrador, 110 años del rescate",
-    "url": "https://www.elmostrador.cl/cultura/2026/08/30/a-110-anos-del-rescate-del-piloto-pardouna-hazana-naval-y-humana/"
-   },
-   {
-    "id": "f3",
-    "nombre": "Wikipedia, Luis Pardo",
-    "url": "https://en.wikipedia.org/wiki/Luis_Pardo"
-   }
-  ],
-  "consultas_imagen": [
-   "Yelcho 1916 Punta Arenas",
-   "Elephant Island party 1916 Hurley",
-   "Luis Pardo Villalón"
-  ],
-  "nota_derechos": "Fotos de 1916. Las de Frank Hurley (murió en 1962) pueden seguir protegidas fuera de EE. UU.: revisar antes de usarlas.",
-  "estado": "pendiente_revision_humana",
-  "articulos": [
-   "Yelcho (1906)",
-   "Luis Pardo",
-   "Elephant Island",
-   "Imperial Trans-Antarctic Expedition",
-   "Ernest Shackleton"
   ]
  },
  {
@@ -2223,108 +4411,5 @@
    "Klas Fleming (admiral)"
   ],
   "imagenes_hasta": 2100
- },
- {
-  "id": "rinihue-1960",
-  "titulo": "Riñihue: 63 días contra un lago",
-  "anio": 1960,
-  "sello": "MAYO DE 1960 · SUR DE CHILE",
-  "protagonista": "Raúl Sáez, ingeniero a cargo",
-  "lo_que_sabia": [
-   "Los derrumbes taparon el desagüe del lago",
-   "El agua sube cada día",
-   "Río abajo está Valdivia",
-   "Las máquinas se hunden en el barro"
-  ],
-  "opcion_a": "Rebajar el tapón a mano",
-  "opcion_b": "Volarlo con explosivos",
-  "opcion_real": "A",
-  "hechos": [
-   {
-    "id": "h1",
-    "texto": "El terremoto del 22 de mayo de 1960 provocó derrumbes que taparon el desagüe del lago Riñihue.",
-    "fuentes": [
-     "f1",
-     "f2"
-    ]
-   },
-   {
-    "id": "h2",
-    "texto": "El tapón principal medía 24 metros de alto y 1,5 kilómetros de largo.",
-    "fuentes": [
-     "f1"
-    ]
-   },
-   {
-    "id": "h3",
-    "texto": "El lago subía unos 50 centímetros diarios.",
-    "fuentes": [
-     "f1"
-    ]
-   },
-   {
-    "id": "h4",
-    "texto": "Más de 100.000 personas estaban en riesgo.",
-    "fuentes": [
-     "f1"
-    ]
-   },
-   {
-    "id": "h5",
-    "texto": "Se rechazó una propuesta estadounidense de volar los tapones desde un helicóptero.",
-    "fuentes": [
-     "f2"
-    ]
-   },
-   {
-    "id": "h6",
-    "texto": "Más de 450 hombres trabajaron con 27 máquinas y, donde estas se atascaban, a pala.",
-    "fuentes": [
-     "f1",
-     "f2"
-    ]
-   },
-   {
-    "id": "h7",
-    "texto": "La operación duró 63 días y el agua salió de forma controlada entre el 24 y el 26 de julio.",
-    "fuentes": [
-     "f1"
-    ]
-   },
-   {
-    "id": "h8",
-    "texto": "Valdivia se inundó unos dos metros, de forma gradual.",
-    "fuentes": [
-     "f1"
-    ]
-   }
-  ],
-  "disputas": [
-   "La propuesta de usar explosivos solo aparece en una de las fuentes consultadas: falta una segunda antes de publicar."
-  ],
-  "fuentes": [
-   {
-    "id": "f1",
-    "nombre": "Consejo de Políticas de Infraestructura",
-    "url": "https://cpichile.org/operacion-rinihue-los-heroes-de-ayer-y-hoy/"
-   },
-   {
-    "id": "f2",
-    "nombre": "Wikipedia, Riñihuazo",
-    "url": "https://en.wikipedia.org/wiki/Ri%C3%B1ihuazo"
-   },
-   {
-    "id": "f3",
-    "nombre": "Ministerio de las Culturas de Chile",
-    "url": "https://www.cultura.gob.cl/actualidad/palero-de-la-operacion-rinihue-revela-como-fue-lo-sucedido-en-los-lagos-en-1960/"
-   }
-  ],
-  "consultas_imagen": [
-   "Valdivia earthquake 1960",
-   "Valdivia 1960 USGS NOAA",
-   "Riñihue lake"
-  ],
-  "nota_derechos": "Las fotos de la operación suelen tener derechos en Chile. Usar NOAA/USGS, mapas e ilustración.",
-  "estado": "falta_segunda_fuente"
  }
 ]

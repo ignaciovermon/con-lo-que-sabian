@@ -5,7 +5,7 @@ on:
     inputs:
       id:
         description: Episodio que ya tiene guion
-        default: californian-1912
+        default: yelcho-1916
       parte:
         type: choice
         options: [parte_1, parte_2_real, parte_2_alternativa, saga]
@@ -24,19 +24,17 @@ jobs:
       - uses: actions/checkout@v6
       - uses: ./.github/actions/preparar-equipo
       - env:
-          CONTACTO: ${{ vars.CONTACTO }}
           ID: ${{ inputs.id }}
           PARTE: ${{ inputs.parte }}
           VOTOS: ${{ inputs.votos }}
         run: |
           set -o noglob
-          [ -f "datos/imagenes/$ID.json" ] || python -m clqs fotos "$ID"
+          python -m clqs dibujos "$ID"
           python -m clqs render "$ID" "$PARTE" $VOTOS
       - if: always()
         env:
           GH_TOKEN: ${{ github.token }}
           ID: ${{ inputs.id }}
         run: |
-          cp "datos/imagenes/$ID.json" "salida/$ID-fotos.json" || true
           gh release view muestras >/dev/null 2>&1 || gh release create muestras --prerelease --title "Muestras" --notes "Videos de prueba. No se publican en ninguna red."
           gh release upload muestras salida/* --clobber

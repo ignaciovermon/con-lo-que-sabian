@@ -23,7 +23,7 @@ FICHA = "Guion para revisar\nID: petrov-1983 · v2"
     (boton("ok:petrov-1983:2"), {"accion": "aprobar", "id": "petrov-1983", "version": 2}),
     (boton("no:petrov-1983:2"), {"accion": "descartar", "id": "petrov-1983", "version": 2}),
     (msg("menos cifras", FICHA), {"accion": "corregir", "id": "petrov-1983", "texto": "menos cifras"}),
-    (msg("/imagen 7 Moscow 1983", FICHA), {"accion": "imagen", "id": "petrov-1983", "n": 7, "consulta": "Moscow 1983"}),
+    (msg("/imagen 7 Moscow 1983", FICHA), {"accion": "ayuda"}),
     (msg("/tiktok 12 8"), {"accion": "tiktok", "A": 12, "B": 8}),
     (msg("/estado"), {"accion": "estado"}),
     (msg("hola"), {"accion": "ayuda"}),

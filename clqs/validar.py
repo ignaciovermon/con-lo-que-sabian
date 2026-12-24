@@ -1,24 +1,92 @@
-"""Valida un episodio contra su ficha. Uso: python validar.py episodio.json sucesos.json
+"""Valida un episodio contra su ficha. Uso: python -m clqs.validar episodio.json sucesos.json
 
-Solo usa la biblioteca estándar. Sale con código 1 si hay errores, para frenar el flujo automático.
+Sale con código 1 si hay errores, para frenar el flujo automático.
 """
 import json
 import re
 import sys
 
+from . import escenarios, objetos, personajes
+
 CPS, PAUSA = 17.0, 0.28  # ritmo medido de la voz em_alex a velocidad 0,98
 PEDIR = r"s[ií]gue(me|nos)|dale (like|me gusta)|\blike\b|suscr[ií]b|compart[ea]|etiqueta a|comenta s[ií]\b|(para|espera|ver) la parte (2|dos)|link en|enlace en la bio"
 RELLENO = r"en este video|hoy te (cuento|traigo)|b[aá]sicamente|es importante|incre[ií]ble|impactante|no vas a creer|\bhola\b|bienvenid"
-CLAVES_ESCENA = {"texto_voz", "texto_subtitulo", "hechos", "hipotetica", "tipo_plano", "consulta_imagen_dominio_publico", "prompt_visual"}
-PLANOS = {"rostro", "objeto", "mapa", "documento", "lugar"}
+CLAVES_ESCENA = {"texto_voz", "texto_subtitulo", "hechos", "hipotetica", "dibujo"}
+CLAVES_DIBUJO = {"lugar", "personajes", "objetos", "clima", "tono", "camara"}
+OPCIONALES = {"ruta", "iconos", "cartel", "sin_nombre"}
+CAMARAS = ("acercar", "alejar", "izquierda", "derecha", "quieta")
 
 
 def segundos(texto):
     return len(texto) / CPS + PAUSA
 
 
+def _dibujo(escena):
+    return escena["dibujo"] if isinstance(escena.get("dibujo"), dict) else {}
+
+
+def _lugar(escena):
+    return _dibujo(escena).get("lugar")
+
+
+def _cuadro(escena):
+    return json.dumps({k: v for k, v in _dibujo(escena).items() if k not in ("camara", "tono")}, sort_keys=True)
+
+
 def numeros(texto):
     return set(re.findall(r"\d+(?:[.:,]\d+)*", texto))
+
+
+def validar_dibujo(d, ficha):
+    """Errores de una puesta en escena. Solo se puede usar lo que la ficha permite: así no aparece un teléfono en 1553."""
+    if not isinstance(d, dict) or not CLAVES_DIBUJO <= set(d) <= CLAVES_DIBUJO | OPCIONALES:
+        return [f"dibujo debe llevar {sorted(CLAVES_DIBUJO)} y, si hace falta, {sorted(OPCIONALES)}"]
+    r, f = [], ficha["dibujo"]
+    for campo, validos in (("clima", escenarios.CLIMAS), ("tono", escenarios.TONOS), ("camara", CAMARAS)):
+        if d[campo] not in validos:
+            r.append(f"{campo} desconocido «{d[campo]}», usa {list(validos)}")
+    es_mapa, sitio = d["lugar"] == "mapa", escenarios.LUGARES.get(d["lugar"])
+    if es_mapa:
+        ruta = d.get("ruta") or []
+        if not 1 <= len(ruta) <= 5 or not set(ruta) <= set(f.get("puntos", {})):
+            r.append(f"el mapa necesita una ruta de 1 a 5 puntos entre {list(f.get('puntos', {}))}")
+        if d["personajes"] or d["objetos"]:
+            r.append("el mapa va sin personajes ni objetos")
+    elif d["lugar"] not in f["lugares"]:
+        return r + [f"lugar «{d['lugar']}» no permitido, usa {f['lugares']}"]
+    elif d.get("ruta"):
+        r.append("ruta solo va con lugar mapa")
+    if d["personajes"] and not es_mapa and sitio.suelo is None:
+        r.append(f"en {d['lugar']} no hay dónde pisar: quita los personajes")
+    if len(d["personajes"]) > 3 or len({p.get("quien") for p in d["personajes"]}) != len(d["personajes"]):
+        r.append("máximo 3 personajes, sin repetir")
+    if sum("grupo" in f["elenco"].get(p.get("quien"), {}) for p in d["personajes"]) > 1:
+        r.append("máximo un grupo por escena")
+    for p in d["personajes"]:
+        if not {"quien", "gesto", "cara"} <= set(p) <= {"quien", "gesto", "cara", "lleva"}:
+            r.append("cada personaje lleva quien, gesto, cara y, si hace falta, lleva")
+            continue
+        if p["quien"] not in f["elenco"]:
+            r.append(f"personaje «{p['quien']}» fuera del elenco {list(f['elenco'])}")
+        if p["gesto"] not in personajes.GESTOS or p["cara"] not in personajes.CARAS:
+            r.append(f"gesto o cara desconocidos: {p['gesto']}, {p['cara']}")
+        if (x := p.get("lleva")) and (x not in f["objetos"] or objetos.OBJETOS[x].capa != "mano"):
+            r.append(f"«{x}» no se puede llevar en la mano en esta ficha")
+    if len(d["objetos"]) > 2:
+        r.append("máximo 2 objetos")
+    for x in d["objetos"]:
+        if x not in f["objetos"]:
+            r.append(f"objeto «{x}» no permitido, usa {f['objetos']}")
+        elif not es_mapa and (objetos.OBJETOS[x].capa not in ("agua", "suelo") or getattr(sitio, objetos.OBJETOS[x].capa) is None):
+            r.append(f"«{x}» no puede estar en {d['lugar']}; quizás sirva como icono")
+    iconos = d.get("iconos") or []
+    if len(iconos) > 3 or any(set(i) != {"objeto", "tachado"} or i["objeto"] not in f["objetos"] for i in iconos):
+        r.append("iconos: hasta 3, con objeto de la ficha y tachado")
+    if len(d.get("cartel") or "") > 14 or (iconos and d.get("cartel")):
+        r.append("cartel de hasta 14 letras y sin iconos")
+    if not (es_mapa or d["personajes"] or d["objetos"] or iconos or d.get("cartel")):
+        r.append("escena vacía")
+    return r
 
 
 def validar(ep, ficha):
@@ -26,6 +94,7 @@ def validar(ep, ficha):
     hechos = {h["id"]: h["texto"] for h in ficha["hechos"]}
     real = ficha["opcion_real"]
     otra = "A" if real == "B" else "B"
+    futuro = ficha.get("tipo") == "futuro"
 
     def mal(donde, que):
         errores.append(f"{donde}: {que}")
@@ -57,14 +126,16 @@ def validar(ep, ficha):
             respaldo = numeros(" ".join(hechos.get(h, "") for h in x["hechos"]))
             if sueltos := numeros(x["texto_subtitulo"]) - respaldo:
                 mal(donde, f"cifras sin respaldo {sorted(sueltos)}")
-            if x["tipo_plano"] not in PLANOS:
-                mal(donde, f"tipo_plano desconocido «{x['tipo_plano']}»")
-            if bool(x["consulta_imagen_dominio_publico"]) == bool(x["prompt_visual"]):
-                mal(donde, "debe llevar consulta de imagen o prompt visual, uno solo")
-            if x["hipotetica"] and parte != "parte_2_alternativa":
+            for e in validar_dibujo(x["dibujo"], ficha):
+                mal(donde, e)
+            if isinstance(x["dibujo"], dict) and (sueltos := numeros(x["dibujo"].get("cartel") or "") - respaldo):
+                mal(donde, f"cartel con cifras sin respaldo {sorted(sueltos)}")
+            if x["hipotetica"] and parte != "parte_2_alternativa" and not futuro:
                 mal(donde, "escena hipotética fuera de la rama alternativa")
-            if i > 2 and len({e["tipo_plano"] for e in escenas[i - 3:i]}) == 1:
-                mal(donde, "tercer plano seguido del mismo tipo")
+            if i > 1 and _cuadro(x) == _cuadro(escenas[i - 2]):
+                mal(donde, "el dibujo repite el de la escena anterior")
+            if i > 2 and len({_lugar(e) for e in escenas[i - 3:i]}) == 1:
+                mal(donde, "tercera escena seguida en el mismo lugar")
         if parte == "parte_1":
             if len(escenas[0]["texto_voz"]) > 55:
                 mal(parte, "el gancho supera 55 caracteres")
@@ -89,11 +160,15 @@ def validar(ep, ficha):
         duraciones[parte] = round(total, 1)
 
     alt = ep["parte_2_alternativa"]["escenas"]
-    if not alt[0]["texto_voz"].startswith(f"En la realidad no ocurrió esto, pero si hubieran elegido {otra}"):
-        mal("parte_2_alternativa", f"la escena 1 no declara el escenario hipotético con la opción {otra}")
-    if not any(x["hipotetica"] for x in alt):
+    aviso = f"Esto es un escenario, no una predicción. Si eligiéramos {otra}" if futuro else f"En la realidad no ocurrió esto, pero si hubieran elegido {otra}"
+    if not alt[0]["texto_voz"].startswith(aviso):
+        mal("parte_2_alternativa", f"la escena 1 debe empezar con «{aviso}…»")
+    if futuro:
+        if not ep["parte_2_real"]["escenas"][0]["texto_voz"].startswith("Esto es un escenario, no una predicción"):
+            mal("parte_2_real", "la escena 1 debe empezar con «Esto es un escenario, no una predicción»")
+    elif not any(x["hipotetica"] for x in alt):
         mal("parte_2_alternativa", "ninguna escena marcada como hipotética")
-    if any(x["hipotetica"] for x in alt[-2:]):
+    elif any(x["hipotetica"] for x in alt[-2:]):
         mal("parte_2_alternativa", "las dos últimas escenas deben volver a lo real")
 
     seo = ep["seo_y_copy"]

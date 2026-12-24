@@ -1,10 +1,10 @@
-"""Órdenes: python -m clqs preparar | publicar | semanal | compilar | comprobar | fichas [ID...] | fotos ID | render ID PARTE [A B] (PARTE puede ser saga)"""
+"""Órdenes: python -m clqs preparar | publicar | semanal | compilar | comprobar | dibujos ID | render ID PARTE [A B] (PARTE puede ser saga)"""
 import argparse
 import logging
 import os
 import sys
 
-from . import datos, flujo, imagenes, montaje, telegram
+from . import animacion, datos, flujo, montaje, telegram
 from .red import limpiar
 from .votos import elegir_rama
 
@@ -16,7 +16,6 @@ def comprobar():
     pruebas = {
         "Telegram": lambda: telegram.enviar("Prueba de conexión correcta.") or "mensaje enviado",
         "Gemini": lambda: "responde " + guion.llamar_gemini('Devuelve exactamente este JSON: {"ok": true}').strip()[:40],
-        "Wikimedia Commons": lambda: f"{len(imagenes.buscar('RMS Titanic 1912'))} fotos libres de ejemplo",
         "YouTube": youtube.comprobar, "Instagram": instagram.comprobar}
     bien = True
     for nombre, prueba in pruebas.items():
@@ -40,11 +39,10 @@ def render(id_, parte, a, b):
             sys.exit(f"Con A {a} y B {b} corresponde {elegida}")
         pieza |= {"parte": elegida, "apertura": apertura, "pct": pct, "votos": dict(votos)}
     salida = datos.RAIZ / "salida" / f"{id_}-{parte}.mp4"
-    fotos = datos.leer(f"datos/imagenes/{id_}.json", {})
     if parte == "saga":
-        dur = montaje.renderizar_largo(ep, ficha, pieza, fotos, salida, 1)
+        dur = montaje.renderizar_largo(ep, ficha, pieza, salida, 1)
     else:
-        dur = montaje.renderizar(ep, ficha, pieza, fotos, salida)
+        dur = montaje.renderizar(ep, ficha, pieza, salida)
     print(f"{salida} ({dur:.1f} s)")
     return 0
 
@@ -54,8 +52,7 @@ def main():
     sub = p.add_subparsers(dest="orden", required=True)
     for o in ("preparar", "publicar", "semanal", "compilar", "comprobar"):
         sub.add_parser(o)
-    sub.add_parser("fichas").add_argument("ids", nargs="*")
-    sub.add_parser("fotos").add_argument("id")
+    sub.add_parser("dibujos").add_argument("id")
     r = sub.add_parser("render")
     r.add_argument("id")
     r.add_argument("parte", choices=["parte_1", "parte_2_real", "parte_2_alternativa", "saga"])
@@ -66,18 +63,8 @@ def main():
                         handlers=[logging.StreamHandler(), logging.FileHandler(datos.RAIZ / "salida" / "registro.log", encoding="utf-8")])
     if x.orden == "comprobar":
         return comprobar()
-    if x.orden == "fichas":
-        for f in (f for f in datos.fichas().values() if not x.ids or f["id"] in x.ids):
-            fotos = imagenes.utiles(f)
-            print(f"{'BIEN  ' if len(fotos) >= 12 else 'POCAS '} {f['id']}: {len(fotos)} fotos libres", flush=True)
-            for g in fotos[:40]:
-                print("        ", g["anio"][:12].ljust(12), g["titulo"][:90])
-        return 0
-    if x.orden == "fotos":
-        r = flujo.fotos(flujo.Servicios(), x.id)
-        claves = flujo._claves(datos.episodio(x.id))
-        montaje.hoja_contacto(claves, r, datos.RAIZ / "salida" / f"{x.id}.jpg")
-        print(f"{len(r)} de {len(claves)} fotos")
+    if x.orden == "dibujos":
+        print(animacion.hoja(datos.episodio(x.id), datos.fichas()[x.id], datos.RAIZ / "salida" / f"{x.id}.jpg"))
         return 0
     if x.orden == "render":
         return render(x.id, x.parte, *(x.votos + [0, 0])[:2])
@@ -94,4 +81,5 @@ def main():
         return 1
 
 
-sys.exit(main())
+if __name__ == "__main__":  # los procesos que dibujan vuelven a importar este archivo
+    sys.exit(main())

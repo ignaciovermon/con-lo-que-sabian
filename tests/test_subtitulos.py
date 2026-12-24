@@ -1,4 +1,4 @@
-from clqs.subtitulos import agrupar, alinear, ass, tiempos
+from clqs.subtitulos import alinear, tiempos
 
 
 def test_las_palabras_reconocidas_conservan_su_tiempo():
@@ -35,24 +35,6 @@ def test_escena_mal_reconocida_usa_la_estimacion():
     # Whisper oyó otra cosa: no hay que fiarse de sus marcas
     r = tiempos([("ruido", 1.9, 2.0)], "Una frase normal aquí", "Una frase normal aquí", 0, 2)
     assert r[0][0] == 0 and r[0][1] < 1
-
-
-def test_grupos_de_hasta_cuatro_palabras_y_corte_en_puntuacion():
-    g = agrupar("Es el 15 de abril de 1912. Su barco".split())
-    assert max(map(len, g)) <= 4
-    assert [6] in [x[-1:] for x in g]
-    assert sum(g, []) == list(range(9))
-
-
-def test_ass_resalta_la_palabra_activa_y_marca_lo_hipotetico():
-    t = ass([("Hola mundo", [(0, .5), (.5, 1)])], [("ESCENARIO HIPOTÉTICO", 0, 1, True)])
-    assert t.count(",Sub,") == 2
-    assert "&H003BA9F2&}mundo" in t
-    assert "SelloHip,{\\pos(104,284)}ESCENARIO HIPOTÉTICO" in t
-
-
-def test_ass_no_deja_que_el_texto_inyecte_ordenes():
-    assert "{\\b1}" not in ass([("{\\b1}hola", [(0, 1)])], [])
 
 
 def test_el_reconocimiento_recibe_audio_a_16_khz(tmp_path, monkeypatch):

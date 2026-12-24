@@ -16,10 +16,7 @@ class ErrorRed(RuntimeError):
         self.codigo = codigo
 
 
-def agente():
-    """Wikimedia exige que los programas se identifiquen con un contacto. Se define en la variable CONTACTO."""
-    contacto = os.environ.get("CONTACTO", "").strip()
-    return "clqs-bot/1.0" + (f" ({contacto})" if contacto else "")
+AGENTE = "clqs-bot/1.0"
 
 
 def limpiar(texto):
@@ -31,7 +28,7 @@ def limpiar(texto):
 def pedir(metodo, url, intentos=4, espera=3, **kw):
     """Repite ante cortes y cuotas. Usa intentos=1 en llamadas que publican, para no duplicar."""
     kw.setdefault("timeout", 60)
-    kw["headers"] = {"User-Agent": agente(), **kw.get("headers", {})}
+    kw["headers"] = {"User-Agent": AGENTE, **kw.get("headers", {})}
     for n in range(1, intentos + 1):
         try:
             r = requests.request(metodo, url, **kw)

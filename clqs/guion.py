@@ -5,8 +5,11 @@ import os
 import re
 
 from .datos import CONFIG, RAIZ
+from .escenarios import CLIMAS, LUGARES, TONOS
+from .objetos import OBJETOS
+from .personajes import CARAS, GESTOS
 from .red import pedir
-from .validar import validar
+from .validar import CAMARAS, validar
 
 log = logging.getLogger("clqs")
 URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
@@ -37,14 +40,53 @@ def leer_json(texto):
     return json.loads(texto)
 
 
+def catalogo(ficha):
+    """Qué se puede dibujar en esta historia y dónde."""
+    d = ficha["dibujo"]
+    capas = {n: OBJETOS[n].capa for n in d["objetos"]}
+    r = ["Lugares, con lo que admite cada uno:"]
+    for n in d["lugares"]:
+        lugar = LUGARES[n]
+        cabe = (["personajes"] if lugar.suelo else []) + [o for o, c in capas.items() if c in ("suelo", "agua") and getattr(lugar, c)]
+        r.append(f"- {n}: {', '.join(cabe) or 'solo iconos o cartel'}")
+    if d.get("puntos"):
+        r.append(f"- mapa: sin personajes ni objetos, con `ruta` entre {', '.join(d['puntos'])}")
+    r.append("Personajes: " + ", ".join(f"{k} ({'grupo de ' + str(p['grupo']) if 'grupo' in p else p.get('nombre', 'una persona')})" for k, p in d["elenco"].items()))
+    for titulo, lista in (("Para llevar en la mano (`lleva`)", [o for o, c in capas.items() if c == "mano"]), ("Para `iconos`", list(capas)),
+                          ("gesto", GESTOS), ("cara", CARAS), ("clima", CLIMAS), ("tono", TONOS), ("camara", CAMARAS)):
+        r.append(f"{titulo}: {', '.join(lista) or 'ninguno'}")
+    return "\n".join(r)
+
+
+def _reglas(base, ficha):
+    """Deja en el prompt solo las reglas del tipo de historia: pasada o de futuro."""
+    otro = "PASADO" if ficha.get("tipo") == "futuro" else "FUTURO"
+    base = re.sub(rf"<{otro}>.*?</{otro}>\n?", "", base, flags=re.S)
+    base = re.sub(r"</?(?:PASADO|FUTURO)>\n?", "", base)
+    real = ficha["opcion_real"]
+    return base.replace("{{REAL}}", real).replace("{{OTRA}}", "B" if real == "A" else "A")
+
+
+def numeracion(ep):
+    """La persona ve las escenas numeradas de corrido; el modelo, por partes."""
+    n, r = 1, []
+    for parte in ("parte_1", "parte_2_real", "parte_2_alternativa"):
+        fin = n + len(ep[parte]["escenas"]) - 1
+        r.append(f"{parte}, de la {n} a la {fin}")
+        n = fin + 1
+    return "Las escenas se numeran de corrido: " + "; ".join(r) + "."
+
+
 def escribir(ficha, correccion=None, anterior=None, llamar=llamar_gemini):
     """Pide el guion hasta que pase el validador. `correccion` es el comentario de la persona que revisó."""
     base = (RAIZ / "prompts/prompt_maestro.md").read_text(encoding="utf-8")
+    base = _reglas(base, ficha).replace("{{CATALOGO}}", catalogo(ficha))
     base = base.replace("{{FICHA}}", json.dumps(ficha, ensure_ascii=False, indent=1))
     extra = ""
     if anterior is not None:
         extra = ("\n\nVERSIÓN RECHAZADA:\n" + json.dumps(anterior, ensure_ascii=False)
                  + "\n\nLa persona que revisa pide: " + (correccion or "otra versión, con otro gancho")
+                 + "\n" + numeracion(anterior)
                  + "\nEscribe el episodio completo de nuevo, sin salirte de la ficha.")
     errores = []
     for n in range(1, CONFIG["intentos_guion"] + 1):

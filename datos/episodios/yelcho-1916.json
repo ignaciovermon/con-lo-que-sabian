@@ -1,0 +1,796 @@
+{
+  "id": "yelcho-1916",
+  "parte_1": {
+    "escenas": [
+      {
+        "texto_voz": "Veintidós hombres esperan en una isla helada.",
+        "texto_subtitulo": "22 hombres esperan en una isla helada.",
+        "hechos": [
+          "h6"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "isla_helada",
+          "personajes": [
+            {
+              "quien": "naufragos",
+              "gesto": "tiembla",
+              "cara": "triste"
+            }
+          ],
+          "objetos": [
+            "botes_refugio"
+          ],
+          "clima": "nieve",
+          "tono": "neutro",
+          "camara": "acercar"
+        }
+      },
+      {
+        "texto_voz": "Tres barcos ya fueron por ellos. El hielo los detuvo.",
+        "texto_subtitulo": "Tres barcos ya fueron por ellos. El hielo los detuvo.",
+        "hechos": [
+          "h1"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "mar_hielo",
+          "personajes": [],
+          "objetos": [
+            "tempano"
+          ],
+          "clima": "ventisca",
+          "tono": "frio",
+          "camara": "derecha"
+        }
+      },
+      {
+        "texto_voz": "Su jefe, Ernest Shackleton, sigue buscando otro barco.",
+        "texto_subtitulo": "Su jefe, Ernest Shackleton, sigue buscando otro barco.",
+        "hechos": [
+          "h1"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "oficina",
+          "personajes": [
+            {
+              "quien": "shackleton",
+              "gesto": "habla",
+              "cara": "preocupado"
+            }
+          ],
+          "objetos": [],
+          "clima": "despejado",
+          "tono": "calido",
+          "camara": "acercar"
+        }
+      },
+      {
+        "texto_voz": "En Punta Arenas queda uno pequeño, la Yelcho.",
+        "texto_subtitulo": "En Punta Arenas queda uno pequeño, la Yelcho.",
+        "hechos": [
+          "h2",
+          "h5"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "puerto",
+          "personajes": [
+            {
+              "quien": "marineros",
+              "gesto": "trabaja",
+              "cara": "serio"
+            }
+          ],
+          "objetos": [
+            "vapor"
+          ],
+          "clima": "despejado",
+          "tono": "neutro",
+          "camara": "derecha"
+        }
+      },
+      {
+        "texto_voz": "No tiene radio ni calefacción.",
+        "texto_subtitulo": "No tiene radio ni calefacción.",
+        "hechos": [
+          "h2"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "puerto",
+          "personajes": [],
+          "objetos": [
+            "vapor"
+          ],
+          "clima": "despejado",
+          "tono": "neutro",
+          "camara": "acercar",
+          "iconos": [
+            {
+              "objeto": "radio",
+              "tachado": true
+            },
+            {
+              "objeto": "estufa",
+              "tachado": true
+            }
+          ]
+        }
+      },
+      {
+        "texto_voz": "Nunca se pensó para navegar en la Antártica.",
+        "texto_subtitulo": "Nunca se pensó para navegar en la Antártica.",
+        "hechos": [
+          "h2"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "mapa",
+          "personajes": [],
+          "objetos": [],
+          "clima": "despejado",
+          "tono": "neutro",
+          "camara": "acercar",
+          "ruta": [
+            "Punta Arenas",
+            "Isla Elefante"
+          ]
+        }
+      },
+      {
+        "texto_voz": "La Armada autoriza el viaje, pero pone una condición.",
+        "texto_subtitulo": "La Armada autoriza el viaje, pero pone una condición.",
+        "hechos": [
+          "h3"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "oficina",
+          "personajes": [
+            {
+              "quien": "jefe",
+              "gesto": "señala",
+              "cara": "decidido"
+            },
+            {
+              "quien": "pardo",
+              "gesto": "quieto",
+              "cara": "serio"
+            }
+          ],
+          "objetos": [],
+          "clima": "despejado",
+          "tono": "calido",
+          "camara": "acercar"
+        }
+      },
+      {
+        "texto_voz": "No debe arriesgar el barco en el hielo.",
+        "texto_subtitulo": "No debe arriesgar el barco en el hielo.",
+        "hechos": [
+          "h3"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "mar_hielo",
+          "personajes": [],
+          "objetos": [
+            "vapor"
+          ],
+          "clima": "despejado",
+          "tono": "tension",
+          "camara": "alejar"
+        }
+      },
+      {
+        "texto_voz": "Al mando irá un piloto chileno, Luis Pardo.",
+        "texto_subtitulo": "Al mando irá un piloto chileno, Luis Pardo.",
+        "hechos": [
+          "h5",
+          "h6"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "puerto",
+          "personajes": [
+            {
+              "quien": "pardo",
+              "gesto": "sostiene",
+              "cara": "decidido",
+              "lleva": "carta"
+            }
+          ],
+          "objetos": [
+            "vapor"
+          ],
+          "clima": "despejado",
+          "tono": "calido",
+          "camara": "acercar"
+        }
+      },
+      {
+        "texto_voz": "Si zarpa, puede quedar atrapado con su tripulación.",
+        "texto_subtitulo": "Si zarpa, puede quedar atrapado con su tripulación.",
+        "hechos": [
+          "h3"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "mar_hielo",
+          "personajes": [],
+          "objetos": [
+            "vapor",
+            "tempano"
+          ],
+          "clima": "ventisca",
+          "tono": "tension",
+          "camara": "acercar"
+        }
+      },
+      {
+        "texto_voz": "Si espera, ellos siguen allá, en pleno invierno.",
+        "texto_subtitulo": "Si espera, ellos siguen allá, en pleno invierno.",
+        "hechos": [
+          "h1",
+          "h6"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "isla_helada",
+          "personajes": [
+            {
+              "quien": "naufragos",
+              "gesto": "abatido",
+              "cara": "triste"
+            }
+          ],
+          "objetos": [
+            "fogata"
+          ],
+          "clima": "ventisca",
+          "tono": "noche",
+          "camara": "alejar"
+        }
+      }
+    ],
+    "cierre_votacion": [
+      "¿Qué habrías hecho tú?",
+      "A: zarpar con la Yelcho.",
+      "B: esperar un barco mejor.",
+      "Deja tu letra y dime por qué."
+    ]
+  },
+  "parte_2_real": {
+    "aperturas": {
+      "porcentaje": "El {{pct}} eligió zarpar con la Yelcho. Pardo hizo lo mismo.",
+      "pocos_votos": "Con {{votos_total}} votos, esto fue lo que hizo Pardo.",
+      "empate": "Empate. Entonces manda lo que hizo Pardo."
+    },
+    "escenas": [
+      {
+        "texto_voz": "El veinticinco de agosto, la Yelcho deja Punta Arenas.",
+        "texto_subtitulo": "El 25 de agosto, la Yelcho deja Punta Arenas.",
+        "hechos": [
+          "h5"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "puerto",
+          "personajes": [
+            {
+              "quien": "marineros",
+              "gesto": "saluda",
+              "cara": "serio"
+            }
+          ],
+          "objetos": [
+            "vapor"
+          ],
+          "clima": "despejado",
+          "tono": "neutro",
+          "camara": "derecha"
+        }
+      },
+      {
+        "texto_voz": "Antes, Pardo le escribe una carta a su padre.",
+        "texto_subtitulo": "Antes, Pardo le escribe una carta a su padre.",
+        "hechos": [
+          "h7"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "oficina",
+          "personajes": [
+            {
+              "quien": "pardo",
+              "gesto": "sostiene",
+              "cara": "serio",
+              "lleva": "carta"
+            }
+          ],
+          "objetos": [],
+          "clima": "despejado",
+          "tono": "calido",
+          "camara": "acercar"
+        }
+      },
+      {
+        "texto_voz": "En ella promete que no volverá solo.",
+        "texto_subtitulo": "En ella promete que no volverá solo.",
+        "hechos": [
+          "h7"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "puerto",
+          "personajes": [
+            {
+              "quien": "pardo",
+              "gesto": "quieto",
+              "cara": "decidido"
+            }
+          ],
+          "objetos": [
+            "bandera_chile"
+          ],
+          "clima": "despejado",
+          "tono": "calido",
+          "camara": "acercar"
+        }
+      },
+      {
+        "texto_voz": "El barco avanza hacia el sur, entre los hielos.",
+        "texto_subtitulo": "El barco avanza hacia el sur, entre los hielos.",
+        "hechos": [
+          "h1",
+          "h5"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "mar_hielo",
+          "personajes": [],
+          "objetos": [
+            "vapor"
+          ],
+          "clima": "nieve",
+          "tono": "frio",
+          "camara": "derecha"
+        }
+      },
+      {
+        "texto_voz": "Shackleton viaja a bordo y busca la isla.",
+        "texto_subtitulo": "Shackleton viaja a bordo y busca la isla.",
+        "hechos": [
+          "h1",
+          "h6"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "mar",
+          "personajes": [],
+          "objetos": [
+            "vapor"
+          ],
+          "clima": "nieve",
+          "tono": "gris",
+          "camara": "acercar",
+          "iconos": [
+            {
+              "objeto": "catalejo",
+              "tachado": false
+            }
+          ]
+        }
+      },
+      {
+        "texto_voz": "El treinta de agosto, la isla aparece por fin.",
+        "texto_subtitulo": "El 30 de agosto, la isla aparece por fin.",
+        "hechos": [
+          "h6"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "mapa",
+          "personajes": [],
+          "objetos": [],
+          "clima": "despejado",
+          "tono": "neutro",
+          "camara": "acercar",
+          "ruta": [
+            "Punta Arenas",
+            "Isla Elefante"
+          ]
+        }
+      },
+      {
+        "texto_voz": "En la playa, los hombres ven llegar el barco.",
+        "texto_subtitulo": "En la playa, los hombres ven llegar el barco.",
+        "hechos": [
+          "h6"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "isla_helada",
+          "personajes": [
+            {
+              "quien": "naufragos",
+              "gesto": "celebra",
+              "cara": "feliz"
+            }
+          ],
+          "objetos": [
+            "botes_refugio"
+          ],
+          "clima": "despejado",
+          "tono": "calido",
+          "camara": "acercar"
+        }
+      },
+      {
+        "texto_voz": "Los veintidós suben a la Yelcho. Están todos vivos.",
+        "texto_subtitulo": "Los 22 suben a la Yelcho. Están todos vivos.",
+        "hechos": [
+          "h6"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "mar_hielo",
+          "personajes": [],
+          "objetos": [
+            "vapor"
+          ],
+          "clima": "despejado",
+          "tono": "calido",
+          "camara": "acercar",
+          "cartel": "22 VIVOS"
+        }
+      },
+      {
+        "texto_voz": "El gobierno británico le ofrece una fortuna a Pardo.",
+        "texto_subtitulo": "El gobierno británico le ofrece una fortuna a Pardo.",
+        "hechos": [
+          "h8"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "oficina",
+          "personajes": [
+            {
+              "quien": "jefe",
+              "gesto": "habla",
+              "cara": "feliz"
+            },
+            {
+              "quien": "pardo",
+              "gesto": "quieto",
+              "cara": "serio"
+            }
+          ],
+          "objetos": [],
+          "clima": "despejado",
+          "tono": "calido",
+          "camara": "acercar",
+          "iconos": [
+            {
+              "objeto": "oro",
+              "tachado": false
+            }
+          ]
+        }
+      },
+      {
+        "texto_voz": "Son veinticinco mil libras. Pardo dice que no.",
+        "texto_subtitulo": "Son 25.000 libras. Pardo dice que no.",
+        "hechos": [
+          "h8"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "puerto",
+          "personajes": [
+            {
+              "quien": "pardo",
+              "gesto": "quieto",
+              "cara": "serio"
+            }
+          ],
+          "objetos": [
+            "vapor"
+          ],
+          "clima": "despejado",
+          "tono": "calido",
+          "camara": "acercar"
+        }
+      },
+      {
+        "texto_voz": "Y aquel barco sin radio volvió con todos.",
+        "texto_subtitulo": "Y aquel barco sin radio volvió con todos.",
+        "hechos": [
+          "h2",
+          "h6"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "puerto",
+          "personajes": [
+            {
+              "quien": "naufragos",
+              "gesto": "saluda",
+              "cara": "feliz"
+            }
+          ],
+          "objetos": [
+            "vapor"
+          ],
+          "clima": "despejado",
+          "tono": "neutro",
+          "camara": "alejar"
+        }
+      }
+    ]
+  },
+  "parte_2_alternativa": {
+    "aperturas": {
+      "porcentaje": "El {{pct}} eligió esperar un barco mejor."
+    },
+    "escenas": [
+      {
+        "texto_voz": "En la realidad no ocurrió esto, pero si hubieran elegido B…",
+        "texto_subtitulo": "En la realidad no ocurrió esto, pero si hubieran elegido B…",
+        "hechos": [],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "puerto",
+          "personajes": [
+            {
+              "quien": "pardo",
+              "gesto": "piensa",
+              "cara": "preocupado"
+            }
+          ],
+          "objetos": [
+            "vapor"
+          ],
+          "clima": "despejado",
+          "tono": "gris",
+          "camara": "acercar"
+        }
+      },
+      {
+        "texto_voz": "La Yelcho se habría quedado amarrada en el puerto.",
+        "texto_subtitulo": "La Yelcho se habría quedado amarrada en el puerto.",
+        "hechos": [],
+        "hipotetica": true,
+        "dibujo": {
+          "lugar": "puerto",
+          "personajes": [
+            {
+              "quien": "marineros",
+              "gesto": "abatido",
+              "cara": "serio"
+            }
+          ],
+          "objetos": [
+            "vapor"
+          ],
+          "clima": "despejado",
+          "tono": "gris",
+          "camara": "alejar"
+        }
+      },
+      {
+        "texto_voz": "Había otro barco, la Toro, pero estaba en reparación.",
+        "texto_subtitulo": "Había otro barco, la Toro, pero estaba en reparación.",
+        "hechos": [
+          "h4"
+        ],
+        "hipotetica": true,
+        "dibujo": {
+          "lugar": "oficina",
+          "personajes": [
+            {
+              "quien": "jefe",
+              "gesto": "habla",
+              "cara": "preocupado"
+            },
+            {
+              "quien": "shackleton",
+              "gesto": "quieto",
+              "cara": "triste"
+            }
+          ],
+          "objetos": [],
+          "clima": "despejado",
+          "tono": "gris",
+          "camara": "acercar"
+        }
+      },
+      {
+        "texto_voz": "Necesitaba unos quince días para poder salir.",
+        "texto_subtitulo": "Necesitaba unos 15 días para poder salir.",
+        "hechos": [
+          "h4"
+        ],
+        "hipotetica": true,
+        "dibujo": {
+          "lugar": "puerto",
+          "personajes": [
+            {
+              "quien": "shackleton",
+              "gesto": "abatido",
+              "cara": "preocupado"
+            }
+          ],
+          "objetos": [],
+          "clima": "despejado",
+          "tono": "gris",
+          "camara": "acercar",
+          "iconos": [
+            {
+              "objeto": "reloj",
+              "tachado": false
+            }
+          ]
+        }
+      },
+      {
+        "texto_voz": "En la isla, el invierno habría seguido igual.",
+        "texto_subtitulo": "En la isla, el invierno habría seguido igual.",
+        "hechos": [],
+        "hipotetica": true,
+        "dibujo": {
+          "lugar": "isla_helada",
+          "personajes": [
+            {
+              "quien": "naufragos",
+              "gesto": "tiembla",
+              "cara": "triste"
+            }
+          ],
+          "objetos": [
+            "botes_refugio"
+          ],
+          "clima": "ventisca",
+          "tono": "noche",
+          "camara": "acercar"
+        }
+      },
+      {
+        "texto_voz": "Quizás la Toro habría encontrado un paso libre.",
+        "texto_subtitulo": "Quizás la Toro habría encontrado un paso libre.",
+        "hechos": [],
+        "hipotetica": true,
+        "dibujo": {
+          "lugar": "mar",
+          "personajes": [],
+          "objetos": [
+            "vapor"
+          ],
+          "clima": "nieve",
+          "tono": "gris",
+          "camara": "derecha",
+          "sin_nombre": true
+        }
+      },
+      {
+        "texto_voz": "O quizás el hielo habría cerrado el camino otra vez.",
+        "texto_subtitulo": "O quizás el hielo habría cerrado el camino otra vez.",
+        "hechos": [],
+        "hipotetica": true,
+        "dibujo": {
+          "lugar": "mar_hielo",
+          "personajes": [],
+          "objetos": [
+            "vapor",
+            "tempano"
+          ],
+          "clima": "ventisca",
+          "tono": "tension",
+          "camara": "acercar"
+        }
+      },
+      {
+        "texto_voz": "Y cada día de espera podría haber costado una vida.",
+        "texto_subtitulo": "Y cada día de espera podría haber costado una vida.",
+        "hechos": [],
+        "hipotetica": true,
+        "dibujo": {
+          "lugar": "isla_helada",
+          "personajes": [
+            {
+              "quien": "naufragos",
+              "gesto": "abatido",
+              "cara": "triste"
+            }
+          ],
+          "objetos": [
+            "fogata"
+          ],
+          "clima": "nieve",
+          "tono": "noche",
+          "camara": "alejar"
+        }
+      },
+      {
+        "texto_voz": "Pardo no esperó. Zarpó el veinticinco de agosto.",
+        "texto_subtitulo": "Pardo no esperó. Zarpó el 25 de agosto.",
+        "hechos": [
+          "h5"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "puerto",
+          "personajes": [
+            {
+              "quien": "pardo",
+              "gesto": "señala",
+              "cara": "decidido"
+            }
+          ],
+          "objetos": [
+            "vapor"
+          ],
+          "clima": "despejado",
+          "tono": "calido",
+          "camara": "acercar"
+        }
+      },
+      {
+        "texto_voz": "Días después, los veintidós estaban a salvo.",
+        "texto_subtitulo": "Días después, los 22 estaban a salvo.",
+        "hechos": [
+          "h5",
+          "h6"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "isla_helada",
+          "personajes": [
+            {
+              "quien": "naufragos",
+              "gesto": "celebra",
+              "cara": "feliz"
+            }
+          ],
+          "objetos": [
+            "botes_refugio"
+          ],
+          "clima": "despejado",
+          "tono": "calido",
+          "camara": "acercar"
+        }
+      }
+    ]
+  },
+  "seo_y_copy": {
+    "palabra_clave": "Yelcho",
+    "titulo_parte_1": "Yelcho: el barco chileno que desafió a la Antártica",
+    "titulo_parte_2": "Yelcho: qué hizo el piloto Pardo",
+    "tiktok": {
+      "descripcion": "Agosto de 1916. La Yelcho es pequeña, no tiene radio y 22 hombres esperan en isla Elefante. Esto es lo que sabía el piloto Pardo. Animación y voz generadas con IA.",
+      "hashtags": [
+        "#historia",
+        "#chile",
+        "#yelcho"
+      ]
+    },
+    "reels": {
+      "descripcion": "Luis Pardo, la Yelcho y una orden: no arriesgar el barco en el hielo. Una historia real de Punta Arenas, en 1916. Animación y voz generadas con IA.",
+      "hashtags": [
+        "#historiadechile",
+        "#antartica",
+        "#puntaarenas"
+      ]
+    },
+    "shorts": {
+      "descripcion": "La Yelcho, el barco chileno que buscó a los hombres de Shackleton en 1916, contada con lo que se sabía antes de zarpar.",
+      "hashtags": [
+        "#Historia",
+        "#Chile",
+        "#Shorts"
+      ]
+    }
+  }
+}
