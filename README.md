@@ -8,7 +8,8 @@ Genera, publica y continúa videos verticales de historia real según lo que vot
 |---|---|---|
 | Preparar | 10:17 | Lee tus respuestas de Telegram, escribe guiones con Gemini hasta tener 3 en reserva, los valida, busca fotos y te los manda a revisar |
 | Publicar | 19:17 | Día 1: publica la parte 1 aprobada. Día 2: cuenta votos, elige la rama y publica la parte 2 |
-| Semanal | Domingo 11:17 | Te manda tiempo medio visto, porcentaje visto y seguidores por video |
+| Semanal | Domingo 11:17 | Te manda tiempo medio visto, porcentaje visto y seguidores por video, con la mediana de la semana |
+| Compilar | A mano, con 4 sagas terminadas o más | Une hasta 8 sagas en un video horizontal con capítulos y lo sube a YouTube en privado, para que lo revises |
 
 Para ver un video sin publicarlo, lanza **Video de muestra** en Actions: queda en Releases, «Muestras».
 

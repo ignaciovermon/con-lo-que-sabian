@@ -21,7 +21,7 @@ def _cab():
     return {"Authorization": f"Bearer {token()}"}
 
 
-def subir(video, titulo, descripcion, etiquetas):
+def subir(video, titulo, descripcion, etiquetas, privacidad="public"):
     contenido = open(video, "rb").read()
     total = len(contenido)
     r = pedir("POST", "https://www.googleapis.com/upload/youtube/v3/videos",
@@ -29,7 +29,7 @@ def subir(video, titulo, descripcion, etiquetas):
               headers={**_cab(), "X-Upload-Content-Length": str(total), "X-Upload-Content-Type": "video/mp4"},
               json={"snippet": {"title": titulo[:100], "description": descripcion[:LIMITE], "tags": etiquetas,
                                 "categoryId": "27", "defaultLanguage": "es", "defaultAudioLanguage": "es"},
-                    "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}})
+                    "status": {"privacyStatus": privacidad, "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}})
     sesion, desde = r.headers["Location"], 0
     for _ in range(4):
         try:

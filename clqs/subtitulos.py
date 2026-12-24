@@ -10,6 +10,7 @@ import subprocess
 import unicodedata
 from difflib import SequenceMatcher
 from functools import lru_cache
+from typing import NamedTuple
 
 import numpy as np
 
@@ -18,6 +19,20 @@ from .datos import CONFIG
 log = logging.getLogger("clqs")
 TINTA, HUESO, AMBAR, HIELO = (14, 17, 22), (242, 233, 216), (242, 169, 59), (126, 200, 212)
 W, H = 1080, 1920
+
+
+class Formato(NamedTuple):
+    """Tamaño del video y lugar del subtítulo y del sello."""
+    w: int
+    h: int
+    sub: tuple
+    sub_tam: int
+    sello: tuple
+    sello_tam: int
+
+
+VERTICAL = Formato(W, H, (525, 1370), 104, (104, 284), 50)
+HORIZONTAL = Formato(1920, 1080, (960, 930), 88, (90, 74), 46)
 
 
 def normal(palabra):
@@ -110,25 +125,25 @@ def _limpio(t):
     return t.replace("\\", "/").replace("{", "(").replace("}", ")")
 
 
-def ass(lineas, sellos):
+def ass(lineas, sellos, fmt=VERTICAL):
     """lineas: [(texto en pantalla, [(ini, fin) por palabra])]. sellos: [(texto, ini, fin, hipotético)]."""
     c = {k: _color(v).rstrip("&") for k, v in (("t", TINTA), ("h", HUESO), ("a", AMBAR), ("i", HIELO))}
     cab = f"""[Script Info]
 ScriptType: v4.00+
-PlayResX: {W}
-PlayResY: {H}
+PlayResX: {fmt.w}
+PlayResY: {fmt.h}
 WrapStyle: 2
 
 [V4+ Styles]
 Format: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV
-Style: Sub,Barlow Condensed,104,{c['h']},{c['t']},{c['t']},1,1,7,0,5,90,120,0
-Style: Sello,Barlow Condensed,50,{c['t']},{c['a']},{c['a']},1,3,14,0,7,0,0,0
-Style: SelloHip,Barlow Condensed,50,{c['t']},{c['i']},{c['i']},1,3,14,0,7,0,0,0
+Style: Sub,Barlow Condensed,{fmt.sub_tam},{c['h']},{c['t']},{c['t']},1,1,7,0,5,90,120,0
+Style: Sello,Barlow Condensed,{fmt.sello_tam},{c['t']},{c['a']},{c['a']},1,3,14,0,7,0,0,0
+Style: SelloHip,Barlow Condensed,{fmt.sello_tam},{c['t']},{c['i']},{c['i']},1,3,14,0,7,0,0,0
 
 [Events]
 Format: Layer,Start,End,Style,Text
 """
-    ev = [f"Dialogue: 1,{reloj(a)},{reloj(b)},{'SelloHip' if hip else 'Sello'},{{\\pos(104,284)}}{_limpio(t)}"
+    ev = [f"Dialogue: 1,{reloj(a)},{reloj(b)},{'SelloHip' if hip else 'Sello'},{{\\pos({fmt.sello[0]},{fmt.sello[1]})}}{_limpio(t)}"
           for t, a, b, hip in sellos]
     for texto, marcas in lineas:
         pal = [_limpio(p) for p in texto.split()]
@@ -137,5 +152,5 @@ Format: Layer,Start,End,Style,Text
                 hasta = marcas[i + 1][0] if i + 1 < len(pal) else marcas[i][1]
                 t = " ".join(f"{{\\c{_color(AMBAR)}}}{pal[j]}{{\\c{_color(HUESO)}}}" if j == i else pal[j] for j in g)
                 if hasta > marcas[i][0]:
-                    ev.append(f"Dialogue: 0,{reloj(marcas[i][0])},{reloj(hasta)},Sub,{{\\pos(525,1370)}}{t}")
+                    ev.append(f"Dialogue: 0,{reloj(marcas[i][0])},{reloj(hasta)},Sub,{{\\pos({fmt.sub[0]},{fmt.sub[1]})}}{t}")
     return cab + "\n".join(ev) + "\n"

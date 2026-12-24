@@ -1,4 +1,4 @@
-"""Órdenes: python -m clqs preparar | publicar | semanal | comprobar | fotos ID | render ID PARTE [A B]"""
+"""Órdenes: python -m clqs preparar | publicar | semanal | compilar | comprobar | fotos ID | render ID PARTE [A B] (PARTE puede ser saga)"""
 import argparse
 import logging
 import os
@@ -36,11 +36,15 @@ def render(id_, parte, a, b):
     if parte != "parte_1":
         votos = Counter(A=a, B=b)
         elegida, apertura, pct = elegir_rama(votos, ficha["opcion_real"])
-        if elegida != parte:
+        if parte not in (elegida, "saga"):
             sys.exit(f"Con A {a} y B {b} corresponde {elegida}")
-        pieza |= {"apertura": apertura, "pct": pct, "votos": dict(votos)}
+        pieza |= {"parte": elegida, "apertura": apertura, "pct": pct, "votos": dict(votos)}
     salida = datos.RAIZ / "salida" / f"{id_}-{parte}.mp4"
-    dur = montaje.renderizar(ep, ficha, pieza, datos.leer(f"datos/imagenes/{id_}.json", {}), salida)
+    fotos = datos.leer(f"datos/imagenes/{id_}.json", {})
+    if parte == "saga":
+        dur = montaje.renderizar_largo(ep, ficha, pieza, fotos, salida, 1)
+    else:
+        dur = montaje.renderizar(ep, ficha, pieza, fotos, salida)
     print(f"{salida} ({dur:.1f} s)")
     return 0
 
@@ -48,12 +52,12 @@ def render(id_, parte, a, b):
 def main():
     p = argparse.ArgumentParser(prog="clqs")
     sub = p.add_subparsers(dest="orden", required=True)
-    for o in ("preparar", "publicar", "semanal", "comprobar"):
+    for o in ("preparar", "publicar", "semanal", "compilar", "comprobar"):
         sub.add_parser(o)
     sub.add_parser("fotos").add_argument("id")
     r = sub.add_parser("render")
     r.add_argument("id")
-    r.add_argument("parte", choices=["parte_1", "parte_2_real", "parte_2_alternativa"])
+    r.add_argument("parte", choices=["parte_1", "parte_2_real", "parte_2_alternativa", "saga"])
     r.add_argument("votos", nargs="*", type=int, default=[0, 0])
     x = p.parse_args()
     (datos.RAIZ / "salida").mkdir(exist_ok=True)

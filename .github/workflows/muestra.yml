@@ -8,9 +8,9 @@ on:
         default: californian-1912
       parte:
         type: choice
-        options: [parte_1, parte_2_real, parte_2_alternativa]
+        options: [parte_1, parte_2_real, parte_2_alternativa, saga]
       votos:
-        description: Votos A y B, solo para la parte 2
+        description: Votos A y B, para la parte 2 o la saga completa
         default: "0 0"
 
 permissions:

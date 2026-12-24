@@ -8,6 +8,7 @@ import os
 import subprocess
 from dataclasses import dataclass
 from datetime import date, timedelta
+from statistics import median
 from typing import Any, Callable
 
 from . import datos, guion, imagenes, montaje, telegram
@@ -54,6 +55,8 @@ class Servicios:
     redes: dict = None
     escribir: Callable = guion.escribir
     renderizar: Callable = montaje.renderizar
+    renderizar_largo: Callable = montaje.renderizar_largo
+    unir: Callable = montaje.unir
     buscador: Callable = imagenes.buscador
     descargar: Callable = imagenes.descargar
     hoja: Callable = montaje.hoja_contacto
@@ -373,17 +376,74 @@ def semanal(s):
         except ErrorRed as err:
             lineas.append(f"Sin datos: {limpiar(str(err))[:300]}")
             continue
+        vistos = []
         for v, (id_, p) in ids.items():
             if not (x := m.get(v)):
                 lineas.append(f"{id_}, {p['parte'].replace('_', ' ')}: todavía sin datos")
                 continue
             pct = x.get("porcentaje") or (100 * x["segundos"] / p["duracion"] if x.get("segundos") and p.get("duracion") else None)
+            vistos.append((x.get("segundos") or 0, pct or 0, x.get("seguidores")))
             registro[f"{red}:{v}"] = {"episodio": id_, "parte": p["parte"], "duracion": p.get("duracion"), **x}
             lineas.append(f"{id_}, {p['parte'].replace('_', ' ')}: {x['vistas']} vistas, {x['segundos']} s de media"
                           + (f", {pct:.0f} % visto" if pct else "")
                           + (f", {x['seguidores']} seguidores" if x.get("seguidores") is not None else ""))
+        if len(vistos) > 1:
+            nuevos = [n for *_, n in vistos if n is not None]
+            lineas.append(f"Mediana: {median(x[0] for x in vistos):.0f} s, {median(x[1] for x in vistos):.0f} % visto"
+                          + (f", {median(nuevos):.0f} seguidores" if nuevos else ""))
+    listas = len(_para_compilar(estado))
+    if listas >= MINIMO_LARGO:
+        lineas += ["", f"Hay {listas} sagas listas para un video largo: lanza la tarea Compilar en GitHub."]
     historial = datos.leer("datos/metricas.json", {})
     historial[str(hoy)] = registro
     datos.guardar("datos/metricas.json", historial)
     s.persistir(f"Métricas {hoy}")
     s.bot.enviar("\n".join(lineas))
+
+
+# ---------- YouTube largo ----------
+
+MINIMO_LARGO, MAXIMO_LARGO = 4, 8
+
+
+def _para_compilar(estado):
+    return [id_ for id_, e in estado["episodios"].items() if e["estado"] == "terminado" and len(e["piezas"]) > 1 and not e.get("compilado")]
+
+
+def capitulos(sagas):
+    """Marcas de tiempo para la descripción. sagas: [(título, segundos)]."""
+    r, t = [], 0.0
+    for titulo, dur in sagas:
+        h, m, seg = int(t) // 3600, int(t) // 60 % 60, int(t) % 60
+        r.append((f"{h}:{m:02}" if h else f"{m}") + f":{seg:02} {titulo}")
+        t += dur
+    return "\n".join(r)
+
+
+def compilar(s):
+    """Une de 4 a 8 sagas en un video horizontal y lo sube en privado, para revisarlo antes de publicarlo."""
+    estado, fichas = datos.leer_estado(), datos.fichas()
+    ids = _para_compilar(estado)[:MAXIMO_LARGO]
+    if len(ids) < MINIMO_LARGO:
+        return s.bot.enviar(f"Faltan {MINIMO_LARGO - len(ids)} sagas terminadas para un video largo.")
+    videos, sagas, todas = [], [], []
+    for n, id_ in enumerate(ids, 1):
+        fotos = datos.leer(f"datos/imagenes/{id_}.json", {})
+        videos.append(datos.RAIZ / "salida" / f"largo-{id_}.mp4")
+        dur = s.renderizar_largo(datos.episodio(id_), fichas[id_], estado["episodios"][id_]["piezas"][1], fotos, videos[-1], n)
+        sagas.append((fichas[id_]["titulo"], dur))
+        todas += fotos.values()
+    final = datos.RAIZ / "salida" / "largo.mp4"
+    total = s.unir(videos, final)
+    fuentes = dict.fromkeys(f"{f['nombre']}: {f['url']}" for id_ in ids for f in fichas[id_]["fuentes"])
+    descripcion = "\n\n".join([
+        f"{len(ids)} decisiones contrarreloj, contadas con lo que sabían a esa hora. Incluye lo que pasó y la opción que no ocurrió, "
+        "señalada en pantalla como escenario hipotético.", capitulos(sagas), "Fuentes:\n" + "\n".join(fuentes),
+        "Narración generada con IA. " + imagenes.creditos(todas)])
+    video_id = s.redes["youtube"].subir(final, f"{len(ids)} decisiones contrarreloj que cambiaron la historia", descripcion,
+                                        ["historia", "decisiones", "historia real"], privacidad="private")
+    for id_ in ids:
+        estado["episodios"][id_]["compilado"] = video_id
+    _guardar(s, estado, f"Video largo con {len(ids)} sagas")
+    s.bot.enviar(f"Video largo listo, {total / 60:.0f} minutos, subido en privado. Ponle título propio y miniatura, y publícalo cuando quieras: "
+                 f"https://studio.youtube.com/video/{video_id}/edit")

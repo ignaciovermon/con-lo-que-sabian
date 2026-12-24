@@ -14,7 +14,7 @@ from num2words import num2words
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 from . import datos, imagenes, subtitulos, voz
-from .subtitulos import AMBAR, H, HIELO, HUESO, TINTA, W
+from .subtitulos import AMBAR, H, HIELO, HORIZONTAL, HUESO, TINTA, VERTICAL, W
 
 log = logging.getLogger("clqs")
 FPS = 30
@@ -74,6 +74,22 @@ def tramos(ep, ficha, pieza):
     return r
 
 
+def tramos_largos(ep, ficha, votada, numero):
+    """Saga completa para YouTube largo: parte 1, resultado del voto, lo real y la rama imaginada, que solo se ve entera aquí."""
+    r = [{"voz": ficha["titulo"] + ".", "pantalla": None, "visual": {"tipo": "portada", "numero": numero}, "clave": None,
+          "hipotetica": False, "sello": ""}]
+    r += tramos(ep, ficha, {"parte": "parte_1"})[:-1]
+    resultado, *votadas = tramos(ep, ficha, votada)
+    if votada["parte"] == "parte_2_real":
+        real, puente = votadas, []
+        otra = tramos(ep, ficha, {**votada, "parte": "parte_2_alternativa", "apertura": "porcentaje", "pct": None})[1:]
+    else:
+        otra = votadas
+        aviso, *real = tramos(ep, ficha, {**votada, "parte": "parte_2_real", "apertura": "pocos_votos", "pct": None})
+        puente = [{**aviso, "voz": "Primero, lo que pasó de verdad."}]
+    return r + [resultado] + puente + real + otra
+
+
 def fotogramas(tiempos):
     """Cuadros de cada plano. Redondea sobre el total para que la imagen no se separe del audio."""
     return [round((t + d) * FPS) - round(t * FPS) for t, _, d in tiempos]
@@ -91,20 +107,22 @@ def _virar(img):
     return Image.blend(duo, img, 0.28)
 
 
-def _neutro():
+def _neutro(fmt=VERTICAL):
     franja = Image.new("RGB", (1, 2))
     franja.putpixel((0, 0), (36, 50, 64))
     franja.putpixel((0, 1), TINTA)
-    return franja.resize((AW, AH), Image.BICUBIC)
+    return franja.resize((fmt.w * 3 // 2, fmt.h * 3 // 2), Image.BICUBIC)
 
 
-def cuadro_foto(ruta):
+def cuadro_foto(ruta, fmt=VERTICAL):
     try:
         with Image.open(ruta) as abierta:
             img = ImageOps.exif_transpose(abierta).convert("RGB")
     except (OSError, ValueError, TypeError, Image.DecompressionBombError) as e:
         log.warning("Foto ilegible, uso fondo neutro: %s", e)
-        return _neutro()
+        return _neutro(fmt)
+    if fmt is HORIZONTAL:
+        return _foto_horizontal(img)
     if img.width / img.height <= 0.8:
         return _virar(ImageOps.fit(img, (AW, AH), Image.LANCZOS, centering=(.5, .35)))
     # Foto apaisada: ocupa el ancho sobre su propio fondo desenfocado y deja libre la zona del subtítulo
@@ -114,6 +132,17 @@ def cuadro_foto(ruta):
     alto = max(alto, 1150)
     frente = _virar(ImageOps.fit(img, (AW, alto), Image.LANCZOS, centering=(.5, .4)))
     lienzo.paste(frente, (0, 1130 - alto // 2 + 40))
+    return lienzo
+
+
+def _foto_horizontal(img):
+    tam = (HORIZONTAL.w * 3 // 2, HORIZONTAL.h * 3 // 2)
+    if img.width / img.height >= 1.25:
+        return _virar(ImageOps.fit(img, tam, Image.LANCZOS, centering=(.5, .4)))
+    fondo = ImageOps.fit(img, (tam[0] // 8, tam[1] // 8)).filter(ImageFilter.GaussianBlur(9)).resize(tam, Image.BICUBIC)
+    lienzo = Image.blend(_virar(fondo), Image.new("RGB", tam, TINTA), .55)
+    frente = _virar(ImageOps.contain(img, tam, Image.LANCZOS))
+    lienzo.paste(frente, ((tam[0] - frente.width) // 2, 0))
     return lienzo
 
 
@@ -138,26 +167,39 @@ def _ajustar(texto, tam, ancho, alto):
         tam -= 4
 
 
-def tarjeta(ficha, titulo, activa, pcts, pie):
-    img = Image.new("RGB", (W, H), TINTA)
+def tarjeta(ficha, titulo, activa, pcts, pie, fmt=VERTICAL):
+    img = Image.new("RGB", (fmt.w, fmt.h), TINTA)
     d = ImageDraw.Draw(img)
+    ancha = fmt is HORIZONTAL
+    centro, y_titulo, y_pie = (960, 200, 900) if ancha else (525, 420, 1500)
+    lugares = ((75, 340), (975, 340)) if ancha else ((90, 560), (90, 1010))
     f, t = _ajustar(titulo, 92, 850, 110)
-    d.text((525, 420), t, font=f, fill=HUESO, anchor="mm")
-    for y, letra, texto, color in ((560, "A", ficha["opcion_a"], AMBAR), (1010, "B", ficha["opcion_b"], HIELO)):
+    d.text((centro, y_titulo), t, font=f, fill=HUESO, anchor="mm")
+    for (x, y), letra, texto, color in zip(lugares, "AB", (ficha["opcion_a"], ficha["opcion_b"]), (AMBAR, HIELO)):
         apagado = tuple(int(c * .28 + t * .72) for c, t in zip(color, TINTA))
         tinta = TINTA if letra in activa else HUESO
-        d.rounded_rectangle((90, y, 960, y + 390), 28, fill=color if letra in activa else apagado)
+        d.rounded_rectangle((x, y, x + 870, y + 390), 28, fill=color if letra in activa else apagado)
         alto = 300
         if pcts:
             alto = 180
-            d.rounded_rectangle((400, y + 318, 920, y + 346), 14, fill=tuple((c + t) // 2 for c, t in zip(apagado, TINTA)))
-            d.rounded_rectangle((400, y + 318, 400 + max(28, 520 * pcts[letra] // 100), y + 346), 14, fill=tinta)
-            d.text((920, y + 262), f"{pcts[letra]} %", font=_fuente(96), fill=tinta, anchor="rm")
-        d.text((235, y + 195), letra, font=_fuente(300), fill=tinta, anchor="mm")
+            d.rounded_rectangle((x + 310, y + 318, x + 830, y + 346), 14, fill=tuple((c + t) // 2 for c, t in zip(apagado, TINTA)))
+            d.rounded_rectangle((x + 310, y + 318, x + 310 + max(28, 520 * pcts[letra] // 100), y + 346), 14, fill=tinta)
+            d.text((x + 830, y + 262), f"{pcts[letra]} %", font=_fuente(96), fill=tinta, anchor="rm")
+        d.text((x + 145, y + 195), letra, font=_fuente(300), fill=tinta, anchor="mm")
         f, t = _ajustar(texto, 92, 520, alto)
-        d.multiline_text((400, y + (120 if pcts else 195)), t, font=f, fill=tinta, anchor="lm", spacing=4)
+        d.multiline_text((x + 310, y + (120 if pcts else 195)), t, font=f, fill=tinta, anchor="lm", spacing=4)
     f, t = _ajustar(pie, 64, 850, 150)
-    d.multiline_text((525, 1500), t, font=f, fill=HUESO, anchor="mm", align="center")
+    d.multiline_text((centro, y_pie), t, font=f, fill=HUESO, anchor="mm", align="center")
+    return img
+
+
+def portada(ficha, numero, fmt):
+    img = Image.new("RGB", (fmt.w, fmt.h), TINTA)
+    d = ImageDraw.Draw(img)
+    d.text((fmt.w // 2, fmt.h * .3), str(numero), font=_fuente(300), fill=AMBAR, anchor="mm")
+    f, t = _ajustar(ficha["titulo"], 130, fmt.w * .8, 330)
+    d.multiline_text((fmt.w // 2, fmt.h * .6), t, font=f, fill=HUESO, anchor="mm", align="center", spacing=8)
+    d.text((fmt.w // 2, fmt.h * .82), ficha["sello"], font=_fuente(56, 600), fill=HIELO, anchor="mm")
     return img
 
 
@@ -168,18 +210,19 @@ def _musica():
     return pistas
 
 
-def _cuadros(partes, fotos, ficha, tmp):
+def _cuadros(partes, fotos, ficha, tmp, fmt):
     """Un archivo de imagen por plano. Si falta una foto, repite otra del mismo episodio."""
     reserva, vacias = [f for f in fotos.values() if f], 0
     for i, x in enumerate(partes):
         v = x["visual"]
-        if v["tipo"] == "tarjeta":
-            img = tarjeta(ficha, v["titulo"], v["activa"], v["pcts"], v["pie"]).resize((AW, AH), Image.BICUBIC)
+        if v["tipo"] != "foto":
+            img = (portada(ficha, v["numero"], fmt) if v["tipo"] == "portada" else
+                   tarjeta(ficha, v["titulo"], v["activa"], v["pcts"], v["pie"], fmt)).resize((fmt.w * 3 // 2, fmt.h * 3 // 2), Image.BICUBIC)
         else:
             img = None
             for foto in filter(None, [fotos.get(x["clave"]), *(reserva[(i + k) % len(reserva)] for k in range(min(3, len(reserva))))]):
                 try:
-                    img = cuadro_foto(imagenes.descargar(foto))
+                    img = cuadro_foto(imagenes.descargar(foto), fmt)
                     break
                 except Exception as e:
                     log.warning("No se pudo bajar una foto (%s): %s", x["clave"], str(e)[:200])
@@ -187,13 +230,30 @@ def _cuadros(partes, fotos, ficha, tmp):
                 vacias += 1
                 if vacias > len(partes) / 4:
                     raise VideoDefectuoso("Demasiadas escenas sin fotos: no se pudieron bajar de Wikimedia")
-                img = _neutro()
+                img = _neutro(fmt)
         img.save(tmp / f"{i}.png", compress_level=1)
 
 
 def renderizar(ep, ficha, pieza, fotos, salida):
-    """Genera el video y devuelve su duración en segundos."""
-    partes = tramos(ep, ficha, pieza)
+    """Video vertical de una parte. Devuelve su duración en segundos."""
+    return _montar(tramos(ep, ficha, pieza), ficha, fotos, salida, VERTICAL, ep["id"] + pieza["parte"])
+
+
+def renderizar_largo(ep, ficha, votada, fotos, salida, numero):
+    """Saga completa en horizontal."""
+    return _montar(tramos_largos(ep, ficha, votada, numero), ficha, fotos, salida, HORIZONTAL, ep["id"])
+
+
+def unir(videos, salida):
+    """Une las sagas sin volver a comprimir la imagen: todas salen con los mismos ajustes."""
+    lista = Path(salida).with_suffix(".txt")
+    lista.write_text("".join(f"file '{Path(v).resolve()}'\n" for v in videos), encoding="utf-8")
+    ff("-f", "concat", "-safe", 0, "-i", lista, "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", salida)
+    lista.unlink()
+    return comprobar(salida, sum(map(duracion, videos)), HORIZONTAL, .1 * len(videos) + .1)
+
+
+def _montar(partes, ficha, fotos, salida, fmt, semilla):
     salida = Path(salida)
     salida.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as carpeta:
@@ -213,15 +273,15 @@ def renderizar(ep, ficha, pieza, fotos, salida):
                 if sellos and sellos[-1][0] == nuevo[0]:
                     nuevo = (nuevo[0], sellos.pop()[1], *nuevo[2:])
                 sellos.append(nuevo)
-        (tmp / "sub.ass").write_text(subtitulos.ass(lineas, sellos), encoding="utf-8")
-        _cuadros(partes, fotos, ficha, tmp)
+        (tmp / "sub.ass").write_text(subtitulos.ass(lineas, sellos, fmt), encoding="utf-8")
+        _cuadros(partes, fotos, ficha, tmp, fmt)
 
         def clip(i):
-            n, quieto = cuadros[i], partes[i]["visual"]["tipo"] == "tarjeta"
+            n, quieto = cuadros[i], partes[i]["visual"]["tipo"] != "foto"
             z = "1" if quieto else (f"1+0.10*on/{n}" if i % 2 == 0 else f"1.10-0.10*on/{n}")
             acabado = "" if quieto else ",vignette=PI/5,noise=alls=5:allf=t"
             ff("-i", tmp / f"{i}.png", "-vf",
-               f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS}{acabado},format=yuv420p",
+               f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={fmt.w}x{fmt.h}:fps={FPS}{acabado},format=yuv420p",
                "-c:v", "libx264", "-preset", "veryfast", "-crf", 16, tmp / f"{i}.mp4")
 
         with ThreadPoolExecutor(3) as ex:
@@ -229,7 +289,7 @@ def renderizar(ep, ficha, pieza, fotos, salida):
         (tmp / "lista.txt").write_text("".join(f"file '{i}.mp4'\n" for i in range(len(partes))))
         pistas = _musica()
         if pistas:
-            pista = random.Random(ep["id"] + pieza["parte"]).choice(pistas)
+            pista = random.Random(semilla).choice(pistas)
             musica, tono = ["-stream_loop", -1, "-t", total, "-i", pista], "loudnorm=I=-24:TP=-3,aresample=48000"
         else:
             musica, tono = ["-f", "lavfi", "-t", total, "-i", CAMA], "lowpass=f=400,volume=0.5"
@@ -240,18 +300,23 @@ def renderizar(ep, ficha, pieza, fotos, salida):
            "[voz][duck]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]",
            "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "fast", "-crf", 21, "-maxrate", "8M", "-bufsize", "16M",
            "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-t", total, salida)
-    return comprobar(salida, total)
+    return comprobar(salida, total, fmt)
 
 
-def comprobar(video, esperado):
+def duracion(video):
+    return float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=duration", "-of", "csv=p=0",
+                                 str(video)], capture_output=True, text=True, check=True).stdout)
+
+
+def comprobar(video, esperado, fmt=VERTICAL, margen=.15):
     """Último control antes de publicar: pistas, tamaño y que imagen y audio duren lo mismo."""
     r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height,duration", "-of", "json", str(video)],
                        capture_output=True, text=True, check=True)
     pistas = {s["codec_type"]: s for s in json.loads(r.stdout)["streams"]}
-    if set(pistas) != {"video", "audio"} or (pistas["video"]["width"], pistas["video"]["height"]) != (W, H):
+    if set(pistas) != {"video", "audio"} or (pistas["video"]["width"], pistas["video"]["height"]) != (fmt.w, fmt.h):
         raise VideoDefectuoso(f"Pistas o tamaño incorrectos en {video}")
     v, a = (float(pistas[k]["duration"]) for k in ("video", "audio"))
-    if abs(v - esperado) > .15 or abs(a - esperado) > .15:
+    if abs(v - esperado) > margen or abs(a - esperado) > margen:
         raise VideoDefectuoso(f"Desincronizado: video {v:.2f} s, audio {a:.2f} s, esperado {esperado:.2f} s")
     return v
 
