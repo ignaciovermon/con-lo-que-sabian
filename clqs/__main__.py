@@ -15,16 +15,18 @@ def comprobar():
     from .redes import instagram, youtube
     pruebas = {
         "Telegram": lambda: telegram.enviar("Prueba de conexión correcta.") or "mensaje enviado",
-        "Gemini": lambda: "responde " + guion.llamar_gemini('Devuelve exactamente este JSON: {"ok": true}').strip()[:40],
-        "YouTube": youtube.comprobar, "Instagram": instagram.comprobar}
+        "YouTube": youtube.comprobar, "Instagram": instagram.comprobar,
+        # Al final y con menos espera: con alta demanda tarda, y no debe retrasar las otras.
+        "Gemini": lambda: "responde " + guion.llamar_gemini(
+            'Devuelve exactamente este JSON: {"ok": true}', intentos=2, timeout=90).strip()[:40]}
     bien = True
     for nombre, prueba in pruebas.items():
         try:
-            print(f"BIEN   {nombre}: {prueba()}")
+            print(f"BIEN   {nombre}: {prueba()}", flush=True)
         except Exception as e:
             bien = False
             falta = f"falta el secreto {e}" if isinstance(e, KeyError) else limpiar(str(e))[:300]
-            print(f"FALLA  {nombre}: {falta}")
+            print(f"FALLA  {nombre}: {falta}", flush=True)
     return 0 if bien else 1
 
 

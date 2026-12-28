@@ -19,8 +19,8 @@ class GuionInvalido(RuntimeError):
     pass
 
 
-def llamar_gemini(prompt):
-    r = pedir("POST", URL, espera=15, timeout=240,
+def llamar_gemini(prompt, **red):
+    r = pedir("POST", URL, **{"espera": 15, "timeout": 240, **red},
               headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]},
               json={"model": CONFIG["modelo_guion"], "input": prompt, "store": False,
                     "response_format": {"type": "text", "mime_type": "application/json"}})
