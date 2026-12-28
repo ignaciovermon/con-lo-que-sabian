@@ -64,5 +64,25 @@ def metricas(ids, desde, hasta):
 
 
 def comprobar():
-    d = pedir("GET", f"{API}/{_usuario()}", headers=_cab(), params={"fields": "username"}).json()
+    try:
+        d = pedir("GET", f"{API}/{_usuario()}", headers=_cab(), params={"fields": "username"}).json()
+    except ErrorRed as e:
+        raise ErrorRed(f"{_dueno()}. {e}", e.codigo) from e
     return "cuenta @" + d["username"]
+
+
+def _dueno():
+    """De quién es la clave guardada: con esto se sabe cuál de los dos secretos corregir."""
+    def yo(campos):
+        return pedir("GET", f"{API}/me", headers=_cab(), params={"fields": campos}).json()
+    try:
+        d = yo("name,instagram_business_account{username}")
+    except ErrorRed:
+        try:
+            return f"la clave es de {yo('name')['name']}, no de una página"
+        except ErrorRed:
+            return "la clave no es válida"
+    cuenta = d.get("instagram_business_account")
+    if not cuenta:
+        return f"la clave es de la página {d['name']}, sin Instagram a la vista"
+    return f"la clave es de la página {d['name']} y ve a @{cuenta.get('username')}: revisa INSTAGRAM_USER_ID"

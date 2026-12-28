@@ -99,3 +99,15 @@ def test_instagram_rechazo_claro_al_publicar_se_puede_reintentar(monkeypatch, vi
     guiado(monkeypatch, instagram, R({"id": "c", "uri": "u"}), R(), R({"status_code": "FINISHED"}), ErrorRed("no", 400))
     with pytest.raises(ErrorRed):
         instagram.subir(video, "", "t", [])
+
+
+def test_instagram_dice_de_quien_es_la_clave_cuando_no_llega_a_la_cuenta(monkeypatch):
+    guiado(monkeypatch, instagram, ErrorRed("no existe", 400), R({"name": "Mi página", "instagram_business_account": {"username": "mia"}}))
+    with pytest.raises(ErrorRed, match="Mi página.*@mia.*INSTAGRAM_USER_ID"):
+        instagram.comprobar()
+    guiado(monkeypatch, instagram, ErrorRed("no existe", 400), ErrorRed("campo", 400), R({"name": "Ana"}))
+    with pytest.raises(ErrorRed, match="Ana.*no de una página"):
+        instagram.comprobar()
+    guiado(monkeypatch, instagram, ErrorRed("no existe", 400), R({"name": "Mi página"}))
+    with pytest.raises(ErrorRed, match="Mi página.*sin Instagram"):
+        instagram.comprobar()
