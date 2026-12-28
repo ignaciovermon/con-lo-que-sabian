@@ -95,7 +95,7 @@ def _mandar_a_revisar(s, id_, version):
     t += ["", "FUENTES"] + [f"{f['id']}. {f['nombre']}: {f['url']}" for f in ficha["fuentes"]]
     s.bot.enviar("\n".join(t))
     s.bot.enviar(f"¿Apruebas «{ficha['titulo']}»?\nPara pedir cambios en el texto o en un dibujo, responde a este mensaje y di "
-                 f"el número de la escena.\nID: {id_} · v{version}",
+                 f"el número de la escena.\nNo respondo al instante: leo los botones a las 10:17 y a las 19:17.\nID: {id_} · v{version}",
                  [("Aprobar", f"ok:{id_}:{version}"), ("Descartar", f"no:{id_}:{version}")])
 
 
@@ -140,6 +140,11 @@ def atender_telegram(s, estado):
     if desde != estado["telegram_offset"]:
         estado["telegram_offset"] = desde
         _guardar(s, estado, "Telegram: órdenes aplicadas")
+
+
+def atender(s):
+    """Solo aplica lo pendiente en Telegram: ni escribe guiones nuevos ni publica."""
+    atender_telegram(s, datos.leer_estado())
 
 
 def _cambiar(s, a, e):

@@ -252,3 +252,16 @@ def test_la_copia_de_un_futuro_no_lo_presenta_como_hecho(ep, ficha):
 
 def test_la_copia_declara_los_dibujos(ep, ficha):
     assert "dibujos animados" in flujo.copia(ep, ficha, {"parte": "parte_1"}, "tiktok", None)["descripcion"]
+
+
+def test_atender_aplica_los_botones_sin_escribir_ni_publicar(s):
+    aprobar_uno(s)
+    escritos = len(s.guiones)
+    flujo.atender(s)
+    assert datos.leer_estado()["episodios"][ID]["estado"] == "aprobado"
+    assert len(s.guiones) == escritos and not s.redes["youtube"].subidos
+
+
+def test_el_guion_avisa_cuando_se_leen_los_botones(s):
+    flujo.preparar(s)
+    assert any("10:17" in t and "19:17" in t for t in s.bot.textos)

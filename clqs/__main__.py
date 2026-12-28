@@ -52,7 +52,7 @@ def render(id_, parte, a, b):
 def main():
     p = argparse.ArgumentParser(prog="clqs")
     sub = p.add_subparsers(dest="orden", required=True)
-    for o in ("preparar", "publicar", "semanal", "compilar", "comprobar"):
+    for o in ("preparar", "atender", "publicar", "semanal", "compilar", "comprobar"):
         sub.add_parser(o)
     sub.add_parser("dibujos").add_argument("id")
     r = sub.add_parser("render")
