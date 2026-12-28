@@ -3,7 +3,7 @@
   "modelo_guion": "gemini-3.8-flash",
   "intentos_guion": 3,
   "reserva_aprobados": 3,
-  "horas_votacion": 20,
+  "horas_votacion": 18,
   "minimo_votos": 10,
   "voz": "em_alex",
   "velocidad_voz": 0.98,

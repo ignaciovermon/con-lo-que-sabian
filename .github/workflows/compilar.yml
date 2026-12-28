@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}  # los datos más recientes, no los de cuando se puso en cola
       - uses: ./.github/actions/preparar-equipo
       - run: python -m clqs compilar
         env:

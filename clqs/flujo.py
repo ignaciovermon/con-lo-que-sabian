@@ -13,7 +13,7 @@ from datetime import date, timedelta
 from statistics import median
 from typing import Any, Callable
 
-from . import animacion, datos, guion, montaje, telegram
+from . import animacion, datos, guion, montaje, telegram, turno
 from .datos import CONFIG, ahora, horas_desde
 from .guion import GuionInvalido
 from .red import ErrorRed, limpiar
@@ -97,7 +97,7 @@ def _mandar_a_revisar(s, id_, version):
     t += ["", "FUENTES"] + [f"{f['id']}. {f['nombre']}: {f['url']}" for f in ficha["fuentes"]]
     s.bot.enviar("\n".join(t))
     s.bot.enviar(f"¿Apruebas «{ficha['titulo']}»?\nPara pedir cambios en el texto o en un dibujo, responde a este mensaje y di "
-                 f"el número de la escena.\nNo respondo al instante: leo los botones a las 10:17 y a las 19:17.\nID: {id_} · v{version}",
+                 f"el número de la escena.\nNo respondo al instante: leo los botones por la mañana y después de las 19:00.\nID: {id_} · v{version}",
                  [("Aprobar", f"ok:{id_}:{version}"), ("Descartar", f"no:{id_}:{version}")])
 
 
@@ -139,7 +139,7 @@ def _adelantar(estado, texto):
         return f"«{f['titulo']}» ya se publicó o está en votación."
     estado["cola"] = [f["id"]] + [i for i in estado.get("cola", []) if i != f["id"]]
     if not e:
-        return f"La siguiente será «{f['titulo']}». Te mando el guion para aprobarlo en la próxima preparación, a las 10:17."
+        return f"La siguiente será «{f['titulo']}». Te mando el guion para aprobarlo en la próxima preparación, por la mañana."
     como = "ya está aprobado" if e["estado"] == "aprobado" else "ya lo tienes para revisar: falta que lo apruebes"
     return f"La siguiente será «{f['titulo']}». El guion {como}."
 
@@ -223,6 +223,12 @@ def _turno(cola, id_):
 
 
 def preparar(s):
+    _preparar(s)
+    turno.anotar("preparar")
+    s.persistir("Tarea hecha: preparar")
+
+
+def _preparar(s):
     estado = datos.leer_estado()
     atender_telegram(s, estado)
     eps = estado["episodios"]
@@ -308,6 +314,12 @@ def _votos(s, e):
 
 
 def publicar(s):
+    _publicar(s)
+    turno.anotar("publicar")
+    s.persistir("Tarea hecha: publicar")
+
+
+def _publicar(s):
     estado = datos.leer_estado()
     atender_telegram(s, estado)
     eps = estado["episodios"]
