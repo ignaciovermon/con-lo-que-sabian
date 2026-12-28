@@ -1,1 +1,11 @@
-{"telegram_offset": 0, "episodios": {}}
+{
+  "telegram_offset": 0,
+  "episodios": {
+    "yelcho-1916": {
+      "estado": "en_revision",
+      "version": 1,
+      "creado": "2026-12-28T19:38:59+00:00",
+      "piezas": []
+    }
+  }
+}
