@@ -8,6 +8,9 @@ from .red import ErrorRed, pedir
 AYUDA = """No entendí ese mensaje. Puedes:
 · Pulsar Aprobar o Descartar en un guion.
 · Responder a un guion con lo que quieres cambiar, por ejemplo: en la escena 7 muestra el mapa.
+· Escribir /temas para ver las historias disponibles.
+· Escribir /tema Rancagua para que esa historia sea la siguiente.
+· Escribir /idea y un tema nuevo para guardarlo; se investiga antes de producirlo.
 · Escribir /tiktok 12 8 con los votos A y B que viste en TikTok.
 · Escribir /estado."""
 
@@ -52,6 +55,13 @@ def poner_foto(ruta):
         _api("setMyProfilePhoto", {"foto": f}, photo=json.dumps({"type": "static", "photo": "attach://foto"}))
 
 
+def poner_menu():
+    """Lista de órdenes que Telegram muestra al escribir una barra."""
+    menu = {"temas": "Ver las historias disponibles", "tema": "Adelantar una historia: /tema Rancagua", "idea": "Guardar un tema nuevo por investigar",
+            "tiktok": "Anotar votos de TikTok: /tiktok 12 8", "estado": "Ver los episodios"}
+    _api("setMyCommands", commands=json.dumps([{"command": k, "description": v} for k, v in menu.items()]))
+
+
 def enviar_video(ruta, texto=""):
     """Como documento, para que Telegram no lo comprima."""
     with open(ruta, "rb") as f:
@@ -87,6 +97,11 @@ def interpretar(u, chat):
     texto = m["text"].strip()
     if texto.startswith("/estado"):
         return {"accion": "estado"}
+    if v := re.fullmatch(r"/(temas|tema|idea)(?:@\w+)?(?:\s+(.+))?", texto, re.S):
+        resto = " ".join((v[2] or "").split())[:300]
+        if v[1] == "idea":
+            return {"accion": "idea", "texto": resto} if resto else {"accion": "ayuda"}
+        return {"accion": "tema", "texto": resto} if v[1] == "tema" and resto else {"accion": "temas"}
     if v := re.fullmatch(r"/tiktok\s+(\d+)\s+(\d+)", texto):
         return {"accion": "tiktok", "A": int(v[1]), "B": int(v[2])}
     citado = re.search(r"ID: ([a-z0-9-]+)(?: · v(\d+))?", (m.get("reply_to_message") or {}).get("text", ""))

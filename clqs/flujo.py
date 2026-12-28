@@ -5,7 +5,9 @@ El estado se guarda antes y después de cada subida: si la máquina se corta, no
 """
 import logging
 import os
+import re
 import subprocess
+import unicodedata
 from dataclasses import dataclass
 from datetime import date, timedelta
 from statistics import median
@@ -106,6 +108,42 @@ def _resumen(estado):
     return "\n".join(f"{k.replace('_', ' ')}: {', '.join(v)}" for k, v in por.items()) or "Todavía no hay episodios."
 
 
+def _temas(estado):
+    fichas, cola = datos.fichas(), estado.get("cola", [])
+    t = ["Historias disponibles, en el orden en que saldrán:"] + [f"· {f['titulo']}" for f in disponibles(estado["episodios"], cola)]
+    if cola:
+        t += ["", "Pediste adelantar: " + "; ".join(fichas[i]["titulo"] for i in cola if i in fichas)]
+    if ideas := estado.get("ideas"):
+        t += ["", "Ideas por investigar:"] + [f"· {i['texto']}" for i in ideas]
+    return "\n".join(t + ["", "Para adelantar una, escribe /tema y una palabra del título."])
+
+
+def _llano(texto):
+    sin = unicodedata.normalize("NFD", texto.lower())
+    return re.findall(r"[a-z0-9]+", "".join(c for c in sin if not unicodedata.combining(c)))
+
+
+def _adelantar(estado, texto):
+    """Pone una historia ya verificada al frente. Nunca inventa una ficha nueva."""
+    eps, fichas, buscadas = estado["episodios"], datos.fichas(), _llano(texto)
+    posibles = {f["id"] for f in disponibles({})} | set(eps)
+    halladas = [f for i, f in fichas.items() if i in posibles and buscadas and set(buscadas) <= set(_llano(f"{f['titulo']} {i}"))]
+    if not halladas:
+        return f"No tengo una historia verificada sobre «{texto}». Mira /temas, o escribe /idea {texto} para guardarla."
+    if len(halladas) > 1:
+        return "Encontré varias. Escribe /tema con una palabra más precisa:\n" + "\n".join(f"· {f['titulo']}" for f in halladas)
+    f, e = halladas[0], eps.get(halladas[0]["id"])
+    if e and e["estado"] == "descartado":
+        return f"«{f['titulo']}» está descartada."
+    if e and e["piezas"]:
+        return f"«{f['titulo']}» ya se publicó o está en votación."
+    estado["cola"] = [f["id"]] + [i for i in estado.get("cola", []) if i != f["id"]]
+    if not e:
+        return f"La siguiente será «{f['titulo']}». Te mando el guion para aprobarlo en la próxima preparación, a las 10:17."
+    como = "ya está aprobado" if e["estado"] == "aprobado" else "ya lo tienes para revisar: falta que lo apruebes"
+    return f"La siguiente será «{f['titulo']}». El guion {como}."
+
+
 def atender_telegram(s, estado):
     """Aplica los botones y mensajes recibidos desde la última tarea."""
     acciones, desde = s.bot.leer(estado["telegram_offset"])
@@ -124,6 +162,8 @@ def atender_telegram(s, estado):
                     s.bot.enviar(f"Ese botón de {a['id']} es de una versión anterior o ya usada. Usa el mensaje más reciente.")
                     continue
                 e["estado"] = "aprobado" if a["accion"] == "aprobar" else "descartado"
+                if e["estado"] == "descartado" and a["id"] in estado.get("cola", []):
+                    estado["cola"].remove(a["id"])
                 s.bot.enviar(f"{a['id']}: {e['estado']}.")
             elif a["accion"] == "corregir":
                 if not e or e["estado"] not in ("en_revision", "aprobado") or e["piezas"]:
@@ -139,6 +179,14 @@ def atender_telegram(s, estado):
                     s.bot.enviar("No hay ninguna votación abierta.")
             elif a["accion"] == "estado":
                 s.bot.enviar(_resumen(estado))
+            elif a["accion"] == "temas":
+                s.bot.enviar(_temas(estado))
+            elif a["accion"] == "tema":
+                s.bot.enviar(_adelantar(estado, a["texto"]))
+            elif a["accion"] == "idea":
+                estado.setdefault("ideas", []).append({"texto": a["texto"], "fecha": ahora()})
+                s.bot.enviar(f"Idea guardada: {a['texto']}.\nNo la produzco todavía: primero hay que investigarla con al menos 2 fuentes. "
+                             "Pídesela a Claude en el proyecto.")
             else:
                 s.bot.enviar(telegram.AYUDA)
         except (GuionInvalido, ErrorRed) as err:
@@ -164,9 +212,14 @@ def _cambiar(s, a, e):
 
 # ---------- Preparar ----------
 
-def disponibles(usadas):
-    """Fichas verificadas que aún no se usan. Las que están en pausa o sin segunda fuente no se producen."""
-    return [f for f in datos.fichas().values() if f["id"] not in usadas and f["estado"] == "pendiente_revision_humana"]
+def disponibles(usadas, cola=()):
+    """Fichas verificadas que aún no se usan, primero las pedidas. Las que están en pausa o sin segunda fuente no se producen."""
+    r = [f for f in datos.fichas().values() if f["id"] not in usadas and f["estado"] == "pendiente_revision_humana"]
+    return sorted(r, key=lambda f: _turno(cola, f["id"]))
+
+
+def _turno(cola, id_):
+    return cola.index(id_) if id_ in cola else len(cola)
 
 
 def preparar(s):
@@ -174,8 +227,10 @@ def preparar(s):
     atender_telegram(s, estado)
     eps = estado["episodios"]
     reserva = sum(e["estado"] in ("en_revision", "aprobado") for e in eps.values())
-    libres = disponibles(eps)
-    for ficha in libres[:max(0, CONFIG["reserva_aprobados"] - reserva)]:
+    cola = estado.get("cola", [])
+    libres = disponibles(eps, cola)
+    pedidas = sum(f["id"] in cola for f in libres)  # lo que pidió la persona se escribe aunque la reserva esté llena
+    for ficha in libres[:max(pedidas, CONFIG["reserva_aprobados"] - reserva)]:
         id_ = ficha["id"]
         try:
             ep = datos.episodio(id_)  # puede venir escrito a mano
@@ -268,7 +323,7 @@ def publicar(s):
             parte, apertura, pct = elegir_rama(votos, datos.fichas()[id_]["opcion_real"])
             p = {"parte": parte, "apertura": apertura, "pct": pct, "votos": {"A": votos["A"], "B": votos["B"]}}
             return _publicar_pieza(s, estado, id_, _nueva(e, p))
-    for id_, e in eps.items():
+    for id_, e in sorted(eps.items(), key=lambda x: _turno(estado.get("cola", []), x[0])):
         if e["estado"] == "aprobado":
             return _publicar_pieza(s, estado, id_, _nueva(e, {"parte": "parte_1"}))
     s.bot.enviar("Hoy no publico nada: no hay ningún guion aprobado. Revisa los mensajes con el botón Aprobar.")
@@ -310,6 +365,8 @@ def _publicar_pieza(s, estado, id_, p):
         _guardar(s, estado, f"{id_} {p['parte']}: {red} {'listo' if red in p['ids'] else 'falló'}")
     if _publicada(p):
         e["estado"] = "parte_1_publicada" if p["parte"] == "parte_1" else "terminado"
+        if id_ in estado.get("cola", []):
+            estado["cola"].remove(id_)
         if not p["telegram"]:
             c = copia(ep, ficha, p, "tiktok", None)
             try:

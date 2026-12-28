@@ -24,6 +24,9 @@ El bot lee los mensajes cuando corre una tarea, no al instante. Telegram los gua
 - Botones **Aprobar** y **Descartar** de cada guion.
 - Responder al mensaje del guion con texto: pide una nueva versión con ese cambio. Sirve también para los dibujos: «en la escena 7 muestra el mapa».
 - `/tiktok 12 8`: suma 12 votos A y 8 votos B vistos en TikTok.
+- `/temas`: historias verificadas que quedan e ideas guardadas.
+- `/tema Rancagua`: esa historia pasa a ser la siguiente. Si no está escrita, el guion llega a las 10:17.
+- `/idea` y un texto: guarda un tema nuevo. No se produce hasta investigarlo con 2 fuentes y crear su ficha.
 - `/estado`: muestra los episodios.
 
 ## Carpetas

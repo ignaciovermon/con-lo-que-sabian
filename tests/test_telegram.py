@@ -70,3 +70,24 @@ def test_foto_del_bot_va_como_archivo_adjunto(tmp_path, monkeypatch):
     telegram.poner_foto(tmp_path / "f.jpg")
     assert visto["metodo"] == "setMyProfilePhoto" and "foto" in visto["archivos"]
     assert json.loads(visto["photo"]) == {"type": "static", "photo": "attach://foto"}
+
+
+@pytest.mark.parametrize("texto, esperado", [
+    ("/temas", {"accion": "temas"}),
+    ("/tema Rancagua", {"accion": "tema", "texto": "Rancagua"}),
+    ("/tema@ysichile_bot  los 33 ", {"accion": "tema", "texto": "los 33"}),
+    ("/tema", {"accion": "temas"}),
+    ("/idea El terremoto de Valdivia\nde 1960", {"accion": "idea", "texto": "El terremoto de Valdivia de 1960"}),
+    ("/idea", {"accion": "ayuda"}),
+])
+def test_ordenes_de_temas(texto, esperado):
+    assert interpretar(msg(texto), YO) == esperado
+
+
+def test_el_menu_del_bot_solo_ofrece_ordenes_que_entiende(monkeypatch):
+    visto = {}
+    monkeypatch.setattr(telegram, "_api", lambda metodo, archivos=None, **d: visto.update(metodo=metodo, **d))
+    telegram.poner_menu()
+    ordenes = [c["command"] for c in json.loads(visto["commands"])]
+    assert visto["metodo"] == "setMyCommands" and {"temas", "tema", "idea", "estado"} <= set(ordenes)
+    assert all(interpretar(msg(f"/{o} 1 2"), YO)["accion"] != "ayuda" for o in ordenes)

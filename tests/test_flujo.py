@@ -281,3 +281,79 @@ def test_aprobar_por_escrito_con_varios_guiones_pide_el_boton(s):
     flujo.atender(s)
     assert all(e["estado"] == "en_revision" for e in datos.leer_estado()["episodios"].values())
     assert "botón" in s.bot.textos[-1]
+
+
+def pedir(s, *acciones):
+    s.bot.cola = list(acciones)
+    flujo.atender(s)
+    return s.bot.textos[-1]
+
+
+def tema(texto):
+    return {"accion": "tema", "texto": texto}
+
+
+def test_temas_muestra_solo_las_historias_libres(s):
+    flujo.preparar(s)
+    t = pedir(s, {"accion": "temas"})
+    libres = flujo.disponibles(datos.leer_estado()["episodios"])
+    assert all(f["titulo"] in t for f in libres)
+    assert datos.fichas()[ID]["titulo"] not in t and "Titanic" not in t
+
+
+def test_tema_pasa_adelante_y_se_escribe_aunque_la_reserva_este_llena(s):
+    flujo.preparar(s)
+    assert "Rancagua" in pedir(s, tema("rancágua"))
+    flujo.preparar(s)
+    e = datos.leer_estado()
+    assert e["episodios"]["rancagua-1814"]["estado"] == "en_revision"
+    assert len(e["episodios"]) == datos.CONFIG["reserva_aprobados"] + 1
+
+
+def test_el_tema_pedido_se_publica_antes_que_los_demas_aprobados(s):
+    pedir(s, tema("rancagua"))
+    flujo.preparar(s)
+    s.bot.cola = [{"accion": "aprobar", "id": i, "version": 1} for i in (ID, "rancagua-1814")]
+    flujo.publicar(s)
+    e = datos.leer_estado()
+    assert e["episodios"]["rancagua-1814"]["estado"] == "parte_1_publicada" and e["episodios"][ID]["estado"] == "aprobado"
+    assert e["cola"] == []
+
+
+def test_el_ultimo_tema_pedido_es_el_primero(s):
+    pedir(s, tema("rancagua"), tema("winnipeg"), tema("rancagua"))
+    assert datos.leer_estado()["cola"] == ["rancagua-1814", "winnipeg-1939"]
+
+
+def test_un_tema_ya_aprobado_tambien_puede_pasar_adelante(s):
+    aprobar_uno(s)
+    flujo.atender(s)
+    assert "aprobado" in pedir(s, tema("yelcho"))
+    assert datos.leer_estado()["cola"] == [ID]
+
+
+@pytest.mark.parametrize("texto, dice", [("dinosaurios", "/idea"), ("el", "varias"), ("titanic", "/idea")])
+def test_tema_que_no_existe_o_es_ambiguo_no_cambia_nada(s, texto, dice):
+    assert dice in pedir(s, tema(texto))
+    assert not datos.leer_estado().get("cola")
+
+
+def test_tema_ya_publicado_no_se_repite(s):
+    aprobar_uno(s)
+    flujo.publicar(s)
+    assert "ya se publicó" in pedir(s, tema("yelcho"))
+    assert not datos.leer_estado().get("cola")
+
+
+def test_idea_se_guarda_sin_escribir_ningun_guion(s):
+    assert "fuentes" in pedir(s, {"accion": "idea", "texto": "Terremoto de Valdivia"})
+    e = datos.leer_estado()
+    assert e["ideas"][0]["texto"] == "Terremoto de Valdivia" and not s.guiones
+    assert "Terremoto de Valdivia" in pedir(s, {"accion": "temas"})
+
+
+def test_descartar_un_tema_lo_saca_de_la_cola(s):
+    pedir(s, tema("yelcho"))
+    flujo.preparar(s)
+    pedir(s, {"accion": "descartar", "id": ID, "version": 1})
+    assert datos.leer_estado()["cola"] == []

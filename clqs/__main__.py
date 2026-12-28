@@ -67,6 +67,7 @@ def main():
         return comprobar()
     if x.orden == "foto":
         telegram.poner_foto(datos.RAIZ / "marca/perfil.jpg")
+        telegram.poner_menu()
         return 0
     if x.orden == "dibujos":
         print(animacion.hoja(datos.episodio(x.id), datos.fichas()[x.id], datos.RAIZ / "salida" / f"{x.id}.jpg"))
