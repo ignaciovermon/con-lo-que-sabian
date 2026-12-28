@@ -1,0 +1,604 @@
+{
+  "id": "punta-gruesa-1879",
+  "parte_1": {
+    "escenas": [
+      {
+        "texto_voz": "El blindado Independencia persigue a la Covadonga.",
+        "texto_subtitulo": "El blindado Independencia persigue a la Covadonga.",
+        "hechos": [
+          "h2"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "mar",
+          "personajes": [],
+          "objetos": [
+            "blindado",
+            "goleta"
+          ],
+          "clima": "despejado",
+          "tono": "tension",
+          "camara": "acercar"
+        }
+      },
+      {
+        "texto_voz": "Carlos Condell comanda la pequeña nave chilena.",
+        "texto_subtitulo": "Carlos Condell comanda la pequeña nave chilena.",
+        "hechos": [
+          "h2"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "cubierta",
+          "personajes": [
+            {
+              "quien": "condell",
+              "gesto": "habla",
+              "cara": "serio"
+            }
+          ],
+          "objetos": [
+            "canon"
+          ],
+          "clima": "despejado",
+          "tono": "tension",
+          "camara": "quieta"
+        }
+      },
+      {
+        "texto_voz": "La Covadonga apenas desplaza cuatrocientas doce toneladas.",
+        "texto_subtitulo": "La Covadonga apenas desplaza 412 toneladas.",
+        "hechos": [
+          "h3"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "cubierta",
+          "personajes": [
+            {
+              "quien": "marineros",
+              "gesto": "trabaja",
+              "cara": "preocupado"
+            }
+          ],
+          "objetos": [
+            "barriles"
+          ],
+          "clima": "despejado",
+          "tono": "tension",
+          "camara": "alejar"
+        }
+      },
+      {
+        "texto_voz": "La nave peruana supera las tres mil toneladas.",
+        "texto_subtitulo": "La nave peruana supera las 3.000 toneladas.",
+        "hechos": [
+          "h3"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "mar",
+          "personajes": [],
+          "objetos": [
+            "blindado"
+          ],
+          "clima": "despejado",
+          "tono": "tension",
+          "camara": "acercar"
+        }
+      },
+      {
+        "texto_voz": "Ese gran barco enemigo tiene coraza y mayor rapidez.",
+        "texto_subtitulo": "Ese gran barco enemigo tiene coraza y mayor rapidez.",
+        "hechos": [
+          "h4"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "costa_rocosa",
+          "personajes": [],
+          "objetos": [
+            "blindado"
+          ],
+          "clima": "despejado",
+          "tono": "tension",
+          "camara": "derecha"
+        }
+      },
+      {
+        "texto_voz": "La pequeña Covadonga no posee ningún blindaje.",
+        "texto_subtitulo": "La pequeña Covadonga no posee ningún blindaje.",
+        "hechos": [
+          "h4"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "costa_rocosa",
+          "personajes": [],
+          "objetos": [
+            "goleta"
+          ],
+          "clima": "despejado",
+          "tono": "tension",
+          "camara": "izquierda"
+        }
+      },
+      {
+        "texto_voz": "El rival necesita más de seis metros de fondo.",
+        "texto_subtitulo": "El rival necesita más de 6 metros de profundidad.",
+        "hechos": [
+          "h5"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "mar",
+          "personajes": [],
+          "objetos": [
+            "blindado"
+          ],
+          "clima": "despejado",
+          "tono": "tension",
+          "camara": "alejar"
+        }
+      },
+      {
+        "texto_voz": "La goleta chilena requiere solo unos tres metros.",
+        "texto_subtitulo": "La goleta chilena requiere solo unos 3 metros.",
+        "hechos": [
+          "h5"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "costa_rocosa",
+          "personajes": [],
+          "objetos": [
+            "goleta"
+          ],
+          "clima": "despejado",
+          "tono": "tension",
+          "camara": "quieta"
+        }
+      },
+      {
+        "texto_voz": "Condell debe elegir el rumbo frente al enemigo.",
+        "texto_subtitulo": "Condell debe elegir el rumbo frente al enemigo.",
+        "hechos": [
+          "h2",
+          "h4"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "cubierta",
+          "personajes": [
+            {
+              "quien": "condell",
+              "gesto": "piensa",
+              "cara": "decidido"
+            }
+          ],
+          "objetos": [
+            "canon"
+          ],
+          "clima": "despejado",
+          "tono": "tension",
+          "camara": "acercar"
+        }
+      }
+    ],
+    "cierre_votacion": [
+      "¿Qué habrías hecho tú?",
+      "A: Huir mar adentro",
+      "B: Pegarse a la costa",
+      "Deja tu letra y dime por qué."
+    ]
+  },
+  "parte_2_real": {
+    "aperturas": {
+      "porcentaje": "El {{pct}} eligió navegar junto a las rocas.",
+      "pocos_votos": "Con {{votos_total}} votos registrados, vemos qué ocurrió.",
+      "empate": "Hubo un empate exacto, pero la historia ya decidió."
+    },
+    "escenas": [
+      {
+        "texto_voz": "Condell decidió navegar pegado a la costa rocosa.",
+        "texto_subtitulo": "Condell decidió navegar pegado a la costa rocosa.",
+        "hechos": [
+          "h6"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "cubierta",
+          "personajes": [
+            {
+              "quien": "condell",
+              "gesto": "habla",
+              "cara": "decidido"
+            }
+          ],
+          "objetos": [
+            "canon"
+          ],
+          "clima": "despejado",
+          "tono": "calido",
+          "camara": "acercar"
+        }
+      },
+      {
+        "texto_voz": "Avanzó por aguas donde el fondo era poco profundo.",
+        "texto_subtitulo": "Avanzó por aguas donde el fondo era poco profundo.",
+        "hechos": [
+          "h6"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "costa_rocosa",
+          "personajes": [],
+          "objetos": [
+            "goleta"
+          ],
+          "clima": "despejado",
+          "tono": "tension",
+          "camara": "derecha"
+        }
+      },
+      {
+        "texto_voz": "La persecución hacia el sur duró más de tres horas.",
+        "texto_subtitulo": "La persecución hacia el sur duró más de tres horas.",
+        "hechos": [
+          "h2",
+          "h7"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "mapa",
+          "personajes": [],
+          "objetos": [],
+          "ruta": [
+            "Iquique",
+            "Punta Gruesa"
+          ],
+          "clima": "despejado",
+          "tono": "neutro",
+          "camara": "quieta"
+        }
+      },
+      {
+        "texto_voz": "La nave chilena rozó el fondo peligroso del mar.",
+        "texto_subtitulo": "La nave chilena rozó el fondo peligroso del mar.",
+        "hechos": [
+          "h9"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "mar",
+          "personajes": [],
+          "objetos": [
+            "goleta"
+          ],
+          "clima": "despejado",
+          "tono": "tension",
+          "camara": "alejar"
+        }
+      },
+      {
+        "texto_voz": "La quilla de la Covadonga raspó la roca al pasar.",
+        "texto_subtitulo": "La quilla de la Covadonga raspó la roca al pasar.",
+        "hechos": [
+          "h9"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "cubierta",
+          "personajes": [
+            {
+              "quien": "marineros",
+              "gesto": "tiembla",
+              "cara": "asustado"
+            }
+          ],
+          "objetos": [
+            "barriles"
+          ],
+          "clima": "despejado",
+          "tono": "tension",
+          "camara": "izquierda"
+        }
+      },
+      {
+        "texto_voz": "La Independencia intentó embestir a la goleta.",
+        "texto_subtitulo": "La Independencia intentó embestir a la goleta.",
+        "hechos": [
+          "h8"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "mar",
+          "personajes": [],
+          "objetos": [
+            "blindado"
+          ],
+          "clima": "despejado",
+          "tono": "tension",
+          "camara": "acercar"
+        }
+      },
+      {
+        "texto_voz": "El blindado chocó contra las rocas en Punta Gruesa.",
+        "texto_subtitulo": "El blindado chocó contra las rocas en Punta Gruesa.",
+        "hechos": [
+          "h8"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "costa_rocosa",
+          "personajes": [],
+          "objetos": [
+            "blindado"
+          ],
+          "clima": "humo",
+          "tono": "tension",
+          "camara": "alejar"
+        }
+      },
+      {
+        "texto_voz": "El buque Huáscar recogió a los sobrevivientes.",
+        "texto_subtitulo": "El buque Huáscar recogió a los sobrevivientes.",
+        "hechos": [
+          "h10"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "mar",
+          "personajes": [],
+          "objetos": [
+            "blindado"
+          ],
+          "clima": "despejado",
+          "tono": "gris",
+          "camara": "derecha"
+        }
+      },
+      {
+        "texto_voz": "Perú perdió allí el treinta y ocho por ciento naval.",
+        "texto_subtitulo": "Perú perdió allí el 38 % de su poder naval.",
+        "hechos": [
+          "h11"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "cubierta",
+          "personajes": [
+            {
+              "quien": "more",
+              "gesto": "abatido",
+              "cara": "triste"
+            }
+          ],
+          "objetos": [
+            "canon"
+          ],
+          "clima": "despejado",
+          "tono": "gris",
+          "camara": "acercar"
+        }
+      }
+    ]
+  },
+  "parte_2_alternativa": {
+    "aperturas": {
+      "porcentaje": "El {{pct}} prefirió escapar hacia mar abierto."
+    },
+    "escenas": [
+      {
+        "texto_voz": "En la realidad no ocurrió esto, pero si hubieran elegido A…",
+        "texto_subtitulo": "En la realidad no ocurrió esto, pero si hubieran elegido A…",
+        "hechos": [],
+        "hipotetica": true,
+        "dibujo": {
+          "lugar": "mapa",
+          "personajes": [],
+          "objetos": [],
+          "ruta": [
+            "Iquique",
+            "Punta Gruesa"
+          ],
+          "clima": "despejado",
+          "tono": "neutro",
+          "camara": "quieta"
+        }
+      },
+      {
+        "texto_voz": "Condell habría navegado lejos hacia mar abierto.",
+        "texto_subtitulo": "Condell habría navegado lejos hacia mar abierto.",
+        "hechos": [],
+        "hipotetica": true,
+        "dibujo": {
+          "lugar": "cubierta",
+          "personajes": [
+            {
+              "quien": "condell",
+              "gesto": "señala",
+              "cara": "decidido"
+            }
+          ],
+          "objetos": [
+            "canon"
+          ],
+          "clima": "despejado",
+          "tono": "tension",
+          "camara": "acercar"
+        }
+      },
+      {
+        "texto_voz": "El blindado rival era más veloz en aguas profundas.",
+        "texto_subtitulo": "El blindado rival era más veloz en aguas profundas.",
+        "hechos": [
+          "h4"
+        ],
+        "hipotetica": true,
+        "dibujo": {
+          "lugar": "mar",
+          "personajes": [],
+          "objetos": [
+            "blindado"
+          ],
+          "clima": "despejado",
+          "tono": "tension",
+          "camara": "alejar"
+        }
+      },
+      {
+        "texto_voz": "La nave perseguidora los habría alcanzado pronto.",
+        "texto_subtitulo": "La nave perseguidora los habría alcanzado pronto.",
+        "hechos": [
+          "h4"
+        ],
+        "hipotetica": true,
+        "dibujo": {
+          "lugar": "mar",
+          "personajes": [],
+          "objetos": [
+            "blindado",
+            "goleta"
+          ],
+          "clima": "despejado",
+          "tono": "tension",
+          "camara": "derecha"
+        }
+      },
+      {
+        "texto_voz": "Sin coraza, la goleta no habría resistido el ataque.",
+        "texto_subtitulo": "Sin coraza, la goleta no habría resistido el ataque.",
+        "hechos": [
+          "h4"
+        ],
+        "hipotetica": true,
+        "dibujo": {
+          "lugar": "cubierta",
+          "personajes": [
+            {
+              "quien": "marineros",
+              "gesto": "tiembla",
+              "cara": "asustado"
+            }
+          ],
+          "objetos": [
+            "barriles"
+          ],
+          "clima": "humo",
+          "tono": "frio",
+          "camara": "izquierda"
+        }
+      },
+      {
+        "texto_voz": "La pequeña nave chilena habría sido destruida.",
+        "texto_subtitulo": "La pequeña nave chilena habría sido destruida.",
+        "hechos": [
+          "h3",
+          "h4"
+        ],
+        "hipotetica": true,
+        "dibujo": {
+          "lugar": "mar",
+          "personajes": [],
+          "objetos": [
+            "goleta"
+          ],
+          "clima": "humo",
+          "tono": "gris",
+          "camara": "alejar"
+        }
+      },
+      {
+        "texto_voz": "Quizás la tripulación no habría logrado escapar.",
+        "texto_subtitulo": "Quizás la tripulación no habría logrado escapar.",
+        "hechos": [],
+        "hipotetica": true,
+        "dibujo": {
+          "lugar": "cubierta",
+          "personajes": [
+            {
+              "quien": "condell",
+              "gesto": "abatido",
+              "cara": "preocupado"
+            }
+          ],
+          "objetos": [
+            "canon"
+          ],
+          "clima": "despejado",
+          "tono": "frio",
+          "camara": "quieta"
+        }
+      },
+      {
+        "texto_voz": "En verdad, Condell navegó pegado a la costa.",
+        "texto_subtitulo": "En verdad, Condell navegó pegado a la costa.",
+        "hechos": [
+          "h6"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "costa_rocosa",
+          "personajes": [],
+          "objetos": [
+            "goleta"
+          ],
+          "clima": "despejado",
+          "tono": "calido",
+          "camara": "derecha"
+        }
+      },
+      {
+        "texto_voz": "La nave rival encalló en las rocas de Punta Gruesa.",
+        "texto_subtitulo": "La nave rival encalló en las rocas de Punta Gruesa.",
+        "hechos": [
+          "h8"
+        ],
+        "hipotetica": false,
+        "dibujo": {
+          "lugar": "costa_rocosa",
+          "personajes": [],
+          "objetos": [
+            "blindado"
+          ],
+          "clima": "despejado",
+          "tono": "tension",
+          "camara": "acercar"
+        }
+      }
+    ]
+  },
+  "seo_y_copy": {
+    "palabra_clave": "Covadonga",
+    "titulo_parte_1": "¿Pudo salvarse la Covadonga en 1879?",
+    "titulo_parte_2": "El combate de la Covadonga en Punta Gruesa",
+    "tiktok": {
+      "descripcion": "El 21 de mayo de 1879, la pequeña goleta Covadonga enfrentó a un blindado rival mucho mayor en el norte. La gran diferencia de peso y calado obligó a tomar una decisión arriesgada en el mar.",
+      "hashtags": [
+        "#historiadechile",
+        "#covadonga",
+        "#puntagruesa",
+        "#historianaval"
+      ]
+    },
+    "reels": {
+      "descripcion": "Con solo 412 toneladas frente a un oponente acorazado de más de 3.000, el mando de la Covadonga debió elegir la ruta de navegación bajo persecución directa.",
+      "hashtags": [
+        "#historiachilena",
+        "#covadonga",
+        "#guerradelpacifico",
+        "#chile"
+      ]
+    },
+    "shorts": {
+      "descripcion": "En mayo de 1879, la Covadonga fue perseguida al sur de Iquique por un barco blindado mucho más veloz. El calado de cada embarcación definió una maniobra extrema.",
+      "hashtags": [
+        "#historia",
+        "#covadonga",
+        "#iquique",
+        "#chilehistoria"
+      ]
+    }
+  }
+}
