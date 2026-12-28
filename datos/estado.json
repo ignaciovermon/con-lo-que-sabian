@@ -5,7 +5,17 @@
       "estado": "aprobado",
       "version": 1,
       "creado": "2026-12-28T19:38:59+00:00",
-      "piezas": []
+      "piezas": [
+        {
+          "parte": "parte_1",
+          "fecha": "2026-12-28T22:49:45+00:00",
+          "ids": {
+            "youtube": "en_curso"
+          },
+          "telegram": false,
+          "duracion": 39.4
+        }
+      ]
     }
   }
 }
