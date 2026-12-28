@@ -46,6 +46,12 @@ def enviar_foto(ruta, texto=""):
         _api("sendDocument", {"document": f}, chat_id=_chat(), caption=texto[:1000])
 
 
+def poner_foto(ruta):
+    """Foto de perfil del propio bot."""
+    with open(ruta, "rb") as f:
+        _api("setMyProfilePhoto", {"foto": f}, photo=json.dumps({"type": "static", "photo": "attach://foto"}))
+
+
 def enviar_video(ruta, texto=""):
     """Como documento, para que Telegram no lo comprima."""
     with open(ruta, "rb") as f:
@@ -83,7 +89,11 @@ def interpretar(u, chat):
         return {"accion": "estado"}
     if v := re.fullmatch(r"/tiktok\s+(\d+)\s+(\d+)", texto):
         return {"accion": "tiktok", "A": int(v[1]), "B": int(v[2])}
-    if citado := re.search(r"ID: ([a-z0-9-]+)", (m.get("reply_to_message") or {}).get("text", "")):
+    citado = re.search(r"ID: ([a-z0-9-]+)(?: · v(\d+))?", (m.get("reply_to_message") or {}).get("text", ""))
+    if v := re.fullmatch(r"(aprobar|aprobado|apruebo|descartar|descarto)(?: (?:el )?guion)?[.!]?", texto.lower().replace("guión", "guion")):
+        return {"accion": "aprobar" if v[1].startswith("apr") else "descartar", "id": citado and citado[1],
+                "version": int(citado[2]) if citado and citado[2] else None}
+    if citado:
         if not texto.startswith("/"):
             return {"accion": "corregir", "id": citado[1], "texto": texto}
     return {"accion": "ayuda"}

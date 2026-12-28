@@ -111,6 +111,12 @@ def atender_telegram(s, estado):
     acciones, desde = s.bot.leer(estado["telegram_offset"])
     eps = estado["episodios"]
     for a in acciones:
+        if a["accion"] in ("aprobar", "descartar") and not a["version"]:  # lo escribió en vez de usar el botón
+            abiertos = [i for i, x in eps.items() if x["estado"] == "en_revision"]
+            if len(abiertos) != 1:
+                s.bot.enviar(f"Hay {len(abiertos)} guiones por revisar. Usa el botón del guion que quieras {a['accion']}.")
+                continue
+            a = {**a, "id": abiertos[0], "version": eps[abiertos[0]]["version"]}
         e = eps.get(a.get("id"))
         try:
             if a["accion"] in ("aprobar", "descartar"):

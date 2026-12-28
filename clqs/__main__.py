@@ -52,7 +52,7 @@ def render(id_, parte, a, b):
 def main():
     p = argparse.ArgumentParser(prog="clqs")
     sub = p.add_subparsers(dest="orden", required=True)
-    for o in ("preparar", "atender", "publicar", "semanal", "compilar", "comprobar"):
+    for o in ("preparar", "atender", "publicar", "semanal", "compilar", "comprobar", "foto"):
         sub.add_parser(o)
     sub.add_parser("dibujos").add_argument("id")
     r = sub.add_parser("render")
@@ -65,6 +65,9 @@ def main():
                         handlers=[logging.StreamHandler(), logging.FileHandler(datos.RAIZ / "salida" / "registro.log", encoding="utf-8")])
     if x.orden == "comprobar":
         return comprobar()
+    if x.orden == "foto":
+        telegram.poner_foto(datos.RAIZ / "marca/perfil.jpg")
+        return 0
     if x.orden == "dibujos":
         print(animacion.hoja(datos.episodio(x.id), datos.fichas()[x.id], datos.RAIZ / "salida" / f"{x.id}.jpg"))
         return 0

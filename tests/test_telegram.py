@@ -1,5 +1,8 @@
+import json
+
 import pytest
 
+from clqs import telegram
 from clqs.telegram import interpretar, trozos
 
 YO = 42
@@ -48,3 +51,22 @@ def test_trozos_respeta_el_limite_sin_perder_lineas():
     t = "\n".join(f"línea {i} " + "x" * 90 for i in range(100))
     p = trozos(t)
     assert all(len(x) <= 4000 for x in p) and "\n".join(p) == t
+
+
+@pytest.mark.parametrize("texto, accion", [("Aprobar", "aprobar"), ("aprobar guion", "aprobar"), ("Apruebo.", "aprobar"), ("descartar", "descartar")])
+def test_aprobar_tambien_se_puede_escribir(texto, accion):
+    assert interpretar(msg(texto), YO) == {"accion": accion, "id": None, "version": None}
+    assert interpretar(msg(texto, "¿Apruebas?\nID: yelcho-1916 · v2"), YO) == {"accion": accion, "id": "yelcho-1916", "version": 2}
+
+
+def test_aprobar_con_mas_texto_sigue_siendo_una_correccion():
+    assert interpretar(msg("aprobar pero más corto", "ID: yelcho-1916 · v2"), YO)["accion"] == "corregir"
+
+
+def test_foto_del_bot_va_como_archivo_adjunto(tmp_path, monkeypatch):
+    (tmp_path / "f.jpg").write_bytes(b"x")
+    visto = {}
+    monkeypatch.setattr(telegram, "_api", lambda metodo, archivos=None, **d: visto.update(metodo=metodo, archivos=archivos, **d))
+    telegram.poner_foto(tmp_path / "f.jpg")
+    assert visto["metodo"] == "setMyProfilePhoto" and "foto" in visto["archivos"]
+    assert json.loads(visto["photo"]) == {"type": "static", "photo": "attach://foto"}

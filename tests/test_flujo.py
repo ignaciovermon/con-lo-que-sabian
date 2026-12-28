@@ -265,3 +265,19 @@ def test_atender_aplica_los_botones_sin_escribir_ni_publicar(s):
 def test_el_guion_avisa_cuando_se_leen_los_botones(s):
     flujo.preparar(s)
     assert any("10:17" in t and "19:17" in t for t in s.bot.textos)
+
+
+def test_aprobar_por_escrito_vale_si_hay_un_solo_guion(s):
+    estado = {"telegram_offset": 0, "episodios": {ID: {"estado": "en_revision", "version": 1, "piezas": []}}}
+    datos.guardar_estado(estado)
+    s.bot.cola = [{"accion": "aprobar", "id": None, "version": None}]
+    flujo.atender(s)
+    assert datos.leer_estado()["episodios"][ID]["estado"] == "aprobado"
+
+
+def test_aprobar_por_escrito_con_varios_guiones_pide_el_boton(s):
+    flujo.preparar(s)
+    s.bot.cola = [{"accion": "aprobar", "id": None, "version": None}]
+    flujo.atender(s)
+    assert all(e["estado"] == "en_revision" for e in datos.leer_estado()["episodios"].values())
+    assert "botón" in s.bot.textos[-1]
