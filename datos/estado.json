@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 201542195,
+  "telegram_offset": 201542208,
   "episodios": {
     "yelcho-1916": {
       "estado": "parte_1_publicada",
@@ -19,21 +19,21 @@
       ]
     },
     "punta-gruesa-1879": {
-      "estado": "en_revision",
+      "estado": "aprobado",
       "version": 2,
       "creado": "2026-12-28T23:29:04+00:00",
       "piezas": [],
       "huella": "403450302d65"
     },
     "rinihue-1960": {
-      "estado": "en_revision",
+      "estado": "aprobado",
       "version": 1,
       "creado": "2026-12-29T02:11:36+00:00",
       "piezas": [],
       "huella": "70212aedaa88"
     },
     "tucapel-1553": {
-      "estado": "en_revision",
+      "estado": "aprobado",
       "version": 1,
       "creado": "2026-12-29T02:11:41+00:00",
       "piezas": [],
