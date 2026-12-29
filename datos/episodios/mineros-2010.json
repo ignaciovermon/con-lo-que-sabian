@@ -1,0 +1,842 @@
+{
+ "id": "mineros-2010",
+ "parte_1": {
+  "escenas": [
+   {
+    "texto_voz": "Están vivos. A unos setecientos metros bajo tierra.",
+    "texto_subtitulo": "Están vivos. A unos 700 metros bajo tierra.",
+    "hechos": [
+     "h2",
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mina",
+     "personajes": [
+      {
+       "quien": "mineros",
+       "gesto": "saluda",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "La prueba es una nota que subió con una sonda.",
+    "texto_subtitulo": "La prueba es una nota que subió con una sonda.",
+    "hechos": [
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "faena",
+     "personajes": [
+      {
+       "quien": "rescatistas",
+       "gesto": "celebra",
+       "cara": "feliz"
+      },
+      {
+       "quien": "sougarret",
+       "gesto": "sostiene",
+       "cara": "feliz",
+       "lleva": "carta"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Son treinta y tres mineros, atrapados hace diecisiete días.",
+    "texto_subtitulo": "Son 33 mineros, atrapados hace 17 días.",
+    "hechos": [
+     "h1",
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mina",
+     "personajes": [
+      {
+       "quien": "mineros",
+       "gesto": "abatido",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "alejar",
+     "cartel": "33 VIVOS"
+    }
+   },
+   {
+    "texto_voz": "Ahora viene lo difícil: sacarlos de ahí.",
+    "texto_subtitulo": "Ahora viene lo difícil: sacarlos de ahí.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "faena",
+     "personajes": [
+      {
+       "quien": "sougarret",
+       "gesto": "piensa",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [
+      "perforadora"
+     ],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Eres André Sougarret, a cargo del rescate.",
+    "texto_subtitulo": "Eres André Sougarret, a cargo del rescate.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "sala_control",
+     "personajes": [
+      {
+       "quien": "sougarret",
+       "gesto": "señala",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Hay que abrir un túnel, y puede tomar meses.",
+    "texto_subtitulo": "Hay que abrir un túnel, y puede tomar meses.",
+    "hechos": [
+     "h2",
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha",
+     "ruta": [
+      "Copiapó",
+      "Mina San José"
+     ],
+     "iconos": [
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Pero perforar puede causar otro derrumbe.",
+    "texto_subtitulo": "Pero perforar puede causar otro derrumbe.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mina",
+     "personajes": [
+      {
+       "quien": "minero",
+       "gesto": "tiembla",
+       "cara": "asustado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Una máquina: toda la fuerza en un solo plan.",
+    "texto_subtitulo": "Una máquina: toda la fuerza en un solo plan.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "faena",
+     "personajes": [
+      {
+       "quien": "rescatistas",
+       "gesto": "trabaja",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "perforadora"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Si falla, vuelves a empezar de cero.",
+    "texto_subtitulo": "Si falla, vuelves a empezar de cero.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "sala_control",
+     "personajes": [
+      {
+       "quien": "sougarret",
+       "gesto": "abatido",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "perforadora",
+       "tachado": true
+      },
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Tres máquinas: más opciones, y más cosas que vigilar.",
+    "texto_subtitulo": "Tres máquinas: más opciones, y más cosas que vigilar.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "faena",
+     "personajes": [
+      {
+       "quien": "sougarret",
+       "gesto": "señala",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "perforadora"
+     ],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "perforadora",
+       "tachado": false
+      },
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   }
+  ],
+  "cierre_votacion": [
+   "¿Qué habrías hecho tú?",
+   "A: apostar por una máquina.",
+   "B: perforar con tres planes.",
+   "Deja tu letra y dime por qué."
+  ]
+ },
+ "parte_2_real": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió tres planes. Sougarret hizo lo mismo.",
+   "pocos_votos": "Con {{votos_total}} votos, esto fue lo que hizo Sougarret.",
+   "empate": "Empate. Entonces manda lo que hizo Sougarret."
+  },
+  "escenas": [
+   {
+    "texto_voz": "Sougarret no elige una máquina. Elige tres.",
+    "texto_subtitulo": "Sougarret no elige una máquina. Elige tres.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "sala_control",
+     "personajes": [
+      {
+       "quien": "sougarret",
+       "gesto": "señala",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "acercar",
+     "cartel": "A, B Y C"
+    }
+   },
+   {
+    "texto_voz": "Plan A, plan B y plan C. Todos al mismo tiempo.",
+    "texto_subtitulo": "Plan A, plan B y plan C. Todos al mismo tiempo.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "faena",
+     "personajes": [
+      {
+       "quien": "rescatistas",
+       "gesto": "trabaja",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "perforadora"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Su razón: el riesgo solo baja si tienes alternativas.",
+    "texto_subtitulo": "Su razón: el riesgo solo baja si tienes alternativas.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "sala_control",
+     "personajes": [
+      {
+       "quien": "sougarret",
+       "gesto": "habla",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Y muy pronto se ve por qué.",
+    "texto_subtitulo": "Y muy pronto se ve por qué.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mina",
+     "personajes": [
+      {
+       "quien": "mineros",
+       "gesto": "quieto",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "El seis de septiembre, el plan B se detiene.",
+    "texto_subtitulo": "El 6 de septiembre, el plan B se detiene.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "faena",
+     "personajes": [
+      {
+       "quien": "rescatistas",
+       "gesto": "abatido",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [
+      "perforadora"
+     ],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Se dañó la broca. Con un solo plan, todo se frenaba ahí.",
+    "texto_subtitulo": "Se dañó la broca. Con un solo plan, todo se frenaba ahí.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "faena",
+     "personajes": [
+      {
+       "quien": "sougarret",
+       "gesto": "piensa",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "perforadora",
+       "tachado": true
+      },
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Pero el B vuelve. Y termina llegando primero.",
+    "texto_subtitulo": "Pero el B vuelve. Y termina llegando primero.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "sala_control",
+     "personajes": [
+      {
+       "quien": "rescatistas",
+       "gesto": "celebra",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "El nueve de octubre alcanza a los mineros.",
+    "texto_subtitulo": "El 9 de octubre alcanza a los mineros.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mina",
+     "personajes": [
+      {
+       "quien": "mineros",
+       "gesto": "celebra",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "El trece, una cápsula los sube uno por uno.",
+    "texto_subtitulo": "El 13, una cápsula los sube uno por uno.",
+    "hechos": [
+     "h10"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "faena",
+     "personajes": [
+      {
+       "quien": "rescatistas",
+       "gesto": "trabaja",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "capsula"
+     ],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Se llama Fénix. Mide cuatro metros de largo.",
+    "texto_subtitulo": "Se llama Fénix. Mide 4 metros de largo.",
+    "hechos": [
+     "h10",
+     "h11"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "faena",
+     "personajes": [],
+     "objetos": [
+      "capsula"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "derecha",
+     "cartel": "4 METROS"
+    }
+   },
+   {
+    "texto_voz": "Prometieron tenerlos en casa para Navidad.",
+    "texto_subtitulo": "Prometieron tenerlos en casa para Navidad.",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "sala_control",
+     "personajes": [
+      {
+       "quien": "familia",
+       "gesto": "quieto",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "alejar",
+     "iconos": [
+      {
+       "objeto": "casa",
+       "tachado": false
+      },
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Y salieron en octubre. Los treinta y tres.",
+    "texto_subtitulo": "Y salieron en octubre. Los 33.",
+    "hechos": [
+     "h10"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "faena",
+     "personajes": [
+      {
+       "quien": "familia",
+       "gesto": "celebra",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [
+      "bandera_chile"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "izquierda",
+     "cartel": "33 DE 33"
+    }
+   }
+  ]
+ },
+ "parte_2_alternativa": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió apostar por una máquina."
+  },
+  "escenas": [
+   {
+    "texto_voz": "En la realidad no ocurrió esto, pero si hubieran elegido A…",
+    "texto_subtitulo": "En la realidad no ocurrió esto, pero si hubieran elegido A…",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "sala_control",
+     "personajes": [
+      {
+       "quien": "sougarret",
+       "gesto": "piensa",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Toda la faena habría girado en torno a una máquina.",
+    "texto_subtitulo": "Toda la faena habría girado en torno a una máquina.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "faena",
+     "personajes": [
+      {
+       "quien": "rescatistas",
+       "gesto": "trabaja",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "perforadora"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Menos ruido, menos equipos y una sola ruta.",
+    "texto_subtitulo": "Menos ruido, menos equipos y una sola ruta.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "sala_control",
+     "personajes": [
+      {
+       "quien": "sougarret",
+       "gesto": "señala",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Quizás habría sido la correcta. Y habría sido rápido.",
+    "texto_subtitulo": "Quizás habría sido la correcta. Y habría sido rápido.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "faena",
+     "personajes": [
+      {
+       "quien": "familia",
+       "gesto": "quieto",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [
+      "carpa"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Pero en la realidad, una broca se dañó en septiembre.",
+    "texto_subtitulo": "Pero en la realidad, una broca se dañó en septiembre.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "faena",
+     "personajes": [
+      {
+       "quien": "sougarret",
+       "gesto": "abatido",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "perforadora",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Si esa era tu única máquina, el rescate se detenía.",
+    "texto_subtitulo": "Si esa era tu única máquina, el rescate se detenía.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "mina",
+     "personajes": [
+      {
+       "quien": "mineros",
+       "gesto": "abatido",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Las familias podrían haber esperado meses más.",
+    "texto_subtitulo": "Las familias podrían haber esperado meses más.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "faena",
+     "personajes": [
+      {
+       "quien": "familia",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [
+      "carpa"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Y abajo, cada día habría contado.",
+    "texto_subtitulo": "Y abajo, cada día habría contado.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "mina",
+     "personajes": [
+      {
+       "quien": "minero",
+       "gesto": "abatido",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "izquierda",
+     "iconos": [
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "El equipo real usó tres planes a la vez.",
+    "texto_subtitulo": "El equipo real usó tres planes a la vez.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "faena",
+     "personajes": [
+      {
+       "quien": "rescatistas",
+       "gesto": "trabaja",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "perforadora"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Y el trece de octubre salieron los treinta y tres.",
+    "texto_subtitulo": "Y el 13 de octubre salieron los 33.",
+    "hechos": [
+     "h1",
+     "h10"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "faena",
+     "personajes": [
+      {
+       "quien": "mineros",
+       "gesto": "celebra",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [
+      "bandera_chile"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "derecha"
+    }
+   }
+  ]
+ },
+ "seo_y_copy": {
+  "palabra_clave": "mineros",
+  "titulo_parte_1": "Los 33 mineros: vivos, pero a 700 metros bajo tierra",
+  "titulo_parte_2": "Los 33 mineros: la máquina que llegó primero",
+  "tiktok": {
+   "descripcion": "Agosto de 2010. Una nota confirma que los 33 mineros están vivos en la mina San José. Ahora el ingeniero Sougarret debe decidir cómo llegar hasta ellos.",
+   "hashtags": [
+    "#historia",
+    "#chile",
+    "#los33",
+    "#mineros"
+   ]
+  },
+  "reels": {
+   "descripcion": "Encontrar a los 33 mineros tomó 17 días. Sacarlos era otro problema: cada perforación podía provocar un nuevo derrumbe.",
+   "hashtags": [
+    "#historiadechile",
+    "#los33",
+    "#atacama"
+   ]
+  },
+  "shorts": {
+   "descripcion": "Los 33 mineros de San José, con lo que sabía el jefe del rescate el día en que apareció la nota. Mina San José, agosto de 2010.",
+   "hashtags": [
+    "#Historia",
+    "#Chile",
+    "#Shorts"
+   ]
+  }
+ }
+}

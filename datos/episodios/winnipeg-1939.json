@@ -1,0 +1,776 @@
+{
+ "id": "winnipeg-1939",
+ "parte_1": {
+  "escenas": [
+   {
+    "texto_voz": "Tu decisión cambia la vida de más de dos mil personas.",
+    "texto_subtitulo": "Tu decisión cambia la vida de más de 2.000 personas.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "presidente",
+       "gesto": "piensa",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Son refugiados. Esperan en Francia un barco a Chile.",
+    "texto_subtitulo": "Son refugiados. Esperan en Francia un barco a Chile.",
+    "hechos": [
+     "h1",
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "puerto_1939",
+     "personajes": [
+      {
+       "quien": "refugiados",
+       "gesto": "quieto",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [
+      "cajas"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Eres Pedro Aguirre Cerda, presidente de Chile.",
+    "texto_subtitulo": "Eres Pedro Aguirre Cerda, presidente de Chile.",
+    "hechos": [
+     "h1"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "presidente",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "bandera_chile"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Tú mismo enviaste a Pablo Neruda a buscarlos.",
+    "texto_subtitulo": "Tú mismo enviaste a Pablo Neruda a buscarlos.",
+    "hechos": [
+     "h1"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "izquierda",
+     "ruta": [
+      "Valparaíso",
+      "Pauillac"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Neruda ya tiene el barco: el Winnipeg.",
+    "texto_subtitulo": "Neruda ya tiene el barco: el Winnipeg.",
+    "hechos": [
+     "h1",
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "puerto_1939",
+     "personajes": [
+      {
+       "quien": "neruda",
+       "gesto": "señala",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "carguero"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Pero en Chile, la prensa opositora ataca el viaje.",
+    "texto_subtitulo": "Pero en Chile, la prensa opositora ataca el viaje.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "presidente",
+       "gesto": "abatido",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "telefono",
+       "tachado": false
+      },
+      {
+       "objeto": "telegrama",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Tu canciller no acepta cancelarlo. Y renuncia.",
+    "texto_subtitulo": "Tu canciller no acepta cancelarlo. Y renuncia.",
+    "hechos": [
+     "h4",
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "ortega",
+       "gesto": "sostiene",
+       "cara": "enojado",
+       "lleva": "carta"
+      },
+      {
+       "quien": "presidente",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "El país aún se levanta del terremoto de Chillán.",
+    "texto_subtitulo": "El país aún se levanta del terremoto de Chillán.",
+    "hechos": [
+     "h10"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "izquierda",
+     "ruta": [
+      "Valparaíso"
+     ],
+     "iconos": [
+      {
+       "objeto": "casa",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Cancelar calma la crisis, pero los deja en Francia.",
+    "texto_subtitulo": "Cancelar calma la crisis, pero los deja en Francia.",
+    "hechos": [
+     "h2",
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "puerto_1939",
+     "personajes": [
+      {
+       "quien": "madre",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [
+      "cajas"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Seguir los trae, pero te puede costar caro.",
+    "texto_subtitulo": "Seguir los trae, pero te puede costar caro.",
+    "hechos": [
+     "h2",
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "presidente",
+       "gesto": "piensa",
+       "cara": "preocupado",
+       "lleva": "telefono"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "derecha"
+    }
+   }
+  ],
+  "cierre_votacion": [
+   "¿Qué habrías hecho tú?",
+   "A: cancelar el viaje.",
+   "B: dejar que vengan.",
+   "Deja tu letra y dime por qué."
+  ]
+ },
+ "parte_2_real": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió dejar que vengan. El viaje siguió.",
+   "pocos_votos": "Con {{votos_total}} votos, esto fue lo que pasó con el Winnipeg.",
+   "empate": "Empate. Entonces manda lo que pasó con el Winnipeg."
+  },
+  "escenas": [
+   {
+    "texto_voz": "El gobierno no acepta la renuncia del canciller.",
+    "texto_subtitulo": "El gobierno no acepta la renuncia del canciller.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "presidente",
+       "gesto": "señala",
+       "cara": "decidido"
+      },
+      {
+       "quien": "ortega",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Y el viaje sigue adelante.",
+    "texto_subtitulo": "Y el viaje sigue adelante.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "puerto_1939",
+     "personajes": [
+      {
+       "quien": "neruda",
+       "gesto": "celebra",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [
+      "carguero"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "El Winnipeg no es un crucero. Es un barco de carga.",
+    "texto_subtitulo": "El Winnipeg no es un crucero. Es un barco de carga.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mar",
+     "personajes": [],
+     "objetos": [
+      "carguero"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Lo adaptan para que quepan personas.",
+    "texto_subtitulo": "Lo adaptan para que quepan personas.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "cubierta",
+     "personajes": [
+      {
+       "quien": "refugiados",
+       "gesto": "trabaja",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "cajas"
+     ],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "En sus memorias, Neruda cuenta otro momento tenso:",
+    "texto_subtitulo": "En sus memorias, Neruda cuenta otro momento tenso:",
+    "hechos": [
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "neruda",
+       "gesto": "habla",
+       "cara": "serio",
+       "lleva": "carta"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "un telegrama le pedía desmentir la noticia o cancelar.",
+    "texto_subtitulo": "un telegrama le pedía desmentir la noticia o cancelar.",
+    "hechos": [
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "neruda",
+       "gesto": "sostiene",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "telegrama",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "El cuatro de agosto de mil novecientos treinta y nueve, zarpan.",
+    "texto_subtitulo": "El 4 de agosto de 1939, zarpan.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "puerto_1939",
+     "personajes": [
+      {
+       "quien": "refugiados",
+       "gesto": "saluda",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [
+      "carguero"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Van más de dos mil personas a bordo.",
+    "texto_subtitulo": "Van más de 2.000 personas a bordo.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "cubierta",
+     "personajes": [
+      {
+       "quien": "refugiados",
+       "gesto": "quieto",
+       "cara": "serio"
+      },
+      {
+       "quien": "madre",
+       "gesto": "quieto",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "izquierda",
+     "cartel": "MÁS DE 2.000"
+    }
+   },
+   {
+    "texto_voz": "Llegan a Valparaíso a comienzos de septiembre.",
+    "texto_subtitulo": "Llegan a Valparaíso a comienzos de septiembre.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "acercar",
+     "ruta": [
+      "Pauillac",
+      "Valparaíso"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Una decisión de oficina. Más de dos mil vidas nuevas.",
+    "texto_subtitulo": "Una decisión de oficina. Más de 2.000 vidas nuevas.",
+    "hechos": [
+     "h6",
+     "h8",
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "puerto_1939",
+     "personajes": [
+      {
+       "quien": "refugiados",
+       "gesto": "celebra",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [
+      "bandera_chile"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "derecha"
+    }
+   }
+  ]
+ },
+ "parte_2_alternativa": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió cancelar el viaje."
+  },
+  "escenas": [
+   {
+    "texto_voz": "En la realidad no ocurrió esto, pero si hubieran elegido A…",
+    "texto_subtitulo": "En la realidad no ocurrió esto, pero si hubieran elegido A…",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "presidente",
+       "gesto": "piensa",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Un telegrama habría detenido todo.",
+    "texto_subtitulo": "Un telegrama habría detenido todo.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "presidente",
+       "gesto": "abatido",
+       "cara": "triste",
+       "lleva": "telefono"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "telegrama",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "El barco se habría quedado amarrado en Francia.",
+    "texto_subtitulo": "El barco se habría quedado amarrado en Francia.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "puerto_1939",
+     "personajes": [],
+     "objetos": [
+      "carguero",
+      "cajas"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Los ataques de la prensa quizás habrían bajado.",
+    "texto_subtitulo": "Los ataques de la prensa quizás habrían bajado.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "presidente",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "bandera_chile"
+     ],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Pero miles de personas seguirían sin un lugar adonde ir.",
+    "texto_subtitulo": "Pero miles de personas seguirían sin un lugar adonde ir.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "puerto_1939",
+     "personajes": [
+      {
+       "quien": "refugiados",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [
+      "cajas"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Quizás otro país las habría recibido. Quizás no.",
+    "texto_subtitulo": "Quizás otro país las habría recibido. Quizás no.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha",
+     "ruta": [
+      "Pauillac"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Chile habría perdido manos que necesitaba.",
+    "texto_subtitulo": "Chile habría perdido manos que necesitaba.",
+    "hechos": [
+     "h10"
+    ],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "cubierta",
+     "personajes": [
+      {
+       "quien": "madre",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "alejar",
+     "iconos": [
+      {
+       "objeto": "persona",
+       "tachado": true
+      },
+      {
+       "objeto": "casa",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Y también sus oficios, sus hijos y sus historias.",
+    "texto_subtitulo": "Y también sus oficios, sus hijos y sus historias.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "cubierta",
+     "personajes": [
+      {
+       "quien": "refugiados",
+       "gesto": "quieto",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [
+      "cajas"
+     ],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "El Winnipeg sí zarpó, el cuatro de agosto.",
+    "texto_subtitulo": "El Winnipeg sí zarpó, el 4 de agosto.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "puerto_1939",
+     "personajes": [
+      {
+       "quien": "refugiados",
+       "gesto": "saluda",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [
+      "carguero"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Y llegó a Valparaíso con más de dos mil personas.",
+    "texto_subtitulo": "Y llegó a Valparaíso con más de 2.000 personas.",
+    "hechos": [
+     "h8",
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "derecha",
+     "ruta": [
+      "Pauillac",
+      "Valparaíso"
+     ]
+    }
+   }
+  ]
+ },
+ "seo_y_copy": {
+  "palabra_clave": "Winnipeg",
+  "titulo_parte_1": "Winnipeg: el barco de Neruda que casi no llega a Chile",
+  "titulo_parte_2": "Winnipeg: qué pasó con los refugiados del barco",
+  "tiktok": {
+   "descripcion": "Julio de 1939. El Winnipeg espera en Francia a más de 2.000 refugiados españoles, y en Santiago el viaje provoca una crisis de gobierno.",
+   "hashtags": [
+    "#historia",
+    "#chile",
+    "#winnipeg",
+    "#neruda"
+   ]
+  },
+  "reels": {
+   "descripcion": "Pablo Neruda preparaba el Winnipeg en Francia mientras el canciller de Chile presentaba su renuncia. Así estaban las cosas en julio de 1939.",
+   "hashtags": [
+    "#historiadechile",
+    "#winnipeg",
+    "#valparaiso"
+   ]
+  },
+  "shorts": {
+   "descripcion": "El Winnipeg era un carguero adaptado para llevar personas. Esto es lo que pesaba sobre el presidente Aguirre Cerda en julio de 1939.",
+   "hashtags": [
+    "#Historia",
+    "#Chile",
+    "#Shorts"
+   ]
+  }
+ }
+}

@@ -1,0 +1,832 @@
+{
+ "id": "tucapel-1553",
+ "parte_1": {
+  "escenas": [
+   {
+    "texto_voz": "Tu enemigo te enseñó cómo vencerlo. Y no lo sabe.",
+    "texto_subtitulo": "Tu enemigo te enseñó cómo vencerlo. Y no lo sabe.",
+    "hechos": [
+     "h2",
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "lautaro",
+       "gesto": "piensa",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Te capturaron cuando tenías unos once años.",
+    "texto_subtitulo": "Te capturaron cuando tenías unos 11 años.",
+    "hechos": [
+     "h1"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "lautaro",
+       "gesto": "quieto",
+       "cara": "serio"
+      },
+      {
+       "quien": "jinetes",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Cuidaste los caballos de Pedro de Valdivia.",
+    "texto_subtitulo": "Cuidaste los caballos de Pedro de Valdivia.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "lautaro",
+       "gesto": "trabaja",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Eres Lautaro. Y ahora estás con los tuyos.",
+    "texto_subtitulo": "Eres Lautaro. Y ahora estás con los tuyos.",
+    "hechos": [
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "lautaro",
+       "gesto": "habla",
+       "cara": "decidido"
+      },
+      {
+       "quien": "guerreros",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "fogata"
+     ],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Diciembre de mil quinientos cincuenta y tres. Tucapel ya cayó.",
+    "texto_subtitulo": "Diciembre de 1553. Tucapel ya cayó.",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "guerreros",
+       "gesto": "celebra",
+       "cara": "decidido",
+       "lleva": "lanza"
+      }
+     ],
+     "objetos": [
+      "fuerte_quemado"
+     ],
+     "clima": "humo",
+     "tono": "tension",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Pero Valdivia viene en camino. Y no viene solo.",
+    "texto_subtitulo": "Pero Valdivia viene en camino. Y no viene solo.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha",
+     "ruta": [
+      "Concepción",
+      "Tucapel"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Trae unos cincuenta jinetes y muchos auxiliares.",
+    "texto_subtitulo": "Trae unos 50 jinetes y muchos auxiliares.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "jinetes",
+       "gesto": "camina",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "polvo",
+     "tono": "tension",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Un caballo de guerra asusta. Pero tú sabes su secreto:",
+    "texto_subtitulo": "Un caballo de guerra asusta. Pero tú sabes su secreto:",
+    "hechos": [
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "lautaro",
+       "gesto": "señala",
+       "cara": "decidido"
+      },
+      {
+       "quien": "jefe",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "también se cansa.",
+    "texto_subtitulo": "también se cansa.",
+    "hechos": [
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "polvo",
+     "tono": "neutro",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Todos juntos golpean más fuerte, pero se agotan a la vez.",
+    "texto_subtitulo": "Todos juntos golpean más fuerte, pero se agotan a la vez.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "guerreros",
+       "gesto": "celebra",
+       "cara": "enojado",
+       "lleva": "lanza"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Por turnos aguantan más, pero cada grupo pelea solo.",
+    "texto_subtitulo": "Por turnos aguantan más, pero cada grupo pelea solo.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "guerreros",
+       "gesto": "quieto",
+       "cara": "serio",
+       "lleva": "lanza"
+      }
+     ],
+     "objetos": [
+      "ruca"
+     ],
+     "clima": "humo",
+     "tono": "tension",
+     "camara": "alejar"
+    }
+   }
+  ],
+  "cierre_votacion": [
+   "¿Qué habrías hecho tú?",
+   "A: atacar por turnos.",
+   "B: atacar todos juntos.",
+   "Deja tu letra y dime por qué."
+  ]
+ },
+ "parte_2_real": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió atacar por turnos. Lautaro también.",
+   "pocos_votos": "Con {{votos_total}} votos, esto fue lo que hizo Lautaro.",
+   "empate": "Empate. Entonces manda lo que hizo Lautaro."
+  },
+  "escenas": [
+   {
+    "texto_voz": "Lautaro no lanza a todos. Lanza al primer grupo.",
+    "texto_subtitulo": "Lautaro no lanza a todos. Lanza al primer grupo.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "lautaro",
+       "gesto": "señala",
+       "cara": "decidido"
+      },
+      {
+       "quien": "guerreros",
+       "gesto": "camina",
+       "cara": "decidido",
+       "lleva": "lanza"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Los jinetes responden al ataque.",
+    "texto_subtitulo": "Los jinetes responden al ataque.",
+    "hechos": [
+     "h6",
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "jinetes",
+       "gesto": "camina",
+       "cara": "enojado",
+       "lleva": "espada"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "polvo",
+     "tono": "tension",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Y entonces aparece otro grupo. Descansado.",
+    "texto_subtitulo": "Y entonces aparece otro grupo. Descansado.",
+    "hechos": [
+     "h6",
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "guerreros",
+       "gesto": "camina",
+       "cara": "decidido",
+       "lleva": "lanza"
+      }
+     ],
+     "objetos": [],
+     "clima": "polvo",
+     "tono": "tension",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Después, otro. Y otro más.",
+    "texto_subtitulo": "Después, otro. Y otro más.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "guerreros",
+       "gesto": "celebra",
+       "cara": "enojado",
+       "lleva": "lanza"
+      }
+     ],
+     "objetos": [
+      "fuerte_quemado"
+     ],
+     "clima": "polvo",
+     "tono": "tension",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Mientras unos pelean, los demás recuperan fuerzas.",
+    "texto_subtitulo": "Mientras unos pelean, los demás recuperan fuerzas.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "guerreros",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "fogata"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Usan lanzas, mazas y lazos contra los jinetes.",
+    "texto_subtitulo": "Usan lanzas, mazas y lazos contra los jinetes.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "jinetes",
+       "gesto": "tiembla",
+       "cara": "asustado"
+      }
+     ],
+     "objetos": [],
+     "clima": "polvo",
+     "tono": "tension",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "lanza",
+       "tachado": false
+      },
+      {
+       "objeto": "caballo",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Los jinetes, en cambio, pelean sin ese descanso.",
+    "texto_subtitulo": "Los jinetes, en cambio, pelean sin ese descanso.",
+    "hechos": [
+     "h3",
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "valdivia",
+       "gesto": "abatido",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "polvo",
+     "tono": "gris",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Los mapuche ganan. Valdivia es capturado y muere.",
+    "texto_subtitulo": "Los mapuche ganan. Valdivia es capturado y muere.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "lautaro",
+       "gesto": "quieto",
+       "cara": "serio"
+      },
+      {
+       "quien": "guerreros",
+       "gesto": "celebra",
+       "cara": "decidido",
+       "lleva": "lanza"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Cómo murió sigue en duda: hay varias versiones.",
+    "texto_subtitulo": "Cómo murió sigue en duda: hay varias versiones.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [],
+     "objetos": [
+      "fuerte_quemado"
+     ],
+     "clima": "humo",
+     "tono": "gris",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "La victoria enciende levantamientos en otras zonas.",
+    "texto_subtitulo": "La victoria enciende levantamientos en otras zonas.",
+    "hechos": [
+     "h10"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha",
+     "ruta": [
+      "Tucapel",
+      "Concepción"
+     ]
+    }
+   },
+   {
+    "texto_voz": "El niño de la caballeriza había vencido a su captor.",
+    "texto_subtitulo": "El niño de la caballeriza había vencido a su captor.",
+    "hechos": [
+     "h1",
+     "h2",
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "lautaro",
+       "gesto": "quieto",
+       "cara": "decidido",
+       "lleva": "lanza"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   }
+  ]
+ },
+ "parte_2_alternativa": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió atacar todos juntos."
+  },
+  "escenas": [
+   {
+    "texto_voz": "En la realidad no ocurrió esto, pero si hubieran elegido B…",
+    "texto_subtitulo": "En la realidad no ocurrió esto, pero si hubieran elegido B…",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "lautaro",
+       "gesto": "piensa",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "fogata"
+     ],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Todos los guerreros habrían salido a la vez.",
+    "texto_subtitulo": "Todos los guerreros habrían salido a la vez.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "guerreros",
+       "gesto": "camina",
+       "cara": "enojado",
+       "lleva": "lanza"
+      }
+     ],
+     "objetos": [],
+     "clima": "polvo",
+     "tono": "tension",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "El primer golpe habría sido enorme.",
+    "texto_subtitulo": "El primer golpe habría sido enorme.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "jinetes",
+       "gesto": "tiembla",
+       "cara": "asustado"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "polvo",
+     "tono": "tension",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Quizás los jinetes habrían caído en minutos.",
+    "texto_subtitulo": "Quizás los jinetes habrían caído en minutos.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "lautaro",
+       "gesto": "señala",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Pero si resistían esa carga, venía el problema.",
+    "texto_subtitulo": "Pero si resistían esa carga, venía el problema.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "valdivia",
+       "gesto": "señala",
+       "cara": "decidido",
+       "lleva": "espada"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "polvo",
+     "tono": "neutro",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Nadie habría quedado descansado para seguir.",
+    "texto_subtitulo": "Nadie habría quedado descansado para seguir.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "guerreros",
+       "gesto": "abatido",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "fogata"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Y los caballos podrían haber roto el grupo.",
+    "texto_subtitulo": "Y los caballos podrían haber roto el grupo.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "jinetes",
+       "gesto": "camina",
+       "cara": "decidido",
+       "lleva": "espada"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "polvo",
+     "tono": "tension",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Quizás Valdivia habría escapado con vida.",
+    "texto_subtitulo": "Quizás Valdivia habría escapado con vida.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "izquierda",
+     "ruta": [
+      "Tucapel",
+      "Concepción"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Lautaro eligió otra cosa: grupos que se turnaban.",
+    "texto_subtitulo": "Lautaro eligió otra cosa: grupos que se turnaban.",
+    "hechos": [
+     "h6",
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "lautaro",
+       "gesto": "señala",
+       "cara": "decidido"
+      },
+      {
+       "quien": "guerreros",
+       "gesto": "quieto",
+       "cara": "serio",
+       "lleva": "lanza"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Y con ese plan, los mapuche ganaron en Tucapel.",
+    "texto_subtitulo": "Y con ese plan, los mapuche ganaron en Tucapel.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "guerreros",
+       "gesto": "celebra",
+       "cara": "feliz",
+       "lleva": "lanza"
+      }
+     ],
+     "objetos": [
+      "fuerte_quemado"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "derecha"
+    }
+   }
+  ]
+ },
+ "seo_y_copy": {
+  "palabra_clave": "Lautaro",
+  "titulo_parte_1": "Lautaro: aprendió del enemigo y volvió para vencerlo",
+  "titulo_parte_2": "Lautaro: el plan que agotó a los jinetes",
+  "tiktok": {
+   "descripcion": "Lautaro cuidó los caballos de Pedro de Valdivia cuando era un niño cautivo. En 1553, ese conocimiento vale más que un ejército.",
+   "hashtags": [
+    "#historia",
+    "#chile",
+    "#lautaro",
+    "#mapuche"
+   ]
+  },
+  "reels": {
+   "descripcion": "Diciembre de 1553. Lautaro conoce a los caballos por dentro y sabe que Valdivia viene en camino. Tiene que decidir cómo atacar.",
+   "hashtags": [
+    "#historiadechile",
+    "#lautaro",
+    "#tucapel"
+   ]
+  },
+  "shorts": {
+   "descripcion": "Lautaro antes de la batalla de Tucapel, con lo que sabía de los jinetes españoles. El número de guerreros sigue en discusión.",
+   "hashtags": [
+    "#Historia",
+    "#Chile",
+    "#Shorts"
+   ]
+  }
+ }
+}

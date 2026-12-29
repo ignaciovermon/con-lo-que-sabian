@@ -1,0 +1,815 @@
+{
+ "id": "almagro-1536",
+ "parte_1": {
+  "escenas": [
+   {
+    "texto_voz": "Dos caminos para volver. Los dos pueden matarte.",
+    "texto_subtitulo": "Dos caminos para volver. Los dos pueden matarte.",
+    "hechos": [
+     "h2",
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "almagro",
+       "gesto": "piensa",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "El primero ya lo conoces: la cordillera.",
+    "texto_subtitulo": "El primero ya lo conoces: la cordillera.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "cordillera",
+     "personajes": [
+      {
+       "quien": "soldados",
+       "gesto": "tiembla",
+       "cara": "asustado"
+      }
+     ],
+     "objetos": [],
+     "clima": "nieve",
+     "tono": "frio",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Ahí murieron de frío y hambre muchos de los tuyos.",
+    "texto_subtitulo": "Ahí murieron de frío y hambre muchos de los tuyos.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "cordillera",
+     "personajes": [],
+     "objetos": [
+      "carpa"
+     ],
+     "clima": "ventisca",
+     "tono": "frio",
+     "camara": "alejar",
+     "iconos": [
+      {
+       "objeto": "fogata",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "La mayoría eran indígenas y africanos, llevados a la fuerza.",
+    "texto_subtitulo": "La mayoría eran indígenas y africanos, llevados a la fuerza.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "cargadores",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [
+      "cajas"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "El segundo es el desierto de Atacama.",
+    "texto_subtitulo": "El segundo es el desierto de Atacama.",
+    "hechos": [
+     "h10"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "desierto",
+     "personajes": [],
+     "objetos": [
+      "llama"
+     ],
+     "clima": "polvo",
+     "tono": "calido",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "gota",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Eres Diego de Almagro. Es mil quinientos treinta y seis, en Copiapó.",
+    "texto_subtitulo": "Eres Diego de Almagro. Es 1536, en Copiapó.",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "almagro",
+       "gesto": "quieto",
+       "cara": "serio"
+      },
+      {
+       "quien": "soldados",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Buscabas oro. No lo encontraste.",
+    "texto_subtitulo": "Buscabas oro. No lo encontraste.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "tienda",
+     "personajes": [
+      {
+       "quien": "almagro",
+       "gesto": "abatido",
+       "cara": "enojado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "alejar",
+     "iconos": [
+      {
+       "objeto": "oro",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Y en Perú estalló un gran levantamiento.",
+    "texto_subtitulo": "Y en Perú estalló un gran levantamiento.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "izquierda",
+     "ruta": [
+      "Copiapó",
+      "Cuzco"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Jefes locales te dicen que en el desierto hay pozos.",
+    "texto_subtitulo": "Jefes locales te dicen que en el desierto hay pozos.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "jefe",
+       "gesto": "señala",
+       "cara": "serio"
+      },
+      {
+       "quien": "almagro",
+       "gesto": "piensa",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Si es cierto, llegas. Si no, no sale nadie.",
+    "texto_subtitulo": "Si es cierto, llegas. Si no, no sale nadie.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "desierto",
+     "personajes": [
+      {
+       "quien": "soldados",
+       "gesto": "quieto",
+       "cara": "asustado"
+      }
+     ],
+     "objetos": [],
+     "clima": "polvo",
+     "tono": "tension",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "gota",
+       "tachado": true
+      }
+     ]
+    }
+   }
+  ],
+  "cierre_votacion": [
+   "¿Qué habrías hecho tú?",
+   "A: volver por la cordillera.",
+   "B: cruzar el desierto.",
+   "Deja tu letra y dime por qué."
+  ]
+ },
+ "parte_2_real": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió el desierto. Almagro también.",
+   "pocos_votos": "Con {{votos_total}} votos, esto fue lo que hizo Almagro.",
+   "empate": "Empate. Entonces manda lo que hizo Almagro."
+  },
+  "escenas": [
+   {
+    "texto_voz": "Almagro confía en los pozos. Va por el desierto.",
+    "texto_subtitulo": "Almagro confía en los pozos. Va por el desierto.",
+    "hechos": [
+     "h8",
+     "h10"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "desierto",
+     "personajes": [
+      {
+       "quien": "almagro",
+       "gesto": "señala",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "polvo",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Preparan todo lo que pueda llevar agua:",
+    "texto_subtitulo": "Preparan todo lo que pueda llevar agua:",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "cargadores",
+       "gesto": "trabaja",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "cajas"
+     ],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "gota",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "calabazas y bolsas de cuero.",
+    "texto_subtitulo": "calabazas y bolsas de cuero.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "tienda",
+     "personajes": [
+      {
+       "quien": "cargadores",
+       "gesto": "sostiene",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "cajas"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar",
+     "iconos": [
+      {
+       "objeto": "gota",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Son unos cuatrocientos hombres en marcha.",
+    "texto_subtitulo": "Son unos 400 hombres en marcha.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "desierto",
+     "personajes": [
+      {
+       "quien": "soldados",
+       "gesto": "camina",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "llama"
+     ],
+     "clima": "polvo",
+     "tono": "tension",
+     "camara": "izquierda",
+     "cartel": "400"
+    }
+   },
+   {
+    "texto_voz": "Avanzan por el desierto de Atacama, hacia el Perú.",
+    "texto_subtitulo": "Avanzan por el desierto de Atacama, hacia el Perú.",
+    "hechos": [
+     "h10"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "acercar",
+     "ruta": [
+      "Copiapó",
+      "Arequipa"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Y lo logran. A comienzos de mil quinientos treinta y siete llegan.",
+    "texto_subtitulo": "Y lo logran. A comienzos de 1537 llegan.",
+    "hechos": [
+     "h11"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "soldados",
+       "gesto": "celebra",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Pero ese cruce tuvo un precio.",
+    "texto_subtitulo": "Pero ese cruce tuvo un precio.",
+    "hechos": [
+     "h12"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "tienda",
+     "personajes": [
+      {
+       "quien": "almagro",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "alejar",
+     "iconos": [
+      {
+       "objeto": "carta",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "El cronista Molina lo dejó por escrito:",
+    "texto_subtitulo": "El cronista Molina lo dejó por escrito:",
+    "hechos": [
+     "h12"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "tienda",
+     "personajes": [
+      {
+       "quien": "soldados",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "izquierda",
+     "iconos": [
+      {
+       "objeto": "carta",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "en el desierto murieron muchos indígenas.",
+    "texto_subtitulo": "en el desierto murieron muchos indígenas.",
+    "hechos": [
+     "h12"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "desierto",
+     "personajes": [
+      {
+       "quien": "cargadores",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [
+      "llama"
+     ],
+     "clima": "polvo",
+     "tono": "gris",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Venían obligados. Ellos no eligieron el camino.",
+    "texto_subtitulo": "Venían obligados. Ellos no eligieron el camino.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "cargadores",
+       "gesto": "quieto",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [
+      "cajas"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Almagro volvió sin oro. El costo lo pagaron otros.",
+    "texto_subtitulo": "Almagro volvió sin oro. El costo lo pagaron otros.",
+    "hechos": [
+     "h5",
+     "h12"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "desierto",
+     "personajes": [
+      {
+       "quien": "almagro",
+       "gesto": "abatido",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "alejar",
+     "iconos": [
+      {
+       "objeto": "oro",
+       "tachado": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "parte_2_alternativa": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió volver por la cordillera."
+  },
+  "escenas": [
+   {
+    "texto_voz": "En la realidad no ocurrió esto, pero si hubieran elegido A…",
+    "texto_subtitulo": "En la realidad no ocurrió esto, pero si hubieran elegido A…",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "almagro",
+       "gesto": "piensa",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "La expedición habría subido otra vez a la nieve.",
+    "texto_subtitulo": "La expedición habría subido otra vez a la nieve.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "cordillera",
+     "personajes": [
+      {
+       "quien": "soldados",
+       "gesto": "camina",
+       "cara": "asustado"
+      }
+     ],
+     "objetos": [
+      "llama"
+     ],
+     "clima": "nieve",
+     "tono": "frio",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Por el mismo camino que ya había matado a tantos.",
+    "texto_subtitulo": "Por el mismo camino que ya había matado a tantos.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "cordillera",
+     "personajes": [
+      {
+       "quien": "cargadores",
+       "gesto": "tiembla",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [
+      "cajas"
+     ],
+     "clima": "ventisca",
+     "tono": "frio",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Quizás en otra época del año habría menos frío.",
+    "texto_subtitulo": "Quizás en otra época del año habría menos frío.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "izquierda",
+     "ruta": [
+      "Copiapó",
+      "Cuzco"
+     ]
+    }
+   },
+   {
+    "texto_voz": "En la montaña, el agua no habría sido el problema.",
+    "texto_subtitulo": "En la montaña, el agua no habría sido el problema.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "cordillera",
+     "personajes": [
+      {
+       "quien": "almagro",
+       "gesto": "señala",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "nieve",
+     "tono": "neutro",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "gota",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Pero el hambre y el hielo podrían haber vuelto.",
+    "texto_subtitulo": "Pero el hambre y el hielo podrían haber vuelto.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "cordillera",
+     "personajes": [
+      {
+       "quien": "soldados",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [
+      "fogata"
+     ],
+     "clima": "ventisca",
+     "tono": "noche",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Y los más golpeados habrían sido los mismos:",
+    "texto_subtitulo": "Y los más golpeados habrían sido los mismos:",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "cargadores",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "los que cargaban, obligados, el peso de todos.",
+    "texto_subtitulo": "los que cargaban, obligados, el peso de todos.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "cargadores",
+       "gesto": "trabaja",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [
+      "cajas"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Almagro eligió el desierto y volvió al Perú.",
+    "texto_subtitulo": "Almagro eligió el desierto y volvió al Perú.",
+    "hechos": [
+     "h10"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "desierto",
+     "personajes": [
+      {
+       "quien": "almagro",
+       "gesto": "señala",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "polvo",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "También ahí murieron muchos indígenas, según Molina.",
+    "texto_subtitulo": "También ahí murieron muchos indígenas, según Molina.",
+    "hechos": [
+     "h12"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "desierto",
+     "personajes": [
+      {
+       "quien": "cargadores",
+       "gesto": "quieto",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [
+      "llama"
+     ],
+     "clima": "polvo",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   }
+  ]
+ },
+ "seo_y_copy": {
+  "palabra_clave": "Almagro",
+  "titulo_parte_1": "Almagro: nieve o desierto, y los dos pueden matarlo",
+  "titulo_parte_2": "Almagro en el desierto: el costo lo pagaron otros",
+  "tiktok": {
+   "descripcion": "Copiapó, 1536. Diego de Almagro no halló oro y debe volver al Perú. La cordillera ya mató a muchos, la mayoría indígenas y africanos llevados a la fuerza.",
+   "hashtags": [
+    "#historia",
+    "#chile",
+    "#almagro",
+    "#atacama"
+   ]
+  },
+  "reels": {
+   "descripcion": "La expedición de Almagro salió de Cuzco en 1535. Un año después, en Copiapó, tenía que elegir por dónde regresar.",
+   "hashtags": [
+    "#historiadechile",
+    "#almagro",
+    "#desiertodeatacama"
+   ]
+  },
+  "shorts": {
+   "descripcion": "Almagro ante la cordillera y el desierto, con lo que sabía en Copiapó. La cifra de muertos en la nieve viene de un solo cronista.",
+   "hashtags": [
+    "#Historia",
+    "#Chile",
+    "#Shorts"
+   ]
+  }
+ }
+}

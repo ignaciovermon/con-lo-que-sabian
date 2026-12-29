@@ -1,0 +1,770 @@
+{
+ "id": "rancagua-1814",
+ "parte_1": {
+  "escenas": [
+   {
+    "texto_voz": "Sin agua. Casi sin balas. Y rodeado por todos lados.",
+    "texto_subtitulo": "Sin agua. Casi sin balas. Y rodeado por todos lados.",
+    "hechos": [
+     "h1",
+     "h2",
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "plaza_colonial",
+     "personajes": [
+      {
+       "quien": "ohiggins",
+       "gesto": "piensa",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [
+      "barricada"
+     ],
+     "clima": "humo",
+     "tono": "tension",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Son unos cinco mil contra mil setecientos.",
+    "texto_subtitulo": "Son unos 5.000 contra 1.700.",
+    "hechos": [
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "realistas",
+       "gesto": "camina",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [],
+     "clima": "polvo",
+     "tono": "tension",
+     "camara": "derecha",
+     "cartel": "5.000 VS 1.700"
+    }
+   },
+   {
+    "texto_voz": "Eres Bernardo O'Higgins, en la plaza de Rancagua.",
+    "texto_subtitulo": "Eres Bernardo O'Higgins, en la plaza de Rancagua.",
+    "hechos": [
+     "h1"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "plaza_colonial",
+     "personajes": [
+      {
+       "quien": "ohiggins",
+       "gesto": "señala",
+       "cara": "decidido"
+      },
+      {
+       "quien": "patriotas",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "humo",
+     "tono": "tension",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Es dos de octubre de mil ochocientos catorce.",
+    "texto_subtitulo": "Es 2 de octubre de 1814.",
+    "hechos": [
+     "h1"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "izquierda",
+     "ruta": [
+      "Santiago",
+      "Rancagua"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Pediste ayuda con un mensaje urgente:",
+    "texto_subtitulo": "Pediste ayuda con un mensaje urgente:",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "tienda",
+     "personajes": [
+      {
+       "quien": "ohiggins",
+       "gesto": "sostiene",
+       "cara": "preocupado",
+       "lleva": "carta"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "municiones, y que ataque la tercera división.",
+    "texto_subtitulo": "municiones, y que ataque la tercera división.",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "tienda",
+     "personajes": [
+      {
+       "quien": "mensajero",
+       "gesto": "sostiene",
+       "cara": "serio",
+       "lleva": "carta"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "municion",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "La ayuda se acerca. Y luego se retira.",
+    "texto_subtitulo": "La ayuda se acerca. Y luego se retira.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "polvo",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Dentro casi no queda con qué disparar.",
+    "texto_subtitulo": "Dentro casi no queda con qué disparar.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "plaza_colonial",
+     "personajes": [
+      {
+       "quien": "patriotas",
+       "gesto": "abatido",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [
+      "canon"
+     ],
+     "clima": "humo",
+     "tono": "tension",
+     "camara": "izquierda",
+     "iconos": [
+      {
+       "objeto": "municion",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Puedes salir a caballo, directo contra el cerco.",
+    "texto_subtitulo": "Puedes salir a caballo, directo contra el cerco.",
+    "hechos": [
+     "h1"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "plaza_colonial",
+     "personajes": [
+      {
+       "quien": "ohiggins",
+       "gesto": "señala",
+       "cara": "decidido",
+       "lleva": "espada"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "humo",
+     "tono": "tension",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "O resistir ahí, por si la ayuda vuelve.",
+    "texto_subtitulo": "O resistir ahí, por si la ayuda vuelve.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "tienda",
+     "personajes": [
+      {
+       "quien": "ohiggins",
+       "gesto": "piensa",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "reloj",
+       "tachado": false
+      },
+      {
+       "objeto": "gota",
+       "tachado": true
+      }
+     ]
+    }
+   }
+  ],
+  "cierre_votacion": [
+   "¿Qué habrías hecho tú?",
+   "A: romper el cerco a caballo.",
+   "B: resistir y esperar ayuda.",
+   "Deja tu letra y dime por qué."
+  ]
+ },
+ "parte_2_real": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió romper el cerco. O'Higgins también.",
+   "pocos_votos": "Con {{votos_total}} votos, esto fue lo que hizo O'Higgins.",
+   "empate": "Empate. Entonces manda lo que hizo O'Higgins."
+  },
+  "escenas": [
+   {
+    "texto_voz": "O'Higgins junta los caballos que quedan.",
+    "texto_subtitulo": "O'Higgins junta los caballos que quedan.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "plaza_colonial",
+     "personajes": [
+      {
+       "quien": "ohiggins",
+       "gesto": "señala",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "humo",
+     "tono": "tension",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Son unos doscientos ochenta. Y una sola idea: salir.",
+    "texto_subtitulo": "Son unos 280. Y una sola idea: salir.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "patriotas",
+       "gesto": "camina",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "polvo",
+     "tono": "tension",
+     "camara": "derecha",
+     "cartel": "280 CABALLOS"
+    }
+   },
+   {
+    "texto_voz": "Van por la trinchera de La Merced.",
+    "texto_subtitulo": "Van por la trinchera de La Merced.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "plaza_colonial",
+     "personajes": [
+      {
+       "quien": "patriotas",
+       "gesto": "camina",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "barricada"
+     ],
+     "clima": "humo",
+     "tono": "tension",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Al otro lado hay miles de soldados.",
+    "texto_subtitulo": "Al otro lado hay miles de soldados.",
+    "hechos": [
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "realistas",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "canon"
+     ],
+     "clima": "humo",
+     "tono": "tension",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Y pasan. O'Higgins rompe el cerco a caballo.",
+    "texto_subtitulo": "Y pasan. O'Higgins rompe el cerco a caballo.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "ohiggins",
+       "gesto": "señala",
+       "cara": "decidido",
+       "lleva": "espada"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "polvo",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Pero la mayoría no logra salir.",
+    "texto_subtitulo": "Pero la mayoría no logra salir.",
+    "hechos": [
+     "h10"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "plaza_colonial",
+     "personajes": [
+      {
+       "quien": "patriotas",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [
+      "barricada"
+     ],
+     "clima": "humo",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Más de dos tercios quedan muertos, heridos o presos.",
+    "texto_subtitulo": "Más de dos tercios quedan muertos, heridos o presos.",
+    "hechos": [
+     "h10"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "plaza_colonial",
+     "personajes": [],
+     "objetos": [
+      "canon"
+     ],
+     "clima": "humo",
+     "tono": "gris",
+     "camara": "alejar",
+     "cartel": "DOS TERCIOS"
+    }
+   },
+   {
+    "texto_voz": "Los que escapan cruzan la cordillera hacia Mendoza.",
+    "texto_subtitulo": "Los que escapan cruzan la cordillera hacia Mendoza.",
+    "hechos": [
+     "h11"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "izquierda",
+     "ruta": [
+      "Rancagua",
+      "Mendoza"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Con esa derrota termina la Patria Vieja.",
+    "texto_subtitulo": "Con esa derrota termina la Patria Vieja.",
+    "hechos": [
+     "h11"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "cordillera",
+     "personajes": [
+      {
+       "quien": "patriotas",
+       "gesto": "camina",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "nieve",
+     "tono": "frio",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "¿Y la ayuda que se retiró? Aún se discute por qué.",
+    "texto_subtitulo": "¿Y la ayuda que se retiró? Aún se discute por qué.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "tienda",
+     "personajes": [
+      {
+       "quien": "mensajero",
+       "gesto": "sostiene",
+       "cara": "serio",
+       "lleva": "carta"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   }
+  ]
+ },
+ "parte_2_alternativa": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió resistir y esperar."
+  },
+  "escenas": [
+   {
+    "texto_voz": "En la realidad no ocurrió esto, pero si hubieran elegido B…",
+    "texto_subtitulo": "En la realidad no ocurrió esto, pero si hubieran elegido B…",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "plaza_colonial",
+     "personajes": [
+      {
+       "quien": "ohiggins",
+       "gesto": "piensa",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "barricada"
+     ],
+     "clima": "humo",
+     "tono": "gris",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Los patriotas se habrían quedado tras las barricadas.",
+    "texto_subtitulo": "Los patriotas se habrían quedado tras las barricadas.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "plaza_colonial",
+     "personajes": [
+      {
+       "quien": "patriotas",
+       "gesto": "quieto",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "barricada"
+     ],
+     "clima": "humo",
+     "tono": "tension",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Sin agua, y con las últimas municiones.",
+    "texto_subtitulo": "Sin agua, y con las últimas municiones.",
+    "hechos": [
+     "h2",
+     "h7"
+    ],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "tienda",
+     "personajes": [
+      {
+       "quien": "ohiggins",
+       "gesto": "abatido",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "alejar",
+     "iconos": [
+      {
+       "objeto": "gota",
+       "tachado": true
+      },
+      {
+       "objeto": "municion",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Quizás la tercera división habría regresado.",
+    "texto_subtitulo": "Quizás la tercera división habría regresado.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "patriotas",
+       "gesto": "camina",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "polvo",
+     "tono": "calido",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Con ella, el cerco podría haberse roto desde fuera.",
+    "texto_subtitulo": "Con ella, el cerco podría haberse roto desde fuera.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "acercar",
+     "ruta": [
+      "Santiago",
+      "Rancagua"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Pero si no volvía, solo quedaba resistir o rendirse.",
+    "texto_subtitulo": "Pero si no volvía, solo quedaba resistir o rendirse.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "plaza_colonial",
+     "personajes": [
+      {
+       "quien": "patriotas",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [
+      "canon"
+     ],
+     "clima": "humo",
+     "tono": "tension",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "O'Higgins quizás habría caído prisionero.",
+    "texto_subtitulo": "O'Higgins quizás habría caído prisionero.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "tienda",
+     "personajes": [
+      {
+       "quien": "ohiggins",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Y los patriotas quizás habrían perdido a uno de sus jefes.",
+    "texto_subtitulo": "Y los patriotas quizás habrían perdido a uno de sus jefes.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "realistas",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "humo",
+     "tono": "gris",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "O'Higgins no esperó: rompió el cerco a caballo.",
+    "texto_subtitulo": "O'Higgins no esperó: rompió el cerco a caballo.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "ohiggins",
+       "gesto": "señala",
+       "cara": "decidido",
+       "lleva": "espada"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "polvo",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Los sobrevivientes llegaron a Mendoza.",
+    "texto_subtitulo": "Los sobrevivientes llegaron a Mendoza.",
+    "hechos": [
+     "h11"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "cordillera",
+     "personajes": [
+      {
+       "quien": "patriotas",
+       "gesto": "camina",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "nieve",
+     "tono": "frio",
+     "camara": "derecha"
+    }
+   }
+  ]
+ },
+ "seo_y_copy": {
+  "palabra_clave": "O'Higgins",
+  "titulo_parte_1": "O'Higgins en Rancagua: rodeado, sin agua y sin ayuda",
+  "titulo_parte_2": "O'Higgins y los 280 caballos de Rancagua",
+  "tiktok": {
+   "descripcion": "Rancagua, 2 de octubre de 1814. O'Higgins está rodeado, sin agua y casi sin municiones. La ayuda que pidió se acercó y se fue.",
+   "hashtags": [
+    "#historia",
+    "#chile",
+    "#ohiggins",
+    "#rancagua"
+   ]
+  },
+  "reels": {
+   "descripcion": "O'Higgins pidió municiones con un mensaje. Le respondieron que solo podían llegar en la punta de las bayonetas. Así estaba la plaza de Rancagua.",
+   "hashtags": [
+    "#historiadechile",
+    "#ohiggins",
+    "#independencia"
+   ]
+  },
+  "shorts": {
+   "descripcion": "O'Higgins en la batalla de Rancagua, con lo que sabía el segundo día. Las cifras de tropas cambian según la fuente.",
+   "hashtags": [
+    "#Historia",
+    "#Chile",
+    "#Shorts"
+   ]
+  }
+ }
+}

@@ -1,0 +1,791 @@
+{
+ "id": "andes-1817",
+ "parte_1": {
+  "escenas": [
+   {
+    "texto_voz": "Vas a cruzar los Andes con unos cuatro mil soldados.",
+    "texto_subtitulo": "Vas a cruzar los Andes con unos 4.000 soldados.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "cordillera",
+     "personajes": [
+      {
+       "quien": "granaderos",
+       "gesto": "camina",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "mula"
+     ],
+     "clima": "nieve",
+     "tono": "frio",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Al otro lado te espera un ejército enemigo.",
+    "texto_subtitulo": "Al otro lado te espera un ejército enemigo.",
+    "hechos": [
+     "h6",
+     "h10"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "cordillera",
+     "personajes": [],
+     "objetos": [
+      "canon"
+     ],
+     "clima": "nieve",
+     "tono": "tension",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "persona",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Pero ellos no saben por dónde vas a salir.",
+    "texto_subtitulo": "Pero ellos no saben por dónde vas a salir.",
+    "hechos": [
+     "h6",
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "tienda",
+     "personajes": [
+      {
+       "quien": "sanmartin",
+       "gesto": "señala",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar",
+     "iconos": [
+      {
+       "objeto": "mapa_ruta",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Eres José de San Martín, en Mendoza. Año mil ochocientos diecisiete.",
+    "texto_subtitulo": "Eres José de San Martín, en Mendoza. Año 1817.",
+    "hechos": [
+     "h1"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campamento",
+     "personajes": [
+      {
+       "quien": "sanmartin",
+       "gesto": "quieto",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "carpa"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Llevas unas diez mil mulas y mil seiscientos caballos.",
+    "texto_subtitulo": "Llevas unas 10.000 mulas y 1.600 caballos.",
+    "hechos": [
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campamento",
+     "personajes": [
+      {
+       "quien": "arrieros",
+       "gesto": "trabaja",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "mula"
+     ],
+     "clima": "polvo",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "De noche hiela. De día, el calor aprieta.",
+    "texto_subtitulo": "De noche hiela. De día, el calor aprieta.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "cordillera",
+     "personajes": [
+      {
+       "quien": "granaderos",
+       "gesto": "tiembla",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "fogata"
+     ],
+     "clima": "despejado",
+     "tono": "frio",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Y tienes que elegir cómo cruzar.",
+    "texto_subtitulo": "Y tienes que elegir cómo cruzar.",
+    "hechos": [
+     "h1"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "alejar",
+     "ruta": [
+      "Mendoza",
+      "Santiago"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Todos juntos: más fuertes, pero más fáciles de encontrar.",
+    "texto_subtitulo": "Todos juntos: más fuertes, pero más fáciles de encontrar.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campamento",
+     "personajes": [
+      {
+       "quien": "granaderos",
+       "gesto": "quieto",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "canon"
+     ],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Divididos: el enemigo no sabrá a quién seguir.",
+    "texto_subtitulo": "Divididos: el enemigo no sabrá a quién seguir.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "acercar",
+     "ruta": [
+      "Mendoza",
+      "Los Patos",
+      "Santiago"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Pero si encuentra a un grupo solo, puede aplastarlo.",
+    "texto_subtitulo": "Pero si encuentra a un grupo solo, puede aplastarlo.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "cordillera",
+     "personajes": [
+      {
+       "quien": "granaderos",
+       "gesto": "quieto",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [
+      "carpa"
+     ],
+     "clima": "nieve",
+     "tono": "tension",
+     "camara": "derecha"
+    }
+   }
+  ],
+  "cierre_votacion": [
+   "¿Qué habrías hecho tú?",
+   "A: cruzar por un solo paso.",
+   "B: dividir el ejército.",
+   "Deja tu letra y dime por qué."
+  ]
+ },
+ "parte_2_real": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió dividir el ejército. San Martín también.",
+   "pocos_votos": "Con {{votos_total}} votos, esto fue lo que hizo San Martín.",
+   "empate": "Empate. Entonces manda lo que hizo San Martín."
+  },
+  "escenas": [
+   {
+    "texto_voz": "San Martín parte su ejército. No en dos: en seis.",
+    "texto_subtitulo": "San Martín parte su ejército. No en dos: en seis.",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "tienda",
+     "personajes": [
+      {
+       "quien": "sanmartin",
+       "gesto": "señala",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "acercar",
+     "cartel": "SEIS COLUMNAS"
+    }
+   },
+   {
+    "texto_voz": "Dos columnas llevan el golpe de verdad.",
+    "texto_subtitulo": "Dos columnas llevan el golpe de verdad.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "cordillera",
+     "personajes": [
+      {
+       "quien": "granaderos",
+       "gesto": "camina",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "mula"
+     ],
+     "clima": "nieve",
+     "tono": "frio",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Una va por Los Patos. La otra, por Uspallata.",
+    "texto_subtitulo": "Una va por Los Patos. La otra, por Uspallata.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "alejar",
+     "ruta": [
+      "Mendoza",
+      "Uspallata",
+      "Santiago"
+     ]
+    }
+   },
+   {
+    "texto_voz": "¿Y las otras cuatro? Son el engaño.",
+    "texto_subtitulo": "¿Y las otras cuatro? Son el engaño.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "cordillera",
+     "personajes": [
+      {
+       "quien": "arrieros",
+       "gesto": "camina",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "polvo",
+     "tono": "neutro",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Su misión es confundir al enemigo.",
+    "texto_subtitulo": "Su misión es confundir al enemigo.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [],
+     "objetos": [
+      "fogata"
+     ],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "persona",
+       "tachado": false
+      },
+      {
+       "objeto": "catalejo",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Pero la trampa había empezado mucho antes.",
+    "texto_subtitulo": "Pero la trampa había empezado mucho antes.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "tienda",
+     "personajes": [
+      {
+       "quien": "sanmartin",
+       "gesto": "piensa",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "En mil ochocientos dieciséis se reunió con jefes pehuenches.",
+    "texto_subtitulo": "En 1816 se reunió con jefes pehuenches.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campamento",
+     "personajes": [
+      {
+       "quien": "sanmartin",
+       "gesto": "habla",
+       "cara": "serio"
+      },
+      {
+       "quien": "cacique",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "fogata"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Y dejó correr una idea falsa: que cruzaría por el sur.",
+    "texto_subtitulo": "Y dejó correr una idea falsa: que cruzaría por el sur.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "tienda",
+     "personajes": [
+      {
+       "quien": "sanmartin",
+       "gesto": "sostiene",
+       "cara": "decidido",
+       "lleva": "carta"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "El doce de febrero, los patriotas ganan en Chacabuco.",
+    "texto_subtitulo": "El 12 de febrero, los patriotas ganan en Chacabuco.",
+    "hechos": [
+     "h10"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "granaderos",
+       "gesto": "celebra",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "polvo",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Después toman Santiago.",
+    "texto_subtitulo": "Después toman Santiago.",
+    "hechos": [
+     "h11"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "derecha",
+     "ruta": [
+      "Los Patos",
+      "Santiago"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Seis columnas en la montaña, y cuatro eran un engaño.",
+    "texto_subtitulo": "Seis columnas en la montaña, y cuatro eran un engaño.",
+    "hechos": [
+     "h4",
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "cordillera",
+     "personajes": [
+      {
+       "quien": "sanmartin",
+       "gesto": "quieto",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "mula"
+     ],
+     "clima": "nieve",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   }
+  ]
+ },
+ "parte_2_alternativa": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió cruzar por un solo paso."
+  },
+  "escenas": [
+   {
+    "texto_voz": "En la realidad no ocurrió esto, pero si hubieran elegido A…",
+    "texto_subtitulo": "En la realidad no ocurrió esto, pero si hubieran elegido A…",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "tienda",
+     "personajes": [
+      {
+       "quien": "sanmartin",
+       "gesto": "piensa",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "mapa_ruta",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Todo el ejército habría subido por un solo paso.",
+    "texto_subtitulo": "Todo el ejército habría subido por un solo paso.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "cordillera",
+     "personajes": [
+      {
+       "quien": "granaderos",
+       "gesto": "camina",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "mula"
+     ],
+     "clima": "nieve",
+     "tono": "frio",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Miles de hombres y mulas, en una fila enorme.",
+    "texto_subtitulo": "Miles de hombres y mulas, en una fila enorme.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "cordillera",
+     "personajes": [
+      {
+       "quien": "arrieros",
+       "gesto": "camina",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "mula"
+     ],
+     "clima": "nieve",
+     "tono": "gris",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Más fuertes juntos, pero difíciles de esconder.",
+    "texto_subtitulo": "Más fuertes juntos, pero difíciles de esconder.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "granaderos",
+       "gesto": "quieto",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [
+      "canon"
+     ],
+     "clima": "polvo",
+     "tono": "tension",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Un aviso habría bastado para delatarlos.",
+    "texto_subtitulo": "Un aviso habría bastado para delatarlos.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "tienda",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "carta",
+       "tachado": false
+      },
+      {
+       "objeto": "catalejo",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Y el enemigo podría haberlos esperado a la salida.",
+    "texto_subtitulo": "Y el enemigo podría haberlos esperado a la salida.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "derecha",
+     "ruta": [
+      "Mendoza",
+      "Uspallata",
+      "Santiago"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Quizás habrían ganado igual, con más fuerza junta.",
+    "texto_subtitulo": "Quizás habrían ganado igual, con más fuerza junta.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "granaderos",
+       "gesto": "celebra",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "polvo",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "O quizás los Andes habrían sido una trampa.",
+    "texto_subtitulo": "O quizás los Andes habrían sido una trampa.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "cordillera",
+     "personajes": [
+      {
+       "quien": "granaderos",
+       "gesto": "abatido",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [
+      "carpa"
+     ],
+     "clima": "ventisca",
+     "tono": "tension",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "San Martín eligió seis columnas, y cuatro para confundir.",
+    "texto_subtitulo": "San Martín eligió seis columnas, y cuatro para confundir.",
+    "hechos": [
+     "h4",
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campamento",
+     "personajes": [
+      {
+       "quien": "sanmartin",
+       "gesto": "señala",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "mula"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "En febrero, los patriotas ganaron en Chacabuco.",
+    "texto_subtitulo": "En febrero, los patriotas ganaron en Chacabuco.",
+    "hechos": [
+     "h10"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "granaderos",
+       "gesto": "celebra",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "derecha"
+    }
+   }
+  ]
+ },
+ "seo_y_copy": {
+  "palabra_clave": "San Martín",
+  "titulo_parte_1": "San Martín: 4.000 soldados, los Andes y un engaño",
+  "titulo_parte_2": "San Martín: la mentira que cruzó los Andes",
+  "tiktok": {
+   "descripcion": "Enero de 1817. San Martín debe llevar unos 4.000 soldados y cerca de 10.000 mulas al otro lado de los Andes sin que el enemigo sepa por dónde.",
+   "hashtags": [
+    "#historia",
+    "#chile",
+    "#sanmartin",
+    "#losandes"
+   ]
+  },
+  "reels": {
+   "descripcion": "Antes de cruzar los Andes, San Martín tenía un problema: moverse sin que lo descubrieran. Con él iba Bernardo O'Higgins.",
+   "hashtags": [
+    "#historiadechile",
+    "#sanmartin",
+    "#independencia"
+   ]
+  },
+  "shorts": {
+   "descripcion": "San Martín en Mendoza, enero de 1817, con lo que sabía antes del cruce. Las cifras de tropas y mulas cambian según el autor.",
+   "hashtags": [
+    "#Historia",
+    "#Chile",
+    "#Shorts"
+   ]
+  }
+ }
+}

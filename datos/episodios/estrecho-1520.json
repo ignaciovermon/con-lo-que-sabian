@@ -1,0 +1,779 @@
+{
+ "id": "estrecho-1520",
+ "parte_1": {
+  "escenas": [
+   {
+    "texto_voz": "Hallaste un paso entre montañas. ¿Adónde lleva?",
+    "texto_subtitulo": "Hallaste un paso entre montañas. ¿Adónde lleva?",
+    "hechos": [
+     "h1"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "estrecho",
+     "personajes": [],
+     "objetos": [
+      "nao"
+     ],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Te queda comida para dos o tres meses.",
+    "texto_subtitulo": "Te queda comida para dos o tres meses.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "cubierta",
+     "personajes": [
+      {
+       "quien": "magallanes",
+       "gesto": "piensa",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [
+      "barriles"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Eres Magallanes, y España está muy lejos.",
+    "texto_subtitulo": "Eres Magallanes, y España está muy lejos.",
+    "hechos": [
+     "h1",
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "alejar",
+     "ruta": [
+      "Sevilla",
+      "El estrecho"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Es octubre de mil quinientos veinte, en el extremo sur.",
+    "texto_subtitulo": "Es octubre de 1520, en el extremo sur.",
+    "hechos": [
+     "h1"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "cubierta",
+     "personajes": [
+      {
+       "quien": "magallanes",
+       "gesto": "sostiene",
+       "cara": "serio",
+       "lleva": "catalejo"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "izquierda",
+     "iconos": [
+      {
+       "objeto": "mapa_ruta",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "En estas tierras ya vive gente. Tú solo estás de paso.",
+    "texto_subtitulo": "En estas tierras ya vive gente. Tú solo estás de paso.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "costa",
+     "personajes": [
+      {
+       "quien": "marineros",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "frio",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Un piloto, Esteban Gómez, te pide volver.",
+    "texto_subtitulo": "Un piloto, Esteban Gómez, te pide volver.",
+    "hechos": [
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "cubierta",
+     "personajes": [
+      {
+       "quien": "gomez",
+       "gesto": "habla",
+       "cara": "preocupado"
+      },
+      {
+       "quien": "magallanes",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Conocen el camino de regreso. El otro, no.",
+    "texto_subtitulo": "Conocen el camino de regreso. El otro, no.",
+    "hechos": [
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "estrecho",
+     "personajes": [],
+     "objetos": [
+      "nao"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Si vuelves, hay ruta conocida, pero pierdes el paso.",
+    "texto_subtitulo": "Si vuelves, hay ruta conocida, pero pierdes el paso.",
+    "hechos": [
+     "h2",
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "cubierta",
+     "personajes": [
+      {
+       "quien": "gomez",
+       "gesto": "señala",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "barriles"
+     ],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "izquierda",
+     "iconos": [
+      {
+       "objeto": "pan",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Si sigues, entras en un mar que nadie ha medido.",
+    "texto_subtitulo": "Si sigues, entras en un mar que nadie ha medido.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mar",
+     "personajes": [],
+     "objetos": [
+      "nao"
+     ],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Y si es más grande de lo que crees, no hay vuelta atrás.",
+    "texto_subtitulo": "Y si es más grande de lo que crees, no hay vuelta atrás.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "cubierta",
+     "personajes": [
+      {
+       "quien": "marineros",
+       "gesto": "quieto",
+       "cara": "asustado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "reloj",
+       "tachado": false
+      },
+      {
+       "objeto": "pan",
+       "tachado": true
+      }
+     ]
+    }
+   }
+  ],
+  "cierre_votacion": [
+   "¿Qué habrías hecho tú?",
+   "A: seguir hacia el oeste.",
+   "B: volver a España.",
+   "Deja tu letra y dime por qué."
+  ]
+ },
+ "parte_2_real": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió seguir. Magallanes hizo lo mismo.",
+   "pocos_votos": "Con {{votos_total}} votos, esto fue lo que hizo Magallanes.",
+   "empate": "Empate. Entonces manda lo que hizo Magallanes."
+  },
+  "escenas": [
+   {
+    "texto_voz": "Magallanes dice que no se vuelve. Se sigue.",
+    "texto_subtitulo": "Magallanes dice que no se vuelve. Se sigue.",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "cubierta",
+     "personajes": [
+      {
+       "quien": "magallanes",
+       "gesto": "señala",
+       "cara": "decidido"
+      },
+      {
+       "quien": "gomez",
+       "gesto": "quieto",
+       "cara": "enojado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Pero una de sus naves toma otra decisión.",
+    "texto_subtitulo": "Pero una de sus naves toma otra decisión.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "estrecho",
+     "personajes": [],
+     "objetos": [
+      "nao"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "La San Antonio se amotina y regresa a España.",
+    "texto_subtitulo": "La San Antonio se amotina y regresa a España.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "alejar",
+     "ruta": [
+      "El estrecho",
+      "Sevilla"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Los amotinados dieron otra versión: dicen que esperaron.",
+    "texto_subtitulo": "Los amotinados dieron otra versión: dicen que esperaron.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "cubierta",
+     "personajes": [
+      {
+       "quien": "gomez",
+       "gesto": "habla",
+       "cara": "serio"
+      },
+      {
+       "quien": "marineros",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Quedan tres naves. El veintiocho de noviembre salen al otro lado.",
+    "texto_subtitulo": "Quedan tres naves. El 28 de noviembre salen al otro lado.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "estrecho",
+     "personajes": [],
+     "objetos": [
+      "nao"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Es el Pacífico. Y es enorme.",
+    "texto_subtitulo": "Es el Pacífico. Y es enorme.",
+    "hechos": [
+     "h7",
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mar",
+     "personajes": [],
+     "objetos": [
+      "nao"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Cruzarlo toma más de tres meses.",
+    "texto_subtitulo": "Cruzarlo toma más de tres meses.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "alejar",
+     "ruta": [
+      "El estrecho",
+      "Guam"
+     ]
+    }
+   },
+   {
+    "texto_voz": "La comida que llevaban no alcanza.",
+    "texto_subtitulo": "La comida que llevaban no alcanza.",
+    "hechos": [
+     "h2",
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "cubierta",
+     "personajes": [
+      {
+       "quien": "marineros",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [
+      "barriles"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "izquierda",
+     "iconos": [
+      {
+       "objeto": "pan",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Un cronista cuenta que comen polvo de galleta.",
+    "texto_subtitulo": "Un cronista cuenta que comen polvo de galleta.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "cubierta",
+     "personajes": [
+      {
+       "quien": "magallanes",
+       "gesto": "abatido",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "pan",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Y cuero. Lo ablandan para poder tragarlo.",
+    "texto_subtitulo": "Y cuero. Lo ablandan para poder tragarlo.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mar",
+     "personajes": [],
+     "objetos": [
+      "nao"
+     ],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "De ciento sesenta y seis hombres, diecinueve mueren en ese cruce.",
+    "texto_subtitulo": "De 166 hombres, 19 mueren en ese cruce.",
+    "hechos": [
+     "h10"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "cubierta",
+     "personajes": [
+      {
+       "quien": "marineros",
+       "gesto": "quieto",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "alejar",
+     "cartel": "19 DE 166"
+    }
+   },
+   {
+    "texto_voz": "Dos o tres meses de comida. Más de tres meses de mar.",
+    "texto_subtitulo": "Dos o tres meses de comida. Más de tres meses de mar.",
+    "hechos": [
+     "h2",
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mar",
+     "personajes": [],
+     "objetos": [
+      "nao"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "alejar",
+     "iconos": [
+      {
+       "objeto": "reloj",
+       "tachado": false
+      },
+      {
+       "objeto": "pan",
+       "tachado": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "parte_2_alternativa": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió volver a España."
+  },
+  "escenas": [
+   {
+    "texto_voz": "En la realidad no ocurrió esto, pero si hubieran elegido B…",
+    "texto_subtitulo": "En la realidad no ocurrió esto, pero si hubieran elegido B…",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "cubierta",
+     "personajes": [
+      {
+       "quien": "gomez",
+       "gesto": "señala",
+       "cara": "decidido"
+      },
+      {
+       "quien": "magallanes",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "La flota habría dado media vuelta en el estrecho.",
+    "texto_subtitulo": "La flota habría dado media vuelta en el estrecho.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "estrecho",
+     "personajes": [],
+     "objetos": [
+      "nao"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Con ruta conocida y comida para el camino.",
+    "texto_subtitulo": "Con ruta conocida y comida para el camino.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "cubierta",
+     "personajes": [
+      {
+       "quien": "marineros",
+       "gesto": "celebra",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [
+      "barriles"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Muchos quizás habrían vuelto vivos a casa.",
+    "texto_subtitulo": "Muchos quizás habrían vuelto vivos a casa.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "izquierda",
+     "ruta": [
+      "El estrecho",
+      "Sevilla"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Pero sin saber adónde llevaba aquel paso.",
+    "texto_subtitulo": "Pero sin saber adónde llevaba aquel paso.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "cubierta",
+     "personajes": [
+      {
+       "quien": "magallanes",
+       "gesto": "sostiene",
+       "cara": "triste",
+       "lleva": "catalejo"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "mapa_ruta",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Magallanes tendría que explicarlo en España.",
+    "texto_subtitulo": "Magallanes tendría que explicarlo en España.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "mar",
+     "personajes": [],
+     "objetos": [
+      "nao"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Y quizás otra expedición habría cruzado antes.",
+    "texto_subtitulo": "Y quizás otra expedición habría cruzado antes.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "estrecho",
+     "personajes": [],
+     "objetos": [
+      "nao"
+     ],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Una nave real sí volvió: la San Antonio.",
+    "texto_subtitulo": "Una nave real sí volvió: la San Antonio.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "izquierda",
+     "ruta": [
+      "El estrecho",
+      "Sevilla"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Llegó a Sevilla el seis de mayo de mil quinientos veintiuno.",
+    "texto_subtitulo": "Llegó a Sevilla el 6 de mayo de 1521.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mar",
+     "personajes": [],
+     "objetos": [
+      "nao"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Las otras tres cruzaron el Pacífico, con hambre.",
+    "texto_subtitulo": "Las otras tres cruzaron el Pacífico, con hambre.",
+    "hechos": [
+     "h7",
+     "h8",
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "cubierta",
+     "personajes": [
+      {
+       "quien": "marineros",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "pan",
+       "tachado": true
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "seo_y_copy": {
+  "palabra_clave": "Magallanes",
+  "titulo_parte_1": "Magallanes: comida para 3 meses y un mar desconocido",
+  "titulo_parte_2": "Magallanes: lo que comieron para no morir",
+  "tiktok": {
+   "descripcion": "Octubre de 1520. Magallanes encuentra un paso en el extremo sur, donde ya vivían pueblos originarios. Tiene víveres para dos o tres meses y un piloto que pide volver.",
+   "hashtags": [
+    "#historia",
+    "#chile",
+    "#magallanes",
+    "#estrechodemagallanes"
+   ]
+  },
+  "reels": {
+   "descripcion": "El estrecho que hoy lleva el nombre de Magallanes tuvo antes otro: Todos los Santos. Esto es lo que sabía la flota al entrar.",
+   "hashtags": [
+    "#historiadechile",
+    "#magallanes",
+    "#patagonia"
+   ]
+  },
+  "shorts": {
+   "descripcion": "Magallanes en la entrada del estrecho, en octubre de 1520, con lo que sabía su tripulación. Las naves y los trajes son aproximados.",
+   "hashtags": [
+    "#Historia",
+    "#Chile",
+    "#Shorts"
+   ]
+  }
+ }
+}

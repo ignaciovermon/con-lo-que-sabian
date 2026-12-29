@@ -1,0 +1,785 @@
+{
+ "id": "poblacion-futuro",
+ "parte_1": {
+  "escenas": [
+   {
+    "texto_voz": "Imagina a seis personas mayores por cada niño.",
+    "texto_subtitulo": "Imagina a seis personas mayores por cada niño.",
+    "hechos": [
+     "h4",
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "ciudad",
+     "personajes": [
+      {
+       "quien": "abuela",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "columpio"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Así podría ser Chile en dos mil setenta.",
+    "texto_subtitulo": "Así podría ser Chile en 2070.",
+    "hechos": [
+     "h4",
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "escuela",
+     "personajes": [],
+     "objetos": [
+      "banca"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha",
+     "cartel": "2070"
+    }
+   },
+   {
+    "texto_voz": "Más de cuatro de cada diez tendrían sesenta y cinco años o más.",
+    "texto_subtitulo": "Más de cuatro de cada diez tendrían 65 años o más.",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "ciudad",
+     "personajes": [
+      {
+       "quien": "abuelos",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "banca"
+     ],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Tú podrías ser uno de ellos.",
+    "texto_subtitulo": "Tú podrías ser uno de ellos.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "casa_actual",
+     "personajes": [
+      {
+       "quien": "abuelo",
+       "gesto": "piensa",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "izquierda",
+     "iconos": [
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Desde dos mil veintiocho, habría más muertes que nacimientos.",
+    "texto_subtitulo": "Desde 2028, habría más muertes que nacimientos.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "sala_control",
+     "personajes": [
+      {
+       "quien": "cientifica",
+       "gesto": "señala",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "cuna",
+       "tachado": true
+      },
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Y desde dos mil treinta y seis, Chile empezaría a achicarse.",
+    "texto_subtitulo": "Y desde 2036, Chile empezaría a achicarse.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "ciudad",
+     "personajes": [
+      {
+       "quien": "joven",
+       "gesto": "quieto",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "persona",
+       "tachado": false
+      },
+      {
+       "objeto": "persona",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Menos gente trabaja. Más gente necesita cuidados.",
+    "texto_subtitulo": "Menos gente trabaja. Más gente necesita cuidados.",
+    "hechos": [
+     "h4",
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "casa_actual",
+     "personajes": [
+      {
+       "quien": "madre",
+       "gesto": "quieto",
+       "cara": "serio"
+      },
+      {
+       "quien": "abuela",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [
+      "banca"
+     ],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Una salida es trabajar más años. Alivia pronto.",
+    "texto_subtitulo": "Una salida es trabajar más años. Alivia pronto.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "sala_control",
+     "personajes": [
+      {
+       "quien": "abuelo",
+       "gesto": "trabaja",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "izquierda",
+     "iconos": [
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "La otra es apoyar la crianza. Tarda décadas.",
+    "texto_subtitulo": "La otra es apoyar la crianza. Tarda décadas.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "escuela",
+     "personajes": [
+      {
+       "quien": "madre",
+       "gesto": "señala",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "cuna",
+       "tachado": false
+      }
+     ]
+    }
+   }
+  ],
+  "cierre_votacion": [
+   "¿Qué elegirías tú?",
+   "A: trabajar más años.",
+   "B: apoyar la crianza.",
+   "Deja tu letra y dime por qué."
+  ]
+ },
+ "parte_2_real": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió trabajar más años.",
+   "pocos_votos": "Con {{votos_total}} votos, empezamos por la opción A.",
+   "empate": "Empate. Empezamos por la opción A."
+  },
+  "escenas": [
+   {
+    "texto_voz": "Esto es un escenario, no una predicción.",
+    "texto_subtitulo": "Esto es un escenario, no una predicción.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "sala_control",
+     "personajes": [
+      {
+       "quien": "cientifica",
+       "gesto": "habla",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Muchas personas podrían jubilarse más tarde.",
+    "texto_subtitulo": "Muchas personas podrían jubilarse más tarde.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "ciudad",
+     "personajes": [
+      {
+       "quien": "abuelo",
+       "gesto": "camina",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "La razón: viviríamos más. Hasta ochenta y ocho coma cuatro años.",
+    "texto_subtitulo": "La razón: viviríamos más. Hasta 88,4 años.",
+    "hechos": [
+     "h10"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "casa_actual",
+     "personajes": [
+      {
+       "quien": "abuela",
+       "gesto": "quieto",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar",
+     "cartel": "88,4 AÑOS"
+    }
+   },
+   {
+    "texto_voz": "Y la salud costaría mucho más que hoy.",
+    "texto_subtitulo": "Y la salud costaría mucho más que hoy.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "sala_control",
+     "personajes": [
+      {
+       "quien": "cientifica",
+       "gesto": "señala",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "izquierda",
+     "iconos": [
+      {
+       "objeto": "oro",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Pasaría de cinco coma seis a cerca de doce por ciento del PIB.",
+    "texto_subtitulo": "Pasaría de 5,6 a cerca de 12 % del PIB.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "sala_control",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "acercar",
+     "cartel": "12 % DEL PIB"
+    }
+   },
+   {
+    "texto_voz": "Más años de trabajo podrían ayudar a pagarla.",
+    "texto_subtitulo": "Más años de trabajo podrían ayudar a pagarla.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "ciudad",
+     "personajes": [
+      {
+       "quien": "abuelos",
+       "gesto": "camina",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "banca"
+     ],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Pero no todos los cuerpos aguantan lo mismo.",
+    "texto_subtitulo": "Pero no todos los cuerpos aguantan lo mismo.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "casa_actual",
+     "personajes": [
+      {
+       "quien": "abuelo",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [
+      "banca"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Una oficina no cansa igual que una construcción.",
+    "texto_subtitulo": "Una oficina no cansa igual que una construcción.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "ciudad",
+     "personajes": [
+      {
+       "quien": "joven",
+       "gesto": "trabaja",
+       "cara": "serio"
+      },
+      {
+       "quien": "abuelo",
+       "gesto": "abatido",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Y con eso, igual nacerían pocos niños.",
+    "texto_subtitulo": "Y con eso, igual nacerían pocos niños.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "escuela",
+     "personajes": [],
+     "objetos": [
+      "banca"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "cuna",
+       "tachado": true
+      },
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "¿Alcanzaría? La proyección no puede saberlo.",
+    "texto_subtitulo": "¿Alcanzaría? La proyección no puede saberlo.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "costa",
+     "personajes": [
+      {
+       "quien": "abuela",
+       "gesto": "piensa",
+       "cara": "serio"
+      },
+      {
+       "quien": "abuelo",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   }
+  ]
+ },
+ "parte_2_alternativa": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió apoyar la crianza."
+  },
+  "escenas": [
+   {
+    "texto_voz": "Esto es un escenario, no una predicción. Si eligiéramos B…",
+    "texto_subtitulo": "Esto es un escenario, no una predicción. Si eligiéramos B…",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "sala_control",
+     "personajes": [
+      {
+       "quien": "cientifica",
+       "gesto": "habla",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "El país pondría su esfuerzo en quienes crían.",
+    "texto_subtitulo": "El país pondría su esfuerzo en quienes crían.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "casa_actual",
+     "personajes": [
+      {
+       "quien": "madre",
+       "gesto": "quieto",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "cuna",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Se parte de muy abajo: cero coma noventa y dos hijos por mujer.",
+    "texto_subtitulo": "Se parte de muy abajo: 0,92 hijos por mujer.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "sala_control",
+     "personajes": [
+      {
+       "quien": "cientifica",
+       "gesto": "señala",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "alejar",
+     "cartel": "0,92"
+    }
+   },
+   {
+    "texto_voz": "Para mantener la población hacen falta dos coma uno.",
+    "texto_subtitulo": "Para mantener la población hacen falta 2,1.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "escuela",
+     "personajes": [],
+     "objetos": [
+      "banca"
+     ],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "izquierda",
+     "cartel": "2,1"
+    }
+   },
+   {
+    "texto_voz": "En dos mil nueve nacieron más de un cuarto de millón de niños.",
+    "texto_subtitulo": "En 2009 nacieron más de un cuarto de millón de niños.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "ciudad",
+     "personajes": [
+      {
+       "quien": "madre",
+       "gesto": "saluda",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [
+      "columpio"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "acercar",
+     "cartel": "252.691"
+    }
+   },
+   {
+    "texto_voz": "En dos mil veinticuatro fueron casi cien mil menos.",
+    "texto_subtitulo": "En 2024 fueron casi cien mil menos.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "ciudad",
+     "personajes": [],
+     "objetos": [
+      "columpio"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha",
+     "cartel": "155.123"
+    }
+   },
+   {
+    "texto_voz": "Quizás con más apoyo, algunas familias se animarían.",
+    "texto_subtitulo": "Quizás con más apoyo, algunas familias se animarían.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "casa_actual",
+     "personajes": [
+      {
+       "quien": "joven",
+       "gesto": "piensa",
+       "cara": "feliz"
+      },
+      {
+       "quien": "madre",
+       "gesto": "quieto",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Pero tener hijos es una decisión personal.",
+    "texto_subtitulo": "Pero tener hijos es una decisión personal.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "costa",
+     "personajes": [
+      {
+       "quien": "joven",
+       "gesto": "piensa",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Y un bebé de hoy tarda décadas en trabajar.",
+    "texto_subtitulo": "Y un bebé de hoy tarda décadas en trabajar.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "escuela",
+     "personajes": [],
+     "objetos": [
+      "banca"
+     ],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "cuna",
+       "tachado": false
+      },
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Mientras tanto, habría que cuidar a los mayores.",
+    "texto_subtitulo": "Mientras tanto, habría que cuidar a los mayores.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "casa_actual",
+     "personajes": [
+      {
+       "quien": "abuela",
+       "gesto": "abatido",
+       "cara": "serio"
+      },
+      {
+       "quien": "madre",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "banca"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "¿Funcionaría? Esta proyección no lo dice.",
+    "texto_subtitulo": "¿Funcionaría? Esta proyección no lo dice.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "costa",
+     "personajes": [
+      {
+       "quien": "abuela",
+       "gesto": "piensa",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "columpio"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "alejar"
+    }
+   }
+  ]
+ },
+ "seo_y_copy": {
+  "palabra_clave": "Chile",
+  "titulo_parte_1": "Chile en 2070: seis personas mayores por cada niño",
+  "titulo_parte_2": "Chile en 2070: dos caminos y ninguno es fácil",
+  "tiktok": {
+   "descripcion": "El INE proyecta que la población de Chile llegaría a su máximo en 2035 y luego bajaría. En 2070, más de cuatro de cada diez personas tendrían 65 años o más.",
+   "hashtags": [
+    "#chile",
+    "#futuro",
+    "#poblacion"
+   ]
+  },
+  "reels": {
+   "descripcion": "Chile envejece rápido: desde 2028 habría más muertes que nacimientos, según la proyección del INE. Así podría verse el país.",
+   "hashtags": [
+    "#chile",
+    "#envejecimiento",
+    "#natalidad"
+   ]
+  },
+  "shorts": {
+   "descripcion": "Chile hacia 2070, según las proyecciones de población del INE. Se actualizan cada pocos años y no son una predicción.",
+   "hashtags": [
+    "#Chile",
+    "#Futuro",
+    "#Shorts"
+   ]
+  }
+ }
+}

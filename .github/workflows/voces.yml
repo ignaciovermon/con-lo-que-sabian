@@ -1,0 +1,31 @@
+name: Voces de muestra
+# Compara voces posibles. No publica nada: los audios quedan en Releases, «Muestras».
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        nombre: [hombre-energico, hombre-epico, mujer-energica]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: |
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q qwen-tts==0.1.1 soundfile
+          free -m; nproc
+          python herramientas/voces.py ${{ matrix.nombre }}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload muestras salida/*.wav --clobber

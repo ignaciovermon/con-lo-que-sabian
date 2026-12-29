@@ -1,0 +1,750 @@
+{
+ "id": "rinihue-1960",
+ "parte_1": {
+  "escenas": [
+   {
+    "texto_voz": "Una pared de barro es lo único que frena este lago.",
+    "texto_subtitulo": "Una pared de barro es lo único que frena este lago.",
+    "hechos": [
+     "h1",
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "lago",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "acercar",
+     "cartel": "24 METROS"
+    }
+   },
+   {
+    "texto_voz": "Y el agua sube medio metro. Cada día.",
+    "texto_subtitulo": "Y el agua sube medio metro. Cada día.",
+    "hechos": [
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "lago",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "reloj",
+       "tachado": false
+      },
+      {
+       "objeto": "gota",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Río abajo está Valdivia. Hay unas cien mil personas en riesgo.",
+    "texto_subtitulo": "Río abajo está Valdivia. Hay unas 100.000 personas en riesgo.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "alejar",
+     "ruta": [
+      "Lago Riñihue",
+      "Valdivia"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Es mil novecientos sesenta y un terremoto acaba de golpear el sur.",
+    "texto_subtitulo": "Es 1960 y un terremoto acaba de golpear el sur.",
+    "hechos": [
+     "h1"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "puerto",
+     "personajes": [
+      {
+       "quien": "vecinos",
+       "gesto": "abatido",
+       "cara": "asustado"
+      }
+     ],
+     "objetos": [
+      "tronco"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Los derrumbes taparon la salida del lago Riñihue.",
+    "texto_subtitulo": "Los derrumbes taparon la salida del lago Riñihue.",
+    "hechos": [
+     "h1"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "barrial",
+     "personajes": [],
+     "objetos": [
+      "tronco"
+     ],
+     "clima": "lluvia",
+     "tono": "gris",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Eres Raúl Sáez, el ingeniero a cargo.",
+    "texto_subtitulo": "Eres Raúl Sáez, el ingeniero a cargo.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "saez",
+       "gesto": "piensa",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Tienes veintisiete máquinas. El barro se las traga.",
+    "texto_subtitulo": "Tienes 27 máquinas. El barro se las traga.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "barrial",
+     "personajes": [
+      {
+       "quien": "obrero",
+       "gesto": "señala",
+       "cara": "asustado"
+      }
+     ],
+     "objetos": [
+      "bulldozer"
+     ],
+     "clima": "lluvia",
+     "tono": "tension",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Podrías abrir un canal a mano, con palas.",
+    "texto_subtitulo": "Podrías abrir un canal a mano, con palas.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "barrial",
+     "personajes": [
+      {
+       "quien": "obreros",
+       "gesto": "trabaja",
+       "cara": "serio",
+       "lleva": "pala"
+      }
+     ],
+     "objetos": [],
+     "clima": "lluvia",
+     "tono": "gris",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Pero si el tapón cede, el agua baja de golpe.",
+    "texto_subtitulo": "Pero si el tapón cede, el agua baja de golpe.",
+    "hechos": [
+     "h2",
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "ribera",
+     "personajes": [],
+     "objetos": [
+      "tronco"
+     ],
+     "clima": "lluvia",
+     "tono": "tension",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "O sacar a todos y esperar. Y arriesgar la ciudad.",
+    "texto_subtitulo": "O sacar a todos y esperar. Y arriesgar la ciudad.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "puerto",
+     "personajes": [
+      {
+       "quien": "vecinos",
+       "gesto": "camina",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [
+      "tronco"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   }
+  ],
+  "cierre_votacion": [
+   "¿Qué habrías hecho tú?",
+   "A: abrir un canal a mano.",
+   "B: evacuar y esperar el agua.",
+   "Deja tu letra y dime por qué."
+  ]
+ },
+ "parte_2_real": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió cavar. Sáez hizo lo mismo.",
+   "pocos_votos": "Con {{votos_total}} votos, esto fue lo que hizo Sáez.",
+   "empate": "Empate. Entonces manda lo que hizo Sáez."
+  },
+  "escenas": [
+   {
+    "texto_voz": "Sáez decide pelear contra el lago. Con palas.",
+    "texto_subtitulo": "Sáez decide pelear contra el lago. Con palas.",
+    "hechos": [
+     "h6",
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "saez",
+       "gesto": "señala",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Más de cuatrocientos cincuenta hombres entran al barro.",
+    "texto_subtitulo": "Más de 450 hombres entran al barro.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "barrial",
+     "personajes": [
+      {
+       "quien": "obreros",
+       "gesto": "trabaja",
+       "cara": "decidido",
+       "lleva": "pala"
+      }
+     ],
+     "objetos": [],
+     "clima": "lluvia",
+     "tono": "tension",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Hay obreros, soldados y bomberos.",
+    "texto_subtitulo": "Hay obreros, soldados y bomberos.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "ribera",
+     "personajes": [
+      {
+       "quien": "obreros",
+       "gesto": "camina",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "bulldozer"
+     ],
+     "clima": "lluvia",
+     "tono": "gris",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Y cada metro que sube el lago es una amenaza enorme:",
+    "texto_subtitulo": "Y cada metro que sube el lago es una amenaza enorme:",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "lago",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "izquierda",
+     "iconos": [
+      {
+       "objeto": "gota",
+       "tachado": false
+      },
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "veinte millones de metros cúbicos más de agua.",
+    "texto_subtitulo": "20 millones de metros cúbicos más de agua.",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "lago",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "acercar",
+     "cartel": "20 MILLONES"
+    }
+   },
+   {
+    "texto_voz": "Mientras cavan, mucha gente deja Valdivia.",
+    "texto_subtitulo": "Mientras cavan, mucha gente deja Valdivia.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "puerto",
+     "personajes": [
+      {
+       "quien": "vecinos",
+       "gesto": "camina",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [
+      "tronco"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Tras sesenta y tres días de operación, el agua sale.",
+    "texto_subtitulo": "Tras 63 días de operación, el agua sale.",
+    "hechos": [
+     "h10"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "ribera",
+     "personajes": [
+      {
+       "quien": "saez",
+       "gesto": "señala",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [],
+     "clima": "lluvia",
+     "tono": "neutro",
+     "camara": "alejar",
+     "cartel": "63 DÍAS"
+    }
+   },
+   {
+    "texto_voz": "No sale de golpe. Sale controlada, durante tres días.",
+    "texto_subtitulo": "No sale de golpe. Sale controlada, durante tres días.",
+    "hechos": [
+     "h10"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "izquierda",
+     "ruta": [
+      "Lago Riñihue",
+      "Valdivia"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Valdivia se inunda igual: unos dos metros.",
+    "texto_subtitulo": "Valdivia se inunda igual: unos dos metros.",
+    "hechos": [
+     "h11"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "puerto",
+     "personajes": [
+      {
+       "quien": "vecinos",
+       "gesto": "quieto",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "lluvia",
+     "tono": "gris",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "casa",
+       "tachado": false
+      },
+      {
+       "objeto": "gota",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Pero el agua sube poco a poco, y no de golpe.",
+    "texto_subtitulo": "Pero el agua sube poco a poco, y no de golpe.",
+    "hechos": [
+     "h11"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "ribera",
+     "personajes": [
+      {
+       "quien": "obreros",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Contra un lago entero, ganaron tiempo con palas.",
+    "texto_subtitulo": "Contra un lago entero, ganaron tiempo con palas.",
+    "hechos": [
+     "h6",
+     "h10"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "barrial",
+     "personajes": [
+      {
+       "quien": "obreros",
+       "gesto": "celebra",
+       "cara": "feliz",
+       "lleva": "pala"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   }
+  ]
+ },
+ "parte_2_alternativa": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió evacuar y esperar."
+  },
+  "escenas": [
+   {
+    "texto_voz": "En la realidad no ocurrió esto, pero si hubieran elegido B…",
+    "texto_subtitulo": "En la realidad no ocurrió esto, pero si hubieran elegido B…",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "saez",
+       "gesto": "piensa",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Las palas se habrían quedado quietas.",
+    "texto_subtitulo": "Las palas se habrían quedado quietas.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "barrial",
+     "personajes": [],
+     "objetos": [
+      "bulldozer"
+     ],
+     "clima": "lluvia",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Valdivia se habría vaciado calle por calle.",
+    "texto_subtitulo": "Valdivia se habría vaciado calle por calle.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "puerto",
+     "personajes": [
+      {
+       "quien": "vecinos",
+       "gesto": "camina",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [
+      "tronco"
+     ],
+     "clima": "lluvia",
+     "tono": "gris",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Y el lago habría seguido subiendo, día tras día.",
+    "texto_subtitulo": "Y el lago habría seguido subiendo, día tras día.",
+    "hechos": [
+     "h3"
+    ],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "lago",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "izquierda",
+     "iconos": [
+      {
+       "objeto": "reloj",
+       "tachado": false
+      },
+      {
+       "objeto": "gota",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Quizás el tapón habría aguantado unas semanas más.",
+    "texto_subtitulo": "Quizás el tapón habría aguantado unas semanas más.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "barrial",
+     "personajes": [],
+     "objetos": [
+      "tronco"
+     ],
+     "clima": "lluvia",
+     "tono": "gris",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Quizás no. Y nadie habría podido elegir el momento.",
+    "texto_subtitulo": "Quizás no. Y nadie habría podido elegir el momento.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "saez",
+       "gesto": "abatido",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "El agua podría haber bajado de golpe hacia la ciudad.",
+    "texto_subtitulo": "El agua podría haber bajado de golpe hacia la ciudad.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "alejar",
+     "ruta": [
+      "Lago Riñihue",
+      "Valdivia"
+     ]
+    }
+   },
+   {
+    "texto_voz": "La gente quizás se habría salvado. Las casas, quizás no.",
+    "texto_subtitulo": "La gente quizás se habría salvado. Las casas, quizás no.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "puerto",
+     "personajes": [
+      {
+       "quien": "vecinos",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "lluvia",
+     "tono": "gris",
+     "camara": "izquierda",
+     "iconos": [
+      {
+       "objeto": "casa",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "En la realidad, más de cuatrocientos cincuenta hombres cavaron.",
+    "texto_subtitulo": "En la realidad, más de 450 hombres cavaron.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "barrial",
+     "personajes": [
+      {
+       "quien": "obreros",
+       "gesto": "trabaja",
+       "cara": "decidido",
+       "lleva": "pala"
+      }
+     ],
+     "objetos": [],
+     "clima": "lluvia",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Y tras sesenta y tres días, el agua salió bajo control.",
+    "texto_subtitulo": "Y tras 63 días, el agua salió bajo control.",
+    "hechos": [
+     "h10"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "ribera",
+     "personajes": [
+      {
+       "quien": "obreros",
+       "gesto": "celebra",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "derecha"
+    }
+   }
+  ]
+ },
+ "seo_y_copy": {
+  "palabra_clave": "Riñihue",
+  "titulo_parte_1": "Riñihue: 63 días contra un lago a punto de romperse",
+  "titulo_parte_2": "Riñihue: así frenaron el lago con palas",
+  "tiktok": {
+   "descripcion": "Mayo de 1960. El terremoto tapó la salida del lago Riñihue y el agua sube medio metro al día. Abajo hay unas 100.000 personas.",
+   "hashtags": [
+    "#historia",
+    "#chile",
+    "#riñihue",
+    "#valdivia"
+   ]
+  },
+  "reels": {
+   "descripcion": "El Riñihuazo empezó cuando el terremoto ya había pasado. El lago Riñihue quedó cerrado por tres tapones de tierra, y las máquinas se hundían.",
+   "hashtags": [
+    "#historiadechile",
+    "#valdivia",
+    "#terremoto"
+   ]
+  },
+  "shorts": {
+   "descripcion": "Lago Riñihue, 1960: un tapón de 24 metros de alto, 27 máquinas atascadas y un ingeniero que debe decidir. Fuentes en la descripción.",
+   "hashtags": [
+    "#Historia",
+    "#Chile",
+    "#Shorts"
+   ]
+  }
+ }
+}
