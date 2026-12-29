@@ -59,7 +59,9 @@ def disenar(nombre):
 
 def oir(ruta):
     from faster_whisper import WhisperModel
-    partes, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(str(ruta), language="es")
+    a, hz = sf.read(ruta, dtype="float32")
+    a = np.interp(np.arange(0, len(a) / hz, 1 / 16000), np.arange(len(a)) / hz, a).astype("float32")
+    partes, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(a, language="es")
     return " ".join(p.text.strip() for p in partes)
 
 
