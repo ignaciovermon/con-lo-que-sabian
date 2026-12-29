@@ -7,7 +7,7 @@ Genera, publica y continúa videos verticales de dibujos animados sobre la histo
 | Tarea | Cuándo | Qué hace |
 |---|---|---|
 | Preparar | por la mañana, desde las 8:00 | Lee tus respuestas de Telegram, toma los guiones que Claude dejó escritos en `datos/episodios/` hasta tener 3 en reserva, dibuja una hoja con todas las escenas y te los manda a revisar |
-| Publicar | noche, desde las 19:00 (un intento atrasado vale hasta las 3:00) | Día 1: publica la parte 1 aprobada. Día 2: cuenta votos, elige la rama y publica la parte 2 |
+| Publicar | 3 videos al día: desde las 12:00, las 16:00 y las 20:00 (un intento atrasado vale hasta las 3:00) | Si ya cerró una votación (15 horas), cuenta los votos, elige la rama y publica la parte 2. Si no, publica la parte 1 de otra historia aprobada |
 | Semanal | Domingo 11:17 | Te manda tiempo medio visto, porcentaje visto y seguidores por video, con la mediana de la semana |
 | Compilar | A mano, con 4 sagas terminadas o más | Une hasta 8 sagas en un video horizontal con capítulos y lo sube a YouTube en privado, para que lo revises |
 

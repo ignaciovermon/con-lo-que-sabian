@@ -288,12 +288,12 @@ def _entregada(red, p):
 
 
 def _incompleta(s, e):
-    """Pieza que quedó a medias: se reintenta el mismo día, o siempre si no salió en ninguna red."""
+    """Pieza que quedó a medias: se reintenta una vez, o siempre si no salió en ninguna red."""
     if not e["piezas"] or e["estado"] == "descartado":
         return None
     p = e["piezas"][-1]
     faltan = [r for r in s.redes if p["ids"].get(r) in (None, "en_curso") and not _entregada(r, p)] or not p["telegram"]
-    return p if faltan and (not _publicada(p) or horas_desde(p["fecha"]) < CONFIG["horas_votacion"]) else None
+    return p if faltan and (not _publicada(p) or (p.get("intentos", 1) < 2 and horas_desde(p["fecha"]) < CONFIG["horas_votacion"])) else None
 
 
 def votos_abiertos(s):
@@ -333,7 +333,9 @@ def _votos(s, e):
 
 
 def publicar(s):
-    _publicar(s)
+    """Publica un solo video: primero lo que quedó a medias, luego la votación más antigua que ya cerró y, si no hay, otra historia."""
+    if not _publicar(s):
+        return
     turno.anotar("publicar")
     s.persistir("Tarea hecha: publicar")
 
@@ -345,11 +347,12 @@ def _publicar(s):
     for id_, e in eps.items():
         if p := _incompleta(s, e):
             return _publicar_pieza(s, estado, id_, p)
-    for id_, e in eps.items():
+    abiertas = 0
+    for id_, e in sorted(eps.items(), key=lambda x: x[1]["piezas"][0]["fecha"] if x[1]["piezas"] else ""):
         if e["estado"] == "parte_1_publicada":
-            falta = CONFIG["horas_votacion"] - horas_desde(e["piezas"][0]["fecha"])
-            if falta > 0:
-                return s.bot.enviar(f"La votación de {id_} sigue abierta {falta:.0f} horas más. Hoy no toca publicar todavía.")
+            if horas_desde(e["piezas"][0]["fecha"]) < CONFIG["horas_votacion"]:
+                abiertas += 1
+                continue
             votos = _votos(s, e)
             parte, apertura, pct = elegir_rama(votos, datos.fichas()[id_]["opcion_real"])
             p = {"parte": parte, "apertura": apertura, "pct": pct, "votos": {"A": votos["A"], "B": votos["B"]}}
@@ -357,7 +360,9 @@ def _publicar(s):
     for id_, e in sorted(eps.items(), key=lambda x: _turno(estado.get("cola", []), x[0])):
         if e["estado"] == "aprobado" and e.get("huella") == _huella(id_):
             return _publicar_pieza(s, estado, id_, _nueva(e, {"parte": "parte_1"}))
-    s.bot.enviar("Hoy no publico nada: no hay ningún guion aprobado. Revisa los mensajes con el botón Aprobar.")
+    s.bot.enviar("No publico nada ahora: no hay ningún guion aprobado"
+                 + (f" y {abiertas} votaciones siguen abiertas" if abiertas else "") + ". Revisa los mensajes con el botón Aprobar.")
+    return False
 
 
 def _nueva(e, pieza):
@@ -371,6 +376,7 @@ def _publicar_pieza(s, estado, id_, p):
         if v == "en_curso":  # la tarea anterior se cortó en plena subida
             p["ids"][red] = "dudoso"
             s.bot.enviar(f"La subida anterior a {red} se cortó y no sé si salió. No la repito: revísalo y, si falta, súbelo a mano.")
+    p["intentos"] = p.get("intentos", 0) + 1
     video = datos.RAIZ / "salida" / f"{id_}-{p['parte']}.mp4"
     p["duracion"] = round(s.renderizar(ep, ficha, p, video), 1)
     yt = e["piezas"][0]["ids"].get("youtube")
@@ -411,6 +417,7 @@ def _publicar_pieza(s, estado, id_, p):
     _guardar(s, estado, f"{id_} {p['parte']}: resultado")
     extra = f"\nVotos: A {p['votos']['A']}, B {p['votos']['B']}." if "votos" in p else ""
     s.bot.enviar(f"{ficha['titulo']}, {p['parte'].replace('_', ' ')}{extra}\n" + "\n".join(resultado))
+    return True
 
 
 # ---------- Semanal ----------

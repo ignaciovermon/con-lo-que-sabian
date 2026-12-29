@@ -1,7 +1,7 @@
 name: Publicar
 on:
-  schedule:  # GitHub se atrasa horas: varios intentos, y turno.py deja pasar uno al día
-    - cron: "17,47 11-19 * * *"  # llegan entre 3 y 7 horas tarde
+  schedule:  # GitHub se atrasa horas: varios intentos, y turno.py deja pasar tres al día
+    - cron: "17 5-20 * * *"  # llegan entre 3 y 7 horas tarde; cada intento gasta un minuto
       timezone: America/Santiago
   workflow_dispatch:
 

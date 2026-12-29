@@ -465,3 +465,25 @@ def test_no_pide_mas_guiones_si_ya_hay_varios_aprobados(s):
     datos.guardar_estado({**datos.leer_estado(), "episodios": eps})
     flujo.preparar(s)
     assert "2 historias" in s.bot.textos[-1]
+
+
+def test_mientras_una_votacion_sigue_abierta_sale_otra_historia(s):
+    flujo.preparar(s)
+    ids = list(datos.leer_estado()["episodios"])
+    s.bot.cola = [{"accion": "aprobar", "id": i, "version": 1} for i in ids]
+    flujo.publicar(s)
+    flujo.publicar(s)
+    e = datos.leer_estado()["episodios"]
+    assert [e[i]["estado"] for i in ids] == ["parte_1_publicada", "parte_1_publicada", "aprobado"]
+    envejecer(16)  # la primera votación cierra: su parte 2 va antes que otra historia
+    flujo.publicar(s)
+    assert datos.leer_estado()["episodios"][ID]["estado"] == "terminado" and s.renders[-1]["parte"] == "parte_2_real"
+
+
+def test_una_red_que_sigue_caida_no_detiene_las_demas_historias(s):
+    flujo.preparar(s)
+    s.bot.cola = [{"accion": "aprobar", "id": i, "version": 1} for i in datos.leer_estado()["episodios"]]
+    s.redes["instagram"].fallo = ErrorRed("token vencido", 401)
+    for _ in range(3):
+        flujo.publicar(s)
+    assert len(s.redes["youtube"].subidos) == 2  # un reintento, y sigue con la próxima
