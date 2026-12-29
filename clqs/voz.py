@@ -4,6 +4,7 @@ Si existe marca/voz.wav, narra Qwen3-TTS con ese molde: una voz inventada con he
 Si no existe, o si falla, narra Kokoro-82M.
 """
 import logging
+import subprocess
 from functools import lru_cache
 
 import numpy as np
@@ -17,6 +18,7 @@ ARCHIVOS = ("kokoro-v1.0.int8.onnx", "voices-v1.0.bin")
 PAUSA = 0.28
 PAUSA_MOLDE = 0.12  # la voz nueva ya respira al final de cada frase
 INTENTOS = 4
+SIN_PAUSAS = "silenceremove=stop_periods=-1:stop_duration=0.2:stop_silence=0.2:stop_threshold=-38dB"
 log = logging.getLogger("clqs")
 
 
@@ -65,12 +67,19 @@ def decir_molde(texto, intento):
     return _recortar(s[0], texto), hz
 
 
+def _acelerar(s, hz):
+    """Acorta las pausas largas y habla más rápido, sin cambiar el tono."""
+    crudo = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(hz), "-ac", "1", "-i", "-", "-af", f"{SIN_PAUSAS},atempo={CONFIG['ritmo_molde']}",
+                            "-f", "f32le", "-"], input=np.asarray(s, "<f4").tobytes(), capture_output=True, check=True).stdout
+    return np.frombuffer(crudo, "<f4")
+
+
 def _con_molde(texto):
     """A veces este modelo repite o corta una frase: se nota en lo que dura, y se vuelve a pedir."""
     for n in range(INTENTOS):
         s, hz = decir_molde(texto, n)
         if .035 <= len(s) / hz / (len(texto) + 6) <= .13:
-            return s, hz
+            return _acelerar(s, hz), hz
         log.warning("Voz: %.1f s para %r, la repito", len(s) / hz, texto)
     raise RuntimeError(f"La voz nueva no dice bien: {texto!r}")
 

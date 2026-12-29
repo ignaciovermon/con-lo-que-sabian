@@ -11,7 +11,8 @@ def tono(segundos):
 
 
 @pytest.fixture
-def molde(proyecto):
+def molde(proyecto, monkeypatch):
+    monkeypatch.setitem(voz.CONFIG, "ritmo_molde", 1)
     (proyecto / "marca").mkdir()
     (proyecto / "marca/voz.wav").write_bytes(b"x")
     (proyecto / "marca/voz.txt").write_text("Hola", encoding="utf-8")
@@ -52,3 +53,12 @@ def test_si_la_voz_nueva_falla_todo_el_video_usa_la_de_siempre(molde, kokoro, mo
         return tono(.3), HZ
     monkeypatch.setattr(voz, "decir_molde", decir)
     assert [round(d, 1) for _, d, _ in voz.narrar(["uno", "dos"])[2]] == [1.0, 1.0]
+
+
+def test_el_ritmo_acelera_sin_cambiar_el_tono(molde, monkeypatch):
+    monkeypatch.setitem(voz.CONFIG, "ritmo_molde", 1.25)
+    monkeypatch.setattr(voz, "decir_molde", lambda t, n: (tono(2), HZ))
+    a, _, tiempos = voz.narrar(["Una frase corta de prueba."])
+    assert tiempos[0][1] == pytest.approx(1.6, abs=.06)
+    cruces = lambda x: np.sum(np.diff(np.sign(x)) != 0) / len(x)  # noqa: E731
+    assert cruces(a[4000:30000]) == pytest.approx(cruces(tono(2)), rel=.05)
