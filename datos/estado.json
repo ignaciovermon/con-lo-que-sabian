@@ -20,9 +20,10 @@
     },
     "punta-gruesa-1879": {
       "estado": "en_revision",
-      "version": 1,
+      "version": 2,
       "creado": "2026-12-28T23:29:04+00:00",
-      "piezas": []
+      "piezas": [],
+      "huella": "403450302d65"
     }
   },
   "hechas": {
