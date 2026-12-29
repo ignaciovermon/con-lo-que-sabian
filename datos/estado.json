@@ -15,6 +15,21 @@
           },
           "telegram": true,
           "duracion": 39.4
+        },
+        {
+          "parte": "parte_2_real",
+          "apertura": "pocos_votos",
+          "pct": null,
+          "votos": {
+            "A": 0,
+            "B": 0
+          },
+          "fecha": "2026-12-29T21:02:28+00:00",
+          "ids": {
+            "youtube": "en_curso"
+          },
+          "telegram": false,
+          "duracion": 33.4
         }
       ]
     },
