@@ -38,6 +38,62 @@
       "creado": "2026-12-29T02:11:41+00:00",
       "piezas": [],
       "huella": "55c279fb304d"
+    },
+    "agua-futuro": {
+      "estado": "aprobado",
+      "version": 1,
+      "creado": "2026-12-29T13:27:38+00:00",
+      "piezas": [],
+      "huella": "f059f478ee20"
+    },
+    "mineros-2010": {
+      "estado": "aprobado",
+      "version": 1,
+      "creado": "2026-12-29T13:27:38+00:00",
+      "piezas": [],
+      "huella": "b08d0d46c1ad"
+    },
+    "estrecho-1520": {
+      "estado": "aprobado",
+      "version": 1,
+      "creado": "2026-12-29T13:27:38+00:00",
+      "piezas": [],
+      "huella": "a9d4717e0287"
+    },
+    "rancagua-1814": {
+      "estado": "aprobado",
+      "version": 1,
+      "creado": "2026-12-29T13:27:38+00:00",
+      "piezas": [],
+      "huella": "3e40623acc0c"
+    },
+    "winnipeg-1939": {
+      "estado": "aprobado",
+      "version": 1,
+      "creado": "2026-12-29T13:27:38+00:00",
+      "piezas": [],
+      "huella": "510e21a5295f"
+    },
+    "andes-1817": {
+      "estado": "aprobado",
+      "version": 1,
+      "creado": "2026-12-29T13:27:38+00:00",
+      "piezas": [],
+      "huella": "4ceae29d6aea"
+    },
+    "almagro-1536": {
+      "estado": "aprobado",
+      "version": 1,
+      "creado": "2026-12-29T13:27:38+00:00",
+      "piezas": [],
+      "huella": "250f93f0afad"
+    },
+    "poblacion-futuro": {
+      "estado": "aprobado",
+      "version": 1,
+      "creado": "2026-12-29T13:27:38+00:00",
+      "piezas": [],
+      "huella": "4f328a9a3482"
     }
   },
   "hechas": {

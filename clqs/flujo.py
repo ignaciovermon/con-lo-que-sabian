@@ -248,9 +248,9 @@ def _preparar(s):
         _mandar_a_revisar(s, id_, 1)
         eps[id_] = {"estado": "en_revision", "version": 1, "creado": ahora(), "piezas": [], "huella": _huella(id_)}
         _guardar(s, estado, f"Guion listo para revisar: {id_}")
-    quedan = sum(f["id"] not in eps for f in libres)
+    quedan = sum(f["id"] not in eps for f in libres) + sum(e["estado"] in ("en_revision", "aprobado") for e in eps.values())
     if quedan <= 2:
-        s.bot.enviar(f"Quedan {quedan} guiones escritos sin enviarte. Pídele a Claude en el proyecto que escriba más historias.")
+        s.bot.enviar(f"Quedan {quedan} historias escritas sin publicar. Pídele a Claude en el proyecto que escriba más historias.")
 
 
 # ---------- Publicar ----------

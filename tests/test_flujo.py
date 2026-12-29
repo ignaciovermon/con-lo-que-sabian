@@ -453,3 +453,15 @@ def test_votos_abiertos_muestra_lo_leido_en_cada_red(s):
     s.redes["instagram"].total_comentarios = lambda id_: 5
     assert flujo.votos_abiertos(s) == [f"{ID}, youtube: 1 comentarios leídos, A 1, B 0",
                                        f"{ID}, instagram: 3 comentarios leídos de 5, A 0, B 2"]
+
+
+def test_no_pide_mas_guiones_si_ya_hay_varios_aprobados(s):
+    eps = {f["id"]: {"estado": "aprobado", "version": 1, "creado": "", "piezas": [], "huella": flujo._huella(f["id"])} for f in flujo.disponibles({})}
+    datos.guardar_estado({**datos.leer_estado(), "episodios": eps})
+    flujo.preparar(s)
+    assert not s.bot.textos
+    for id_ in list(eps)[:-2]:
+        eps[id_]["estado"] = "terminado"
+    datos.guardar_estado({**datos.leer_estado(), "episodios": eps})
+    flujo.preparar(s)
+    assert "2 historias" in s.bot.textos[-1]
