@@ -19,9 +19,8 @@ def test_vale_el_ultimo_voto_de_cada_persona_por_red():
 
 
 @pytest.mark.parametrize("a,b,esperado", [
-    (7, 3, ("parte_2_alternativa", "porcentaje", 70)), (5, 5, ("parte_2_real", "empate", 50)),
-    (3, 1, ("parte_2_alternativa", "mayoria", None)), (0, 1, ("parte_2_real", "mayoria", None)),  # con pocos votos también gana el más votado
-    (0, 0, ("parte_2_real", "pocos_votos", None)), (1, 1, ("parte_2_real", "empate", 50)), (4, 16, ("parte_2_real", "porcentaje", 80)),
+    (7, 3, ("parte_2_alternativa", "ganadora")), (0, 1, ("parte_2_real", "ganadora")),  # un solo voto también decide
+    (0, 0, ("parte_2_real", "pocos_votos")), (1, 1, ("parte_2_real", "empate")), (4, 16, ("parte_2_real", "ganadora")),
 ])
 def test_rama(a, b, esperado):
     assert elegir_rama(Counter(A=a, B=b), "B") == esperado

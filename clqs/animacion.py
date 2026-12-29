@@ -11,7 +11,7 @@ import numpy as np
 import skia
 
 from . import personajes
-from .dibujo import AMARILLO, AZUL, BLANCO, H, NARANJO, W, ancho_texto, caja, circulo, claro, en, etiqueta, forma, fuente, lienzo, linea, oscuro, pixeles, relleno, rgb, salto, suave, texto, trazo
+from .dibujo import AMARILLO, AZUL, BLANCO, H, NARANJO, W, ancho_texto, caja, circulo, en, etiqueta, forma, fuente, lienzo, linea, oscuro, pixeles, relleno, rgb, salto, suave, texto, trazo
 from .escenarios import CLIMAS, LUGARES, TONOS, mapa
 from .objetos import OBJETOS
 
@@ -295,29 +295,19 @@ def grupos(frases):
 
 # ---------- Tarjetas ----------
 
-OPCION_ANCHO, OPCION_ANCHO_PCT = 590, 400  # sitio del texto, sin y con porcentaje al lado
+OPCION_ANCHO = 590
 
 
-def _opcion(c, letra, s, y, color, escala, activa, pct):
+def _opcion(c, letra, s, y, color, escala, activa):
     if escala <= 0:
         return
     with en(c, 540, y, escala * (1.05 if activa else 1), -1.5 if letra == "A" else 1.5):
         relleno(c, caja(-400, -88, 820, 196, 26), 0, 120)
-        marco = caja(-410, -100, 820, 196, 26)
-        if pct is None:
-            forma(c, marco, color, 9)
-        else:  # la parte pintada es el porcentaje de votos
-            c.save()
-            c.clipPath(marco, skia.ClipOp.kIntersect, True)
-            relleno(c, marco, oscuro(color, .55))
-            relleno(c, caja(-410, -100, 820 * pct / 100, 196), claro(color, .06))
-            c.restore()
-            trazo(c, marco, 9)
-            texto(c, f"{pct} %", 292, -4, 88, BLANCO, 14)
+        forma(c, caja(-410, -100, 820, 196, 26), color, 9)
         texto(c, letra, -325, -4, 150, BLANCO, 16)
-        tam, lineas = ajustar(s.upper(), 66, OPCION_ANCHO if pct is None else OPCION_ANCHO_PCT, 3 if len(s) > 26 else 2)
+        tam, lineas = ajustar(s.upper(), 66, OPCION_ANCHO, 3 if len(s) > 26 else 2)
         for i, x in enumerate(lineas):
-            texto(c, x, 78 if pct is None else -30, (i - (len(lineas) - 1) / 2) * tam * 1.08 - 2, tam, BLANCO, 11)
+            texto(c, x, 78, (i - (len(lineas) - 1) / 2) * tam * 1.08 - 2, tam, BLANCO, 11)
 
 
 def _fondo(c, v, t, k):
@@ -327,7 +317,7 @@ def _fondo(c, v, t, k):
 
 
 def _tarjeta(c, v, p, t, k):
-    seg, marcas, pcts = t - p["ini"], [m - p["ini"] for m in p["marcas"]] + [math.inf], p["pcts"]
+    seg, marcas = t - p["ini"], [m - p["ini"] for m in p["marcas"]] + [math.inf]
     _fondo(c, v, t, k)
     c.drawRect(skia.Rect.MakeWH(v.w, v.h), skia.Paint(Color=skia.Color(8, 10, 18, 80)))
     _acabado(c, v)
@@ -342,9 +332,9 @@ def _tarjeta(c, v, p, t, k):
         fin = (marcas[2], marcas[3]) if p["pregunta"] else (math.inf, math.inf)
         for letra, s, y, color, a, b in zip("AB", v.opciones, (640, 875), (NARANJO, AZUL), entrada, fin):
             activa = a <= seg < b if p["pregunta"] else (letra in p["activa"] and seg > .8)
-            if not p["pregunta"] and letra not in p["activa"] and not pcts:
+            if not p["pregunta"] and letra not in p["activa"]:
                 color = oscuro(color, .6)
-            _opcion(c, letra, s, y, color, salto((seg - a) * 3), activa, pcts and pcts[letra])
+            _opcion(c, letra, s, y, color, salto((seg - a) * 3), activa)
     s = salto((seg - (marcas[3] if p["pregunta"] else .5)) * 3)
     if s > 0:
         tam = min(56, 56 * 860 / ancho_texto(p["pie"], 56))

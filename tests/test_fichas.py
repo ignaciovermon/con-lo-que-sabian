@@ -29,7 +29,7 @@ def test_ficha_lista_para_dibujar(f):
         capa = objetos.OBJETOS[o].capa
         assert capa in ("mano", "icono") or any(escenarios.admite(x, o) for x in d["lugares"]), f"{o} no cabe en ningún lugar"
     for opcion in (f["opcion_a"], f["opcion_b"]):
-        tam, lineas = animacion.ajustar(opcion.upper(), 66, animacion.OPCION_ANCHO_PCT, 2)
+        tam, lineas = animacion.ajustar(opcion.upper(), 66, animacion.OPCION_ANCHO, 2)
         assert tam >= 42, f"no cabe en la tarjeta: {opcion}"
 
 

@@ -7,7 +7,7 @@ import pytest
 from clqs import datos, flujo, montaje
 from test_flujo import ID, s  # noqa: F401
 
-VOTOS = {"parte": "parte_2_alternativa", "apertura": "porcentaje", "pct": 64, "votos": {"A": 9, "B": 16}}
+VOTOS = {"parte": "parte_2_alternativa", "apertura": "ganadora", "votos": {"A": 9, "B": 16}}
 
 
 def test_el_video_largo_trae_lo_real_y_tambien_la_rama_imaginada(ep, ficha):
@@ -18,7 +18,7 @@ def test_el_video_largo_trae_lo_real_y_tambien_la_rama_imaginada(ep, ficha):
     assert partes == ["parte_1", "parte_2_real", "parte_2_alternativa"]
     voces = [x["voz"] for x in t]
     assert ep["parte_1"]["cierre_votacion"][3] not in voces  # la votación ya terminó
-    assert "El sesenta y cuatro por ciento eligió esperar un barco mejor." in voces
+    assert "La votación eligió esperar un barco mejor." in voces
 
 
 def test_render_horizontal(ep, ficha, proyecto, monkeypatch):

@@ -130,7 +130,7 @@ def test_ciclo_completo_de_dos_dias(s):
     s.bot.cola = [{"accion": "tiktok", "A": 3, "B": 4}]
     envejecer(24)
     flujo.publicar(s)
-    assert s.renders[-1]["parte"] == "parte_2_real" and s.renders[-1]["votos"] == {"A": 12, "B": 6} and s.renders[-1]["pct"] == 67
+    assert s.renders[-1]["parte"] == "parte_2_real" and s.renders[-1]["votos"] == {"A": 12, "B": 6} and s.renders[-1]["apertura"] == "ganadora"
     assert "youtu.be/youtube1" in s.redes["youtube"].subidos[1][1]
     assert datos.leer_estado()["episodios"][ID]["estado"] == "terminado"
 

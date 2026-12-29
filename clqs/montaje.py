@@ -6,7 +6,6 @@ import tempfile
 from pathlib import Path
 
 import soundfile as sf
-from num2words import num2words
 
 from . import animacion, sonido, subtitulos, voz
 from .animacion import FPS, HORIZONTAL, VERTICAL
@@ -41,21 +40,13 @@ def tramos(ep, ficha, pieza):
 
     if parte != "parte_1":
         sello = re.sub(r"^\d{1,2}:\d\d · ", "", sello)
-        pocos = pieza["apertura"] == "mayoria"  # misma frase que con porcentaje, sin la cifra
-        frase, pct, votos = ep[parte]["aperturas"]["porcentaje" if pocos else pieza["apertura"]], pieza.get("pct"), pieza["votos"]
-        if pocos:
-            frase = frase.replace("El {{pct}}", "La votación")
-        total, pcts = votos["A"] + votos["B"], None
-        hablada = frase
-        if pct is not None:
-            gana = max(votos, key=votos.get)
-            pcts = {gana: pct, "AB".replace(gana, ""): 100 - pct}
-            hablada = frase.replace("{{pct}}", num2words(pct, lang="es") + " por ciento")
-        hablada = hablada.replace("Con {{votos_total}} votos", "Sin votos" if not total else f"Con {num2words(total, lang='es')} votos")
-        empate = pieza["apertura"] == "empate"
-        activa = "AB" if empate else (max(votos, key=votos.get) if pcts or pocos else real)
-        titulo = "ASÍ VOTARON" if pcts or pocos else "EMPATE" if empate and futuro else f"PRIMERO, LA OPCIÓN {real}" if futuro else "LO QUE PASÓ DE VERDAD"
-        agregar(hablada, None, {"tipo": "tarjeta", "pregunta": False, "titulo": titulo, "activa": activa, "pcts": pcts,
+        # El video nunca dice cuántos votos hubo: solo qué opción ganó
+        votos, apertura = pieza["votos"], pieza["apertura"]
+        empate, gana = apertura == "empate", apertura not in ("empate", "pocos_votos")
+        frase = ep[parte]["aperturas"]["porcentaje" if gana else apertura].replace("El {{pct}}", "La votación").replace("Con {{votos_total}} votos, ", "")
+        activa = "AB" if empate else max(votos, key=votos.get) if gana else real
+        titulo = f"GANÓ LA OPCIÓN {activa}" if gana else "EMPATE" if empate and futuro else f"PRIMERO, LA OPCIÓN {real}" if futuro else "LO QUE PASÓ DE VERDAD"
+        agregar(frase[0].upper() + frase[1:], None, {"tipo": "tarjeta", "pregunta": False, "titulo": titulo, "activa": activa,
                                 "pie": ficha["dibujo"]["titulo"] + " · PARTE 2"})
 
     for i, e in enumerate(ep[parte]["escenas"], 1):
@@ -66,7 +57,7 @@ def tramos(ep, ficha, pieza):
     if parte == "parte_1":
         for frase, activa in zip(ep[parte]["cierre_votacion"], ("AB", "A", "B", "AB")):
             agregar(frase, None, {"tipo": "tarjeta", "pregunta": True, "titulo": "¿QUÉ ELEGIRÍAS TÚ?" if futuro else "¿QUÉ HABRÍAS HECHO TÚ?",
-                                  "activa": activa, "pcts": None, "pie": "PARTE 2: LO DECIDE EL VOTO"})
+                                  "activa": activa, "pie": "PARTE 2: LO DECIDE EL VOTO"})
     return r
 
 
@@ -78,10 +69,10 @@ def tramos_largos(ep, ficha, votada, numero):
     resultado, *votadas = tramos(ep, ficha, votada)
     if votada["parte"] == "parte_2_real":
         real, puente = votadas, []
-        otra = tramos(ep, ficha, {**votada, "parte": "parte_2_alternativa", "apertura": "porcentaje", "pct": None})[1:]
+        otra = tramos(ep, ficha, {**votada, "parte": "parte_2_alternativa", "apertura": "ganadora"})[1:]
     else:
         otra = votadas
-        aviso, *real = tramos(ep, ficha, {**votada, "parte": "parte_2_real", "apertura": "pocos_votos", "pct": None})
+        aviso, *real = tramos(ep, ficha, {**votada, "parte": "parte_2_real", "apertura": "pocos_votos"})
         frase = f"Primero, la opción {ficha['opcion_real']}." if ficha.get("tipo") == "futuro" else "Primero, lo que pasó de verdad."
         puente = [{**aviso, "voz": frase}]
     return r + [resultado] + puente + real + otra
@@ -116,7 +107,7 @@ def armar(partes, tiempos, oidas, ficha, fmt):
             planos[-1]["marcas"].append(comun["ini"])
         elif v["tipo"] == "tarjeta":
             planos.append({**comun, "tipo": "tarjeta", "pregunta": v["pregunta"], "titulo_tarjeta": v["titulo"], "activa": v["activa"],
-                           "pcts": v["pcts"], "pie": v["pie"], "marcas": [comun["ini"]]})
+                           "pie": v["pie"], "marcas": [comun["ini"]]})
         elif v["tipo"] == "portada":
             planos.append({**comun, "tipo": "portada", "numero": v["numero"], "nombre": ficha["titulo"], "epoca": ficha["sello"]})
         else:

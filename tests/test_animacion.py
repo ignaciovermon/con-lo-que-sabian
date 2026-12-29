@@ -59,8 +59,8 @@ def test_con_dos_personas_se_miran(ficha):
 @pytest.mark.parametrize("f", ACTIVAS, ids=lambda f: f["id"])
 @pytest.mark.parametrize("fmt", [animacion.VERTICAL, animacion.HORIZONTAL], ids=["vertical", "horizontal"])
 def test_la_portada_y_la_votacion_de_cada_ficha_se_pintan(f, fmt):
-    v = video(f, {"tipo": "tarjeta", "pregunta": True, "titulo_tarjeta": "¿QUÉ HABRÍAS HECHO TÚ?", "pcts": None, "activa": "AB", "pie": "x", "marcas": [0, .5, 1, 1.5]},
-              {"tipo": "tarjeta", "pregunta": False, "titulo_tarjeta": "ASÍ VOTARON", "pcts": {"A": 64, "B": 36}, "activa": "A", "pie": "x", "marcas": [3.]}, fmt=fmt)
+    v = video(f, {"tipo": "tarjeta", "pregunta": True, "titulo_tarjeta": "¿QUÉ HABRÍAS HECHO TÚ?", "activa": "AB", "pie": "x", "marcas": [0, .5, 1, 1.5]},
+              {"tipo": "tarjeta", "pregunta": False, "titulo_tarjeta": "GANÓ LA OPCIÓN A", "activa": "A", "pie": "x", "marcas": [3.]}, fmt=fmt)
     assert imagen(v, 2.2).std() > 25 and np.abs(imagen(v, 2.2) - imagen(v, 5.)).mean() > 3
 
 
@@ -132,7 +132,7 @@ def test_pintar_no_cambia_el_guion(ficha):
 
 
 def test_en_el_video_largo_la_pregunta_va_sin_la_despedida(ficha):
-    v = video(ficha, {"tipo": "tarjeta", "pregunta": True, "titulo_tarjeta": "¿QUÉ?", "pcts": None, "activa": "AB", "pie": "x", "marcas": [0, .5, 1]},
+    v = video(ficha, {"tipo": "tarjeta", "pregunta": True, "titulo_tarjeta": "¿QUÉ?", "activa": "AB", "pie": "x", "marcas": [0, .5, 1]},
               fmt=animacion.HORIZONTAL)
     assert imagen(v, 2.5).std() > 20
 
@@ -142,7 +142,7 @@ def test_las_lineas_de_una_opcion_quedan_parejas():
 
 
 def test_las_tarjetas_no_tapan_la_cara_del_protagonista(ficha):
-    con = {"tipo": "tarjeta", "pregunta": True, "titulo_tarjeta": "¿QUÉ?", "pcts": None, "activa": "AB", "pie": "x", "marcas": [0, .5, 1, 1.5]}
+    con = {"tipo": "tarjeta", "pregunta": True, "titulo_tarjeta": "¿QUÉ?", "activa": "AB", "pie": "x", "marcas": [0, .5, 1, 1.5]}
     sin_gente = {**ficha, "dibujo": {**ficha["dibujo"], "portada": {**ficha["dibujo"]["portada"], "personajes": []}}}
     dif = np.abs(imagen(video(ficha, con), 2.5) - imagen(video(sin_gente, con), 2.5)).sum(-1) > 30
     filas = np.nonzero(dif.sum(1) > 60)[0]
@@ -167,7 +167,7 @@ def test_los_nombres_del_mapa_quedan_dentro_y_lejos_del_subtitulo(ficha, fmt):
 @pytest.mark.parametrize("fmt", [animacion.VERTICAL, animacion.HORIZONTAL])
 def test_la_tarjeta_no_deja_franjas(ficha, fmt):
     """El tono y el fondo llegan a todos los bordes, sin saltos de color."""
-    v = video(ficha, {"tipo": "tarjeta", "pregunta": False, "titulo_tarjeta": "X", "pcts": None, "activa": "A", "pie": "x", "marcas": [0]}, fmt=fmt)
+    v = video(ficha, {"tipo": "tarjeta", "pregunta": False, "titulo_tarjeta": "X", "activa": "A", "pie": "x", "marcas": [0]}, fmt=fmt)
     img = imagen(v, 1.5)
     assert np.abs(np.diff(img[:560 if fmt.h > fmt.w else 60, 8].sum(-1))).max() < 25 and img[:, -3].sum(-1).min() > 6
 

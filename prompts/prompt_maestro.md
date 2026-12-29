@@ -57,8 +57,8 @@ La historia debe valer la pena aunque nadie comente.
 ## 4. `parte_2_real`: lo que ocurrió (30 a 60 segundos)
 
 - `aperturas` tiene tres versiones de la primera frase, y el sistema elige una:
-  - `porcentaje`: con el marcador `{{pct}}`, cuando gana la opción real. Empieza con «El {{pct}}»: con menos de 10 votos se dice «La votación».
-  - `pocos_votos`: con el marcador `{{votos_total}}`, cuando no votó nadie. Empieza con «Con {{votos_total}} votos».
+  - `porcentaje`: con el marcador `{{pct}}`, cuando gana la opción real. Empieza con «El {{pct}}», que en el video se cambia por «La votación»: nunca se dicen cifras de votos.
+  - `pocos_votos`: con el marcador `{{votos_total}}`, cuando no votó nadie. Empieza con «Con {{votos_total}} votos, », que en el video se quita.
   - `empate`: sin marcadores.
 - Después cuenta qué pasó, las consecuencias y un dato que la parte 1 no reveló.
 - Termina con el hecho más fuerte o con la duda que sigue abierta. Sin moraleja.

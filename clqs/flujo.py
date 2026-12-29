@@ -375,8 +375,8 @@ def _publicar(s):
                 abiertas += 1
                 continue
             votos = _votos(s, e)
-            parte, apertura, pct = elegir_rama(votos, datos.fichas()[id_]["opcion_real"])
-            p = {"parte": parte, "apertura": apertura, "pct": pct, "votos": {"A": votos["A"], "B": votos["B"]}}
+            parte, apertura = elegir_rama(votos, datos.fichas()[id_]["opcion_real"])
+            p = {"parte": parte, "apertura": apertura, "votos": {"A": votos["A"], "B": votos["B"]}}
             return _publicar_pieza(s, estado, id_, _nueva(e, p))
     for id_, e in sorted(eps.items(), key=lambda x: _turno(estado.get("cola", []), x[0])):
         if e["estado"] == "aprobado" and e.get("huella") == _huella(id_):

@@ -37,10 +37,10 @@ def render(id_, parte, a, b):
     pieza = {"parte": parte}
     if parte != "parte_1":
         votos = Counter(A=a, B=b)
-        elegida, apertura, pct = elegir_rama(votos, ficha["opcion_real"])
+        elegida, apertura = elegir_rama(votos, ficha["opcion_real"])
         if parte not in (elegida, "saga"):
             sys.exit(f"Con A {a} y B {b} corresponde {elegida}")
-        pieza |= {"parte": elegida, "apertura": apertura, "pct": pct, "votos": dict(votos)}
+        pieza |= {"parte": elegida, "apertura": apertura, "votos": dict(votos)}
     salida = datos.RAIZ / "salida" / f"{id_}-{parte}.mp4"
     if parte == "saga":
         dur = montaje.renderizar_largo(ep, ficha, pieza, salida, 1)

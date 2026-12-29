@@ -5,7 +5,7 @@ import pytest
 
 from clqs import animacion, montaje, sonido
 
-VOTO_B = {"parte": "parte_2_alternativa", "apertura": "porcentaje", "pct": 64, "votos": {"A": 9, "B": 16}}
+VOTO_B = {"parte": "parte_2_alternativa", "apertura": "ganadora", "votos": {"A": 9, "B": 16}}
 
 
 def test_parte_1_termina_con_las_cuatro_frases_de_votacion(ep, ficha):
@@ -16,22 +16,16 @@ def test_parte_1_termina_con_las_cuatro_frases_de_votacion(ep, ficha):
     assert len(t) == len(ep["parte_1"]["escenas"]) + 4
 
 
-def test_parte_2_dice_el_porcentaje_en_palabras_y_lo_escribe_en_cifras(ep, ficha):
+def test_parte_2_dice_solo_cual_opcion_gano(ep, ficha):
     t = montaje.tramos(ep, ficha, VOTO_B)
-    assert t[0]["voz"] == "El sesenta y cuatro por ciento eligió esperar un barco mejor."
-    assert t[0]["visual"]["pcts"] == {"B": 64, "A": 36}
-
-
-def test_sin_votos_lo_dice(ep, ficha):
-    t = montaje.tramos(ep, ficha, {"parte": "parte_2_real", "apertura": "pocos_votos", "pct": None, "votos": {"A": 0, "B": 0}})
-    assert t[0]["voz"] == "Sin votos, esto fue lo que hizo Pardo." and t[0]["visual"]["pcts"] is None
-
-
-def test_con_pocos_votos_nombra_al_ganador_sin_porcentaje(ep, ficha):
-    t = montaje.tramos(ep, ficha, {"parte": "parte_2_alternativa", "apertura": "mayoria", "pct": None, "votos": {"A": 1, "B": 2}})
     assert t[0]["voz"] == "La votación eligió esperar un barco mejor."
     v = t[0]["visual"]
-    assert (v["titulo"], v["activa"], v["pcts"]) == ("ASÍ VOTARON", "B", None)
+    assert (v["titulo"], v["activa"]) == ("GANÓ LA OPCIÓN B", "B") and "pcts" not in v
+
+
+def test_sin_votos_cuenta_lo_real_sin_dar_cifras(ep, ficha):
+    t = montaje.tramos(ep, ficha, {"parte": "parte_2_real", "apertura": "pocos_votos", "votos": {"A": 0, "B": 0}})
+    assert t[0]["voz"] == "Esto fue lo que hizo Pardo."
 
 
 def test_solo_lo_imaginado_lleva_el_sello_hipotetico(ep, ficha):
@@ -43,7 +37,7 @@ def test_solo_lo_imaginado_lleva_el_sello_hipotetico(ep, ficha):
 
 def test_en_un_escenario_de_futuro_las_dos_ramas_van_rotuladas(ep, ficha):
     f = {**ficha, "tipo": "futuro"}
-    real = montaje.tramos(ep, f, {"parte": "parte_2_real", "apertura": "pocos_votos", "pct": None, "votos": {"A": 4, "B": 3}})
+    real = montaje.tramos(ep, f, {"parte": "parte_2_real", "apertura": "pocos_votos", "votos": {"A": 4, "B": 3}})
     assert all(x["sello"] == "ESCENARIO FUTURO" for x in real[1:]) and all(x["sello"] == "ESCENARIO FUTURO" for x in montaje.tramos(ep, f, VOTO_B)[1:])
     assert "PASÓ" not in real[0]["visual"]["titulo"]
     assert "pasó" not in " ".join(x["voz"] for x in montaje.tramos_largos(ep, f, VOTO_B, 1) if x["clave"] is None)
