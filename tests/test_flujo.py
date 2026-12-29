@@ -46,7 +46,9 @@ class Bot:
 
 
 @pytest.fixture
-def s(proyecto, ep):
+def s(proyecto, ep, monkeypatch):
+    monkeypatch.setitem(datos.CONFIG, "aprobacion", "manual")
+    monkeypatch.setitem(datos.CONFIG, "reserva_aprobados", 3)
     for i in datos.fichas():  # guiones ya escritos por Claude
         datos.guardar(f"datos/episodios/{i}.json", {**ep, "id": i})
 
@@ -487,3 +489,45 @@ def test_una_red_que_sigue_caida_no_detiene_las_demas_historias(s):
     for _ in range(3):
         flujo.publicar(s)
     assert len(s.redes["youtube"].subidos) == 2  # un reintento, y sigue con la próxima
+
+
+@pytest.fixture
+def auto(s, monkeypatch):
+    monkeypatch.setitem(datos.CONFIG, "aprobacion", "automatica")
+    monkeypatch.setattr(flujo, "validar", lambda ep, ficha: ([], {}))  # el guion de prueba es de una sola historia
+    return s
+
+
+def test_con_dos_fuentes_se_aprueba_solo_y_lo_avisa(auto):
+    flujo.preparar(auto)
+    assert datos.leer_estado()["episodios"][ID]["estado"] == "aprobado"
+    assert "Lo aprobé" in "\n".join(auto.bot.textos) and any(b and len(b) == 1 and b[0][0] == "Descartar" for b in auto.bot.botones)
+    flujo.publicar(auto)
+    assert len(auto.redes["youtube"].subidos) == 1
+
+
+def test_una_historia_aprobada_sola_todavia_se_puede_descartar(auto):
+    flujo.preparar(auto)
+    auto.bot.cola = [{"accion": "descartar", "id": ID, "version": 1}]
+    flujo.atender(auto)
+    assert datos.leer_estado()["episodios"][ID]["estado"] == "descartado"
+
+
+def test_con_una_sola_fuente_o_con_errores_espera_a_la_persona(auto, monkeypatch):
+    fichas = datos.leer("datos/sucesos.json")
+    for f in fichas[0]["fuentes"]:
+        f["url"] = "https://es.wikipedia.org/wiki/x"
+    datos.guardar("datos/sucesos.json", fichas)
+    flujo.preparar(auto)
+    e = datos.leer_estado()["episodios"]
+    assert e[fichas[0]["id"]]["estado"] == "en_revision" and sorted(x["estado"] for x in e.values()) == ["aprobado", "aprobado", "en_revision"]
+    assert "2 fuentes" in "\n".join(auto.bot.textos)
+    datos.guardar_estado({"telegram_offset": 0, "episodios": {}})
+    monkeypatch.setattr(flujo, "validar", lambda ep, ficha: (["parte_1: cifra sin respaldo"], {}))
+    flujo.preparar(auto)
+    assert {x["estado"] for x in datos.leer_estado()["episodios"].values()} == {"en_revision"}
+
+
+def test_el_canal_aprueba_solo_por_pedido_de_ignacio():
+    import json
+    assert json.loads((datos.RAIZ / "config.json").read_text(encoding="utf-8"))["aprobacion"] == "automatica"

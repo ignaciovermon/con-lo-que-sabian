@@ -19,6 +19,7 @@ from . import animacion, datos, montaje, telegram, turno
 from .datos import CONFIG, ahora, horas_desde
 from .red import ErrorRed, limpiar
 from .redes import PublicacionDudosa, instagram, tiktok, youtube
+from .validar import validar
 from .votos import contar, elegir_rama
 
 log = logging.getLogger("clqs")
@@ -76,7 +77,17 @@ def _guardar(s, estado, mensaje):
 
 # ---------- Telegram ----------
 
+def _reparos(id_):
+    """Qué impide aprobar una historia sin la persona. Ignacio lo autorizó solo si la información se puede verificar."""
+    ficha = datos.fichas()[id_]
+    sitios = {f["url"].split("/")[2].removeprefix("www.") for f in ficha["fuentes"]}
+    r = [] if len(sitios) >= 2 else ["no tiene al menos 2 fuentes de sitios distintos"]
+    r += [f"el hecho {h['id']} no cita ninguna fuente" for h in ficha["hechos"] if not h["fuentes"]]
+    return r + validar(datos.episodio(id_), ficha)[0]
+
+
 def _mandar_a_revisar(s, id_, version):
+    """Manda el guion con sus fuentes y devuelve el estado en que queda."""
     ep, ficha = datos.episodio(id_), datos.fichas()[id_]
     s.bot.enviar_foto(s.hoja(ep, ficha, datos.RAIZ / "salida" / f"{id_}.jpg"), f"Dibujos de «{ficha['titulo']}», en el orden del guion")
     hechos = {h["id"]: h for h in ficha["hechos"]}
@@ -96,9 +107,19 @@ def _mandar_a_revisar(s, id_, version):
     t += ["", "PUNTOS EN DISPUTA"] + [f"· {d}" for d in ficha["disputas"]]
     t += ["", "FUENTES"] + [f"{f['id']}. {f['nombre']}: {f['url']}" for f in ficha["fuentes"]]
     s.bot.enviar("\n".join(t))
+    auto = CONFIG["aprobacion"] == "automatica"
+    reparos = _reparos(id_) if auto else []
+    if auto and not reparos:
+        s.bot.enviar(f"Lo aprobé: «{ficha['titulo']}» tiene {len(ficha['fuentes'])} fuentes verificables y se publicará en su turno.\n"
+                     f"Si no la quieres, pulsa Descartar. Para cambiar algo, responde a este mensaje.\nID: {id_} · v{version}",
+                     [("Descartar", f"no:{id_}:{version}")])
+        return "aprobado"
+    if reparos:
+        s.bot.enviar("No la aprobé sola porque " + "; ".join(reparos[:5]) + ".")
     s.bot.enviar(f"¿Apruebas «{ficha['titulo']}»?\nPara pedir cambios en el texto o en un dibujo, responde a este mensaje y di "
                  f"el número de la escena.\nPulsa el botón una vez. Parecerá que no pasa nada, pero queda guardado: te confirmo en unas horas.\nID: {id_} · v{version}",
                  [("Aprobar", f"ok:{id_}:{version}"), ("Descartar", f"no:{id_}:{version}")])
+    return "en_revision"
 
 
 def _huella(id_):
@@ -165,7 +186,8 @@ def atender_telegram(s, estado):
         e = eps.get(a.get("id"))
         try:
             if a["accion"] in ("aprobar", "descartar"):
-                if not e or e["estado"] != "en_revision" or e["version"] != a["version"]:
+                abierto = e and (e["estado"] == "en_revision" or (a["accion"] == "descartar" and e["estado"] == "aprobado" and not e["piezas"]))
+                if not abierto or e["version"] != a["version"]:
                     s.bot.enviar(f"Ese botón de {a['id']} es de una versión anterior o ya usada. Usa el mensaje más reciente.")
                     continue
                 e["estado"] = "aprobado" if a["accion"] == "aprobar" else "descartado"
@@ -184,7 +206,7 @@ def atender_telegram(s, estado):
                 abiertos = [x for x in eps.values() if x["estado"] == "parte_1_publicada"]
                 if abiertos:
                     abiertos[-1]["tiktok"] = {"A": a["A"], "B": a["B"]}
-                    s.bot.enviar(f"Votos de TikTok anotados: A {a['A']}, B {a['B']}.")
+                    s.bot.enviar(f"Votos de TikTok anotados en la historia más nueva: A {a['A']}, B {a['B']}.")
                 else:
                     s.bot.enviar("No hay ninguna votación abierta.")
             elif a["accion"] == "estado":
@@ -237,7 +259,7 @@ def _preparar(s):
         if e["estado"] in ("en_revision", "aprobado", "por_corregir") and not e["piezas"] and e.get("huella") != _huella(id_):
             e.update(estado="en_revision", version=e["version"] + 1, huella=_huella(id_))
             e.pop("cambios", None)
-            _mandar_a_revisar(s, id_, e["version"])
+            e["estado"] = _mandar_a_revisar(s, id_, e["version"])
             _guardar(s, estado, f"Guion corregido para revisar: {id_}")
     reserva = sum(e["estado"] in ("en_revision", "aprobado") for e in eps.values())
     cola = estado.get("cola", [])
@@ -245,8 +267,7 @@ def _preparar(s):
     pedidas = sum(f["id"] in cola for f in libres)  # lo que pidió la persona se manda aunque la reserva esté llena
     for ficha in libres[:max(pedidas, CONFIG["reserva_aprobados"] - reserva)]:
         id_ = ficha["id"]
-        _mandar_a_revisar(s, id_, 1)
-        eps[id_] = {"estado": "en_revision", "version": 1, "creado": ahora(), "piezas": [], "huella": _huella(id_)}
+        eps[id_] = {"estado": _mandar_a_revisar(s, id_, 1), "version": 1, "creado": ahora(), "piezas": [], "huella": _huella(id_)}
         _guardar(s, estado, f"Guion listo para revisar: {id_}")
     quedan = sum(f["id"] not in eps for f in libres) + sum(e["estado"] in ("en_revision", "aprobado") for e in eps.values())
     if quedan <= 2:

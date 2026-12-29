@@ -1,6 +1,7 @@
 {
   "programa": "¿Y si...? Chile",
-  "reserva_aprobados": 3,
+  "aprobacion": "automatica",
+  "reserva_aprobados": 6,
   "horas_votacion": 15,
   "voz": "em_alex",
   "velocidad_voz": 0.98,

@@ -15,13 +15,13 @@ Para ver un video sin publicarlo, lanza **Video de muestra** en Actions: queda e
 
 Las tareas programadas solo corren si existe la variable `ACTIVO` con valor `si` (Settings, Secrets and variables, Actions, Variables). Bórrala para pausar todo.
 
-Nada se publica sin que pulses **Aprobar** en Telegram.
+Un guion se aprueba solo si su ficha tiene 2 o más fuentes de sitios distintos y pasa todas las revisiones. Si no, espera a que pulses **Aprobar** en Telegram. Con `"aprobacion": "manual"` en `config.json`, todos esperan.
 
 ## Órdenes de Telegram
 
 El bot lee los mensajes cuando corre una tarea, no al instante. Telegram los guarda 24 horas.
 
-- Botones **Aprobar** y **Descartar** de cada guion.
+- Botones **Aprobar** y **Descartar** de cada guion. Se puede descartar uno aprobado mientras no se haya publicado.
 - Responder al mensaje del guion con texto: anota el cambio y frena ese guion hasta que Claude lo corrija. Sirve también para los dibujos: «en la escena 7 muestra el mapa».
 - `/tiktok 12 8`: suma 12 votos A y 8 votos B vistos en TikTok.
 - `/temas`: historias verificadas que quedan e ideas guardadas.
