@@ -1,0 +1,90 @@
+id: quilapan-1860
+titulo: Quilapán y el francés que se hizo rey de la Araucanía
+anio: 1860
+sello: 1860 · ARAUCANÍA
+protagonista: Quilapán, jefe militar mapuche
+a: Aliarse con el francés
+b: Rechazar su oferta
+real: A
+sabia: El Estado chileno quiere ocupar la Araucanía
+sabia: El francés dice que puede conseguir ayuda y armas
+sabia: Nadie ha comprobado quién lo respalda
+sabia: Si el Estado se entera, puede reaccionar
+f1: Memoria Chilena, José Santos Külapang | https://www.memoriachilena.gob.cl/602/w3-article-647161.html
+f2: Memoria Chilena, Orélie Antoine de Tounens | https://www.memoriachilena.gob.cl/602/w3-article-96468.html
+f3: Wikipedia, Reino de la Araucanía y la Patagonia | https://en.wikipedia.org/wiki/Kingdom_of_Araucan%C3%ADa_and_Patagonia
+f4: BioBioChile, Orélie Antoine de Tounens | https://www.biobiochile.cl/noticias/sociedad/curiosidades/2016/08/21/orelie-antoine-de-tounens-el-aventurero-frances-que-se-convirtio-en-rey-de-la-araucania.shtml
+h1: Orélie Antoine de Tounens era un abogado francés que llegó a Chile en 1858. | f2 f4
+h2: En noviembre de 1860 se proclamó rey de la Araucanía por decreto. | f3 f4
+h3: Quilapán, hijo del toqui Mañil, buscaba aliados contra el avance del Ejército chileno. | f1 f2 f4
+h4: Tounens prometió armas y ayuda francesa a los jefes mapuches. | f3
+h5: Quilapán se alió con él y apoyó su plan. | f1 f2 f4
+h12: Un sirviente de Tounens lo denunció a las autoridades. | f4
+h6: Cornelio Saavedra lo hizo detener en enero de 1862. | f2 f3
+h7: La justicia lo declaró demente y fue enviado a Francia en octubre de 1862. | f2 f3
+h8: Tounens volvió en 1870, Saavedra puso precio a su captura y tuvo que huir. | f2 f3
+h9: En 1868 Quilapán venció a una fuerza chilena en Quechereguas. | f1
+h10: Quilapán resistió con ataques rápidos hasta 1872 y murió en 1875. | f1
+h11: Tounens murió en Francia el 17 de septiembre de 1878. | f3 f4
+disputa: No está claro cuántos jefes mapuches apoyaron al francés: algunas fuentes hablan solo de una zona pequeña.
+disputa: Las fuentes no coinciden en la fecha exacta de la muerte de Mañil ni en cuándo Quilapán asumió el mando.
+disputa: No hay pruebas de que las armas prometidas llegaran a manos mapuches.
+dibujo: QUILAPÁN
+elenco: quilapan = mapuche nombre=Quilapán
+elenco: frances = frances_1861 nombre=Orélie
+elenco: guerreros = guerrero_mapuche grupo=5
+elenco: soldados = militar_1907 grupo=4 abrigo=0x24407A pantalon=0x24407A
+elenco: saavedra = militar_1907 nombre=Saavedra abrigo=0x1B2540 pantalon=0x1B2540
+lugares: bosque campo campamento puerto oficina
+objetos: oro caballo ruca fogata lanza carta corona persona vapor municion carpa
+punto: Valparaíso -33.04 -71.63
+punto: Araucanía -38.5 -72.4
+portada: campo quilapan.piensa.serio +ruca %calido
+
+== parte_1
+Un francés dice que es tu rey. Y te ofrece armas. | h2,h4 @campo frances.saluda.feliz quilapan.piensa.serio !corona !municion
+No tiene ejército. Solo papeles y una promesa. | h2,h4 @bosque frances.sostiene.decidido.carta %calido
+Tú eres Quilapán, jefe militar mapuche. | h3 @campo quilapan.quieto.decidido.lanza +ruca %calido
+Eres hijo de Mañil, un toqui muy respetado. | h3 @bosque quilapan.abatido.triste +fogata %noche
+Ahora el Ejército chileno avanza hacia tu tierra. | h3 @campo soldados.camina.serio +caballo ~polvo %tension
+Buscas aliados. Y aparece Orélie, un abogado francés. | h1,h3 @bosque frances.camina.feliz quilapan.quieto.serio
+En [mil ochocientos sesenta=1860] se proclama rey de la Araucanía. | h2 @mapa >Araucanía
+Promete armas y la ayuda de Francia. | h4 @campo frances.habla.decidido guerreros.quieto.serio !municion !persona
+Si dice la verdad, no pelearás solo. | @campo guerreros.celebra.decidido.lanza %calido
+Pero nadie sabe quién lo respalda. | @bosque quilapan.piensa.preocupado +fogata %noche !-carta
+Y si el gobierno se entera, puede mandar más soldados. | @campamento saavedra.señala.enojado soldados.quieto.serio %tension
+== real
+% El {{pct}} eligió aliarse con el francés. Quilapán también.
+0 Con {{votos_total}} votos, esto fue lo que hizo Quilapán.
+= Empate. Entonces manda lo que hizo Quilapán.
+Quilapán apoya el plan del francés. | h5 @campo quilapan.saluda.serio frances.celebra.feliz +ruca %calido
+Orélie viaja entre comunidades como rey. | h2,h5 @bosque frances.camina.feliz +caballo !corona
+Pero uno de sus sirvientes lo denuncia. | h12 @campamento soldados.quieto.serio saavedra.piensa.serio %gris
+En enero de [mil ochocientos sesenta y dos=1862] lo detienen. | h6 @campo frances.tiembla.asustado saavedra.señala.serio %tension
+Un tribunal decide que está demente. | h7 @oficina frances.abatido.triste %gris !carta
+Y lo embarcan de vuelta a Francia. | h7 @puerto frances.abatido.triste +vapor %gris
+Quilapán no se rinde. Sigue sin armas francesas. | h9,h10 @bosque quilapan.señala.decidido guerreros.quieto.serio.lanza !-municion
+En [mil ochocientos sesenta y ocho=1868] vence en Quechereguas. | h9 @campo guerreros.celebra.decidido.lanza ~polvo %tension
+Dos años después, el francés regresa. | h8 @bosque frances.saluda.feliz quilapan.quieto.serio
+Le ponen precio a su captura. Y tiene que huir. | h8 @bosque frances.camina.asustado %tension !oro
+Quilapán resiste hasta [mil ochocientos setenta y dos=1872]. | h10 @campo quilapan.quieto.decidido.lanza guerreros.quieto.serio.lanza ~humo %gris
+¿Rey, aliado o aventurero? Todavía se discute. | h11 @oficina frances.quieto.serio !corona
+== alt
+% El {{pct}} eligió rechazar su oferta.
+aviso | @campo quilapan.señala.serio frances.quieto.preocupado +ruca
+* Quilapán habría echado al francés de su tierra. | @bosque frances.camina.triste %gris !-corona
+* Sin jefes que lo apoyaran, no habría reino. | @oficina frances.abatido.triste %gris !-corona
+* Quizás el gobierno se habría preocupado menos. | @campamento saavedra.piensa.serio +carpa %calido
+* Pero el avance del Ejército no dependía de él. | h3 @campo soldados.camina.serio +caballo ~polvo %tension
+* Y Quilapán habría seguido buscando aliados. | h3 @bosque quilapan.piensa.preocupado +fogata %noche
+* Quizás otros jefes habrían confiado más en él. | @campo quilapan.habla.serio guerreros.quieto.serio %calido
+* O quizás habría perdido una esperanza de armas. | h4 @bosque guerreros.abatido.triste !-municion
+La historia fue otra: Quilapán apoyó a Orélie. | h5 @campo quilapan.saluda.serio frances.saluda.feliz +ruca %calido
+Y cuando se lo llevaron, él siguió luchando. | h7,h10 @bosque quilapan.quieto.decidido.lanza guerreros.quieto.decidido.lanza %tension
+== seo
+clave: rey de la Araucanía
+titulo_1: El francés que se proclamó rey de la Araucanía
+titulo_2: Quilapán, Orélie y el reino que duró poco
+tiktok: En 1860 un abogado francés se proclama rey de la Araucanía. Quilapán, jefe mapuche, tiene que decidir si confía en él. | historia chile mapuche araucania
+reels: El rey de la Araucanía no traía ejército, solo decretos y promesas. Quilapán buscaba aliados contra el avance chileno. | historiadechile mapuche quilapan
+shorts: Quilapán y el rey de la Araucanía: una alianza real, contada con fuentes chilenas y con las dudas que siguen abiertas. | Historia Chile Mapuche Shorts

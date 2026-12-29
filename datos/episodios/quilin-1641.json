@@ -1,0 +1,898 @@
+{
+ "id": "quilin-1641",
+ "parte_1": {
+  "escenas": [
+   {
+    "texto_voz": "Tus propios soldados no quieren esta paz.",
+    "texto_subtitulo": "Tus propios soldados no quieren esta paz.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campamento",
+     "personajes": [
+      {
+       "quien": "capitan",
+       "gesto": "habla",
+       "cara": "enojado"
+      },
+      {
+       "quien": "soldados",
+       "gesto": "quieto",
+       "cara": "enojado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Y al frente te esperan miles de lanzas.",
+    "texto_subtitulo": "Y al frente te esperan miles de lanzas.",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "guerreros",
+       "gesto": "quieto",
+       "cara": "serio",
+       "lleva": "lanza"
+      }
+     ],
+     "objetos": [
+      "ruca"
+     ],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Eres el marqués de Baides, gobernador de Chile.",
+    "texto_subtitulo": "Eres el marqués de Baides, gobernador de Chile.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campamento",
+     "personajes": [
+      {
+       "quien": "baides",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "carpa"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Enero de mil seiscientos cuarenta y uno, junto al río Quillén.",
+    "texto_subtitulo": "Enero de 1641, junto al río Quillén.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "baides",
+       "gesto": "camina",
+       "cara": "serio"
+      },
+      {
+       "quien": "soldados",
+       "gesto": "camina",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Vienes desde la frontera con más de mil españoles.",
+    "texto_subtitulo": "Vienes desde la frontera con más de mil españoles.",
+    "hechos": [
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "acercar",
+     "ruta": [
+      "Concepción",
+      "Quilín"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Lincopichón es un lonco mapuche. Lidera tres mil lanzas.",
+    "texto_subtitulo": "Lincopichón es un lonco mapuche. Lidera 3.000 lanzas.",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "lincopichon",
+       "gesto": "quieto",
+       "cara": "decidido",
+       "lleva": "lanza"
+      },
+      {
+       "quien": "guerreros",
+       "gesto": "quieto",
+       "cara": "serio",
+       "lleva": "lanza"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Meses antes, él viajó a Concepción a conversar.",
+    "texto_subtitulo": "Meses antes, él viajó a Concepción a conversar.",
+    "hechos": [
+     "h1"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "plaza_colonial",
+     "personajes": [
+      {
+       "quien": "lincopichon",
+       "gesto": "camina",
+       "cara": "serio"
+      },
+      {
+       "quien": "baides",
+       "gesto": "saluda",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Puedes pactar la paz: una frontera y prisioneros libres.",
+    "texto_subtitulo": "Puedes pactar la paz: una frontera y prisioneros libres.",
+    "hechos": [
+     "h6",
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "baides",
+       "gesto": "habla",
+       "cara": "serio"
+      },
+      {
+       "quien": "lincopichon",
+       "gesto": "habla",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "izquierda",
+     "iconos": [
+      {
+       "objeto": "persona",
+       "tachado": false
+      },
+      {
+       "objeto": "carta",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Pero tus militares desconfían de la paz.",
+    "texto_subtitulo": "Pero tus militares desconfían de la paz.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campamento",
+     "personajes": [
+      {
+       "quien": "capitan",
+       "gesto": "señala",
+       "cara": "enojado"
+      },
+      {
+       "quien": "baides",
+       "gesto": "piensa",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Y temen perder el dinero que manda el rey.",
+    "texto_subtitulo": "Y temen perder el dinero que manda el rey.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "capitan",
+       "gesto": "habla",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "oro",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Puedes seguir la guerra, como los gobernadores anteriores.",
+    "texto_subtitulo": "Puedes seguir la guerra, como los gobernadores anteriores.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "soldados",
+       "gesto": "camina",
+       "cara": "serio",
+       "lleva": "espada"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "polvo",
+     "tono": "tension",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Son décadas de pelea. Y nadie ha ganado.",
+    "texto_subtitulo": "Son décadas de pelea. Y nadie ha ganado.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "soldados",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "humo",
+     "tono": "gris",
+     "camara": "izquierda"
+    }
+   }
+  ],
+  "cierre_votacion": [
+   "¿Qué habrías hecho tú?",
+   "A: pactar la paz.",
+   "B: seguir la guerra.",
+   "Deja tu letra y dime por qué."
+  ]
+ },
+ "parte_2_real": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió pactar la paz. Baides también.",
+   "pocos_votos": "Con {{votos_total}} votos, esto fue lo que hizo Baides.",
+   "empate": "Empate. Entonces manda lo que hizo Baides."
+  },
+  "escenas": [
+   {
+    "texto_voz": "Baides se sienta a conversar con los loncos.",
+    "texto_subtitulo": "Baides se sienta a conversar con los loncos.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "baides",
+       "gesto": "habla",
+       "cara": "serio"
+      },
+      {
+       "quien": "lincopichon",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "carpa"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "El río Biobío queda como frontera.",
+    "texto_subtitulo": "El río Biobío queda como frontera.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha",
+     "ruta": [
+      "Río Biobío"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Los mapuches no serán esclavizados.",
+    "texto_subtitulo": "Los mapuches no serán esclavizados.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "lincopichon",
+       "gesto": "habla",
+       "cara": "decidido"
+      },
+      {
+       "quien": "guerreros",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "ruca"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Los españoles se comprometen a dejar Angol.",
+    "texto_subtitulo": "Los españoles se comprometen a dejar Angol.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campamento",
+     "personajes": [
+      {
+       "quien": "soldados",
+       "gesto": "camina",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Y los mapuches, a devolver a los prisioneros.",
+    "texto_subtitulo": "Y los mapuches, a devolver a los prisioneros.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "guerreros",
+       "gesto": "camina",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "persona",
+       "tachado": false
+      },
+      {
+       "objeto": "persona",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "También aceptan que entren misioneros.",
+    "texto_subtitulo": "También aceptan que entren misioneros.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "lincopichon",
+       "gesto": "piensa",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "ruca"
+     ],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Dos años después, el rey Felipe Cuarto lo ratifica.",
+    "texto_subtitulo": "Dos años después, el rey Felipe Cuarto lo ratifica.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "baides",
+       "gesto": "sostiene",
+       "cara": "serio",
+       "lleva": "carta"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Un imperio acepta un límite frente a los mapuches.",
+    "texto_subtitulo": "Un imperio acepta un límite frente a los mapuches.",
+    "hechos": [
+     "h6",
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "guerreros",
+       "gesto": "quieto",
+       "cara": "decidido",
+       "lleva": "lanza"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Pero la paz no dura para siempre.",
+    "texto_subtitulo": "Pero la paz no dura para siempre.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "soldados",
+       "gesto": "camina",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "humo",
+     "tono": "tension",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Aun así, los parlamentos siguen casi dos siglos.",
+    "texto_subtitulo": "Aun así, los parlamentos siguen casi dos siglos.",
+    "hechos": [
+     "h10"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "lincopichon",
+       "gesto": "habla",
+       "cara": "serio"
+      },
+      {
+       "quien": "baides",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "fogata"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Y queda una duda: solo escribió uno de los lados.",
+    "texto_subtitulo": "Y queda una duda: solo escribió uno de los lados.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "baides",
+       "gesto": "trabaja",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "alejar",
+     "iconos": [
+      {
+       "objeto": "carta",
+       "tachado": false
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "parte_2_alternativa": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió seguir la guerra."
+  },
+  "escenas": [
+   {
+    "texto_voz": "En la realidad no ocurrió esto, pero si hubieran elegido B…",
+    "texto_subtitulo": "En la realidad no ocurrió esto, pero si hubieran elegido B…",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campamento",
+     "personajes": [
+      {
+       "quien": "baides",
+       "gesto": "piensa",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "carpa"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Baides habría dejado la reunión sin acuerdo.",
+    "texto_subtitulo": "Baides habría dejado la reunión sin acuerdo.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "baides",
+       "gesto": "camina",
+       "cara": "enojado"
+      },
+      {
+       "quien": "soldados",
+       "gesto": "camina",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Sus militares quizás habrían quedado contentos.",
+    "texto_subtitulo": "Sus militares quizás habrían quedado contentos.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "campamento",
+     "personajes": [
+      {
+       "quien": "capitan",
+       "gesto": "celebra",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar",
+     "iconos": [
+      {
+       "objeto": "oro",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Pero al frente seguían miles de lanzas.",
+    "texto_subtitulo": "Pero al frente seguían miles de lanzas.",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "guerreros",
+       "gesto": "quieto",
+       "cara": "enojado",
+       "lleva": "lanza"
+      }
+     ],
+     "objetos": [],
+     "clima": "polvo",
+     "tono": "tension",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Los prisioneros podrían haber seguido cautivos.",
+    "texto_subtitulo": "Los prisioneros podrían haber seguido cautivos.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "guerreros",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "persona",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Y sin frontera, la guerra habría continuado igual.",
+    "texto_subtitulo": "Y sin frontera, la guerra habría continuado igual.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "soldados",
+       "gesto": "camina",
+       "cara": "enojado",
+       "lleva": "espada"
+      }
+     ],
+     "objetos": [
+      "fuerte_quemado"
+     ],
+     "clima": "humo",
+     "tono": "tension",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Quizás ningún rey habría reconocido ese límite.",
+    "texto_subtitulo": "Quizás ningún rey habría reconocido ese límite.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "baides",
+       "gesto": "abatido",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "alejar",
+     "iconos": [
+      {
+       "objeto": "carta",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Y los encuentros de paz podrían haber tardado años.",
+    "texto_subtitulo": "Y los encuentros de paz podrían haber tardado años.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "lincopichon",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Pero en Quilín los dos lados eligieron hablar.",
+    "texto_subtitulo": "Pero en Quilín los dos lados eligieron hablar.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "baides",
+       "gesto": "habla",
+       "cara": "serio"
+      },
+      {
+       "quien": "lincopichon",
+       "gesto": "habla",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "carpa"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Y el Biobío quedó como frontera entre los dos.",
+    "texto_subtitulo": "Y el Biobío quedó como frontera entre los dos.",
+    "hechos": [
+     "h6",
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha",
+     "ruta": [
+      "Río Biobío"
+     ]
+    }
+   }
+  ]
+ },
+ "seo_y_copy": {
+  "palabra_clave": "mapuche",
+  "titulo_parte_1": "Quilín 1641: el gobernador que se sentó con los mapuches",
+  "titulo_parte_2": "El pacto de Quilín y la frontera del Biobío",
+  "tiktok": {
+   "descripcion": "En 1641, un gobernador español y varios jefes del pueblo mapuche se encuentran junto al río Quillén. Los dos llegan con miles de hombres.",
+   "hashtags": [
+    "#historia",
+    "#chile",
+    "#mapuche",
+    "#quilin"
+   ]
+  },
+  "reels": {
+   "descripcion": "Lincopichón, lonco mapuche, ya había viajado a Concepción a conversar. Ahora el marqués de Baides tiene que decidir entre pactar o pelear.",
+   "hashtags": [
+    "#historiadechile",
+    "#mapuche",
+    "#parlamentodequilin"
+   ]
+  },
+  "shorts": {
+   "descripcion": "Parlamento de Quilín, 1641. Lo que sabemos viene de documentos españoles: la versión mapuche casi no quedó por escrito.",
+   "hashtags": [
+    "#Historia",
+    "#Chile",
+    "#Mapuche",
+    "#Shorts"
+   ]
+  }
+ }
+}

@@ -1,0 +1,84 @@
+id: chaiten-2008
+titulo: Chaitén: volver al pueblo del volcán
+anio: 2009
+sello: FEBRERO DE 2009 · CHAITÉN
+protagonista: Un vecino evacuado de Chaitén
+a: Volver al pueblo
+b: Empezar en otro lugar
+real: A
+sabia: El volcán está a unos 10 kilómetros y sigue activo
+sabia: El río se desbordó y cubrió parte del pueblo
+sabia: El gobierno declaró inviable la ciudad
+sabia: Se promete una ciudad nueva en Santa Bárbara
+f1: Memoria Chilena, erupción del volcán Chaitén | https://www.memoriachilena.gob.cl/602/w3-article-92768.html
+f2: The Clinic, la reconquista de Chaitén | https://www.theclinic.cl/2013/07/23/la-reconquista-de-chaiten/
+f3: USGS, manejo de la emergencia de Chaitén | https://volcanoes.usgs.gov/volcanic_ash/chaiten_emergency_management.html
+h1: En mayo de 2008 el volcán Chaitén entró en erupción. | f1 f2 f3
+h2: No había erupciones registradas del volcán en tiempos recientes. | f1
+h3: El pueblo está a unos 10 kilómetros del volcán. | f1 f3
+h4: Miles de personas fueron evacuadas, muchas en barco. | f1 f2 f3
+h5: El río Blanco se desbordó e inundó el pueblo con barro y ceniza. | f1 f2 f3
+h6: En febrero de 2009 el gobierno declaró inviable la ciudad. | f2
+h7: El plan era construir una ciudad nueva en Santa Bárbara, a unos 10 kilómetros. | f1 f2
+h8: La ciudad nueva no se construyó. | f2
+h9: Desde junio de 2008 algunos vecinos volvieron aunque estaba prohibido. No había electricidad ni agua potable. En el verano siguiente eran más de 20. | f2
+h10: En diciembre de 2010 el Estado aceptó que se podía vivir en el sector norte. | f2
+h11: Una estimación del censo de 2013 contó unos 3.400 habitantes. | f2
+disputa: No todos volvieron: muchas familias se quedaron en otras ciudades. Aquí se cuenta el camino de quienes regresaron.
+disputa: Las fuentes difieren en el número de evacuados: van de unos 5.000 a más de 7.000, según si cuentan otros pueblos.
+dibujo: CHAITÉN
+elenco: vecino = abuelo nombre=Vecino gorro=lana color_gorro=0x2E4260
+elenco: familia = vecina grupo=3
+elenco: vecinos = joven grupo=4
+elenco: autoridad = autoridad
+lugares: pueblo_ceniza casa_actual puerto costa bosque oficina barrial
+objetos: volcan casa lanchas pala farol carta persona gota telefono reloj
+punto: Chaitén -42.92 -72.71
+punto: Puerto Montt -41.47 -72.94
+portada: pueblo_ceniza vecino.quieto.triste ~humo %gris
+
+== parte_1
+Tu casa sigue ahí. Pero ya no puedes vivir en ella. | h5,h6 @pueblo_ceniza vecino.quieto.triste ~humo %gris
+Un volcán despertó sin que nadie lo esperara. | h1,h2 @pueblo_ceniza ~humo %tension !volcan
+Es Chaitén, en el sur de Chile. Mayo de [dos mil ocho=2008]. | h1 @mapa >Chaitén
+El volcán está a solo [diez=10] kilómetros de tu calle. | h3 @casa_actual familia.tiembla.asustado %tension !volcan
+Los evacúan a todos. Tú sales en barco. | h4 @puerto vecino.abatido.triste familia.quieto.asustado +lanchas %gris
+Días después, el río entra al pueblo con barro. | h5 @barrial ~lluvia %gris !gota !casa
+Pasan los meses. Y llega una noticia peor. | h6 @casa_actual vecino.sostiene.preocupado.carta %gris
+El gobierno dice que la ciudad es inviable. | h6 @oficina autoridad.habla.serio %gris !-casa
+Prometen una ciudad nueva, lejos de ahí. | h7 @oficina autoridad.señala.serio vecino.quieto.serio !casa
+Volver es vivir sin servicios y junto a un volcán. | h3,h9 @pueblo_ceniza vecino.piensa.preocupado.farol ~humo %noche
+Irte es dejar toda tu vida bajo la ceniza. | h5 @costa familia.abatido.triste %gris
+== real
+% El {{pct}} eligió volver al pueblo. Algunos vecinos también.
+0 Con {{votos_total}} votos, esto fue lo que hicieron algunos vecinos.
+= Empate. Entonces manda lo que hicieron esos vecinos.
+Unos pocos regresan, aunque está prohibido. | h9 @pueblo_ceniza vecino.camina.decidido ~humo %gris
+Ese verano son apenas unos [veinte=20]. | h9 @pueblo_ceniza vecinos.quieto.serio %gris
+No hay electricidad ni agua potable. | h9 @casa_actual vecino.quieto.serio.farol %noche !-gota
+Pero limpian, reparan y se quedan. | h9 @barrial vecinos.trabaja.decidido.pala %calido
+El Estado insiste en mudar la ciudad. | h7 @oficina autoridad.señala.serio %gris
+Pero la ciudad nueva nunca se construye. | h8 @bosque autoridad.quieto.preocupado !-casa
+En diciembre de [dos mil diez=2010] cambia todo. | h10 @oficina autoridad.sostiene.serio.carta vecino.quieto.serio %calido
+Aceptan que se puede vivir en el sector norte. | h10 @costa vecinos.celebra.feliz %calido
+En [dos mil trece=2013] ya vivían ahí unas [tres mil cuatrocientas=3.400] personas. | h11 @casa_actual familia.quieto.feliz %calido !persona !casa
+No todos volvieron. Muchas familias se quedaron lejos. | @puerto familia.abatido.triste %gris
+Y el volcán sigue ahí, a [diez=10] kilómetros. | h3 @mapa >Chaitén
+== alt
+% El {{pct}} eligió empezar en otro lugar.
+aviso | @puerto vecino.piensa.triste familia.quieto.serio %gris
+* Todos habrían esperado la ciudad nueva. | h7 @casa_actual familia.quieto.serio !reloj
+* Con calles seguras, lejos del río. | @bosque autoridad.señala.feliz vecinos.quieto.serio !casa %calido
+* Pero esa ciudad podría haber tardado muchos años. | h8 @oficina autoridad.piensa.preocupado %gris !reloj
+* Mientras tanto, cada familia habría hecho otra vida. | @puerto familia.camina.serio +lanchas
+* Y Chaitén quizás sería hoy un pueblo vacío, bajo la ceniza. | @pueblo_ceniza ~humo %gris !-persona
+* Habría menos riesgo. Pero también menos historia. | @costa vecino.abatido.triste %gris
+Muchas familias sí eligieron ese camino. | h4 @puerto familia.camina.triste %gris
+Otras volvieron. Y Chaitén sigue en el mapa. | h10,h11 @mapa >Puerto_Montt;Chaitén
+== seo
+clave: Chaitén
+titulo_1: Chaitén: el pueblo que un volcán obligó a dejar
+titulo_2: Chaitén: los vecinos que volvieron
+tiktok: En 2008 el volcán Chaitén despertó y todo un pueblo tuvo que salir. Meses después, sus vecinos enfrentan otra decisión. | historia chile chaiten volcan
+reels: Ceniza, barro y una ciudad declarada inviable. Chaitén en 2009, visto desde un vecino que perdió su calle. | historiadechile chaiten patagonia
+shorts: Volcán Chaitén, 2008: miles de evacuados y una pregunta difícil sobre el lugar donde uno vive. | Historia Chile Volcan Shorts

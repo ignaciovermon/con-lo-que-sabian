@@ -49,5 +49,5 @@ def test_solo_se_producen_fichas_activas(monkeypatch):
 
 def test_solo_quedan_activas_las_historias_de_chile():
     ids = [f["id"] for f in ACTIVAS]
-    assert len(ids) == 12 and ids[0] == "yelcho-1916" and "californian-1912" not in ids
+    assert len(ids) == 21 and ids[0] == "yelcho-1916" and "californian-1912" not in ids
     assert not {f["anio"] for f in ACTIVAS} & {1973, 1988, 2019}  # la política reciente queda para más adelante

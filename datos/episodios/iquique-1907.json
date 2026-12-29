@@ -1,0 +1,872 @@
+{
+ "id": "iquique-1907",
+ "parte_1": {
+  "escenas": [
+   {
+    "texto_voz": "Te dan una orden: sal de aquí, o disparan.",
+    "texto_subtitulo": "Te dan una orden: sal de aquí, o disparan.",
+    "hechos": [
+     "h6",
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "escuela",
+     "personajes": [
+      {
+       "quien": "obrero",
+       "gesto": "quieto",
+       "cara": "preocupado"
+      },
+      {
+       "quien": "soldados",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Contigo hay miles de personas. Y también familias.",
+    "texto_subtitulo": "Contigo hay miles de personas. Y también familias.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "escuela",
+     "personajes": [
+      {
+       "quien": "obreros",
+       "gesto": "quieto",
+       "cara": "serio"
+      },
+      {
+       "quien": "madre",
+       "gesto": "quieto",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Trabajas en el salitre, en pleno desierto.",
+    "texto_subtitulo": "Trabajas en el salitre, en pleno desierto.",
+    "hechos": [
+     "h1"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "salitrera",
+     "personajes": [
+      {
+       "quien": "obrero",
+       "gesto": "trabaja",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "sacos"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "No te pagan con dinero. Te pagan con fichas.",
+    "texto_subtitulo": "No te pagan con dinero. Te pagan con fichas.",
+    "hechos": [
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "obrero",
+       "gesto": "sostiene",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "izquierda",
+     "iconos": [
+      {
+       "objeto": "ficha",
+       "tachado": false
+      },
+      {
+       "objeto": "pan",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Diciembre de mil novecientos siete. Empieza la huelga.",
+    "texto_subtitulo": "Diciembre de 1907. Empieza la huelga.",
+    "hechos": [
+     "h1"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "salitrera",
+     "personajes": [
+      {
+       "quien": "obreros",
+       "gesto": "celebra",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Miles bajan a Iquique a pedir una respuesta.",
+    "texto_subtitulo": "Miles bajan a Iquique a pedir una respuesta.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha",
+     "ruta": [
+      "Iquique"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Quieren salario en dinero y balanzas justas.",
+    "texto_subtitulo": "Quieren salario en dinero y balanzas justas.",
+    "hechos": [
+     "h3",
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "desierto",
+     "personajes": [
+      {
+       "quien": "obreros",
+       "gesto": "camina",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [],
+     "clima": "polvo",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Se alojan en la escuela Santa María.",
+    "texto_subtitulo": "Se alojan en la escuela Santa María.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "escuela",
+     "personajes": [
+      {
+       "quien": "obreros",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Las compañías contestan: primero vuelvan al trabajo.",
+    "texto_subtitulo": "Las compañías contestan: primero vuelvan al trabajo.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "patron",
+       "gesto": "señala",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "El día veintiuno llega la orden de irse al Club Hípico.",
+    "texto_subtitulo": "El día 21 llega la orden de irse al Club Hípico.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "puerto",
+     "personajes": [
+      {
+       "quien": "general",
+       "gesto": "señala",
+       "cara": "serio"
+      },
+      {
+       "quien": "soldados",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Si sales, quizás se acabe la huelga sin acuerdo.",
+    "texto_subtitulo": "Si sales, quizás se acabe la huelga sin acuerdo.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "desierto",
+     "personajes": [
+      {
+       "quien": "obreros",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Si te quedas, desobedeces a un ejército armado.",
+    "texto_subtitulo": "Si te quedas, desobedeces a un ejército armado.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "escuela",
+     "personajes": [
+      {
+       "quien": "obrero",
+       "gesto": "piensa",
+       "cara": "preocupado"
+      },
+      {
+       "quien": "madre",
+       "gesto": "quieto",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "izquierda"
+    }
+   }
+  ],
+  "cierre_votacion": [
+   "¿Qué habrías hecho tú?",
+   "A: quedarse en la escuela.",
+   "B: salir de la escuela.",
+   "Deja tu letra y dime por qué."
+  ]
+ },
+ "parte_2_real": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió quedarse. Los huelguistas también.",
+   "pocos_votos": "Con {{votos_total}} votos, esto fue lo que hicieron los huelguistas.",
+   "empate": "Empate. Entonces manda lo que ocurrió ese día."
+  },
+  "escenas": [
+   {
+    "texto_voz": "Los huelguistas se niegan a salir.",
+    "texto_subtitulo": "Los huelguistas se niegan a salir.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "escuela",
+     "personajes": [
+      {
+       "quien": "obreros",
+       "gesto": "quieto",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Llevan días pidiendo lo mismo. Y se quedan juntos.",
+    "texto_subtitulo": "Llevan días pidiendo lo mismo. Y se quedan juntos.",
+    "hechos": [
+     "h3",
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "escuela",
+     "personajes": [
+      {
+       "quien": "obrero",
+       "gesto": "quieto",
+       "cara": "decidido"
+      },
+      {
+       "quien": "madre",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Afuera, el general Silva Renard espera con sus tropas.",
+    "texto_subtitulo": "Afuera, el general Silva Renard espera con sus tropas.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "puerto",
+     "personajes": [
+      {
+       "quien": "general",
+       "gesto": "quieto",
+       "cara": "serio"
+      },
+      {
+       "quien": "soldados",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Entonces da la orden de disparar contra la multitud.",
+    "texto_subtitulo": "Entonces da la orden de disparar contra la multitud.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "puerto",
+     "personajes": [
+      {
+       "quien": "general",
+       "gesto": "señala",
+       "cara": "enojado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Entre la multitud hay mujeres y niños.",
+    "texto_subtitulo": "Entre la multitud hay mujeres y niños.",
+    "hechos": [
+     "h2",
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "escuela",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "persona",
+       "tachado": true
+      },
+      {
+       "objeto": "persona",
+       "tachado": true
+      },
+      {
+       "objeto": "persona",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Hasta hoy no se sabe cuántas personas murieron.",
+    "texto_subtitulo": "Hasta hoy no se sabe cuántas personas murieron.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "desierto",
+     "personajes": [
+      {
+       "quien": "obrero",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Los informes oficiales hablan de menos de doscientas.",
+    "texto_subtitulo": "Los informes oficiales hablan de menos de doscientas.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "patron",
+       "gesto": "sostiene",
+       "cara": "serio",
+       "lleva": "carta"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Otras estimaciones superan las dos mil.",
+    "texto_subtitulo": "Otras estimaciones superan las 2.000.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "desierto",
+     "personajes": [
+      {
+       "quien": "madre",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "La huelga termina sin que cumplan lo pedido.",
+    "texto_subtitulo": "La huelga termina sin que cumplan lo pedido.",
+    "hechos": [
+     "h10"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "salitrera",
+     "personajes": [
+      {
+       "quien": "obreros",
+       "gesto": "camina",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Pedían algo simple: que les pagaran con dinero.",
+    "texto_subtitulo": "Pedían algo simple: que les pagaran con dinero.",
+    "hechos": [
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "desierto",
+     "personajes": [
+      {
+       "quien": "obrero",
+       "gesto": "quieto",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "ficha",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Por eso Chile todavía recuerda la escuela Santa María.",
+    "texto_subtitulo": "Por eso Chile todavía recuerda la escuela Santa María.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "escuela",
+     "personajes": [
+      {
+       "quien": "madre",
+       "gesto": "quieto",
+       "cara": "serio"
+      },
+      {
+       "quien": "obrero",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   }
+  ]
+ },
+ "parte_2_alternativa": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió salir de la escuela."
+  },
+  "escenas": [
+   {
+    "texto_voz": "En la realidad no ocurrió esto, pero si hubieran elegido B…",
+    "texto_subtitulo": "En la realidad no ocurrió esto, pero si hubieran elegido B…",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "escuela",
+     "personajes": [
+      {
+       "quien": "obrero",
+       "gesto": "camina",
+       "cara": "serio"
+      },
+      {
+       "quien": "madre",
+       "gesto": "camina",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Miles de personas habrían caminado al Club Hípico.",
+    "texto_subtitulo": "Miles de personas habrían caminado al Club Hípico.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "puerto",
+     "personajes": [
+      {
+       "quien": "obreros",
+       "gesto": "camina",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Quizás ese día nadie habría disparado.",
+    "texto_subtitulo": "Quizás ese día nadie habría disparado.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "puerto",
+     "personajes": [
+      {
+       "quien": "soldados",
+       "gesto": "quieto",
+       "cara": "serio"
+      },
+      {
+       "quien": "general",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Muchas familias podrían haber vuelto a casa.",
+    "texto_subtitulo": "Muchas familias podrían haber vuelto a casa.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "desierto",
+     "personajes": [
+      {
+       "quien": "madre",
+       "gesto": "camina",
+       "cara": "feliz"
+      },
+      {
+       "quien": "obrero",
+       "gesto": "camina",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Pero las compañías seguían sin querer negociar.",
+    "texto_subtitulo": "Pero las compañías seguían sin querer negociar.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "patron",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "carta",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Lejos de la escuela, la huelga habría perdido fuerza.",
+    "texto_subtitulo": "Lejos de la escuela, la huelga habría perdido fuerza.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "desierto",
+     "personajes": [
+      {
+       "quien": "obreros",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "polvo",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Quizás las fichas habrían seguido años igual.",
+    "texto_subtitulo": "Quizás las fichas habrían seguido años igual.",
+    "hechos": [
+     "h3"
+    ],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "salitrera",
+     "personajes": [
+      {
+       "quien": "obrero",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "alejar",
+     "iconos": [
+      {
+       "objeto": "ficha",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "O quizás alguien habría buscado un acuerdo.",
+    "texto_subtitulo": "O quizás alguien habría buscado un acuerdo.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "patron",
+       "gesto": "habla",
+       "cara": "serio"
+      },
+      {
+       "quien": "obrero",
+       "gesto": "habla",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Nadie lo sabe. Ellos se quedaron, y hubo una matanza.",
+    "texto_subtitulo": "Nadie lo sabe. Ellos se quedaron, y hubo una matanza.",
+    "hechos": [
+     "h7",
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "escuela",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "persona",
+       "tachado": true
+      },
+      {
+       "objeto": "persona",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "La responsabilidad fue de quien ordenó disparar.",
+    "texto_subtitulo": "La responsabilidad fue de quien ordenó disparar.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "puerto",
+     "personajes": [
+      {
+       "quien": "general",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   }
+  ]
+ },
+ "seo_y_copy": {
+  "palabra_clave": "escuela Santa María",
+  "titulo_parte_1": "Iquique 1907: la huelga de la escuela Santa María",
+  "titulo_parte_2": "Qué pasó en la escuela Santa María de Iquique",
+  "tiktok": {
+   "descripcion": "Diciembre de 1907. Miles de trabajadores salitreros esperan una respuesta en la escuela Santa María de Iquique.",
+   "hashtags": [
+    "#historia",
+    "#chile",
+    "#salitre",
+    "#iquique"
+   ]
+  },
+  "reels": {
+   "descripcion": "En las salitreras pagaban con fichas. Miles bajaron a la escuela Santa María para pedir un salario en dinero.",
+   "hashtags": [
+    "#historiadechile",
+    "#salitreras",
+    "#iquique1907"
+   ]
+  },
+  "shorts": {
+   "descripcion": "Escuela Santa María de Iquique, 1907, contada desde un trabajador del salitre y sin mostrar violencia.",
+   "hashtags": [
+    "#Historia",
+    "#Chile",
+    "#Salitreras",
+    "#Shorts"
+   ]
+  }
+ }
+}

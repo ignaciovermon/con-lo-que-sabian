@@ -1,0 +1,759 @@
+{
+ "id": "gong-2010",
+ "parte_1": {
+  "escenas": [
+   {
+    "texto_voz": "Los botes se golpean solos. Y todos duermen.",
+    "texto_subtitulo": "Los botes se golpean solos. Y todos duermen.",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mar",
+     "personajes": [],
+     "objetos": [
+      "lanchas"
+     ],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Solo tú los estás mirando.",
+    "texto_subtitulo": "Solo tú los estás mirando.",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "casa_actual",
+     "personajes": [
+      {
+       "quien": "nina",
+       "gesto": "señala",
+       "cara": "asustado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Tienes doce años y vives en Juan Fernández.",
+    "texto_subtitulo": "Tienes 12 años y vives en Juan Fernández.",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "alejar",
+     "ruta": [
+      "Juan Fernández"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Es la madrugada del veintisiete de febrero de dos mil diez.",
+    "texto_subtitulo": "Es la madrugada del 27 de febrero de 2010.",
+    "hechos": [
+     "h1"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "casa_actual",
+     "personajes": [
+      {
+       "quien": "nina",
+       "gesto": "quieto",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "izquierda",
+     "iconos": [
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Aquí apenas se movió el suelo.",
+    "texto_subtitulo": "Aquí apenas se movió el suelo.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "costa",
+     "personajes": [
+      {
+       "quien": "vecino",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Pero suena el teléfono: hubo un gran terremoto.",
+    "texto_subtitulo": "Pero suena el teléfono: hubo un gran terremoto.",
+    "hechos": [
+     "h1",
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "casa_actual",
+     "personajes": [
+      {
+       "quien": "padre",
+       "gesto": "habla",
+       "cara": "preocupado",
+       "lleva": "telefono"
+      },
+      {
+       "quien": "nina",
+       "gesto": "quieto",
+       "cara": "asustado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Fue muy lejos, en el continente.",
+    "texto_subtitulo": "Fue muy lejos, en el continente.",
+    "hechos": [
+     "h1"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "alejar",
+     "ruta": [
+      "Concepción",
+      "Juan Fernández"
+     ]
+    }
+   },
+   {
+    "texto_voz": "En la isla no suena ninguna alarma.",
+    "texto_subtitulo": "En la isla no suena ninguna alarma.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "plaza_colonial",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "izquierda",
+     "iconos": [
+      {
+       "objeto": "radio",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "En la plaza hay un gong para las emergencias.",
+    "texto_subtitulo": "En la plaza hay un gong para las emergencias.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "plaza_colonial",
+     "personajes": [],
+     "objetos": [
+      "gong"
+     ],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Si lo tocas y no pasa nada, asustas a todo el pueblo.",
+    "texto_subtitulo": "Si lo tocas y no pasa nada, asustas a todo el pueblo.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "casa_actual",
+     "personajes": [
+      {
+       "quien": "vecinos",
+       "gesto": "quieto",
+       "cara": "enojado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Si esperas y el mar viene, quizás no haya tiempo.",
+    "texto_subtitulo": "Si esperas y el mar viene, quizás no haya tiempo.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "costa",
+     "personajes": [
+      {
+       "quien": "nina",
+       "gesto": "piensa",
+       "cara": "asustado"
+      }
+     ],
+     "objetos": [
+      "gong"
+     ],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "alejar"
+    }
+   }
+  ],
+  "cierre_votacion": [
+   "¿Qué habrías hecho tú?",
+   "A: correr a tocar el gong.",
+   "B: esperar a estar segura.",
+   "Deja tu letra y dime por qué."
+  ]
+ },
+ "parte_2_real": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió tocar el gong. Ella también.",
+   "pocos_votos": "Con {{votos_total}} votos, esto fue lo que hizo la niña.",
+   "empate": "Empate. Entonces manda lo que hizo la niña."
+  },
+  "escenas": [
+   {
+    "texto_voz": "Sale corriendo de noche hacia la plaza.",
+    "texto_subtitulo": "Sale corriendo de noche hacia la plaza.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "costa",
+     "personajes": [
+      {
+       "quien": "nina",
+       "gesto": "camina",
+       "cara": "asustado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Y hace sonar el gong en medio de la noche.",
+    "texto_subtitulo": "Y hace sonar el gong en medio de la noche.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "plaza_colonial",
+     "personajes": [
+      {
+       "quien": "nina",
+       "gesto": "trabaja",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "gong"
+     ],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "El pueblo se despierta.",
+    "texto_subtitulo": "El pueblo se despierta.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "casa_actual",
+     "personajes": [
+      {
+       "quien": "vecinos",
+       "gesto": "tiembla",
+       "cara": "asustado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "En la isla viven más de seiscientas personas.",
+    "texto_subtitulo": "En la isla viven más de 600 personas.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "plaza_colonial",
+     "personajes": [
+      {
+       "quien": "vecinos",
+       "gesto": "camina",
+       "cara": "asustado"
+      }
+     ],
+     "objetos": [
+      "gong"
+     ],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Corren hacia los cerros, en plena oscuridad.",
+    "texto_subtitulo": "Corren hacia los cerros, en plena oscuridad.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "vecinos",
+       "gesto": "camina",
+       "cara": "asustado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Minutos después llega el mar.",
+    "texto_subtitulo": "Minutos después llega el mar.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mar",
+     "personajes": [],
+     "objetos": [],
+     "clima": "lluvia",
+     "tono": "tension",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "casa",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Entra unos trescientos metros en el pueblo.",
+    "texto_subtitulo": "Entra unos 300 metros en el pueblo.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "costa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "lluvia",
+     "tono": "tension",
+     "camara": "alejar",
+     "cartel": "300 METROS"
+    }
+   },
+   {
+    "texto_voz": "Hay muertos y desaparecidos. Es una noche muy triste.",
+    "texto_subtitulo": "Hay muertos y desaparecidos. Es una noche muy triste.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "vecinos",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Pero muchos ya estaban arriba gracias al gong.",
+    "texto_subtitulo": "Pero muchos ya estaban arriba gracias al gong.",
+    "hechos": [
+     "h5",
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "nina",
+       "gesto": "quieto",
+       "cara": "serio"
+      },
+      {
+       "quien": "padre",
+       "gesto": "quieto",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Hay una duda: quizás fue su padre quien se lo pidió.",
+    "texto_subtitulo": "Hay una duda: quizás fue su padre quien se lo pidió.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "casa_actual",
+     "personajes": [
+      {
+       "quien": "padre",
+       "gesto": "señala",
+       "cara": "preocupado"
+      },
+      {
+       "quien": "nina",
+       "gesto": "camina",
+       "cara": "asustado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Lo que nadie discute es quién lo hizo sonar.",
+    "texto_subtitulo": "Lo que nadie discute es quién lo hizo sonar.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "plaza_colonial",
+     "personajes": [
+      {
+       "quien": "nina",
+       "gesto": "quieto",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "gong"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   }
+  ]
+ },
+ "parte_2_alternativa": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió esperar."
+  },
+  "escenas": [
+   {
+    "texto_voz": "En la realidad no ocurrió esto, pero si hubieran elegido B…",
+    "texto_subtitulo": "En la realidad no ocurrió esto, pero si hubieran elegido B…",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "casa_actual",
+     "personajes": [
+      {
+       "quien": "nina",
+       "gesto": "piensa",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Habría buscado a un adulto para confirmar.",
+    "texto_subtitulo": "Habría buscado a un adulto para confirmar.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "casa_actual",
+     "personajes": [
+      {
+       "quien": "nina",
+       "gesto": "habla",
+       "cara": "asustado"
+      },
+      {
+       "quien": "padre",
+       "gesto": "piensa",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Es algo razonable. Pero toma minutos.",
+    "texto_subtitulo": "Es algo razonable. Pero toma minutos.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "costa",
+     "personajes": [
+      {
+       "quien": "padre",
+       "gesto": "camina",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "alejar",
+     "iconos": [
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Y esa noche solo había unos minutos antes del mar.",
+    "texto_subtitulo": "Y esa noche solo había unos minutos antes del mar.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "mar",
+     "personajes": [],
+     "objetos": [
+      "lanchas"
+     ],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "izquierda",
+     "iconos": [
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "El pueblo entero podría haber seguido durmiendo.",
+    "texto_subtitulo": "El pueblo entero podría haber seguido durmiendo.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "plaza_colonial",
+     "personajes": [],
+     "objetos": [
+      "gong"
+     ],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Quizás los botes habrían despertado a algunos.",
+    "texto_subtitulo": "Quizás los botes habrían despertado a algunos.",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "costa",
+     "personajes": [
+      {
+       "quien": "vecino",
+       "gesto": "camina",
+       "cara": "asustado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Pero muchos quizás no habrían llegado a tiempo al cerro.",
+    "texto_subtitulo": "Pero muchos quizás no habrían llegado a tiempo al cerro.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "vecino",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Ella no esperó: corrió a la plaza e hizo sonar el gong.",
+    "texto_subtitulo": "Ella no esperó: corrió a la plaza e hizo sonar el gong.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "plaza_colonial",
+     "personajes": [
+      {
+       "quien": "nina",
+       "gesto": "trabaja",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "gong"
+     ],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Si el mar se comporta raro, busca altura de inmediato.",
+    "texto_subtitulo": "Si el mar se comporta raro, busca altura de inmediato.",
+    "hechos": [
+     "h4",
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "nina",
+       "gesto": "señala",
+       "cara": "serio"
+      },
+      {
+       "quien": "vecinos",
+       "gesto": "camina",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   }
+  ]
+ },
+ "seo_y_copy": {
+  "palabra_clave": "Juan Fernández",
+  "titulo_parte_1": "La niña del gong de Juan Fernández",
+  "titulo_parte_2": "El gong que despertó a Juan Fernández",
+  "tiktok": {
+   "descripcion": "27 de febrero de 2010. En Juan Fernández casi no se sintió el terremoto, pero una niña ve algo raro en la bahía.",
+   "hashtags": [
+    "#historia",
+    "#chile",
+    "#27f",
+    "#juanfernandez"
+   ]
+  },
+  "reels": {
+   "descripcion": "Una niña de 12 años, un gong y un pueblo dormido. Así empezó la madrugada del 27F en Juan Fernández.",
+   "hashtags": [
+    "#historiadechile",
+    "#27f",
+    "#tsunami"
+   ]
+  },
+  "shorts": {
+   "descripcion": "Juan Fernández, 27F: qué sabía una niña de 12 años antes de decidir. Las versiones de esa noche no coinciden en todo.",
+   "hashtags": [
+    "#Historia",
+    "#Chile",
+    "#Tsunami",
+    "#Shorts"
+   ]
+  }
+ }
+}

@@ -647,3 +647,97 @@ def mapa_ruta(c, t, **_):
         linea(c, [a, b], 9, 0xC8302B)
     linea(c, [(68, -152), (96, -124)], 11, 0xC8302B)
     linea(c, [(96, -152), (68, -124)], 11, 0xC8302B)
+
+
+@objeto("gong", 300, "suelo")
+def gong(c, t, **_):
+    """Gong de emergencia colgado de un marco, vibrando."""
+    for x in (-130, 130):
+        linea(c, [(x, 0), (x, -470)], 26)
+        linea(c, [(x, -4), (x, -466)], 13, 0x8A5A33)
+    linea(c, [(-160, -470), (160, -470)], 26)
+    linea(c, [(-154, -470), (154, -470)], 13, 0x8A5A33)
+    with en(c, 0, -470, 1, 7 * math.sin(t * 8)):
+        for x in (-50, 50):
+            linea(c, [(x, 0), (x, 120)], 6)
+        elipse(c, 0, 200, 105, 0xD9A441, 9)
+        elipse(c, 0, 200, 72, 0xE9C45A, 5)
+        elipse(c, 0, 200, 26, 0xB9842E, 5)
+
+
+@objeto("arco", 900, "suelo")
+def arco(c, t, **_):
+    """Arco de fútbol visto de frente."""
+    for i in range(1, 15):
+        linea(c, [(-430 + i * 57, -400), (-430 + i * 57, 0)], 3, 0xDCE4E4)
+    for i in range(1, 8):
+        linea(c, [(-430, -i * 50), (430, -i * 50)], 3, 0xDCE4E4)
+    for puntos in ([(-435, 0), (-435, -410)], [(435, 0), (435, -410)], [(-435, -410), (435, -410)]):
+        linea(c, puntos, 28)
+        linea(c, puntos, 16, 0xF5F5F0)
+
+
+@objeto("pelota", 130, "suelo")
+def pelota(c, t, **_):
+    elipse(c, 0, -62, 60, 0xF5F5F0, 8)
+    with en(c, 0, -62, 1, 6 * math.sin(t)):
+        pts = [(24 * math.sin(k * math.tau / 5), -24 * math.cos(k * math.tau / 5)) for k in range(5)]
+        for x, y in pts:
+            linea(c, [(x, y), (x * 2.3, y * 2.3)], 5)
+        poli(c, pts, 0x23262E, 4)
+
+
+@objeto("sacos", 380, "suelo")
+def sacos(c, t, **_):
+    """Sacos de salitre."""
+    for x, y in ((-120, 0), (0, 0), (120, 0), (-60, -105), (60, -105), (0, -210)):
+        poli(c, [(x - 62, y), (x - 66, y - 60), (x - 44, y - 112), (x + 44, y - 112), (x + 66, y - 60), (x + 62, y)], 0xD8C49A, 8, True)
+        linea(c, [(x - 24, y - 92), (x + 24, y - 92)], 7, 0x8A6F48)
+
+
+@objeto("ficha", 190, "icono")
+def ficha(c, t, **_):
+    """Ficha con que se pagaba en las salitreras."""
+    elipse(c, 0, -95, 92, 0xB98A4A, 10)
+    elipse(c, 0, -95, 66, 0xD2A565, 6)
+    elipse(c, 0, -95, 20, 0x5A4632, 7)
+
+
+@objeto("jeringa", 200, "icono")
+def jeringa(c, t, **_):
+    with en(c, 0, -100, 1, 42):
+        linea(c, [(0, 70), (0, 118)], 7)
+        bloque(c, -30, -60, 60, 130, 0xEAF4F4, 8, 8)
+        relleno(c, caja(-23, -4, 46, 66), 0x4FA3CC)
+        linea(c, [(0, -60), (0, -108)], 14)
+        linea(c, [(-34, -110), (34, -110)], 14)
+        linea(c, [(-46, -60), (46, -60)], 12)
+
+
+@objeto("corona", 220, "icono")
+def corona(c, t, **_):
+    poli(c, [(-100, 0), (-112, -140), (-52, -76), (0, -170), (52, -76), (112, -140), (100, 0)], 0xE9B949, 9)
+    linea(c, [(-96, -24), (96, -24)], 9, 0xB9842E)
+    for x, y in ((-112, -146), (0, -176), (112, -146)):
+        elipse(c, x, y, 13, 0xC8302B, 6)
+
+
+@objeto("volcan", 300, "icono")
+def volcan(c, t, **_):
+    for x, y, r in ((-20, -215, 40), (34, -240, 46), (0, -285, 52)):
+        elipse(c, x, y + 4 * math.sin(t * 2 + x), r, 0x8A8580, 7)
+    poli(c, [(-150, 0), (-42, -170), (42, -170), (150, 0)], 0x6B5B52, 9)
+    poli(c, [(-42, -170), (42, -170), (24, -110), (4, -138), (-20, -100)], 0xE0632A, 6)
+
+
+@objeto("lanchas", 860, "agua")
+def lanchas(c, t, **_):
+    """Dos botes de pesca que chocan entre sí."""
+    k = math.sin(t * 3.2)
+    for x, lado, color in ((-225, 1, 0xC8432B), (225, -1, 0x2F78A8)):
+        with en(c, x + lado * 16 * k, 10 * math.sin(t * 2 + lado), 1, lado * (5 * k - 3)):
+            linea(c, [(0, -90), (0, -300)], 10)
+            bloque(c, -50, -190, 120, 110, 0xF1ECDF, 8, 6)
+            bloque(c, -30, -170, 60, 44, 0x4C6274, 6, 4)
+            poli(c, [(-205, -110), (205, -110), (150, 50), (-150, 50)], color, 9, sombra=caja(-210, 5, 420, 60))
+            linea(c, [(-190, -82), (190, -82)], 10, 0xF1ECDF)

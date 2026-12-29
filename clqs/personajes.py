@@ -24,6 +24,7 @@ class Persona:
     calzado: int = 0x1B1715
     bufanda: int | None = None
     arrugas: bool = False
+    talla: float = 1.
 
 
 def _p(**k):
@@ -38,6 +39,7 @@ TRAJES = {
     "mapuche": _p(corte="manta", abrigo=0x23252E, detalle=0xE9E2D0, pantalon=0x2E2A2A, gorro="cintillo", color_gorro=0xB5352C, peinado="largo", pelo=0x16110E, piel=0xC68A5C, calzado=0xB67C52),
     "guerrero_mapuche": _p(corte="cuero", abrigo=0x7A5638, detalle=0x54391F, pantalon=0x2E2A2A, gorro="cintillo", color_gorro=0xE9E2D0, peinado="largo", pelo=0x16110E, piel=0xC68A5C, calzado=0xB67C52),
     "andino": _p(corte="tunica", abrigo=0xA8452F, detalle=0xE9C45A, pantalon=0xC68A5C, gorro="cintillo", color_gorro=0xE9C45A, peinado="largo", pelo=0x16110E, piel=0xC68A5C, calzado=0x7A5638),
+    "gobernador_1641": _p(corte="jubon", abrigo=0x3B2F4A, detalle=0xD9B45A, pantalon=0x3B2F4A, gorro="fedora", color_gorro=0x2A2433, barba="barba", pelo=0x5A4632, calzado=0x3A2A22),
     # Independencia
     "oficial_1814": _p(corte="casaca", abrigo=0x24407A, detalle=0xB5352C, camisa=0xF1ECDF, pantalon=0xE9E2D0, gorro="bicornio", color_gorro=0x17181F, calzado=0x17130F),
     "soldado_1814": _p(corte="casaca", abrigo=0x2F5488, detalle=0xE9E2D0, camisa=0xF1ECDF, pantalon=0xD8D2C2, gorro="morrion", color_gorro=0x17181F, calzado=0x17130F),
@@ -47,6 +49,10 @@ TRAJES = {
     # Siglo XIX y comienzos del XX
     "marino_1879": _p(corte="levita", abrigo=0x1B2540, detalle=0xE9B949, camisa=0xF1ECDF, pantalon=0x1B2540, gorro="quepis", color_gorro=0x1B2540, barba="bigote"),
     "marinero_1879": _p(corte="marinera", abrigo=0xE9E5DA, detalle=0x2C4A7C, pantalon=0xE9E5DA, gorro="gorra_marinero", color_gorro=0x1B2540),
+    "frances_1861": _p(corte="levita", abrigo=0x4A3558, detalle=0xE9B949, pantalon=0x3A3029, peinado="largo", pelo=0x1E1712, barba="barba"),
+    "pampino": _p(corte="camisa", abrigo=0xD8C7A0, detalle=0x8C3B2E, pantalon=0x5A5866, gorro="sombrero_paja", color_gorro=0xE0C88E, barba="bigote", piel=0xCF9468, calzado=0x4F3B2A),
+    "pampina": _p(corte="vestido", abrigo=0x4E6A86, camisa=0xE9E2D0, detalle=0x33475C, peinado="moño", pelo=0x2A1C14, piel=0xCF9468, bufanda=0xC9B48A, calzado=0x3A2A22),
+    "militar_1907": _p(corte="levita", abrigo=0x3E4E6A, detalle=0xB5352C, pantalon=0x8C2F2B, gorro="quepis", color_gorro=0x3E4E6A, barba="bigote", calzado=0x17130F),
     "marino_1916": _p(corte="levita", abrigo=0x24344F, detalle=0xE9B949, pantalon=0x1D2433, gorro="gorra_marina", color_gorro=0x1C2A44, barba="bigote"),
     "almirante": _p(corte="levita", abrigo=0x1B2334, detalle=0xE9B949, pantalon=0x1B2334, peinado="calvo", pelo=0xB9B4AA, barba="barba", arrugas=True),
     "explorador": _p(corte="chaqueta", abrigo=0x5B4A3A, pantalon=0x3A3029, peinado="raya", arrugas=True),
@@ -68,6 +74,11 @@ TRAJES = {
     "cientifica": _p(corte="bata", abrigo=0xF1F0EA, camisa=0x5E8C9A, detalle=0x5E8C9A, pantalon=0x33475C, peinado="largo", pelo=0x4A2C1C),
     "vecina": _p(corte="camisa", abrigo=0xC96A4B, detalle=0xA24E34, pantalon=0x33475C, peinado="largo", pelo=0x2A1C14, calzado=0xE9E2D0),
     "joven": _p(corte="camisa", abrigo=0x4F8A78, detalle=0x3A6B5C, pantalon=0x33415C, peinado="corto", calzado=0xE9E2D0),
+    "nina": _p(corte="sueter", abrigo=0xD9728A, pantalon=0x3F5C86, peinado="largo", pelo=0x3A2418, calzado=0xE9E2D0, talla=.87),
+    "futbolista": _p(corte="camisa", abrigo=0xC8302B, detalle=0x2C4A9C, pantalon=0x2C4A9C, pelo=0x16110E, piel=0xC68A5C, calzado=0xE9B949),
+    "arquero": _p(corte="camisa", abrigo=0x4FA36B, detalle=0x2A5C3C, pantalon=0x2A5C3C, pelo=0x16110E, piel=0xD99C70, barba="sombra", calzado=0xE9E2D0),
+    "rival": _p(corte="camisa", abrigo=0x9CC9E8, detalle=0x23262E, pantalon=0x23262E, pelo=0x5A3A22, barba="barba", calzado=0xE9E2D0),
+    "medico": _p(corte="bata", abrigo=0xF1F0EA, camisa=0x4F8A78, detalle=0x4F8A78, pantalon=0x2B3550, peinado="raya", pelo=0x6B645C, arrugas=True),
     "abuela": _p(corte="vestido", abrigo=0x8A6FA0, camisa=0xF1ECDF, detalle=0x65507A, peinado="moño", pelo=0xD5D1CA, arrugas=True, calzado=0x3A2A22),
     "abuelo": _p(corte="sueter", abrigo=0x7A8B5E, pantalon=0x4F473C, peinado="calvo", pelo=0xD5D1CA, barba="bigote", arrugas=True),
 }
@@ -372,6 +383,7 @@ def persona(c, p, x, y, escala, t, gesto="quieto", cara="serio", mira=0., habla=
     hi, ci, hd, cd = GESTOS[gesto](t + fase)
     if lleva and gesto == "quieto":
         hd, cd = 30, 70
+    escala *= p.talla
     resp, anda = math.sin(t * 2.1 + fase), math.sin(t * 7 + fase) if gesto == "camina" else 0
     ladeo = {"trabaja": 5 + 3 * math.sin((t + fase) * 5), "abatido": 1.5}.get(gesto, 0)
     relleno(c, circulo(x, y + 4, 190 * escala, 26 * escala), 0x000000, 70)

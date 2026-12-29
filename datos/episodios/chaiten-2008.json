@@ -1,0 +1,822 @@
+{
+ "id": "chaiten-2008",
+ "parte_1": {
+  "escenas": [
+   {
+    "texto_voz": "Tu casa sigue ahí. Pero ya no puedes vivir en ella.",
+    "texto_subtitulo": "Tu casa sigue ahí. Pero ya no puedes vivir en ella.",
+    "hechos": [
+     "h5",
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "pueblo_ceniza",
+     "personajes": [
+      {
+       "quien": "vecino",
+       "gesto": "quieto",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "humo",
+     "tono": "gris",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Un volcán despertó sin que nadie lo esperara.",
+    "texto_subtitulo": "Un volcán despertó sin que nadie lo esperara.",
+    "hechos": [
+     "h1",
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "pueblo_ceniza",
+     "personajes": [],
+     "objetos": [],
+     "clima": "humo",
+     "tono": "tension",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "volcan",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Es Chaitén, en el sur de Chile. Mayo de dos mil ocho.",
+    "texto_subtitulo": "Es Chaitén, en el sur de Chile. Mayo de 2008.",
+    "hechos": [
+     "h1"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "alejar",
+     "ruta": [
+      "Chaitén"
+     ]
+    }
+   },
+   {
+    "texto_voz": "El volcán está a solo diez kilómetros de tu calle.",
+    "texto_subtitulo": "El volcán está a solo 10 kilómetros de tu calle.",
+    "hechos": [
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "casa_actual",
+     "personajes": [
+      {
+       "quien": "familia",
+       "gesto": "tiembla",
+       "cara": "asustado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "izquierda",
+     "iconos": [
+      {
+       "objeto": "volcan",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Los evacúan a todos. Tú sales en barco.",
+    "texto_subtitulo": "Los evacúan a todos. Tú sales en barco.",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "puerto",
+     "personajes": [
+      {
+       "quien": "vecino",
+       "gesto": "abatido",
+       "cara": "triste"
+      },
+      {
+       "quien": "familia",
+       "gesto": "quieto",
+       "cara": "asustado"
+      }
+     ],
+     "objetos": [
+      "lanchas"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Días después, el río entra al pueblo con barro.",
+    "texto_subtitulo": "Días después, el río entra al pueblo con barro.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "barrial",
+     "personajes": [],
+     "objetos": [],
+     "clima": "lluvia",
+     "tono": "gris",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "gota",
+       "tachado": false
+      },
+      {
+       "objeto": "casa",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Pasan los meses. Y llega una noticia peor.",
+    "texto_subtitulo": "Pasan los meses. Y llega una noticia peor.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "casa_actual",
+     "personajes": [
+      {
+       "quien": "vecino",
+       "gesto": "sostiene",
+       "cara": "preocupado",
+       "lleva": "carta"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "El gobierno dice que la ciudad es inviable.",
+    "texto_subtitulo": "El gobierno dice que la ciudad es inviable.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "autoridad",
+       "gesto": "habla",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "izquierda",
+     "iconos": [
+      {
+       "objeto": "casa",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Prometen una ciudad nueva, lejos de ahí.",
+    "texto_subtitulo": "Prometen una ciudad nueva, lejos de ahí.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "autoridad",
+       "gesto": "señala",
+       "cara": "serio"
+      },
+      {
+       "quien": "vecino",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "casa",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Volver es vivir sin servicios y junto a un volcán.",
+    "texto_subtitulo": "Volver es vivir sin servicios y junto a un volcán.",
+    "hechos": [
+     "h3",
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "pueblo_ceniza",
+     "personajes": [
+      {
+       "quien": "vecino",
+       "gesto": "piensa",
+       "cara": "preocupado",
+       "lleva": "farol"
+      }
+     ],
+     "objetos": [],
+     "clima": "humo",
+     "tono": "noche",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Irte es dejar toda tu vida bajo la ceniza.",
+    "texto_subtitulo": "Irte es dejar toda tu vida bajo la ceniza.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "costa",
+     "personajes": [
+      {
+       "quien": "familia",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "alejar"
+    }
+   }
+  ],
+  "cierre_votacion": [
+   "¿Qué habrías hecho tú?",
+   "A: volver al pueblo.",
+   "B: empezar en otro lugar.",
+   "Deja tu letra y dime por qué."
+  ]
+ },
+ "parte_2_real": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió volver al pueblo. Algunos vecinos también.",
+   "pocos_votos": "Con {{votos_total}} votos, esto fue lo que hicieron algunos vecinos.",
+   "empate": "Empate. Entonces manda lo que hicieron esos vecinos."
+  },
+  "escenas": [
+   {
+    "texto_voz": "Unos pocos regresan, aunque está prohibido.",
+    "texto_subtitulo": "Unos pocos regresan, aunque está prohibido.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "pueblo_ceniza",
+     "personajes": [
+      {
+       "quien": "vecino",
+       "gesto": "camina",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [],
+     "clima": "humo",
+     "tono": "gris",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Ese verano son apenas unos veinte.",
+    "texto_subtitulo": "Ese verano son apenas unos 20.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "pueblo_ceniza",
+     "personajes": [
+      {
+       "quien": "vecinos",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "No hay electricidad ni agua potable.",
+    "texto_subtitulo": "No hay electricidad ni agua potable.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "casa_actual",
+     "personajes": [
+      {
+       "quien": "vecino",
+       "gesto": "quieto",
+       "cara": "serio",
+       "lleva": "farol"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "alejar",
+     "iconos": [
+      {
+       "objeto": "gota",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Pero limpian, reparan y se quedan.",
+    "texto_subtitulo": "Pero limpian, reparan y se quedan.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "barrial",
+     "personajes": [
+      {
+       "quien": "vecinos",
+       "gesto": "trabaja",
+       "cara": "decidido",
+       "lleva": "pala"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "El Estado insiste en mudar la ciudad.",
+    "texto_subtitulo": "El Estado insiste en mudar la ciudad.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "autoridad",
+       "gesto": "señala",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Pero la ciudad nueva nunca se construye.",
+    "texto_subtitulo": "Pero la ciudad nueva nunca se construye.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "autoridad",
+       "gesto": "quieto",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "casa",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "En diciembre de dos mil diez cambia todo.",
+    "texto_subtitulo": "En diciembre de 2010 cambia todo.",
+    "hechos": [
+     "h10"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "autoridad",
+       "gesto": "sostiene",
+       "cara": "serio",
+       "lleva": "carta"
+      },
+      {
+       "quien": "vecino",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Aceptan que se puede vivir en el sector norte.",
+    "texto_subtitulo": "Aceptan que se puede vivir en el sector norte.",
+    "hechos": [
+     "h10"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "costa",
+     "personajes": [
+      {
+       "quien": "vecinos",
+       "gesto": "celebra",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "En dos mil trece ya vivían ahí unas tres mil cuatrocientas personas.",
+    "texto_subtitulo": "En 2013 ya vivían ahí unas 3.400 personas.",
+    "hechos": [
+     "h11"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "casa_actual",
+     "personajes": [
+      {
+       "quien": "familia",
+       "gesto": "quieto",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "persona",
+       "tachado": false
+      },
+      {
+       "objeto": "casa",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "No todos volvieron. Muchas familias se quedaron lejos.",
+    "texto_subtitulo": "No todos volvieron. Muchas familias se quedaron lejos.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "puerto",
+     "personajes": [
+      {
+       "quien": "familia",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Y el volcán sigue ahí, a diez kilómetros.",
+    "texto_subtitulo": "Y el volcán sigue ahí, a 10 kilómetros.",
+    "hechos": [
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "alejar",
+     "ruta": [
+      "Chaitén"
+     ]
+    }
+   }
+  ]
+ },
+ "parte_2_alternativa": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió empezar en otro lugar."
+  },
+  "escenas": [
+   {
+    "texto_voz": "En la realidad no ocurrió esto, pero si hubieran elegido B…",
+    "texto_subtitulo": "En la realidad no ocurrió esto, pero si hubieran elegido B…",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "puerto",
+     "personajes": [
+      {
+       "quien": "vecino",
+       "gesto": "piensa",
+       "cara": "triste"
+      },
+      {
+       "quien": "familia",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Todos habrían esperado la ciudad nueva.",
+    "texto_subtitulo": "Todos habrían esperado la ciudad nueva.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "casa_actual",
+     "personajes": [
+      {
+       "quien": "familia",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Con calles seguras, lejos del río.",
+    "texto_subtitulo": "Con calles seguras, lejos del río.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "autoridad",
+       "gesto": "señala",
+       "cara": "feliz"
+      },
+      {
+       "quien": "vecinos",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar",
+     "iconos": [
+      {
+       "objeto": "casa",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Pero esa ciudad podría haber tardado muchos años.",
+    "texto_subtitulo": "Pero esa ciudad podría haber tardado muchos años.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "autoridad",
+       "gesto": "piensa",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "izquierda",
+     "iconos": [
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Mientras tanto, cada familia habría hecho otra vida.",
+    "texto_subtitulo": "Mientras tanto, cada familia habría hecho otra vida.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "puerto",
+     "personajes": [
+      {
+       "quien": "familia",
+       "gesto": "camina",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "lanchas"
+     ],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Y Chaitén quizás sería hoy un pueblo vacío, bajo la ceniza.",
+    "texto_subtitulo": "Y Chaitén quizás sería hoy un pueblo vacío, bajo la ceniza.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "pueblo_ceniza",
+     "personajes": [],
+     "objetos": [],
+     "clima": "humo",
+     "tono": "gris",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "persona",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Habría menos riesgo. Pero también menos historia.",
+    "texto_subtitulo": "Habría menos riesgo. Pero también menos historia.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "costa",
+     "personajes": [
+      {
+       "quien": "vecino",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Muchas familias sí eligieron ese camino.",
+    "texto_subtitulo": "Muchas familias sí eligieron ese camino.",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "puerto",
+     "personajes": [
+      {
+       "quien": "familia",
+       "gesto": "camina",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Otras volvieron. Y Chaitén sigue en el mapa.",
+    "texto_subtitulo": "Otras volvieron. Y Chaitén sigue en el mapa.",
+    "hechos": [
+     "h10",
+     "h11"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "acercar",
+     "ruta": [
+      "Puerto Montt",
+      "Chaitén"
+     ]
+    }
+   }
+  ]
+ },
+ "seo_y_copy": {
+  "palabra_clave": "Chaitén",
+  "titulo_parte_1": "Chaitén: el pueblo que un volcán obligó a dejar",
+  "titulo_parte_2": "Chaitén: los vecinos que volvieron",
+  "tiktok": {
+   "descripcion": "En 2008 el volcán Chaitén despertó y todo un pueblo tuvo que salir. Meses después, sus vecinos enfrentan otra decisión.",
+   "hashtags": [
+    "#historia",
+    "#chile",
+    "#chaiten",
+    "#volcan"
+   ]
+  },
+  "reels": {
+   "descripcion": "Ceniza, barro y una ciudad declarada inviable. Chaitén en 2009, visto desde un vecino que perdió su calle.",
+   "hashtags": [
+    "#historiadechile",
+    "#chaiten",
+    "#patagonia"
+   ]
+  },
+  "shorts": {
+   "descripcion": "Volcán Chaitén, 2008: miles de evacuados y una pregunta difícil sobre el lugar donde uno vive.",
+   "hashtags": [
+    "#Historia",
+    "#Chile",
+    "#Volcan",
+    "#Shorts"
+   ]
+  }
+ }
+}

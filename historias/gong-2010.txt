@@ -1,0 +1,82 @@
+id: gong-2010
+titulo: La niña que tocó el gong en Juan Fernández
+anio: 2010
+sello: 27 DE FEBRERO DE 2010 · JUAN FERNÁNDEZ
+protagonista: Una niña de 12 años en la isla Robinson Crusoe
+a: Correr a tocar el gong
+b: Esperar a estar segura
+real: A
+sabia: Es de noche y todos duermen
+sabia: Apenas se sintió un temblor en la isla
+sabia: Los botes de la bahía chocan entre sí
+sabia: No hay ninguna alarma oficial
+f1: El Universo, niña de 12 años alertó del tsunami en isla chilena | https://www.eluniverso.com/2010/03/01/1/1361/nina-12-ano-alerto-tsunami-isla-chilena.html
+f2: KHSU, Shaky Ground | https://www.khsu.org/regional-interests/2018-03-06/shaky-ground-martina-child-hero
+f3: Meganoticias, la niña del gong | https://www.meganoticias.cl/nacional/358153-nina-gong-martinna-maturana-alerto-tsunami-juan-fernandez-terremoto-27f-12-11-2021.html
+h1: El 27 de febrero de 2010 un terremoto de magnitud 8,8 golpeó el centro y sur de Chile. | f1 f2
+h2: En la isla Robinson Crusoe el movimiento apenas se sintió. | f1 f2
+h3: Una llamada desde el continente avisó a la familia que había un gran terremoto. | f1 f2
+h4: Una niña de 12 años vio que los botes de la bahía se movían y chocaban entre sí. | f1 f2
+h5: La niña corrió a la plaza y tocó el gong de emergencia. | f1 f2 f3
+h6: Los vecinos despertaron y corrieron hacia los cerros minutos antes de las olas. | f1 f2
+h7: En la isla vivían entre 600 y 700 personas. | f1 f2
+h8: El mar entró unos 300 metros en el pueblo. | f1
+h9: Hubo muertos y desaparecidos en la isla. | f1 f2
+disputa: Las versiones difieren: en una, la niña corre por decisión propia. En otra, su padre le pide tocar el gong minutos después de la llamada.
+disputa: Las primeras cifras de víctimas de la isla cambiaron con los días.
+dibujo: EL GONG
+elenco: nina = nina
+elenco: padre = abuelo pelo=0x2A1C14 arrugas=0
+elenco: vecinos = vecina grupo=4
+elenco: vecino = joven
+lugares: casa_actual costa bosque mar plaza_colonial puerto
+objetos: gong telefono farol reloj casa persona lanchas radio
+punto: Juan Fernández -33.64 -78.83
+punto: Concepción -36.83 -73.05
+portada: costa nina.señala.asustado +gong %noche
+
+== parte_1
+Los botes se golpean solos. Y todos duermen. | h4 @mar +lanchas %noche
+Solo tú los estás mirando. | h4 @casa_actual nina.señala.asustado %noche
+Tienes [doce=12] años y vives en Juan Fernández. | h4 @mapa >Juan_Fernández
+Es la madrugada del [veintisiete=27] de febrero de [dos mil diez=2010]. | h1 @casa_actual nina.quieto.preocupado %noche !reloj
+Aquí apenas se movió el suelo. | h2 @costa vecino.quieto.serio %noche
+Pero suena el teléfono: hubo un gran terremoto. | h1,h3 @casa_actual padre.habla.preocupado.telefono nina.quieto.asustado %tension
+Fue muy lejos, en el continente. | h1 @mapa >Concepción;Juan_Fernández
+En la isla no suena ninguna alarma. | @plaza_colonial %noche !-radio
+En la plaza hay un gong para las emergencias. | h5 @plaza_colonial +gong %noche
+Si lo tocas y no pasa nada, asustas a todo el pueblo. | h7 @casa_actual vecinos.quieto.enojado %gris
+Si esperas y el mar viene, quizás no haya tiempo. | @costa nina.piensa.asustado +gong %tension
+== real
+% El {{pct}} eligió tocar el gong. Ella también.
+0 Con {{votos_total}} votos, esto fue lo que hizo la niña.
+= Empate. Entonces manda lo que hizo la niña.
+Sale corriendo de noche hacia la plaza. | h5 @costa nina.camina.asustado %noche
+Y hace sonar el gong en medio de la noche. | h5 @plaza_colonial nina.trabaja.decidido +gong %tension
+El pueblo se despierta. | h6 @casa_actual vecinos.tiembla.asustado %noche
+En la isla viven más de [seiscientas=600] personas. | h7 @plaza_colonial vecinos.camina.asustado +gong %noche
+Corren hacia los cerros, en plena oscuridad. | h6 @bosque vecinos.camina.asustado %noche
+Minutos después llega el mar. | h6 @mar ~lluvia %tension !casa
+Entra unos [trescientos=300] metros en el pueblo. | h8 @costa $300_METROS ~lluvia %tension
+Hay muertos y desaparecidos. Es una noche muy triste. | h9 @bosque vecinos.abatido.triste %gris
+Pero muchos ya estaban arriba gracias al gong. | h5,h6 @bosque nina.quieto.serio padre.quieto.triste %calido
+Hay una duda: quizás fue su padre quien se lo pidió. | @casa_actual padre.señala.preocupado nina.camina.asustado %noche
+Lo que nadie discute es quién lo hizo sonar. | h5 @plaza_colonial nina.quieto.decidido +gong %calido
+== alt
+% El {{pct}} eligió esperar.
+aviso | @casa_actual nina.piensa.preocupado %noche
+* Habría buscado a un adulto para confirmar. | @casa_actual nina.habla.asustado padre.piensa.serio %noche
+* Es algo razonable. Pero toma minutos. | @costa padre.camina.preocupado %noche !reloj
+* Y esa noche solo había unos minutos antes del mar. | h6 @mar +lanchas %tension !reloj
+* El pueblo entero podría haber seguido durmiendo. | @plaza_colonial +gong %noche
+* Quizás los botes habrían despertado a algunos. | h4 @costa vecino.camina.asustado %noche
+* Pero muchos quizás no habrían llegado a tiempo al cerro. | h6 @bosque vecino.abatido.triste %gris
+Ella no esperó: corrió a la plaza e hizo sonar el gong. | h5 @plaza_colonial nina.trabaja.decidido +gong %tension
+Si el mar se comporta raro, busca altura de inmediato. | h4,h6 @bosque nina.señala.serio vecinos.camina.serio %calido
+== seo
+clave: Juan Fernández
+titulo_1: La niña del gong de Juan Fernández
+titulo_2: El gong que despertó a Juan Fernández
+tiktok: 27 de febrero de 2010. En Juan Fernández casi no se sintió el terremoto, pero una niña ve algo raro en la bahía. | historia chile 27f juanfernandez
+reels: Una niña de 12 años, un gong y un pueblo dormido. Así empezó la madrugada del 27F en Juan Fernández. | historiadechile 27f tsunami
+shorts: Juan Fernández, 27F: qué sabía una niña de 12 años antes de decidir. Las versiones de esa noche no coinciden en todo. | Historia Chile Tsunami Shorts

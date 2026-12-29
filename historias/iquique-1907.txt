@@ -1,0 +1,85 @@
+id: iquique-1907
+titulo: La huelga del salitre en la escuela Santa María
+anio: 1907
+sello: 21 DE DICIEMBRE DE 1907 · IQUIQUE
+protagonista: Un trabajador salitrero en huelga
+a: Quedarse en la escuela
+b: Salir de la escuela
+real: A
+sabia: Llevan días esperando una respuesta de las compañías
+sabia: Las compañías no negocian si no vuelven al trabajo
+sabia: Una orden militar exige dejar la escuela
+sabia: Si se van, temen perder la huelga
+f1: Memoria Chilena, matanza de la escuela Santa María de Iquique | https://www.memoriachilena.gob.cl/602/w3-article-3604.html
+f2: Wikipedia, matanza de la escuela Santa María | https://en.wikipedia.org/wiki/Santa_Mar%C3%ADa_School_massacre
+h1: La huelga comenzó el 10 de diciembre de 1907 en la oficina salitrera San Lorenzo. | f1 f2
+h2: Miles de trabajadores bajaron a Iquique y se alojaron en la escuela Domingo Santa María. Había también mujeres y niños. | f1 f2
+h3: Pedían que les pagaran en dinero y no en fichas. | f1 f2
+h4: También pedían un salario de 18 peniques y balanzas para revisar el peso en las tiendas. | f2
+h5: Las compañías se negaron a negociar mientras no volvieran al trabajo. | f1 f2
+h6: El 21 de diciembre las autoridades ordenaron que los huelguistas dejaran la escuela y fueran al Club Hípico. | f1 f2
+h7: Los huelguistas se negaron a salir. | f1 f2
+h8: El general Roberto Silva Renard ordenó disparar contra la multitud. | f1 f2
+h10: La huelga terminó sin que se cumplieran las peticiones. | f2
+h9: No se sabe cuántas personas murieron. Las cifras van de 140 hasta más de 2.000. | f1 f2
+disputa: El número de muertos nunca se estableció. Los informes oficiales hablan de menos de 200 y otras estimaciones superan los 2.000.
+disputa: Las fuentes tampoco coinciden en el total de huelguistas reunidos en Iquique.
+dibujo: IQUIQUE 1907
+elenco: obrero = pampino
+elenco: obreros = pampino grupo=5
+elenco: madre = pampina
+elenco: soldados = militar_1907 grupo=4
+elenco: general = militar_1907 nombre=Silva_Renard barba=barba pelo=0x8A847A
+elenco: patron = civil_1900
+lugares: salitrera desierto escuela puerto oficina
+objetos: ficha sacos reloj pan carta persona cajas telegrama
+punto: Iquique -20.21 -70.15
+portada: salitrera obrero.quieto.decidido +sacos %calido
+
+== parte_1
+Te dan una orden: sal de aquí, o disparan. | h6,h8 @escuela obrero.quieto.preocupado soldados.quieto.serio %tension
+Contigo hay miles de personas. Y también familias. | h2 @escuela obreros.quieto.serio madre.quieto.preocupado
+Trabajas en el salitre, en pleno desierto. | h1 @salitrera obrero.trabaja.serio +sacos %calido
+No te pagan con dinero. Te pagan con fichas. | h3 @oficina obrero.sostiene.triste !ficha !-pan
+Diciembre de [mil novecientos siete=1907]. Empieza la huelga. | h1 @salitrera obreros.celebra.decidido %tension
+Miles bajan a Iquique a pedir una respuesta. | h2 @mapa >Iquique
+Quieren salario en dinero y balanzas justas. | h3,h4 @desierto obreros.camina.decidido ~polvo %calido
+Se alojan en la escuela Santa María. | h2 @escuela obreros.quieto.serio
+Las compañías contestan: primero vuelvan al trabajo. | h5 @oficina patron.señala.serio %gris
+El día [veintiuno=21] llega la orden de irse al Club Hípico. | h6 @puerto general.señala.serio soldados.quieto.serio %tension
+Si sales, quizás se acabe la huelga sin acuerdo. | @desierto obreros.abatido.triste %gris
+Si te quedas, desobedeces a un ejército armado. | @escuela obrero.piensa.preocupado madre.quieto.preocupado %tension
+== real
+% El {{pct}} eligió quedarse. Los huelguistas también.
+0 Con {{votos_total}} votos, esto fue lo que hicieron los huelguistas.
+= Empate. Entonces manda lo que ocurrió ese día.
+Los huelguistas se niegan a salir. | h7 @escuela obreros.quieto.decidido %tension
+Llevan días pidiendo lo mismo. Y se quedan juntos. | h3,h7 @escuela obrero.quieto.decidido madre.quieto.serio
+Afuera, el general Silva Renard espera con sus tropas. | h8 @puerto general.quieto.serio soldados.quieto.serio %tension
+Entonces da la orden de disparar contra la multitud. | h8 @puerto general.señala.enojado %gris
+Entre la multitud hay mujeres y niños. | h2,h8 @escuela %gris !-persona !-persona !-persona
+Hasta hoy no se sabe cuántas personas murieron. | h9 @desierto obrero.abatido.triste %gris
+Los informes oficiales hablan de menos de doscientas. | h9 @oficina patron.sostiene.serio.carta %gris
+Otras estimaciones superan las [dos mil=2.000]. | h9 @desierto madre.abatido.triste %noche
+La huelga termina sin que cumplan lo pedido. | h10 @salitrera obreros.camina.triste %gris
+Pedían algo simple: que les pagaran con dinero. | h3 @desierto obrero.quieto.triste !ficha
+Por eso Chile todavía recuerda la escuela Santa María. | h9 @escuela madre.quieto.serio obrero.quieto.serio %calido
+== alt
+% El {{pct}} eligió salir de la escuela.
+aviso | @escuela obrero.camina.serio madre.camina.preocupado
+* Miles de personas habrían caminado al Club Hípico. | h6 @puerto obreros.camina.serio %gris
+* Quizás ese día nadie habría disparado. | @puerto soldados.quieto.serio general.quieto.serio
+* Muchas familias podrían haber vuelto a casa. | @desierto madre.camina.feliz obrero.camina.serio %calido
+* Pero las compañías seguían sin querer negociar. | h5 @oficina patron.quieto.serio %gris !-carta
+* Lejos de la escuela, la huelga habría perdido fuerza. | @desierto obreros.abatido.triste ~polvo %gris
+* Quizás las fichas habrían seguido años igual. | h3 @salitrera obrero.abatido.triste !ficha
+* O quizás alguien habría buscado un acuerdo. | @oficina patron.habla.serio obrero.habla.serio %calido
+Nadie lo sabe. Ellos se quedaron, y hubo una matanza. | h7,h8 @escuela %gris !-persona !-persona
+La responsabilidad fue de quien ordenó disparar. | h8 @puerto general.quieto.serio %gris
+== seo
+clave: escuela Santa María
+titulo_1: Iquique 1907: la huelga de la escuela Santa María
+titulo_2: Qué pasó en la escuela Santa María de Iquique
+tiktok: Diciembre de 1907. Miles de trabajadores salitreros esperan una respuesta en la escuela Santa María de Iquique. | historia chile salitre iquique
+reels: En las salitreras pagaban con fichas. Miles bajaron a la escuela Santa María para pedir un salario en dinero. | historiadechile salitreras iquique1907
+shorts: Escuela Santa María de Iquique, 1907, contada desde un trabajador del salitre y sin mostrar violencia. | Historia Chile Salitreras Shorts

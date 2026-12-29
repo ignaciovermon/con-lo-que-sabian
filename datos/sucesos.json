@@ -2300,6 +2300,1682 @@
   "tipo": "futuro"
  },
  {
+  "id": "chaiten-2008",
+  "titulo": "Chaitén: volver al pueblo del volcán",
+  "anio": 2009,
+  "sello": "FEBRERO DE 2009 · CHAITÉN",
+  "protagonista": "Un vecino evacuado de Chaitén",
+  "lo_que_sabia": [
+   "El volcán está a unos 10 kilómetros y sigue activo",
+   "El río se desbordó y cubrió parte del pueblo",
+   "El gobierno declaró inviable la ciudad",
+   "Se promete una ciudad nueva en Santa Bárbara"
+  ],
+  "opcion_a": "Volver al pueblo",
+  "opcion_b": "Empezar en otro lugar",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "En mayo de 2008 el volcán Chaitén entró en erupción.",
+    "fuentes": [
+     "f1",
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "No había erupciones registradas del volcán en tiempos recientes.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "El pueblo está a unos 10 kilómetros del volcán.",
+    "fuentes": [
+     "f1",
+     "f3"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Miles de personas fueron evacuadas, muchas en barco.",
+    "fuentes": [
+     "f1",
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "El río Blanco se desbordó e inundó el pueblo con barro y ceniza.",
+    "fuentes": [
+     "f1",
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "En febrero de 2009 el gobierno declaró inviable la ciudad.",
+    "fuentes": [
+     "f2"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "El plan era construir una ciudad nueva en Santa Bárbara, a unos 10 kilómetros.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "La ciudad nueva no se construyó.",
+    "fuentes": [
+     "f2"
+    ]
+   },
+   {
+    "id": "h9",
+    "texto": "Desde junio de 2008 algunos vecinos volvieron aunque estaba prohibido. No había electricidad ni agua potable. En el verano siguiente eran más de 20.",
+    "fuentes": [
+     "f2"
+    ]
+   },
+   {
+    "id": "h10",
+    "texto": "En diciembre de 2010 el Estado aceptó que se podía vivir en el sector norte.",
+    "fuentes": [
+     "f2"
+    ]
+   },
+   {
+    "id": "h11",
+    "texto": "Una estimación del censo de 2013 contó unos 3.400 habitantes.",
+    "fuentes": [
+     "f2"
+    ]
+   }
+  ],
+  "disputas": [
+   "No todos volvieron: muchas familias se quedaron en otras ciudades. Aquí se cuenta el camino de quienes regresaron.",
+   "Las fuentes difieren en el número de evacuados: van de unos 5.000 a más de 7.000, según si cuentan otros pueblos."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Memoria Chilena, erupción del volcán Chaitén",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-92768.html"
+   },
+   {
+    "id": "f2",
+    "nombre": "The Clinic, la reconquista de Chaitén",
+    "url": "https://www.theclinic.cl/2013/07/23/la-reconquista-de-chaiten/"
+   },
+   {
+    "id": "f3",
+    "nombre": "USGS, manejo de la emergencia de Chaitén",
+    "url": "https://volcanoes.usgs.gov/volcanic_ash/chaiten_emergency_management.html"
+   }
+  ],
+  "dibujo": {
+   "titulo": "CHAITÉN",
+   "elenco": {
+    "vecino": {
+     "traje": "abuelo",
+     "nombre": "Vecino",
+     "gorro": "lana",
+     "color_gorro": "0x2E4260"
+    },
+    "familia": {
+     "traje": "vecina",
+     "grupo": 3
+    },
+    "vecinos": {
+     "traje": "joven",
+     "grupo": 4
+    },
+    "autoridad": {
+     "traje": "autoridad"
+    }
+   },
+   "lugares": [
+    "pueblo_ceniza",
+    "casa_actual",
+    "puerto",
+    "costa",
+    "bosque",
+    "oficina",
+    "barrial"
+   ],
+   "objetos": [
+    "volcan",
+    "casa",
+    "lanchas",
+    "pala",
+    "farol",
+    "carta",
+    "persona",
+    "gota",
+    "telefono",
+    "reloj"
+   ],
+   "portada": {
+    "lugar": "pueblo_ceniza",
+    "personajes": [
+     {
+      "quien": "vecino",
+      "gesto": "quieto",
+      "cara": "triste"
+     }
+    ],
+    "objetos": [],
+    "clima": "humo",
+    "tono": "gris",
+    "camara": "acercar"
+   },
+   "puntos": {
+    "Chaitén": [
+     -42.92,
+     -72.71
+    ],
+    "Puerto Montt": [
+     -41.47,
+     -72.94
+    ]
+   }
+  },
+  "estado": "pendiente_revision_humana"
+ },
+ {
+  "id": "copa-2015",
+  "titulo": "El penal que le dio a Chile su primera copa",
+  "anio": 2015,
+  "sello": "4 DE JULIO DE 2015 · SANTIAGO",
+  "protagonista": "Alexis Sánchez, delantero de Chile",
+  "lo_que_sabia": [
+   "Si anota, Chile gana su primera Copa América",
+   "Argentina ya falló dos penales",
+   "Un tiro suave por el centro falla si el arquero no se mueve",
+   "Un tiro fuerte puede irse por arriba"
+  ],
+  "opcion_a": "Picarla suave",
+  "opcion_b": "Patear fuerte",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "El 4 de julio de 2015 Chile y Argentina jugaron la final de la Copa América en el Estadio Nacional.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "El partido terminó 0-0 después de 120 minutos.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "Hubo 45.693 espectadores.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Fernández, Vidal y Aránguiz anotaron sus penales para Chile.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "Messi anotó el suyo. Higuaín lo mandó por arriba y Claudio Bravo detuvo el de Banega.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "Alexis Sánchez pateó el penal decisivo suave y por el centro, al estilo Panenka.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "Chile ganó 4-1 en los penales.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "Fue el primer título de Chile en la Copa América.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h9",
+    "texto": "Chile llevaba 99 años esperando su primer título internacional.",
+    "fuentes": [
+     "f3"
+    ]
+   },
+   {
+    "id": "h10",
+    "texto": "El tiro de Alexis engañó al arquero Sergio Romero.",
+    "fuentes": [
+     "f3"
+    ]
+   }
+  ],
+  "disputas": [
+   "No sabemos qué pensó el jugador antes de patear. Aquí solo se cuenta lo que se vio en la cancha.",
+   "Ningún penal es seguro: los dos tipos de tiro se fallan en partidos importantes."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Wikipedia, final de la Copa América 2015",
+    "url": "https://en.wikipedia.org/wiki/2015_Copa_Am%C3%A9rica_final"
+   },
+   {
+    "id": "f2",
+    "nombre": "BioBioChile, siete años de la primera Copa América",
+    "url": "https://www.biobiochile.cl/noticias/deportes/futbol/la-roja/2022/07/04/a-siete-anos-de-un-momento-memorable-la-roja-gana-la-copa-america-por-primera-vez-en-su-historia.shtml"
+   },
+   {
+    "id": "f3",
+    "nombre": "Sports Illustrated, final de la Copa América 2015",
+    "url": "https://www.si.com/soccer/2015/07/04/chile-argentina-copa-america-final-penalties-alexis-sanchez"
+   }
+  ],
+  "dibujo": {
+   "titulo": "LA PANENKA",
+   "elenco": {
+    "alexis": {
+     "traje": "futbolista",
+     "nombre": "Alexis"
+    },
+    "equipo": {
+     "traje": "futbolista",
+     "grupo": 5
+    },
+    "arquero": {
+     "traje": "arquero",
+     "abrigo": "0xE9B949",
+     "detalle": "0x8A6A1E",
+     "pantalon": "0x23262E"
+    },
+    "bravo": {
+     "traje": "arquero",
+     "nombre": "Bravo"
+    },
+    "rival": {
+     "traje": "rival"
+    },
+    "hinchas": {
+     "traje": "joven",
+     "grupo": 5,
+     "abrigo": "0xC8302B"
+    },
+    "abuela": {
+     "traje": "abuela"
+    }
+   },
+   "lugares": [
+    "estadio",
+    "casa_actual",
+    "ciudad"
+   ],
+   "objetos": [
+    "arco",
+    "pelota",
+    "reloj",
+    "bandera_chile"
+   ],
+   "portada": {
+    "lugar": "estadio",
+    "personajes": [
+     {
+      "quien": "alexis",
+      "gesto": "quieto",
+      "cara": "decidido"
+     }
+    ],
+    "objetos": [
+     "pelota"
+    ],
+    "clima": "despejado",
+    "tono": "noche",
+    "camara": "acercar"
+   },
+   "puntos": {
+    "Santiago": [
+     -33.45,
+     -70.67
+    ]
+   }
+  },
+  "estado": "pendiente_revision_humana"
+ },
+ {
+  "id": "curalaba-1598",
+  "titulo": "Curalaba: el amanecer que cambió la guerra de Arauco",
+  "anio": 1598,
+  "sello": "DICIEMBRE DE 1598 · CURALABA",
+  "protagonista": "Pelantaro, jefe militar mapuche",
+  "lo_que_sabia": [
+   "El gobernador acampa con pocos hombres junto al río Lumaco",
+   "No puso exploradores y sus caballos pastan sueltos",
+   "Tiene unos 300 guerreros",
+   "Si espera, la columna puede llegar a Angol"
+  ],
+  "opcion_a": "Atacar al amanecer",
+  "opcion_b": "Esperar más guerreros",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "En diciembre de 1598 el gobernador Martín García Óñez de Loyola viajaba de La Imperial a Angol.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "Acampó en Curalaba, junto al río Lumaco, la noche del 22 al 23 de diciembre.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "El campamento no tenía exploradores y los caballos quedaron sueltos.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Pelantaro iba con unos 300 guerreros.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "Los guerreros se dividieron en tres grupos y atacaron al amanecer, cuando los centinelas ya se habían retirado.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "El gobernador murió en el ataque.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "Después de Curalaba hubo un gran levantamiento mapuche.",
+    "fuentes": [
+     "f1",
+     "f3"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "Los españoles perdieron sus ciudades al sur del río Biobío.",
+    "fuentes": [
+     "f1",
+     "f3"
+    ]
+   },
+   {
+    "id": "h9",
+    "texto": "El gobernador Alonso de Ribera organizó después una frontera con una línea de fuertes.",
+    "fuentes": [
+     "f1",
+     "f3"
+    ]
+   }
+  ],
+  "disputas": [
+   "Las fuentes no coinciden en cuántos españoles había: unas hablan de 50 y otras de unos 150.",
+   "No se sabe con certeza cuántos sobrevivieron ni quién dio muerte al gobernador. No se muestra su muerte.",
+   "Esperar refuerzos es una alternativa planteada para este video. Ninguna fuente dice que Pelantaro la discutiera."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Wikipedia, desastre de Curalaba",
+    "url": "https://es.wikipedia.org/wiki/Desastre_de_Curalaba"
+   },
+   {
+    "id": "f2",
+    "nombre": "BioBioChile, efemérides del 23 de diciembre",
+    "url": "https://www.biobiochile.cl/biobiotv/programas/efemerides/2025/12/23/efemerides-23-de-diciembre-1598-ocurrio-el-desastre-de-curalaba-entre-espanoles-y-mapuches.shtml"
+   },
+   {
+    "id": "f3",
+    "nombre": "Memoria Chilena, estrategias de la guerra de Arauco",
+    "url": "https://www.memoriachilena.gob.cl/temas/dest.asp?id=araucoestrategias"
+   }
+  ],
+  "dibujo": {
+   "titulo": "CURALABA",
+   "elenco": {
+    "pelantaro": {
+     "traje": "guerrero_mapuche",
+     "nombre": "Pelantaro",
+     "abrigo": "0x4A3A2A",
+     "color_gorro": "0xE9C45A"
+    },
+    "guerreros": {
+     "traje": "guerrero_mapuche",
+     "grupo": 5
+    },
+    "anciano": {
+     "traje": "mapuche"
+    },
+    "gobernador": {
+     "traje": "conquistador",
+     "nombre": "Óñez de Loyola",
+     "camisa": "0x3B2F4A"
+    },
+    "soldados": {
+     "traje": "conquistador",
+     "grupo": 4
+    }
+   },
+   "lugares": [
+    "bosque",
+    "campamento",
+    "campo"
+   ],
+   "objetos": [
+    "caballo",
+    "carpa",
+    "fogata",
+    "lanza",
+    "ruca",
+    "fuerte_quemado",
+    "reloj",
+    "persona",
+    "farol"
+   ],
+   "portada": {
+    "lugar": "bosque",
+    "personajes": [
+     {
+      "quien": "pelantaro",
+      "gesto": "piensa",
+      "cara": "decidido"
+     }
+    ],
+    "objetos": [
+     "fogata"
+    ],
+    "clima": "despejado",
+    "tono": "noche",
+    "camara": "acercar"
+   },
+   "puntos": {
+    "Angol": [
+     -37.8,
+     -72.71
+    ],
+    "Río Biobío": [
+     -37.0,
+     -72.6
+    ]
+   }
+  },
+  "estado": "pendiente_revision_humana"
+ },
+ {
+  "id": "gong-2010",
+  "titulo": "La niña que tocó el gong en Juan Fernández",
+  "anio": 2010,
+  "sello": "27 DE FEBRERO DE 2010 · JUAN FERNÁNDEZ",
+  "protagonista": "Una niña de 12 años en la isla Robinson Crusoe",
+  "lo_que_sabia": [
+   "Es de noche y todos duermen",
+   "Apenas se sintió un temblor en la isla",
+   "Los botes de la bahía chocan entre sí",
+   "No hay ninguna alarma oficial"
+  ],
+  "opcion_a": "Correr a tocar el gong",
+  "opcion_b": "Esperar a estar segura",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "El 27 de febrero de 2010 un terremoto de magnitud 8,8 golpeó el centro y sur de Chile.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "En la isla Robinson Crusoe el movimiento apenas se sintió.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "Una llamada desde el continente avisó a la familia que había un gran terremoto.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Una niña de 12 años vio que los botes de la bahía se movían y chocaban entre sí.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "La niña corrió a la plaza y tocó el gong de emergencia.",
+    "fuentes": [
+     "f1",
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "Los vecinos despertaron y corrieron hacia los cerros minutos antes de las olas.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "En la isla vivían entre 600 y 700 personas.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "El mar entró unos 300 metros en el pueblo.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h9",
+    "texto": "Hubo muertos y desaparecidos en la isla.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   }
+  ],
+  "disputas": [
+   "Las versiones difieren: en una, la niña corre por decisión propia. En otra, su padre le pide tocar el gong minutos después de la llamada.",
+   "Las primeras cifras de víctimas de la isla cambiaron con los días."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "El Universo, niña de 12 años alertó del tsunami en isla chilena",
+    "url": "https://www.eluniverso.com/2010/03/01/1/1361/nina-12-ano-alerto-tsunami-isla-chilena.html"
+   },
+   {
+    "id": "f2",
+    "nombre": "KHSU, Shaky Ground",
+    "url": "https://www.khsu.org/regional-interests/2018-03-06/shaky-ground-martina-child-hero"
+   },
+   {
+    "id": "f3",
+    "nombre": "Meganoticias, la niña del gong",
+    "url": "https://www.meganoticias.cl/nacional/358153-nina-gong-martinna-maturana-alerto-tsunami-juan-fernandez-terremoto-27f-12-11-2021.html"
+   }
+  ],
+  "dibujo": {
+   "titulo": "EL GONG",
+   "elenco": {
+    "nina": {
+     "traje": "nina"
+    },
+    "padre": {
+     "traje": "abuelo",
+     "pelo": "0x2A1C14",
+     "arrugas": "0"
+    },
+    "vecinos": {
+     "traje": "vecina",
+     "grupo": 4
+    },
+    "vecino": {
+     "traje": "joven"
+    }
+   },
+   "lugares": [
+    "casa_actual",
+    "costa",
+    "bosque",
+    "mar",
+    "plaza_colonial",
+    "puerto"
+   ],
+   "objetos": [
+    "gong",
+    "telefono",
+    "farol",
+    "reloj",
+    "casa",
+    "persona",
+    "lanchas",
+    "radio"
+   ],
+   "portada": {
+    "lugar": "costa",
+    "personajes": [
+     {
+      "quien": "nina",
+      "gesto": "señala",
+      "cara": "asustado"
+     }
+    ],
+    "objetos": [
+     "gong"
+    ],
+    "clima": "despejado",
+    "tono": "noche",
+    "camara": "acercar"
+   },
+   "puntos": {
+    "Juan Fernández": [
+     -33.64,
+     -78.83
+    ],
+    "Concepción": [
+     -36.83,
+     -73.05
+    ]
+   }
+  },
+  "estado": "pendiente_revision_humana"
+ },
+ {
+  "id": "iquique-1907",
+  "titulo": "La huelga del salitre en la escuela Santa María",
+  "anio": 1907,
+  "sello": "21 DE DICIEMBRE DE 1907 · IQUIQUE",
+  "protagonista": "Un trabajador salitrero en huelga",
+  "lo_que_sabia": [
+   "Llevan días esperando una respuesta de las compañías",
+   "Las compañías no negocian si no vuelven al trabajo",
+   "Una orden militar exige dejar la escuela",
+   "Si se van, temen perder la huelga"
+  ],
+  "opcion_a": "Quedarse en la escuela",
+  "opcion_b": "Salir de la escuela",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "La huelga comenzó el 10 de diciembre de 1907 en la oficina salitrera San Lorenzo.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "Miles de trabajadores bajaron a Iquique y se alojaron en la escuela Domingo Santa María. Había también mujeres y niños.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "Pedían que les pagaran en dinero y no en fichas.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "También pedían un salario de 18 peniques y balanzas para revisar el peso en las tiendas.",
+    "fuentes": [
+     "f2"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "Las compañías se negaron a negociar mientras no volvieran al trabajo.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "El 21 de diciembre las autoridades ordenaron que los huelguistas dejaran la escuela y fueran al Club Hípico.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "Los huelguistas se negaron a salir.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "El general Roberto Silva Renard ordenó disparar contra la multitud.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h10",
+    "texto": "La huelga terminó sin que se cumplieran las peticiones.",
+    "fuentes": [
+     "f2"
+    ]
+   },
+   {
+    "id": "h9",
+    "texto": "No se sabe cuántas personas murieron. Las cifras van de 140 hasta más de 2.000.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   }
+  ],
+  "disputas": [
+   "El número de muertos nunca se estableció. Los informes oficiales hablan de menos de 200 y otras estimaciones superan los 2.000.",
+   "Las fuentes tampoco coinciden en el total de huelguistas reunidos en Iquique."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Memoria Chilena, matanza de la escuela Santa María de Iquique",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-3604.html"
+   },
+   {
+    "id": "f2",
+    "nombre": "Wikipedia, matanza de la escuela Santa María",
+    "url": "https://en.wikipedia.org/wiki/Santa_Mar%C3%ADa_School_massacre"
+   }
+  ],
+  "dibujo": {
+   "titulo": "IQUIQUE 1907",
+   "elenco": {
+    "obrero": {
+     "traje": "pampino"
+    },
+    "obreros": {
+     "traje": "pampino",
+     "grupo": 5
+    },
+    "madre": {
+     "traje": "pampina"
+    },
+    "soldados": {
+     "traje": "militar_1907",
+     "grupo": 4
+    },
+    "general": {
+     "traje": "militar_1907",
+     "nombre": "Silva Renard",
+     "barba": "barba",
+     "pelo": "0x8A847A"
+    },
+    "patron": {
+     "traje": "civil_1900"
+    }
+   },
+   "lugares": [
+    "salitrera",
+    "desierto",
+    "escuela",
+    "puerto",
+    "oficina"
+   ],
+   "objetos": [
+    "ficha",
+    "sacos",
+    "reloj",
+    "pan",
+    "carta",
+    "persona",
+    "cajas",
+    "telegrama"
+   ],
+   "portada": {
+    "lugar": "salitrera",
+    "personajes": [
+     {
+      "quien": "obrero",
+      "gesto": "quieto",
+      "cara": "decidido"
+     }
+    ],
+    "objetos": [
+     "sacos"
+    ],
+    "clima": "despejado",
+    "tono": "calido",
+    "camara": "acercar"
+   },
+   "puntos": {
+    "Iquique": [
+     -20.21,
+     -70.15
+    ]
+   }
+  },
+  "estado": "pendiente_revision_humana"
+ },
+ {
+  "id": "quilapan-1860",
+  "titulo": "Quilapán y el francés que se hizo rey de la Araucanía",
+  "anio": 1860,
+  "sello": "1860 · ARAUCANÍA",
+  "protagonista": "Quilapán, jefe militar mapuche",
+  "lo_que_sabia": [
+   "El Estado chileno quiere ocupar la Araucanía",
+   "El francés dice que puede conseguir ayuda y armas",
+   "Nadie ha comprobado quién lo respalda",
+   "Si el Estado se entera, puede reaccionar"
+  ],
+  "opcion_a": "Aliarse con el francés",
+  "opcion_b": "Rechazar su oferta",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "Orélie Antoine de Tounens era un abogado francés que llegó a Chile en 1858.",
+    "fuentes": [
+     "f2",
+     "f4"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "En noviembre de 1860 se proclamó rey de la Araucanía por decreto.",
+    "fuentes": [
+     "f3",
+     "f4"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "Quilapán, hijo del toqui Mañil, buscaba aliados contra el avance del Ejército chileno.",
+    "fuentes": [
+     "f1",
+     "f2",
+     "f4"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Tounens prometió armas y ayuda francesa a los jefes mapuches.",
+    "fuentes": [
+     "f3"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "Quilapán se alió con él y apoyó su plan.",
+    "fuentes": [
+     "f1",
+     "f2",
+     "f4"
+    ]
+   },
+   {
+    "id": "h12",
+    "texto": "Un sirviente de Tounens lo denunció a las autoridades.",
+    "fuentes": [
+     "f4"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "Cornelio Saavedra lo hizo detener en enero de 1862.",
+    "fuentes": [
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "La justicia lo declaró demente y fue enviado a Francia en octubre de 1862.",
+    "fuentes": [
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "Tounens volvió en 1870, Saavedra puso precio a su captura y tuvo que huir.",
+    "fuentes": [
+     "f2",
+     "f3"
+    ]
+   },
+   {
+    "id": "h9",
+    "texto": "En 1868 Quilapán venció a una fuerza chilena en Quechereguas.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h10",
+    "texto": "Quilapán resistió con ataques rápidos hasta 1872 y murió en 1875.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h11",
+    "texto": "Tounens murió en Francia el 17 de septiembre de 1878.",
+    "fuentes": [
+     "f3",
+     "f4"
+    ]
+   }
+  ],
+  "disputas": [
+   "No está claro cuántos jefes mapuches apoyaron al francés: algunas fuentes hablan solo de una zona pequeña.",
+   "Las fuentes no coinciden en la fecha exacta de la muerte de Mañil ni en cuándo Quilapán asumió el mando.",
+   "No hay pruebas de que las armas prometidas llegaran a manos mapuches."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Memoria Chilena, José Santos Külapang",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-647161.html"
+   },
+   {
+    "id": "f2",
+    "nombre": "Memoria Chilena, Orélie Antoine de Tounens",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-96468.html"
+   },
+   {
+    "id": "f3",
+    "nombre": "Wikipedia, Reino de la Araucanía y la Patagonia",
+    "url": "https://en.wikipedia.org/wiki/Kingdom_of_Araucan%C3%ADa_and_Patagonia"
+   },
+   {
+    "id": "f4",
+    "nombre": "BioBioChile, Orélie Antoine de Tounens",
+    "url": "https://www.biobiochile.cl/noticias/sociedad/curiosidades/2016/08/21/orelie-antoine-de-tounens-el-aventurero-frances-que-se-convirtio-en-rey-de-la-araucania.shtml"
+   }
+  ],
+  "dibujo": {
+   "titulo": "QUILAPÁN",
+   "elenco": {
+    "quilapan": {
+     "traje": "mapuche",
+     "nombre": "Quilapán"
+    },
+    "frances": {
+     "traje": "frances_1861",
+     "nombre": "Orélie"
+    },
+    "guerreros": {
+     "traje": "guerrero_mapuche",
+     "grupo": 5
+    },
+    "soldados": {
+     "traje": "militar_1907",
+     "grupo": 4,
+     "abrigo": "0x24407A",
+     "pantalon": "0x24407A"
+    },
+    "saavedra": {
+     "traje": "militar_1907",
+     "nombre": "Saavedra",
+     "abrigo": "0x1B2540",
+     "pantalon": "0x1B2540"
+    }
+   },
+   "lugares": [
+    "bosque",
+    "campo",
+    "campamento",
+    "puerto",
+    "oficina"
+   ],
+   "objetos": [
+    "oro",
+    "caballo",
+    "ruca",
+    "fogata",
+    "lanza",
+    "carta",
+    "corona",
+    "persona",
+    "vapor",
+    "municion",
+    "carpa"
+   ],
+   "portada": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "quien": "quilapan",
+      "gesto": "piensa",
+      "cara": "serio"
+     }
+    ],
+    "objetos": [
+     "ruca"
+    ],
+    "clima": "despejado",
+    "tono": "calido",
+    "camara": "acercar"
+   },
+   "puntos": {
+    "Valparaíso": [
+     -33.04,
+     -71.63
+    ],
+    "Araucanía": [
+     -38.5,
+     -72.4
+    ]
+   }
+  },
+  "estado": "pendiente_revision_humana"
+ },
+ {
+  "id": "quilin-1641",
+  "titulo": "Quilín: la paz entre mapuches y españoles",
+  "anio": 1641,
+  "sello": "ENERO DE 1641 · QUILÍN",
+  "protagonista": "El marqués de Baides, gobernador de Chile",
+  "lo_que_sabia": [
+   "La guerra lleva décadas y ningún lado la gana",
+   "Dos loncos ya viajaron a Concepción a conversar",
+   "Muchos militares desconfían de la paz",
+   "El ejército teme perder el dinero que manda el rey"
+  ],
+  "opcion_a": "Pactar la paz",
+  "opcion_b": "Seguir la guerra",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "En 1640 los loncos Lincopichón y Chicaguala visitaron al gobernador en Concepción y recibieron bastones de mando.",
+    "fuentes": [
+     "f1",
+     "f3"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "El 6 de enero de 1641 el gobernador, marqués de Baides, se reunió con jefes mapuches junto al río Quillén.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "Baides llegó con 1.376 españoles y 940 indígenas auxiliares.",
+    "fuentes": [
+     "f1",
+     "f3"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "Lincopichón encabezaba unas 3.000 lanzas.",
+    "fuentes": [
+     "f1",
+     "f3"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "Muchos españoles desconfiaban de la paz y temían perder el dinero que enviaba el rey para el ejército.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "Se acordó una frontera entre los dos pueblos, en el río Biobío.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "Los españoles dejarían Angol y los mapuches devolverían a los prisioneros y aceptarían misioneros.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "Los mapuches no serían esclavizados ni entregados a encomenderos.",
+    "fuentes": [
+     "f1"
+    ]
+   },
+   {
+    "id": "h9",
+    "texto": "El rey Felipe IV ratificó los acuerdos el 29 de abril de 1643.",
+    "fuentes": [
+     "f1",
+     "f3"
+    ]
+   },
+   {
+    "id": "h10",
+    "texto": "Los parlamentos siguieron celebrándose durante casi dos siglos.",
+    "fuentes": [
+     "f2"
+    ]
+   }
+  ],
+  "disputas": [
+   "Los documentos que se conservan fueron escritos por el lado español, y gran parte de lo pactado fue de palabra.",
+   "Las fuentes no coinciden en cuántos mapuches asistieron: el historiador Claudio Gay habla de más de 12.000.",
+   "La paz no terminó con la guerra: hubo nuevos enfrentamientos en las décadas siguientes."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Wikipedia, parlamento de Quilín de 1641",
+    "url": "https://es.wikipedia.org/wiki/Parlamento_de_Quil%C3%ADn_(1641)"
+   },
+   {
+    "id": "f2",
+    "nombre": "Biblioteca del Congreso, relaciones entre el Estado de Chile y el pueblo mapuche",
+    "url": "https://obtienearchivo.bcn.cl/obtienearchivo?id=repositorio%2F10221%2F32449%2F1%2FN_11_21_Relaciones_estado_de_Chile_y_pueblo_mapuche.pdf"
+   },
+   {
+    "id": "f3",
+    "nombre": "Hispanopedia, parlamento de Quilín de 1641",
+    "url": "https://es.hispanopedia.com/wiki/Parlamento_de_Quil%C3%ADn_(1641)"
+   }
+  ],
+  "dibujo": {
+   "titulo": "QUILÍN 1641",
+   "elenco": {
+    "baides": {
+     "traje": "gobernador_1641",
+     "nombre": "Baides"
+    },
+    "lincopichon": {
+     "traje": "mapuche",
+     "nombre": "Lincopichón"
+    },
+    "guerreros": {
+     "traje": "guerrero_mapuche",
+     "grupo": 5
+    },
+    "soldados": {
+     "traje": "conquistador",
+     "grupo": 4
+    },
+    "capitan": {
+     "traje": "conquistador",
+     "camisa": "0x2C4A6A"
+    }
+   },
+   "lugares": [
+    "campo",
+    "campamento",
+    "bosque",
+    "plaza_colonial",
+    "oficina"
+   ],
+   "objetos": [
+    "caballo",
+    "carpa",
+    "fogata",
+    "lanza",
+    "espada",
+    "ruca",
+    "carta",
+    "oro",
+    "persona",
+    "fuerte_quemado"
+   ],
+   "portada": {
+    "lugar": "campo",
+    "personajes": [
+     {
+      "quien": "baides",
+      "gesto": "piensa",
+      "cara": "preocupado"
+     }
+    ],
+    "objetos": [
+     "carpa"
+    ],
+    "clima": "despejado",
+    "tono": "calido",
+    "camara": "acercar"
+   },
+   "puntos": {
+    "Concepción": [
+     -36.83,
+     -73.05
+    ],
+    "Quilín": [
+     -38.45,
+     -72.75
+    ],
+    "Río Biobío": [
+     -37.0,
+     -72.6
+    ]
+   }
+  },
+  "estado": "pendiente_revision_humana"
+ },
+ {
+  "id": "salitre-1915",
+  "titulo": "El aviso que pudo salvar al salitre",
+  "anio": 1915,
+  "sello": "1915 · PAMPA SALITRERA",
+  "protagonista": "El gobierno de Chile",
+  "lo_que_sabia": [
+   "El salitre aporta cerca de la mitad de los ingresos del Estado",
+   "La guerra en Europa hace subir las ventas",
+   "Un ingeniero avisa que en Alemania fabrican un reemplazo",
+   "Cambiar cuesta dinero y nadie sabe cuándo llegará el golpe"
+  ],
+  "opcion_a": "Seguir igual",
+  "opcion_b": "Cambiar la industria ya",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "El ingeniero Alejandro Bertrand advirtió que los fertilizantes artificiales podían hacer retroceder al salitre. Un estudio suyo es de 1915.",
+    "fuentes": [
+     "f1",
+     "f3"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "Sus advertencias fueron desoídas y consideradas exageradas.",
+    "fuentes": [
+     "f3"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "En 1917 el salitre aportaba algo más de la mitad de los ingresos fiscales de Chile.",
+    "fuentes": [
+     "f3"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "El químico Fritz Haber desarrolló en Alemania una forma de fabricar fertilizante a partir del aire.",
+    "fuentes": [
+     "f4"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "En 1916 las exportaciones de salitre llegaron a su máximo: unos 29 millones de quintales.",
+    "fuentes": [
+     "f1",
+     "f2",
+     "f4"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "Durante la guerra, casi cuatro quintas partes del salitre se usaron en explosivos y otros fines militares.",
+    "fuentes": [
+     "f4"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "En 1913 el salitre chileno era más de la mitad de los fertilizantes de este tipo que se producían en el mundo.",
+    "fuentes": [
+     "f3",
+     "f4"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "En 1922 había bajado a 23,9 por ciento.",
+    "fuentes": [
+     "f3"
+    ]
+   },
+   {
+    "id": "h9",
+    "texto": "El gobierno reaccionó tarde, sobre todo con ayuda para los cesantes, como pasajes al sur.",
+    "fuentes": [
+     "f3"
+    ]
+   },
+   {
+    "id": "h10",
+    "texto": "El impuesto a la exportación se mantuvo sin cambios.",
+    "fuentes": [
+     "f3"
+    ]
+   },
+   {
+    "id": "h11",
+    "texto": "La crisis de 1929 golpeó a la industria del salitre.",
+    "fuentes": [
+     "f2",
+     "f3"
+    ]
+   }
+  ],
+  "disputas": [
+   "Los historiadores discuten cuánto pesaron el impuesto, la técnica antigua y el salitre artificial en la caída.",
+   "No se sabe si una reforma en 1915 habría evitado la crisis."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Memoria Chilena, propaganda salitrera y Alejandro Bertrand",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-92924.html"
+   },
+   {
+    "id": "f2",
+    "nombre": "Memoria Chilena, la industria del salitre",
+    "url": "https://www.memoriachilena.gob.cl/602/w3-article-3309.html"
+   },
+   {
+    "id": "f3",
+    "nombre": "Revista de Historia Industrial, el fin del ciclo de expansión del salitre",
+    "url": "https://revistes.ub.edu/index.php/HistoriaIndustrial/article/download/21232/23076"
+   },
+   {
+    "id": "f4",
+    "nombre": "Enciclopedia 1914-1918, nitrato",
+    "url": "https://encyclopedia.1914-1918-online.net/article/nitrate/?format=pdf"
+   }
+  ],
+  "dibujo": {
+   "titulo": "ORO BLANCO",
+   "elenco": {
+    "gobierno": {
+     "traje": "civil_1900",
+     "abrigo": "0x2A2C35"
+    },
+    "bertrand": {
+     "traje": "civil_1900",
+     "nombre": "Bertrand",
+     "abrigo": "0x6B5B47",
+     "barba": "barba",
+     "pelo": "0x8A847A",
+     "gorro": "fedora"
+    },
+    "obreros": {
+     "traje": "pampino",
+     "grupo": 5
+    },
+    "quimico": {
+     "traje": "medico"
+    },
+    "obrero": {
+     "traje": "pampino"
+    }
+   },
+   "lugares": [
+    "salitrera",
+    "desierto",
+    "oficina",
+    "puerto",
+    "laboratorio"
+   ],
+   "objetos": [
+    "sacos",
+    "oro",
+    "carta",
+    "vapor",
+    "reloj",
+    "telegrama",
+    "municion",
+    "gota",
+    "persona"
+   ],
+   "portada": {
+    "lugar": "salitrera",
+    "personajes": [
+     {
+      "quien": "gobierno",
+      "gesto": "piensa",
+      "cara": "preocupado"
+     }
+    ],
+    "objetos": [
+     "sacos"
+    ],
+    "clima": "despejado",
+    "tono": "calido",
+    "camara": "acercar"
+   },
+   "puntos": {
+    "Iquique": [
+     -20.21,
+     -70.15
+    ],
+    "Alemania": [
+     51.0,
+     10.0
+    ]
+   }
+  },
+  "estado": "pendiente_revision_humana"
+ },
+ {
+  "id": "vacuna-2020",
+  "titulo": "Comprar una vacuna antes de saber si funciona",
+  "anio": 2020,
+  "sello": "MEDIADOS DE 2020 · SANTIAGO",
+  "protagonista": "El equipo que buscaba vacunas para Chile",
+  "lo_que_sabia": [
+   "Todavía no hay resultados finales de ninguna vacuna",
+   "Muchos países compiten por las mismas dosis",
+   "Un laboratorio chino acepta probarla en Chile",
+   "Si la vacuna falla, se pierde tiempo y dinero"
+  ],
+  "opcion_a": "Firmar antes de saber",
+  "opcion_b": "Esperar los resultados",
+  "opcion_real": "A",
+  "hechos": [
+   {
+    "id": "h1",
+    "texto": "Los contactos con el laboratorio Sinovac comenzaron en un congreso en China, en octubre de 2019.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h2",
+    "texto": "A mediados de 2020 la Universidad Católica firmó un acuerdo con Sinovac, antes de conocer los resultados finales.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h3",
+    "texto": "El acuerdo incluía estudiar la vacuna en Chile con más de 2.000 voluntarios.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h4",
+    "texto": "También permitía comprar hasta 20 millones de dosis al año durante tres años.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h5",
+    "texto": "El estudio en Chile comenzó en noviembre de 2020.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h6",
+    "texto": "La vacunación empezó en Chile el 24 de diciembre de 2020, con dosis de Pfizer.",
+    "fuentes": [
+     "f2"
+    ]
+   },
+   {
+    "id": "h7",
+    "texto": "La vacuna de Sinovac fue autorizada en Chile el 20 de enero de 2021.",
+    "fuentes": [
+     "f1",
+     "f2"
+    ]
+   },
+   {
+    "id": "h8",
+    "texto": "Chile negoció con varios laboratorios a la vez.",
+    "fuentes": [
+     "f2"
+    ]
+   }
+  ],
+  "disputas": [
+   "Las fuentes ponen la firma en junio o en julio de 2020.",
+   "El número exacto de voluntarios cambia según la fuente y la fecha.",
+   "Este video cuenta una decisión de compra. No es un consejo médico."
+  ],
+  "fuentes": [
+   {
+    "id": "f1",
+    "nombre": "Universidad Católica, la apuesta de la UC",
+    "url": "https://www.uc.cl/noticias/la-apuesta-de-la-uc/"
+   },
+   {
+    "id": "f2",
+    "nombre": "El Observador, por qué Chile apostó por la vacuna china",
+    "url": "https://www.elobservador.com.uy/nota/-por-que-chile-aposto-por-la-vacuna-china--202113134353"
+   }
+  ],
+  "dibujo": {
+   "titulo": "LA APUESTA",
+   "elenco": {
+    "medico": {
+     "traje": "medico"
+    },
+    "cientifica": {
+     "traje": "cientifica"
+    },
+    "autoridad": {
+     "traje": "autoridad"
+    },
+    "voluntarios": {
+     "traje": "vecina",
+     "grupo": 4
+    },
+    "abuela": {
+     "traje": "abuela"
+    }
+   },
+   "lugares": [
+    "laboratorio",
+    "ciudad",
+    "oficina",
+    "casa_actual",
+    "sala_control"
+   ],
+   "objetos": [
+    "jeringa",
+    "reloj",
+    "telefono",
+    "carta",
+    "persona",
+    "casa",
+    "oro",
+    "cajas"
+   ],
+   "portada": {
+    "lugar": "laboratorio",
+    "personajes": [
+     {
+      "quien": "cientifica",
+      "gesto": "piensa",
+      "cara": "preocupado"
+     }
+    ],
+    "objetos": [],
+    "clima": "despejado",
+    "tono": "frio",
+    "camara": "acercar"
+   },
+   "puntos": {
+    "Santiago": [
+     -33.45,
+     -70.67
+    ],
+    "Beijing": [
+     39.9,
+     116.4
+    ]
+   }
+  },
+  "estado": "pendiente_revision_humana"
+ },
+ {
   "id": "californian-1912",
   "titulo": "El barco que vio los cohetes del Titanic",
   "anio": 1912,

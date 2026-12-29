@@ -1,0 +1,872 @@
+{
+ "id": "vacuna-2020",
+ "parte_1": {
+  "escenas": [
+   {
+    "texto_voz": "Vas a reservar una vacuna que aún está a prueba.",
+    "texto_subtitulo": "Vas a reservar una vacuna que aún está a prueba.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "laboratorio",
+     "personajes": [
+      {
+       "quien": "cientifica",
+       "gesto": "piensa",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "jeringa",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Puede salvar a millones. O no servir de nada.",
+    "texto_subtitulo": "Puede salvar a millones. O no servir de nada.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "ciudad",
+     "personajes": [
+      {
+       "quien": "voluntarios",
+       "gesto": "quieto",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Es dos mil veinte. El mundo entero busca una vacuna.",
+    "texto_subtitulo": "Es 2020. El mundo entero busca una vacuna.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "ciudad",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "alejar",
+     "iconos": [
+      {
+       "objeto": "jeringa",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Eres parte del equipo que busca vacunas para Chile.",
+    "texto_subtitulo": "Eres parte del equipo que busca vacunas para Chile.",
+    "hechos": [
+     "h2",
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "laboratorio",
+     "personajes": [
+      {
+       "quien": "medico",
+       "gesto": "quieto",
+       "cara": "serio"
+      },
+      {
+       "quien": "cientifica",
+       "gesto": "trabaja",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Todos los países quieren lo mismo. Y no alcanza.",
+    "texto_subtitulo": "Todos los países quieren lo mismo. Y no alcanza.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "sala_control",
+     "personajes": [
+      {
+       "quien": "medico",
+       "gesto": "señala",
+       "cara": "preocupado"
+      },
+      {
+       "quien": "autoridad",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Pero tú tienes una ventaja: un contacto en China.",
+    "texto_subtitulo": "Pero tú tienes una ventaja: un contacto en China.",
+    "hechos": [
+     "h1"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha",
+     "ruta": [
+      "Santiago",
+      "Beijing"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Se hizo en un congreso, meses antes de la pandemia.",
+    "texto_subtitulo": "Se hizo en un congreso, meses antes de la pandemia.",
+    "hechos": [
+     "h1"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "medico",
+       "gesto": "saluda",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "El laboratorio Sinovac ofrece millones de dosis.",
+    "texto_subtitulo": "El laboratorio Sinovac ofrece millones de dosis.",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "laboratorio",
+     "personajes": [
+      {
+       "quien": "medico",
+       "gesto": "sostiene",
+       "cara": "serio",
+       "lleva": "telefono"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "izquierda",
+     "iconos": [
+      {
+       "objeto": "jeringa",
+       "tachado": false
+      },
+      {
+       "objeto": "jeringa",
+       "tachado": false
+      },
+      {
+       "objeto": "jeringa",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "A cambio, probarían la vacuna en Chile.",
+    "texto_subtitulo": "A cambio, probarían la vacuna en Chile.",
+    "hechos": [
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "sala_control",
+     "personajes": [
+      {
+       "quien": "cientifica",
+       "gesto": "habla",
+       "cara": "serio"
+      },
+      {
+       "quien": "voluntarios",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Si firmas ya, aseguras un lugar en la fila.",
+    "texto_subtitulo": "Si firmas ya, aseguras un lugar en la fila.",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "autoridad",
+       "gesto": "sostiene",
+       "cara": "serio",
+       "lleva": "carta"
+      },
+      {
+       "quien": "medico",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Si esperas, sabrás si funciona. Pero quizás no quede.",
+    "texto_subtitulo": "Si esperas, sabrás si funciona. Pero quizás no quede.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "casa_actual",
+     "personajes": [
+      {
+       "quien": "abuela",
+       "gesto": "quieto",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "alejar",
+     "iconos": [
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   }
+  ],
+  "cierre_votacion": [
+   "¿Qué habrías hecho tú?",
+   "A: firmar antes de saber.",
+   "B: esperar los resultados.",
+   "Deja tu letra y dime por qué."
+  ]
+ },
+ "parte_2_real": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió firmar antes de saber. Chile también.",
+   "pocos_votos": "Con {{votos_total}} votos, esto fue lo que hizo Chile.",
+   "empate": "Empate. Entonces manda lo que hizo Chile."
+  },
+  "escenas": [
+   {
+    "texto_voz": "El acuerdo se firma a mediados de dos mil veinte.",
+    "texto_subtitulo": "El acuerdo se firma a mediados de 2020.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "medico",
+       "gesto": "sostiene",
+       "cara": "serio",
+       "lleva": "carta"
+      },
+      {
+       "quien": "autoridad",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Todavía no hay resultados finales.",
+    "texto_subtitulo": "Todavía no hay resultados finales.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "laboratorio",
+     "personajes": [
+      {
+       "quien": "cientifica",
+       "gesto": "trabaja",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Chile puede comprar hasta veinte millones de dosis al año.",
+    "texto_subtitulo": "Chile puede comprar hasta 20 millones de dosis al año.",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "sala_control",
+     "personajes": [
+      {
+       "quien": "medico",
+       "gesto": "señala",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "alejar",
+     "cartel": "20 MILLONES"
+    }
+   },
+   {
+    "texto_voz": "Y no apuesta todo a una: habla con varios laboratorios.",
+    "texto_subtitulo": "Y no apuesta todo a una: habla con varios laboratorios.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "sala_control",
+     "personajes": [
+      {
+       "quien": "autoridad",
+       "gesto": "habla",
+       "cara": "serio",
+       "lleva": "telefono"
+      },
+      {
+       "quien": "medico",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "En noviembre empieza el estudio en Chile.",
+    "texto_subtitulo": "En noviembre empieza el estudio en Chile.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "laboratorio",
+     "personajes": [
+      {
+       "quien": "medico",
+       "gesto": "quieto",
+       "cara": "serio"
+      },
+      {
+       "quien": "voluntarios",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Participan más de dos mil voluntarios.",
+    "texto_subtitulo": "Participan más de 2.000 voluntarios.",
+    "hechos": [
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "ciudad",
+     "personajes": [
+      {
+       "quien": "voluntarios",
+       "gesto": "saluda",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Pero la primera en llegar es otra vacuna, la de Pfizer.",
+    "texto_subtitulo": "Pero la primera en llegar es otra vacuna, la de Pfizer.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "laboratorio",
+     "personajes": [
+      {
+       "quien": "cientifica",
+       "gesto": "sostiene",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "alejar",
+     "iconos": [
+      {
+       "objeto": "jeringa",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Es veinticuatro de diciembre. Víspera de Navidad.",
+    "texto_subtitulo": "Es 24 de diciembre. Víspera de Navidad.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "casa_actual",
+     "personajes": [
+      {
+       "quien": "abuela",
+       "gesto": "celebra",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "En enero se autoriza la de Sinovac.",
+    "texto_subtitulo": "En enero se autoriza la de Sinovac.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "autoridad",
+       "gesto": "sostiene",
+       "cara": "serio",
+       "lleva": "carta"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "jeringa",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Las dosis de aquel acuerdo ya estaban reservadas.",
+    "texto_subtitulo": "Las dosis de aquel acuerdo ya estaban reservadas.",
+    "hechos": [
+     "h4",
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "laboratorio",
+     "personajes": [
+      {
+       "quien": "cientifica",
+       "gesto": "quieto",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [
+      "cajas"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Todo partió con un contacto anterior a la pandemia.",
+    "texto_subtitulo": "Todo partió con un contacto anterior a la pandemia.",
+    "hechos": [
+     "h1"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "alejar",
+     "ruta": [
+      "Beijing",
+      "Santiago"
+     ]
+    }
+   }
+  ]
+ },
+ "parte_2_alternativa": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió esperar los resultados."
+  },
+  "escenas": [
+   {
+    "texto_voz": "En la realidad no ocurrió esto, pero si hubieran elegido B…",
+    "texto_subtitulo": "En la realidad no ocurrió esto, pero si hubieran elegido B…",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "medico",
+       "gesto": "piensa",
+       "cara": "serio"
+      },
+      {
+       "quien": "autoridad",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "El dinero habría quedado seguro.",
+    "texto_subtitulo": "El dinero habría quedado seguro.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "autoridad",
+       "gesto": "quieto",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "oro",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Y la decisión se habría tomado con más datos.",
+    "texto_subtitulo": "Y la decisión se habría tomado con más datos.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "laboratorio",
+     "personajes": [
+      {
+       "quien": "cientifica",
+       "gesto": "trabaja",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Pero otros países podrían haber firmado primero.",
+    "texto_subtitulo": "Pero otros países podrían haber firmado primero.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "sala_control",
+     "personajes": [
+      {
+       "quien": "medico",
+       "gesto": "tiembla",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "izquierda",
+     "iconos": [
+      {
+       "objeto": "jeringa",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Las dosis quizás habrían llegado más tarde.",
+    "texto_subtitulo": "Las dosis quizás habrían llegado más tarde.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "ciudad",
+     "personajes": [
+      {
+       "quien": "voluntarios",
+       "gesto": "quieto",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Y quizás el estudio se habría hecho en otro país.",
+    "texto_subtitulo": "Y quizás el estudio se habría hecho en otro país.",
+    "hechos": [
+     "h3"
+    ],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha",
+     "ruta": [
+      "Beijing"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Chile habría dependido más de otros laboratorios.",
+    "texto_subtitulo": "Chile habría dependido más de otros laboratorios.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "laboratorio",
+     "personajes": [
+      {
+       "quien": "medico",
+       "gesto": "piensa",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [
+      "cajas"
+     ],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Con una vacuna fallida, esperar sería lo correcto.",
+    "texto_subtitulo": "Con una vacuna fallida, esperar sería lo correcto.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "sala_control",
+     "personajes": [
+      {
+       "quien": "cientifica",
+       "gesto": "señala",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "izquierda",
+     "iconos": [
+      {
+       "objeto": "jeringa",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Pero el acuerdo se firmó antes de saber el final.",
+    "texto_subtitulo": "Pero el acuerdo se firmó antes de saber el final.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "medico",
+       "gesto": "sostiene",
+       "cara": "serio",
+       "lleva": "carta"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Y en enero de dos mil veintiuno la vacuna fue autorizada.",
+    "texto_subtitulo": "Y en enero de 2021 la vacuna fue autorizada.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "laboratorio",
+     "personajes": [
+      {
+       "quien": "cientifica",
+       "gesto": "celebra",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "jeringa",
+       "tachado": false
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "seo_y_copy": {
+  "palabra_clave": "vacuna",
+  "titulo_parte_1": "Chile y la vacuna que se firmó antes de saber",
+  "titulo_parte_2": "Cómo consiguió Chile su vacuna en 2020",
+  "tiktok": {
+   "descripcion": "Mediados de 2020. Un equipo chileno puede reservar una vacuna, pero todavía no hay resultados finales.",
+   "hashtags": [
+    "#historia",
+    "#chile",
+    "#pandemia",
+    "#ciencia"
+   ]
+  },
+  "reels": {
+   "descripcion": "Un contacto hecho meses antes de la pandemia abrió la puerta a una vacuna para Chile. Faltaba decidir cuándo firmar.",
+   "hashtags": [
+    "#historiadechile",
+    "#ciencia",
+    "#pandemia"
+   ]
+  },
+  "shorts": {
+   "descripcion": "La decisión de reservar una vacuna sin resultados finales, contada con lo que se sabía en 2020.",
+   "hashtags": [
+    "#Historia",
+    "#Chile",
+    "#Ciencia",
+    "#Shorts"
+   ]
+  }
+ }
+}

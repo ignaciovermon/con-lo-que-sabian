@@ -1,0 +1,88 @@
+id: curalaba-1598
+titulo: Curalaba: el amanecer que cambió la guerra de Arauco
+anio: 1598
+sello: DICIEMBRE DE 1598 · CURALABA
+protagonista: Pelantaro, jefe militar mapuche
+a: Atacar al amanecer
+b: Esperar más guerreros
+real: A
+sabia: El gobernador acampa con pocos hombres junto al río Lumaco
+sabia: No puso exploradores y sus caballos pastan sueltos
+sabia: Tiene unos 300 guerreros
+sabia: Si espera, la columna puede llegar a Angol
+f1: Wikipedia, desastre de Curalaba | https://es.wikipedia.org/wiki/Desastre_de_Curalaba
+f2: BioBioChile, efemérides del 23 de diciembre | https://www.biobiochile.cl/biobiotv/programas/efemerides/2025/12/23/efemerides-23-de-diciembre-1598-ocurrio-el-desastre-de-curalaba-entre-espanoles-y-mapuches.shtml
+f3: Memoria Chilena, estrategias de la guerra de Arauco | https://www.memoriachilena.gob.cl/temas/dest.asp?id=araucoestrategias
+h1: En diciembre de 1598 el gobernador Martín García Óñez de Loyola viajaba de La Imperial a Angol. | f1 f2
+h2: Acampó en Curalaba, junto al río Lumaco, la noche del 22 al 23 de diciembre. | f1 f2
+h3: El campamento no tenía exploradores y los caballos quedaron sueltos. | f1
+h4: Pelantaro iba con unos 300 guerreros. | f1
+h5: Los guerreros se dividieron en tres grupos y atacaron al amanecer, cuando los centinelas ya se habían retirado. | f1
+h6: El gobernador murió en el ataque. | f1 f2
+h7: Después de Curalaba hubo un gran levantamiento mapuche. | f1 f3
+h8: Los españoles perdieron sus ciudades al sur del río Biobío. | f1 f3
+h9: El gobernador Alonso de Ribera organizó después una frontera con una línea de fuertes. | f1 f3
+disputa: Las fuentes no coinciden en cuántos españoles había: unas hablan de 50 y otras de unos 150.
+disputa: No se sabe con certeza cuántos sobrevivieron ni quién dio muerte al gobernador. No se muestra su muerte.
+disputa: Esperar refuerzos es una alternativa planteada para este video. Ninguna fuente dice que Pelantaro la discutiera.
+dibujo: CURALABA
+elenco: pelantaro = guerrero_mapuche nombre=Pelantaro abrigo=0x4A3A2A color_gorro=0xE9C45A
+elenco: guerreros = guerrero_mapuche grupo=5
+elenco: anciano = mapuche
+elenco: gobernador = conquistador nombre=Óñez_de_Loyola camisa=0x3B2F4A
+elenco: soldados = conquistador grupo=4
+lugares: bosque campamento campo
+objetos: caballo carpa fogata lanza ruca fuerte_quemado reloj persona farol
+punto: Angol -37.8 -72.71
+punto: Río Biobío -37.0 -72.6
+portada: bosque pelantaro.piensa.decidido +fogata %noche
+
+== parte_1
+El gobernador duerme. Y nadie vigila el camino. | h2,h3 @campamento soldados.abatido.serio +fogata %noche
+Tú lo observas desde la oscuridad. | h4 @bosque pelantaro.piensa.decidido %noche
+Eres Pelantaro, jefe militar mapuche. | h4 @bosque pelantaro.quieto.decidido.lanza +fogata %noche
+Diciembre de [mil quinientos noventa y ocho=1598]. Es la guerra de Arauco. | h1 @campo guerreros.quieto.serio.lanza +ruca %tension
+El gobernador Óñez de Loyola va camino a Angol. | h1 @mapa >Angol
+Esta noche acampó en Curalaba, junto al río Lumaco. | h2 @campamento gobernador.señala.serio soldados.quieto.serio +carpa %noche
+No dejó exploradores. Sus caballos pastan sueltos. | h3 @campo +caballo %noche !-persona
+Parece fácil. Pero tú tienes unos [trescientos=300] guerreros. | h4 @bosque pelantaro.señala.preocupado guerreros.quieto.serio.lanza %noche
+Si atacas ahora, los sorprendes medio dormidos. | h5 @campamento soldados.abatido.preocupado +carpa %tension
+Pero si algo falla, no tienes a quién más llamar. | @bosque pelantaro.piensa.preocupado anciano.quieto.serio %gris
+Si esperas ayuda, serás más fuerte. | @campo guerreros.celebra.decidido.lanza %calido
+Pero mañana ellos podrían estar a salvo en Angol. | h1 @mapa >Angol
+== real
+% El {{pct}} eligió atacar al amanecer. Pelantaro también.
+0 Con {{votos_total}} votos, esto fue lo que hizo Pelantaro.
+= Empate. Entonces manda lo que hizo Pelantaro.
+Pelantaro divide a su gente en tres grupos. | h5 @bosque pelantaro.señala.decidido guerreros.quieto.serio.lanza %noche
+Y espera un momento exacto: el amanecer. | h5 @bosque pelantaro.piensa.serio %calido !reloj
+Los centinelas ya se retiraron a descansar. | h5 @campamento soldados.abatido.serio +carpa %calido
+Entonces los tres grupos atacan a la vez. | h5 @bosque guerreros.camina.enojado.lanza ~polvo %tension
+Los españoles despiertan con el ataque encima. | h5 @campamento soldados.tiembla.asustado +fogata ~humo %tension
+El gobernador de Chile muere esa mañana. | h6 @campo +caballo ~humo %gris
+Y la noticia corre por todo el territorio. | h7 @campo guerreros.celebra.decidido.lanza +ruca %tension
+Empieza un gran levantamiento mapuche. | h7 @bosque guerreros.camina.decidido.lanza ~humo %tension
+Los españoles pierden sus ciudades al sur del Biobío. | h8 @campo soldados.abatido.triste +fuerte_quemado ~humo %gris
+Ese río se convierte en una frontera de guerra. | h8,h9 @mapa >Río_Biobío
+Después, otro gobernador la llena de fuertes. | h9 @campamento soldados.trabaja.serio %gris
+Aún se discute cuántos eran: ¿cincuenta o más de cien? | @bosque pelantaro.quieto.serio.lanza %calido
+== alt
+% El {{pct}} eligió esperar más guerreros.
+aviso | @bosque pelantaro.piensa.serio +fogata %noche
+* Pelantaro habría mandado a buscar más gente. | @campo guerreros.camina.serio +ruca %calido
+* Con más guerreros, el ataque podría ser más seguro. | @bosque guerreros.celebra.decidido.lanza %calido
+* Pero reunirlos habría tomado tiempo. | @bosque pelantaro.piensa.preocupado %gris !reloj
+* Al salir el sol, la columna habría levantado el campamento. | @campamento gobernador.señala.serio soldados.camina.serio %calido
+* Y quizás habría llegado sin problemas a Angol. | @mapa >Angol
+* Dentro de un fuerte, la sorpresa ya no serviría. | @campo soldados.quieto.decidido +caballo %gris
+* Quizás el gobernador habría seguido con vida. | @campo gobernador.camina.serio +caballo %calido
+* Y las ciudades del sur podrían haber durado más. | @campamento soldados.quieto.serio +carpa %calido
+Pero Pelantaro atacó esa misma mañana. | h5 @bosque pelantaro.señala.decidido guerreros.camina.decidido.lanza %tension
+Y Curalaba cambió la guerra de Arauco. | h7,h8 @campo guerreros.quieto.decidido.lanza +fuerte_quemado ~humo %tension
+== seo
+clave: guerra de Arauco
+titulo_1: Curalaba: la noche clave de la guerra de Arauco
+titulo_2: Pelantaro y el amanecer de Curalaba
+tiktok: Diciembre de 1598. En plena guerra de Arauco, Pelantaro encuentra al gobernador de Chile acampado y sin exploradores. | historia chile mapuche curalaba
+reels: La guerra de Arauco llega a una noche decisiva junto al río Lumaco. Pelantaro tiene unos 300 guerreros y pocas horas para decidir. | historiadechile mapuche pelantaro
+shorts: Curalaba, 1598: un episodio de la guerra de Arauco contado desde el lado mapuche, con lo que Pelantaro podía ver esa noche. | Historia Chile Mapuche Shorts

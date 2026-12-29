@@ -1,0 +1,861 @@
+{
+ "id": "salitre-1915",
+ "parte_1": {
+  "escenas": [
+   {
+    "texto_voz": "Tu país vive de algo que otros aprenden a copiar.",
+    "texto_subtitulo": "Tu país vive de algo que otros aprenden a copiar.",
+    "hechos": [
+     "h1",
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "laboratorio",
+     "personajes": [
+      {
+       "quien": "quimico",
+       "gesto": "trabaja",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Se llama salitre. Sale del desierto y vale oro.",
+    "texto_subtitulo": "Se llama salitre. Sale del desierto y vale oro.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "salitrera",
+     "personajes": [
+      {
+       "quien": "obreros",
+       "gesto": "trabaja",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "sacos"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "oro",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Es fertilizante. Y también sirve para hacer explosivos.",
+    "texto_subtitulo": "Es fertilizante. Y también sirve para hacer explosivos.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "desierto",
+     "personajes": [],
+     "objetos": [
+      "sacos"
+     ],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "alejar",
+     "iconos": [
+      {
+       "objeto": "municion",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Eres el gobierno de Chile, en mil novecientos quince.",
+    "texto_subtitulo": "Eres el gobierno de Chile, en 1915.",
+    "hechos": [
+     "h1"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "gobierno",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Más de la mitad del fertilizante del mundo sale de aquí.",
+    "texto_subtitulo": "Más de la mitad del fertilizante del mundo sale de aquí.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "acercar",
+     "ruta": [
+      "Iquique"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Europa está en guerra. Y pide cada vez más.",
+    "texto_subtitulo": "Europa está en guerra. Y pide cada vez más.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "puerto",
+     "personajes": [
+      {
+       "quien": "obreros",
+       "gesto": "trabaja",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [
+      "vapor"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Pero un ingeniero llega con una mala noticia.",
+    "texto_subtitulo": "Pero un ingeniero llega con una mala noticia.",
+    "hechos": [
+     "h1"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "bertrand",
+       "gesto": "sostiene",
+       "cara": "preocupado",
+       "lleva": "carta"
+      },
+      {
+       "quien": "gobierno",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Alemania ya fabrica fertilizante a partir del aire.",
+    "texto_subtitulo": "Alemania ya fabrica fertilizante a partir del aire.",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "laboratorio",
+     "personajes": [
+      {
+       "quien": "quimico",
+       "gesto": "señala",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "izquierda",
+     "iconos": [
+      {
+       "objeto": "gota",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Cambiar la industria cuesta mucho dinero.",
+    "texto_subtitulo": "Cambiar la industria cuesta mucho dinero.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "gobierno",
+       "gesto": "piensa",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "oro",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Y ese dinero paga buena parte del país.",
+    "texto_subtitulo": "Y ese dinero paga buena parte del país.",
+    "hechos": [
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "salitrera",
+     "personajes": [
+      {
+       "quien": "gobierno",
+       "gesto": "quieto",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [
+      "sacos"
+     ],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "oro",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Seguir igual funciona hoy. ¿Y mañana?",
+    "texto_subtitulo": "Seguir igual funciona hoy. ¿Y mañana?",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "desierto",
+     "personajes": [
+      {
+       "quien": "obrero",
+       "gesto": "piensa",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "alejar",
+     "iconos": [
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   }
+  ],
+  "cierre_votacion": [
+   "¿Qué habrías hecho tú?",
+   "A: seguir igual.",
+   "B: cambiar la industria ya.",
+   "Deja tu letra y dime por qué."
+  ]
+ },
+ "parte_2_real": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió seguir igual. Chile también.",
+   "pocos_votos": "Con {{votos_total}} votos, esto fue lo que hizo Chile.",
+   "empate": "Empate. Entonces manda lo que hizo Chile."
+  },
+  "escenas": [
+   {
+    "texto_voz": "Al ingeniero le dicen que exagera.",
+    "texto_subtitulo": "Al ingeniero le dicen que exagera.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "gobierno",
+       "gesto": "habla",
+       "cara": "serio"
+      },
+      {
+       "quien": "bertrand",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Y al comienzo parece verdad.",
+    "texto_subtitulo": "Y al comienzo parece verdad.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "salitrera",
+     "personajes": [
+      {
+       "quien": "obreros",
+       "gesto": "celebra",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "En mil novecientos dieciséis se vende más salitre que nunca.",
+    "texto_subtitulo": "En 1916 se vende más salitre que nunca.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "puerto",
+     "personajes": [
+      {
+       "quien": "obreros",
+       "gesto": "trabaja",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [
+      "vapor"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "El impuesto se queda igual. Los planes, también.",
+    "texto_subtitulo": "El impuesto se queda igual. Los planes, también.",
+    "hechos": [
+     "h2",
+     "h10"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "gobierno",
+       "gesto": "quieto",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "izquierda",
+     "iconos": [
+      {
+       "objeto": "oro",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Pero termina la guerra. Y ya existe el reemplazo.",
+    "texto_subtitulo": "Pero termina la guerra. Y ya existe el reemplazo.",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "laboratorio",
+     "personajes": [
+      {
+       "quien": "quimico",
+       "gesto": "celebra",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "gota",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "De más de la mitad del mercado, bajan a un veinticuatro por ciento.",
+    "texto_subtitulo": "De más de la mitad del mercado, bajan a un 23,9 por ciento.",
+    "hechos": [
+     "h7",
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "desierto",
+     "personajes": [
+      {
+       "quien": "obreros",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha",
+     "cartel": "23,9 %"
+    }
+   },
+   {
+    "texto_voz": "Hay miles de trabajadores sin empleo.",
+    "texto_subtitulo": "Hay miles de trabajadores sin empleo.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "salitrera",
+     "personajes": [
+      {
+       "quien": "obreros",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "El gobierno les paga el pasaje para volver al sur.",
+    "texto_subtitulo": "El gobierno les paga el pasaje para volver al sur.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "puerto",
+     "personajes": [
+      {
+       "quien": "obreros",
+       "gesto": "camina",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [
+      "vapor"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Reacciona, pero tarde.",
+    "texto_subtitulo": "Reacciona, pero tarde.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "gobierno",
+       "gesto": "abatido",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Con la crisis de mil novecientos veintinueve llega el golpe final.",
+    "texto_subtitulo": "Con la crisis de 1929 llega el golpe final.",
+    "hechos": [
+     "h11"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "salitrera",
+     "personajes": [
+      {
+       "quien": "obrero",
+       "gesto": "quieto",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "polvo",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "El aviso llevaba años escrito sobre la mesa.",
+    "texto_subtitulo": "El aviso llevaba años escrito sobre la mesa.",
+    "hechos": [
+     "h1",
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "bertrand",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "alejar",
+     "iconos": [
+      {
+       "objeto": "carta",
+       "tachado": false
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "parte_2_alternativa": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió cambiar la industria ya."
+  },
+  "escenas": [
+   {
+    "texto_voz": "En la realidad no ocurrió esto, pero si hubieran elegido B…",
+    "texto_subtitulo": "En la realidad no ocurrió esto, pero si hubieran elegido B…",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "gobierno",
+       "gesto": "señala",
+       "cara": "decidido"
+      },
+      {
+       "quien": "bertrand",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "El gobierno habría bajado el impuesto.",
+    "texto_subtitulo": "El gobierno habría bajado el impuesto.",
+    "hechos": [
+     "h10"
+    ],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "salitrera",
+     "personajes": [
+      {
+       "quien": "gobierno",
+       "gesto": "habla",
+       "cara": "serio"
+      },
+      {
+       "quien": "obreros",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Y quizás habría pagado máquinas nuevas.",
+    "texto_subtitulo": "Y quizás habría pagado máquinas nuevas.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "salitrera",
+     "personajes": [
+      {
+       "quien": "obreros",
+       "gesto": "trabaja",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "sacos"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "El salitre podría haber salido más barato.",
+    "texto_subtitulo": "El salitre podría haber salido más barato.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "puerto",
+     "personajes": [
+      {
+       "quien": "obrero",
+       "gesto": "trabaja",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [
+      "vapor"
+     ],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Pero al país le habría faltado dinero enseguida.",
+    "texto_subtitulo": "Pero al país le habría faltado dinero enseguida.",
+    "hechos": [
+     "h3"
+    ],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "gobierno",
+       "gesto": "piensa",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "oro",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Y el fertilizante del aire habría llegado igual.",
+    "texto_subtitulo": "Y el fertilizante del aire habría llegado igual.",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "laboratorio",
+     "personajes": [
+      {
+       "quien": "quimico",
+       "gesto": "trabaja",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Quizás la caída habría sido más lenta.",
+    "texto_subtitulo": "Quizás la caída habría sido más lenta.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "desierto",
+     "personajes": [
+      {
+       "quien": "obreros",
+       "gesto": "camina",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Con más años para inventar otra cosa.",
+    "texto_subtitulo": "Con más años para inventar otra cosa.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "laboratorio",
+     "personajes": [
+      {
+       "quien": "bertrand",
+       "gesto": "piensa",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "izquierda",
+     "iconos": [
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "En la realidad, el aviso se tomó por exagerado.",
+    "texto_subtitulo": "En la realidad, el aviso se tomó por exagerado.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "oficina",
+     "personajes": [
+      {
+       "quien": "gobierno",
+       "gesto": "habla",
+       "cara": "serio"
+      },
+      {
+       "quien": "bertrand",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Y en pocos años perdió más de la mitad de su mercado.",
+    "texto_subtitulo": "Y en pocos años perdió más de la mitad de su mercado.",
+    "hechos": [
+     "h7",
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "salitrera",
+     "personajes": [
+      {
+       "quien": "obreros",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [],
+     "clima": "polvo",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   }
+  ]
+ },
+ "seo_y_copy": {
+  "palabra_clave": "salitre",
+  "titulo_parte_1": "El aviso sobre el salitre que Chile no escuchó",
+  "titulo_parte_2": "Por qué cayó el salitre chileno",
+  "tiktok": {
+   "descripcion": "En 1915 el salitre sostiene a Chile. Un ingeniero avisa que en Alemania ya fabrican un reemplazo.",
+   "hashtags": [
+    "#historia",
+    "#chile",
+    "#salitre",
+    "#economia"
+   ]
+  },
+  "reels": {
+   "descripcion": "El salitre chileno abonaba campos de medio mundo. Alejandro Bertrand vio venir el problema y lo dejó por escrito.",
+   "hashtags": [
+    "#historiadechile",
+    "#salitreras",
+    "#oroblanco"
+   ]
+  },
+  "shorts": {
+   "descripcion": "El salitre chileno en 1915: buenas ventas, una guerra en Europa y un aviso incómodo desde un laboratorio.",
+   "hashtags": [
+    "#Historia",
+    "#Chile",
+    "#Salitre",
+    "#Shorts"
+   ]
+  }
+ }
+}

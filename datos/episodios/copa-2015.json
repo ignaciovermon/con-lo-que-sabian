@@ -1,0 +1,833 @@
+{
+ "id": "copa-2015",
+ "parte_1": {
+  "escenas": [
+   {
+    "texto_voz": "Un país entero espera que patees esa pelota.",
+    "texto_subtitulo": "Un país entero espera que patees esa pelota.",
+    "hechos": [
+     "h1",
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "estadio",
+     "personajes": [
+      {
+       "quien": "alexis",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "pelota"
+     ],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Si entra, termina una espera de noventa y nueve años.",
+    "texto_subtitulo": "Si entra, termina una espera de 99 años.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "casa_actual",
+     "personajes": [
+      {
+       "quien": "abuela",
+       "gesto": "tiembla",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Eres Alexis Sánchez. Es la final de la Copa América.",
+    "texto_subtitulo": "Eres Alexis Sánchez. Es la final de la Copa América.",
+    "hechos": [
+     "h1"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "estadio",
+     "personajes": [
+      {
+       "quien": "alexis",
+       "gesto": "quieto",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Cuatro de julio de dos mil quince. Chile contra Argentina.",
+    "texto_subtitulo": "Cuatro de julio de 2015. Chile contra Argentina.",
+    "hechos": [
+     "h1"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "estadio",
+     "personajes": [
+      {
+       "quien": "alexis",
+       "gesto": "quieto",
+       "cara": "serio"
+      },
+      {
+       "quien": "rival",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "pelota"
+     ],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Después de ciento veinte minutos, nadie hizo un gol.",
+    "texto_subtitulo": "Después de 120 minutos, nadie hizo un gol.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "ciudad",
+     "personajes": [
+      {
+       "quien": "hinchas",
+       "gesto": "tiembla",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "acercar",
+     "cartel": "0-0"
+    }
+   },
+   {
+    "texto_voz": "Todo se decide en los penales.",
+    "texto_subtitulo": "Todo se decide en los penales.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "estadio",
+     "personajes": [],
+     "objetos": [
+      "arco",
+      "pelota"
+     ],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Tres chilenos patean. Los tres anotan.",
+    "texto_subtitulo": "Tres chilenos patean. Los tres anotan.",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "estadio",
+     "personajes": [
+      {
+       "quien": "equipo",
+       "gesto": "celebra",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Messi también. Pero dos argentinos fallan.",
+    "texto_subtitulo": "Messi también. Pero dos argentinos fallan.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "casa_actual",
+     "personajes": [
+      {
+       "quien": "hinchas",
+       "gesto": "celebra",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Ahora te toca a ti.",
+    "texto_subtitulo": "Ahora te toca a ti.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "estadio",
+     "personajes": [
+      {
+       "quien": "alexis",
+       "gesto": "camina",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "pelota"
+     ],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Un tiro fuerte es difícil de parar. Pero puede irse alto.",
+    "texto_subtitulo": "Un tiro fuerte es difícil de parar. Pero puede irse alto.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "estadio",
+     "personajes": [
+      {
+       "quien": "arquero",
+       "gesto": "quieto",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "arco"
+     ],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Uno suave, al centro, engaña al arquero si se lanza.",
+    "texto_subtitulo": "Uno suave, al centro, engaña al arquero si se lanza.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "ciudad",
+     "personajes": [
+      {
+       "quien": "alexis",
+       "gesto": "piensa",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "alejar",
+     "iconos": [
+      {
+       "objeto": "pelota",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Si no se lanza, lo ataja con las manos.",
+    "texto_subtitulo": "Si no se lanza, lo ataja con las manos.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "estadio",
+     "personajes": [
+      {
+       "quien": "arquero",
+       "gesto": "celebra",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [
+      "arco"
+     ],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "izquierda"
+    }
+   }
+  ],
+  "cierre_votacion": [
+   "¿Qué habrías hecho tú?",
+   "A: picarla suave.",
+   "B: patear fuerte.",
+   "Deja tu letra y dime por qué."
+  ]
+ },
+ "parte_2_real": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió picarla suave. Alexis también.",
+   "pocos_votos": "Con {{votos_total}} votos, esto fue lo que hizo Alexis.",
+   "empate": "Empate. Entonces manda lo que hizo Alexis."
+  },
+  "escenas": [
+   {
+    "texto_voz": "Alexis toma carrera. El estadio se queda mirando.",
+    "texto_subtitulo": "Alexis toma carrera. El estadio se queda mirando.",
+    "hechos": [
+     "h3",
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "estadio",
+     "personajes": [
+      {
+       "quien": "alexis",
+       "gesto": "camina",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "pelota"
+     ],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Millones miran la pantalla sin moverse.",
+    "texto_subtitulo": "Millones miran la pantalla sin moverse.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "casa_actual",
+     "personajes": [
+      {
+       "quien": "abuela",
+       "gesto": "tiembla",
+       "cara": "asustado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Y la toca suave, por el centro. El arquero cae en el engaño.",
+    "texto_subtitulo": "Y la toca suave, por el centro. El arquero cae en el engaño.",
+    "hechos": [
+     "h6",
+     "h10"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "estadio",
+     "personajes": [
+      {
+       "quien": "arquero",
+       "gesto": "abatido",
+       "cara": "asustado"
+      }
+     ],
+     "objetos": [
+      "arco",
+      "pelota"
+     ],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Gol. Chile es campeón.",
+    "texto_subtitulo": "Gol. Chile es campeón.",
+    "hechos": [
+     "h7",
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "estadio",
+     "personajes": [
+      {
+       "quien": "alexis",
+       "gesto": "celebra",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "izquierda",
+     "cartel": "4-1"
+    }
+   },
+   {
+    "texto_voz": "Es la primera Copa América de su historia.",
+    "texto_subtitulo": "Es la primera Copa América de su historia.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "ciudad",
+     "personajes": [
+      {
+       "quien": "hinchas",
+       "gesto": "celebra",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [
+      "bandera_chile"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "En el estadio lo celebran más de cuarenta y cinco mil personas.",
+    "texto_subtitulo": "En el estadio lo celebran más de cuarenta y cinco mil personas.",
+    "hechos": [
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "estadio",
+     "personajes": [
+      {
+       "quien": "equipo",
+       "gesto": "celebra",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [
+      "bandera_chile"
+     ],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Antes, el arquero Bravo había parado un penal clave.",
+    "texto_subtitulo": "Antes, el arquero Bravo había parado un penal clave.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "estadio",
+     "personajes": [
+      {
+       "quien": "bravo",
+       "gesto": "celebra",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "arco"
+     ],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Y otro penal argentino se había ido por arriba.",
+    "texto_subtitulo": "Y otro penal argentino se había ido por arriba.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "casa_actual",
+     "personajes": [
+      {
+       "quien": "hinchas",
+       "gesto": "celebra",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "A ese tiro suave se le llama Panenka.",
+    "texto_subtitulo": "A ese tiro suave se le llama Panenka.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "casa_actual",
+     "personajes": [
+      {
+       "quien": "abuela",
+       "gesto": "quieto",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "acercar",
+     "iconos": [
+      {
+       "objeto": "pelota",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Si el arquero no cae en el engaño, la ataja fácil.",
+    "texto_subtitulo": "Si el arquero no cae en el engaño, la ataja fácil.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "estadio",
+     "personajes": [
+      {
+       "quien": "arquero",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "arco"
+     ],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Esa noche cayó. Y Chile dejó de esperar.",
+    "texto_subtitulo": "Esa noche cayó. Y Chile dejó de esperar.",
+    "hechos": [
+     "h8",
+     "h10"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "ciudad",
+     "personajes": [
+      {
+       "quien": "abuela",
+       "gesto": "celebra",
+       "cara": "feliz"
+      },
+      {
+       "quien": "hinchas",
+       "gesto": "celebra",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   }
+  ]
+ },
+ "parte_2_alternativa": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió patear fuerte."
+  },
+  "escenas": [
+   {
+    "texto_voz": "En la realidad no ocurrió esto, pero si hubieran elegido B…",
+    "texto_subtitulo": "En la realidad no ocurrió esto, pero si hubieran elegido B…",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "estadio",
+     "personajes": [
+      {
+       "quien": "alexis",
+       "gesto": "piensa",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "pelota"
+     ],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Alexis habría buscado un rincón del arco.",
+    "texto_subtitulo": "Alexis habría buscado un rincón del arco.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "estadio",
+     "personajes": [
+      {
+       "quien": "alexis",
+       "gesto": "señala",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "arco"
+     ],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Un buen tiro habría dado el mismo título.",
+    "texto_subtitulo": "Un buen tiro habría dado el mismo título.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "ciudad",
+     "personajes": [
+      {
+       "quien": "hinchas",
+       "gesto": "celebra",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Pero el arquero también podría haberlo adivinado.",
+    "texto_subtitulo": "Pero el arquero también podría haberlo adivinado.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "estadio",
+     "personajes": [
+      {
+       "quien": "arquero",
+       "gesto": "celebra",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "arco"
+     ],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "O la pelota podría haberse ido por arriba.",
+    "texto_subtitulo": "O la pelota podría haberse ido por arriba.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "estadio",
+     "personajes": [
+      {
+       "quien": "alexis",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [
+      "arco"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Aun así, a Chile le quedaba otra oportunidad.",
+    "texto_subtitulo": "Aun así, a Chile le quedaba otra oportunidad.",
+    "hechos": [
+     "h4",
+     "h5"
+    ],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "casa_actual",
+     "personajes": [
+      {
+       "quien": "abuela",
+       "gesto": "quieto",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Quizás hoy recordaríamos a otro jugador.",
+    "texto_subtitulo": "Quizás hoy recordaríamos a otro jugador.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "estadio",
+     "personajes": [
+      {
+       "quien": "equipo",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Y nadie habría visto una Panenka en esa final.",
+    "texto_subtitulo": "Y nadie habría visto una Panenka en esa final.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "ciudad",
+     "personajes": [
+      {
+       "quien": "hinchas",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "izquierda",
+     "iconos": [
+      {
+       "objeto": "pelota",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Pero Alexis la picó. Y engañó al arquero.",
+    "texto_subtitulo": "Pero Alexis la picó. Y engañó al arquero.",
+    "hechos": [
+     "h6",
+     "h10"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "estadio",
+     "personajes": [
+      {
+       "quien": "alexis",
+       "gesto": "celebra",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [
+      "pelota"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Chile ganó su primera Copa América.",
+    "texto_subtitulo": "Chile ganó su primera Copa América.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "ciudad",
+     "personajes": [
+      {
+       "quien": "hinchas",
+       "gesto": "celebra",
+       "cara": "feliz"
+      }
+     ],
+     "objetos": [
+      "bandera_chile"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "derecha"
+    }
+   }
+  ]
+ },
+ "seo_y_copy": {
+  "palabra_clave": "Copa América",
+  "titulo_parte_1": "El penal de Alexis en la Copa América 2015",
+  "titulo_parte_2": "Copa América 2015: la Panenka de Alexis",
+  "tiktok": {
+   "descripcion": "Final de la Copa América 2015. Chile y Argentina llegan a los penales y Alexis Sánchez camina hacia la pelota.",
+   "hashtags": [
+    "#historia",
+    "#chile",
+    "#laroja",
+    "#copaamerica"
+   ]
+  },
+  "reels": {
+   "descripcion": "Copa América 2015, 0-0 después de 120 minutos. Un penal puede cambiar la historia del fútbol chileno.",
+   "hashtags": [
+    "#historiadechile",
+    "#laroja",
+    "#alexissanchez"
+   ]
+  },
+  "shorts": {
+   "descripcion": "Los segundos antes del penal más famoso de Chile, en la final de la Copa América 2015.",
+   "hashtags": [
+    "#Historia",
+    "#Chile",
+    "#Futbol",
+    "#Shorts"
+   ]
+  }
+ }
+}

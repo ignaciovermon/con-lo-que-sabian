@@ -557,6 +557,82 @@ def faena(c, t):
     suelo(c, 1210, 0xD0A06C, 24, 0xA9784A)
 
 
+@lugar("estadio", suelo=1440)
+def estadio(c, t):
+    """Estadio lleno, de noche y con focos."""
+    cielo(c, 0x1B2A4A, 0x4A6A94, 1000)
+    montes(c, 640, 0x3B4F72, 45, 260, paso=380)
+    poli(c, [(-900, 620), (540, 560), (2000, 620), (2000, 1130), (-900, 1130)], 0x55606E, 9)
+    r = random.Random(4)
+    for fila in range(9):
+        for i in range(66):
+            x = -880 + i * 44 + 20 * (fila % 2)
+            y = 660 + fila * 50 + (5 * math.sin(t * 6 + i) if (i + fila) % 3 == 0 else 0)
+            elipse(c, x, y, 15, r.choice((0xC8302B, 0xC8302B, 0xE9E2D0, 0x2C4A9C, 0xE2A77C)), 4)
+    for x in (-330, 160, 920, 1410):
+        linea(c, [(x, 610), (x, 330)], 16)
+        bloque(c, x - 75, 260, 150, 80, 0xE9E5DA, 8, 6)
+        resplandor(c, x, 300, 260, 0xFFF3C4, 150)
+    bloque(c, -900, 1110, 2900, 80, 0x2C4A9C, 8)
+    suelo(c, 1190, 0x5E9C4F, 0)
+    for i in range(-3, 8, 2):
+        poli(c, [(i * 260, 1194), (i * 260 + 260, 1194), (i * 330 + 240, 2700), (i * 330 - 90, 2700)], 0x6BAB59, 0)
+    linea(c, [(-900, 1260), (2000, 1260)], 12, 0xEDEFE6)
+
+
+@lugar("salitrera", suelo=1440)
+def salitrera(c, t):
+    """Oficina salitrera en la pampa: chimeneas, casas de calamina y torta de ripio."""
+    cielo(c, 0x7FB2C9, 0xF3DDB0, 1050)
+    montes(c, 1080, 0xC09468, 41, 260, False, 420)
+    poli(c, [(-900, 1190), (-560, 930), (-160, 930), (60, 1190)], 0xB59A7C, 9)
+    for x, h in ((300, 560), (460, 640), (620, 520)):
+        for i in range(6):
+            k = (t * .2 + i / 6 + x) % 1
+            relleno(c, circulo(x + 190 * k, 1080 - h - 230 * k, 30 + 70 * k), 0x5A5650, int(130 * (1 - k)))
+        poli(c, [(x - 34, 1180), (x - 22, 1080 - h), (x + 22, 1080 - h), (x + 34, 1180)], 0x9C4A36, 9, sombra=caja(x - 40, 400, 28, 900))
+    bloque(c, 180, 960, 560, 240, 0x8A7A66, 9)
+    poli(c, [(150, 970), (320, 880), (470, 965), (630, 880), (780, 970)], 0x6B5B4C, 9)
+    for i in range(5):
+        bloque(c, 220 + i * 105, 1030, 54, 70, 0x3A3029, 6)
+    for i in range(4):
+        x = 850 + i * 230
+        bloque(c, x, 1070, 200, 130, (0xD9C79C, 0xC9A98A)[i % 2], 8)
+        poli(c, [(x - 14, 1075), (x + 20, 1010), (x + 180, 1010), (x + 214, 1075)], 0x9AA0A0, 8)
+        bloque(c, x + 76, 1120, 46, 80, 0x54391F, 6)
+    suelo(c, 1195, 0xD9B98A, 24, 0xB48E60)
+
+
+@lugar("pueblo_ceniza", suelo=1440)
+def pueblo_ceniza(c, t):
+    """Pueblo del sur bajo la ceniza de un volcán en erupción."""
+    cielo(c, 0x6E7580, 0xBDB6AC, 1050)
+    montes(c, 1040, 0x66706E, 27, 420, False, 380)
+    poli(c, [(150, 1080), (430, 640), (500, 660), (590, 650), (660, 640), (980, 1080)], 0x5B5652, 9)
+    r = random.Random(8)
+    for i in range(26):
+        k = i / 26
+        x = 545 + (r.uniform(-1, 1) * (60 + 330 * k)) + 12 * math.sin(t * .9 + i)
+        elipse(c, x, 640 - 700 * k, 70 + 120 * k, (0x77726E, 0x8A8580, 0x625E5B)[i % 3], 6)
+    _casas(c, 1210, (0xA39A8E, 0x8F9A96, 0xA8938A, 0x9C9C90), 5, 0x6E6660)
+    suelo(c, 1200, 0xB4AFA8, 22, 0x948F88)
+
+
+@lugar("laboratorio", suelo=1330)
+def laboratorio(c, t):
+    _pared(c, 0xC9DAD8, 0x9FB0B5)
+    for x in (-420, 1120):
+        _ventana(c, x, 360, 320, 420, 0x6FA9C4, 0xF0E2C4, 0xF1ECDF)
+    for y in (420, 620):
+        bloque(c, 140, y + 110, 800, 26, 0x7E9196, 8)
+        for i in range(7):
+            x, k = 190 + i * 112, (0x4FA3CC, 0xE0B84A, 0x7FC08A, 0xC96A4B)[(i + y) % 4]
+            bloque(c, x - 24, y + 20, 48, 90, 0xEAF4F4, 7, 8)
+            relleno(c, caja(x - 18, y + 62, 36, 42), k)
+            bloque(c, x - 14, y, 28, 24, 0x5B6B72, 6, 3)
+    bloque(c, -900, 1010, 2900, 140, 0xE9EEEC, 9, 6)
+
+
 @lugar("mapa")
 def _mapa_vacio(c, t):
     mapa(c, t, 1, {"a": [-33, -71]}, [])
@@ -668,9 +744,9 @@ LUGARES["puerto_1939"] = LUGARES["puerto_1939"]._replace(frente=_muelle)
 # ---------- Qué cabe en cada lugar ----------
 
 _BAJO_TECHO = {"cajas", "barriles", "bandera_chile", "banca"}
-_INTERIORES = {"oficina": _BAJO_TECHO, "tienda": _BAJO_TECHO, "sala_control": _BAJO_TECHO, "casa_actual": _BAJO_TECHO, "escuela": _BAJO_TECHO,
+_INTERIORES = {"oficina": _BAJO_TECHO, "tienda": _BAJO_TECHO, "sala_control": _BAJO_TECHO, "casa_actual": _BAJO_TECHO, "escuela": _BAJO_TECHO, "laboratorio": _BAJO_TECHO,
                "mina": _BAJO_TECHO | {"capsula"}, "cubierta": _BAJO_TECHO | {"canon"}}
-_SOLO_EN = {"desaladora": {"costa"}, "botes_refugio": {"isla_helada", "costa"}}
+_SOLO_EN = {"arco": {"estadio"}, "desaladora": {"costa"}, "botes_refugio": {"isla_helada", "costa"}}
 
 
 def admite(lugar, objeto):

@@ -1,0 +1,87 @@
+id: copa-2015
+titulo: El penal que le dio a Chile su primera copa
+anio: 2015
+sello: 4 DE JULIO DE 2015 · SANTIAGO
+protagonista: Alexis Sánchez, delantero de Chile
+a: Picarla suave
+b: Patear fuerte
+real: A
+sabia: Si anota, Chile gana su primera Copa América
+sabia: Argentina ya falló dos penales
+sabia: Un tiro suave por el centro falla si el arquero no se mueve
+sabia: Un tiro fuerte puede irse por arriba
+f1: Wikipedia, final de la Copa América 2015 | https://en.wikipedia.org/wiki/2015_Copa_Am%C3%A9rica_final
+f2: BioBioChile, siete años de la primera Copa América | https://www.biobiochile.cl/noticias/deportes/futbol/la-roja/2022/07/04/a-siete-anos-de-un-momento-memorable-la-roja-gana-la-copa-america-por-primera-vez-en-su-historia.shtml
+f3: Sports Illustrated, final de la Copa América 2015 | https://www.si.com/soccer/2015/07/04/chile-argentina-copa-america-final-penalties-alexis-sanchez
+h1: El 4 de julio de 2015 Chile y Argentina jugaron la final de la Copa América en el Estadio Nacional. | f1 f2
+h2: El partido terminó 0-0 después de 120 minutos. | f1 f2
+h3: Hubo 45.693 espectadores. | f1
+h4: Fernández, Vidal y Aránguiz anotaron sus penales para Chile. | f1 f2
+h5: Messi anotó el suyo. Higuaín lo mandó por arriba y Claudio Bravo detuvo el de Banega. | f1 f2
+h6: Alexis Sánchez pateó el penal decisivo suave y por el centro, al estilo Panenka. | f1 f2
+h7: Chile ganó 4-1 en los penales. | f1 f2
+h8: Fue el primer título de Chile en la Copa América. | f1 f2
+h9: Chile llevaba 99 años esperando su primer título internacional. | f3
+h10: El tiro de Alexis engañó al arquero Sergio Romero. | f3
+disputa: No sabemos qué pensó el jugador antes de patear. Aquí solo se cuenta lo que se vio en la cancha.
+disputa: Ningún penal es seguro: los dos tipos de tiro se fallan en partidos importantes.
+dibujo: LA PANENKA
+elenco: alexis = futbolista nombre=Alexis
+elenco: equipo = futbolista grupo=5
+elenco: arquero = arquero abrigo=0xE9B949 detalle=0x8A6A1E pantalon=0x23262E
+elenco: bravo = arquero nombre=Bravo
+elenco: rival = rival
+elenco: hinchas = joven grupo=5 abrigo=0xC8302B
+elenco: abuela = abuela
+lugares: estadio casa_actual ciudad
+objetos: arco pelota reloj bandera_chile
+punto: Santiago -33.45 -70.67
+portada: estadio alexis.quieto.decidido +pelota %noche
+
+== parte_1
+Un país entero espera que patees esa pelota. | h1,h8 @estadio alexis.quieto.serio +pelota %noche
+Si entra, termina una espera de [noventa y nueve=99] años. | h9 @casa_actual abuela.tiembla.preocupado %calido
+Eres Alexis Sánchez. Es la final de la Copa América. | h1 @estadio alexis.quieto.decidido
+Cuatro de julio de [dos mil quince=2015]. Chile contra Argentina. | h1 @estadio alexis.quieto.serio rival.quieto.serio +pelota
+Después de [ciento veinte=120] minutos, nadie hizo un gol. | h2 @ciudad hinchas.tiembla.preocupado $0-0
+Todo se decide en los penales. | h2 @estadio +arco +pelota %tension
+Tres chilenos patean. Los tres anotan. | h4 @estadio equipo.celebra.feliz %calido
+Messi también. Pero dos argentinos fallan. | h5 @casa_actual hinchas.celebra.feliz %calido
+Ahora te toca a ti. | @estadio alexis.camina.serio +pelota %tension
+Un tiro fuerte es difícil de parar. Pero puede irse alto. | h5 @estadio arquero.quieto.decidido +arco
+Uno suave, al centro, engaña al arquero si se lanza. | @ciudad alexis.piensa.serio !pelota
+Si no se lanza, lo ataja con las manos. | @estadio arquero.celebra.feliz +arco %tension
+== real
+% El {{pct}} eligió picarla suave. Alexis también.
+0 Con {{votos_total}} votos, esto fue lo que hizo Alexis.
+= Empate. Entonces manda lo que hizo Alexis.
+Alexis toma carrera. El estadio se queda mirando. | h3,h6 @estadio alexis.camina.decidido +pelota %tension
+Millones miran la pantalla sin moverse. | @casa_actual abuela.tiembla.asustado
+Y la toca suave, por el centro. El arquero cae en el engaño. | h6,h10 @estadio arquero.abatido.asustado +arco +pelota
+Gol. Chile es campeón. | h7,h8 @estadio alexis.celebra.feliz %calido $4-1
+Es la primera Copa América de su historia. | h8 @ciudad hinchas.celebra.feliz +bandera_chile %calido
+En el estadio lo celebran más de cuarenta y cinco mil personas. | h3 @estadio equipo.celebra.feliz +bandera_chile
+Antes, el arquero Bravo había parado un penal clave. | h5 @estadio bravo.celebra.decidido +arco
+Y otro penal argentino se había ido por arriba. | h5 @casa_actual hinchas.celebra.feliz
+A ese tiro suave se le llama Panenka. | h6 @casa_actual abuela.quieto.feliz !pelota
+Si el arquero no cae en el engaño, la ataja fácil. | @estadio arquero.quieto.serio +arco
+Esa noche cayó. Y Chile dejó de esperar. | h8,h10 @ciudad abuela.celebra.feliz hinchas.celebra.feliz %calido
+== alt
+% El {{pct}} eligió patear fuerte.
+aviso | @estadio alexis.piensa.serio +pelota
+* Alexis habría buscado un rincón del arco. | @estadio alexis.señala.decidido +arco
+* Un buen tiro habría dado el mismo título. | @ciudad hinchas.celebra.feliz %calido
+* Pero el arquero también podría haberlo adivinado. | @estadio arquero.celebra.decidido +arco
+* O la pelota podría haberse ido por arriba. | h5 @estadio alexis.abatido.triste +arco %gris
+* Aun así, a Chile le quedaba otra oportunidad. | h4,h5 @casa_actual abuela.quieto.preocupado
+* Quizás hoy recordaríamos a otro jugador. | @estadio equipo.quieto.serio
+* Y nadie habría visto una Panenka en esa final. | @ciudad hinchas.quieto.serio !-pelota
+Pero Alexis la picó. Y engañó al arquero. | h6,h10 @estadio alexis.celebra.feliz +pelota %calido
+Chile ganó su primera Copa América. | h8 @ciudad hinchas.celebra.feliz +bandera_chile %calido
+== seo
+clave: Copa América
+titulo_1: El penal de Alexis en la Copa América 2015
+titulo_2: Copa América 2015: la Panenka de Alexis
+tiktok: Final de la Copa América 2015. Chile y Argentina llegan a los penales y Alexis Sánchez camina hacia la pelota. | historia chile laroja copaamerica
+reels: Copa América 2015, 0-0 después de 120 minutos. Un penal puede cambiar la historia del fútbol chileno. | historiadechile laroja alexissanchez
+shorts: Los segundos antes del penal más famoso de Chile, en la final de la Copa América 2015. | Historia Chile Futbol Shorts

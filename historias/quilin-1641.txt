@@ -1,0 +1,88 @@
+id: quilin-1641
+titulo: Quilín: la paz entre mapuches y españoles
+anio: 1641
+sello: ENERO DE 1641 · QUILÍN
+protagonista: El marqués de Baides, gobernador de Chile
+a: Pactar la paz
+b: Seguir la guerra
+real: A
+sabia: La guerra lleva décadas y ningún lado la gana
+sabia: Dos loncos ya viajaron a Concepción a conversar
+sabia: Muchos militares desconfían de la paz
+sabia: El ejército teme perder el dinero que manda el rey
+f1: Wikipedia, parlamento de Quilín de 1641 | https://es.wikipedia.org/wiki/Parlamento_de_Quil%C3%ADn_(1641)
+f2: Biblioteca del Congreso, relaciones entre el Estado de Chile y el pueblo mapuche | https://obtienearchivo.bcn.cl/obtienearchivo?id=repositorio%2F10221%2F32449%2F1%2FN_11_21_Relaciones_estado_de_Chile_y_pueblo_mapuche.pdf
+f3: Hispanopedia, parlamento de Quilín de 1641 | https://es.hispanopedia.com/wiki/Parlamento_de_Quil%C3%ADn_(1641)
+h1: En 1640 los loncos Lincopichón y Chicaguala visitaron al gobernador en Concepción y recibieron bastones de mando. | f1 f3
+h2: El 6 de enero de 1641 el gobernador, marqués de Baides, se reunió con jefes mapuches junto al río Quillén. | f1 f2
+h3: Baides llegó con 1.376 españoles y 940 indígenas auxiliares. | f1 f3
+h4: Lincopichón encabezaba unas 3.000 lanzas. | f1 f3
+h5: Muchos españoles desconfiaban de la paz y temían perder el dinero que enviaba el rey para el ejército. | f1
+h6: Se acordó una frontera entre los dos pueblos, en el río Biobío. | f1 f2
+h7: Los españoles dejarían Angol y los mapuches devolverían a los prisioneros y aceptarían misioneros. | f1 f2
+h8: Los mapuches no serían esclavizados ni entregados a encomenderos. | f1
+h9: El rey Felipe IV ratificó los acuerdos el 29 de abril de 1643. | f1 f3
+h10: Los parlamentos siguieron celebrándose durante casi dos siglos. | f2
+disputa: Los documentos que se conservan fueron escritos por el lado español, y gran parte de lo pactado fue de palabra.
+disputa: Las fuentes no coinciden en cuántos mapuches asistieron: el historiador Claudio Gay habla de más de 12.000.
+disputa: La paz no terminó con la guerra: hubo nuevos enfrentamientos en las décadas siguientes.
+dibujo: QUILÍN 1641
+elenco: baides = gobernador_1641 nombre=Baides
+elenco: lincopichon = mapuche nombre=Lincopichón
+elenco: guerreros = guerrero_mapuche grupo=5
+elenco: soldados = conquistador grupo=4
+elenco: capitan = conquistador camisa=0x2C4A6A
+lugares: campo campamento bosque plaza_colonial oficina
+objetos: caballo carpa fogata lanza espada ruca carta oro persona fuerte_quemado
+punto: Concepción -36.83 -73.05
+punto: Quilín -38.45 -72.75
+punto: Río Biobío -37.0 -72.6
+portada: campo baides.piensa.preocupado +carpa %calido
+
+== parte_1
+Tus propios soldados no quieren esta paz. | h5 @campamento capitan.habla.enojado soldados.quieto.enojado %tension
+Y al frente te esperan miles de lanzas. | h4 @campo guerreros.quieto.serio.lanza +ruca %tension
+Eres el marqués de Baides, gobernador de Chile. | h2 @campamento baides.quieto.serio +carpa %calido
+Enero de [mil seiscientos cuarenta y uno=1641], junto al río Quillén. | h2 @bosque baides.camina.serio soldados.camina.serio %calido
+Vienes desde la frontera con más de mil españoles. | h3 @mapa >Concepción;Quilín
+Lincopichón es un lonco mapuche. Lidera [tres mil=3.000] lanzas. | h4 @campo lincopichon.quieto.decidido.lanza guerreros.quieto.serio.lanza %tension
+Meses antes, él viajó a Concepción a conversar. | h1 @plaza_colonial lincopichon.camina.serio baides.saluda.serio %calido
+Puedes pactar la paz: una frontera y prisioneros libres. | h6,h7 @campo baides.habla.serio lincopichon.habla.serio !persona !carta
+Pero tus militares desconfían de la paz. | h5 @campamento capitan.señala.enojado baides.piensa.preocupado %tension
+Y temen perder el dinero que manda el rey. | h5 @oficina capitan.habla.preocupado %gris !-oro
+Puedes seguir la guerra, como los gobernadores anteriores. | @campo soldados.camina.serio.espada +caballo ~polvo %tension
+Son décadas de pelea. Y nadie ha ganado. | @bosque soldados.abatido.triste ~humo %gris
+== real
+% El {{pct}} eligió pactar la paz. Baides también.
+0 Con {{votos_total}} votos, esto fue lo que hizo Baides.
+= Empate. Entonces manda lo que hizo Baides.
+Baides se sienta a conversar con los loncos. | h2 @campo baides.habla.serio lincopichon.quieto.serio +carpa %calido
+El río Biobío queda como frontera. | h6 @mapa >Río_Biobío
+Los mapuches no serán esclavizados. | h8 @campo lincopichon.habla.decidido guerreros.quieto.serio +ruca %calido
+Los españoles se comprometen a dejar Angol. | h7 @campamento soldados.camina.serio +caballo %gris
+Y los mapuches, a devolver a los prisioneros. | h7 @bosque guerreros.camina.serio !persona !persona
+También aceptan que entren misioneros. | h7 @campo lincopichon.piensa.serio +ruca
+Dos años después, el rey Felipe Cuarto lo ratifica. | h9 @oficina baides.sostiene.serio.carta %calido
+Un imperio acepta un límite frente a los mapuches. | h6,h9 @campo guerreros.quieto.decidido.lanza %calido
+Pero la paz no dura para siempre. | @bosque soldados.camina.serio ~humo %tension
+Aun así, los parlamentos siguen casi dos siglos. | h10 @campo lincopichon.habla.serio baides.quieto.serio +fogata %calido
+Y queda una duda: solo escribió uno de los lados. | @oficina baides.trabaja.serio %gris !carta
+== alt
+% El {{pct}} eligió seguir la guerra.
+aviso | @campamento baides.piensa.serio +carpa %gris
+* Baides habría dejado la reunión sin acuerdo. | @campo baides.camina.enojado soldados.camina.serio %gris
+* Sus militares quizás habrían quedado contentos. | h5 @campamento capitan.celebra.feliz %calido !oro
+* Pero al frente seguían miles de lanzas. | h4 @campo guerreros.quieto.enojado.lanza ~polvo %tension
+* Los prisioneros podrían haber seguido cautivos. | h7 @bosque guerreros.quieto.serio !-persona
+* Y sin frontera, la guerra habría continuado igual. | @campo soldados.camina.enojado.espada +fuerte_quemado ~humo %tension
+* Quizás ningún rey habría reconocido ese límite. | @oficina baides.abatido.preocupado %gris !-carta
+* Y los encuentros de paz podrían haber tardado años. | @bosque lincopichon.abatido.triste %noche
+Pero en Quilín los dos lados eligieron hablar. | h2 @campo baides.habla.serio lincopichon.habla.serio +carpa %calido
+Y el Biobío quedó como frontera entre los dos. | h6,h9 @mapa >Río_Biobío
+== seo
+clave: mapuche
+titulo_1: Quilín 1641: el gobernador que se sentó con los mapuches
+titulo_2: El pacto de Quilín y la frontera del Biobío
+tiktok: En 1641, un gobernador español y varios jefes del pueblo mapuche se encuentran junto al río Quillén. Los dos llegan con miles de hombres. | historia chile mapuche quilin
+reels: Lincopichón, lonco mapuche, ya había viajado a Concepción a conversar. Ahora el marqués de Baides tiene que decidir entre pactar o pelear. | historiadechile mapuche parlamentodequilin
+shorts: Parlamento de Quilín, 1641. Lo que sabemos viene de documentos españoles: la versión mapuche casi no quedó por escrito. | Historia Chile Mapuche Shorts

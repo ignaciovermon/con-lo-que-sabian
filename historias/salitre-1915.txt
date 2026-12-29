@@ -1,0 +1,87 @@
+id: salitre-1915
+titulo: El aviso que pudo salvar al salitre
+anio: 1915
+sello: 1915 · PAMPA SALITRERA
+protagonista: El gobierno de Chile
+a: Seguir igual
+b: Cambiar la industria ya
+real: A
+sabia: El salitre aporta cerca de la mitad de los ingresos del Estado
+sabia: La guerra en Europa hace subir las ventas
+sabia: Un ingeniero avisa que en Alemania fabrican un reemplazo
+sabia: Cambiar cuesta dinero y nadie sabe cuándo llegará el golpe
+f1: Memoria Chilena, propaganda salitrera y Alejandro Bertrand | https://www.memoriachilena.gob.cl/602/w3-article-92924.html
+f2: Memoria Chilena, la industria del salitre | https://www.memoriachilena.gob.cl/602/w3-article-3309.html
+f3: Revista de Historia Industrial, el fin del ciclo de expansión del salitre | https://revistes.ub.edu/index.php/HistoriaIndustrial/article/download/21232/23076
+f4: Enciclopedia 1914-1918, nitrato | https://encyclopedia.1914-1918-online.net/article/nitrate/?format=pdf
+h1: El ingeniero Alejandro Bertrand advirtió que los fertilizantes artificiales podían hacer retroceder al salitre. Un estudio suyo es de 1915. | f1 f3
+h2: Sus advertencias fueron desoídas y consideradas exageradas. | f3
+h3: En 1917 el salitre aportaba algo más de la mitad de los ingresos fiscales de Chile. | f3
+h4: El químico Fritz Haber desarrolló en Alemania una forma de fabricar fertilizante a partir del aire. | f4
+h5: En 1916 las exportaciones de salitre llegaron a su máximo: unos 29 millones de quintales. | f1 f2 f4
+h6: Durante la guerra, casi cuatro quintas partes del salitre se usaron en explosivos y otros fines militares. | f4
+h7: En 1913 el salitre chileno era más de la mitad de los fertilizantes de este tipo que se producían en el mundo. | f3 f4
+h8: En 1922 había bajado a 23,9 por ciento. | f3
+h9: El gobierno reaccionó tarde, sobre todo con ayuda para los cesantes, como pasajes al sur. | f3
+h10: El impuesto a la exportación se mantuvo sin cambios. | f3
+h11: La crisis de 1929 golpeó a la industria del salitre. | f2 f3
+disputa: Los historiadores discuten cuánto pesaron el impuesto, la técnica antigua y el salitre artificial en la caída.
+disputa: No se sabe si una reforma en 1915 habría evitado la crisis.
+dibujo: ORO BLANCO
+elenco: gobierno = civil_1900 abrigo=0x2A2C35
+elenco: bertrand = civil_1900 nombre=Bertrand abrigo=0x6B5B47 barba=barba pelo=0x8A847A gorro=fedora
+elenco: obreros = pampino grupo=5
+elenco: quimico = medico
+elenco: obrero = pampino
+lugares: salitrera desierto oficina puerto laboratorio
+objetos: sacos oro carta vapor reloj telegrama municion gota persona
+punto: Iquique -20.21 -70.15
+punto: Alemania 51.0 10.0
+portada: salitrera gobierno.piensa.preocupado +sacos %calido
+
+== parte_1
+Tu país vive de algo que otros aprenden a copiar. | h1,h4 @laboratorio quimico.trabaja.decidido %tension
+Se llama salitre. Sale del desierto y vale oro. | h7 @salitrera obreros.trabaja.serio +sacos %calido !oro
+Es fertilizante. Y también sirve para hacer explosivos. | h6 @desierto +sacos !municion
+Eres el gobierno de Chile, en [mil novecientos quince=1915]. | h1 @oficina gobierno.quieto.serio %calido
+Más de la mitad del fertilizante del mundo sale de aquí. | h7 @mapa >Iquique
+Europa está en guerra. Y pide cada vez más. | h6 @puerto obreros.trabaja.feliz +vapor %calido
+Pero un ingeniero llega con una mala noticia. | h1 @oficina bertrand.sostiene.preocupado.carta gobierno.quieto.serio %tension
+Alemania ya fabrica fertilizante a partir del aire. | h4 @laboratorio quimico.señala.decidido !gota
+Cambiar la industria cuesta mucho dinero. | @oficina gobierno.piensa.preocupado %gris !-oro
+Y ese dinero paga buena parte del país. | h3 @salitrera gobierno.quieto.preocupado +sacos !oro
+Seguir igual funciona hoy. ¿Y mañana? | @desierto obrero.piensa.preocupado %gris !reloj
+== real
+% El {{pct}} eligió seguir igual. Chile también.
+0 Con {{votos_total}} votos, esto fue lo que hizo Chile.
+= Empate. Entonces manda lo que hizo Chile.
+Al ingeniero le dicen que exagera. | h2 @oficina gobierno.habla.serio bertrand.abatido.triste %gris
+Y al comienzo parece verdad. | h5 @salitrera obreros.celebra.feliz %calido
+En [mil novecientos dieciséis=1916] se vende más salitre que nunca. | h5 @puerto obreros.trabaja.feliz +vapor %calido
+El impuesto se queda igual. Los planes, también. | h2,h10 @oficina gobierno.quieto.feliz %calido !oro
+Pero termina la guerra. Y ya existe el reemplazo. | h4 @laboratorio quimico.celebra.feliz !gota
+De más de la mitad del mercado, bajan a un [veinticuatro=23,9] por ciento. | h7,h8 @desierto obreros.abatido.triste $23,9_% %gris
+Hay miles de trabajadores sin empleo. | h9 @salitrera obreros.abatido.triste %gris
+El gobierno les paga el pasaje para volver al sur. | h9 @puerto obreros.camina.triste +vapor %gris
+Reacciona, pero tarde. | h9 @oficina gobierno.abatido.preocupado %gris !reloj
+Con la crisis de [mil novecientos veintinueve=1929] llega el golpe final. | h11 @salitrera obrero.quieto.triste ~polvo %gris
+El aviso llevaba años escrito sobre la mesa. | h1,h2 @oficina bertrand.quieto.serio !carta %gris
+== alt
+% El {{pct}} eligió cambiar la industria ya.
+aviso | @oficina gobierno.señala.decidido bertrand.quieto.serio %calido
+* El gobierno habría bajado el impuesto. | h10 @salitrera gobierno.habla.serio obreros.quieto.serio
+* Y quizás habría pagado máquinas nuevas. | @salitrera obreros.trabaja.decidido +sacos %calido
+* El salitre podría haber salido más barato. | @puerto obrero.trabaja.feliz +vapor
+* Pero al país le habría faltado dinero enseguida. | h3 @oficina gobierno.piensa.preocupado %gris !-oro
+* Y el fertilizante del aire habría llegado igual. | h4 @laboratorio quimico.trabaja.serio
+* Quizás la caída habría sido más lenta. | @desierto obreros.camina.serio %gris
+* Con más años para inventar otra cosa. | @laboratorio bertrand.piensa.decidido !reloj
+En la realidad, el aviso se tomó por exagerado. | h2 @oficina gobierno.habla.serio bertrand.abatido.triste %gris
+Y en pocos años perdió más de la mitad de su mercado. | h7,h8 @salitrera obreros.abatido.triste ~polvo %gris
+== seo
+clave: salitre
+titulo_1: El aviso sobre el salitre que Chile no escuchó
+titulo_2: Por qué cayó el salitre chileno
+tiktok: En 1915 el salitre sostiene a Chile. Un ingeniero avisa que en Alemania ya fabrican un reemplazo. | historia chile salitre economia
+reels: El salitre chileno abonaba campos de medio mundo. Alejandro Bertrand vio venir el problema y lo dejó por escrito. | historiadechile salitreras oroblanco
+shorts: El salitre chileno en 1915: buenas ventas, una guerra en Europa y un aviso incómodo desde un laboratorio. | Historia Chile Salitre Shorts

@@ -1,0 +1,879 @@
+{
+ "id": "curalaba-1598",
+ "parte_1": {
+  "escenas": [
+   {
+    "texto_voz": "El gobernador duerme. Y nadie vigila el camino.",
+    "texto_subtitulo": "El gobernador duerme. Y nadie vigila el camino.",
+    "hechos": [
+     "h2",
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campamento",
+     "personajes": [
+      {
+       "quien": "soldados",
+       "gesto": "abatido",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "fogata"
+     ],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Tú lo observas desde la oscuridad.",
+    "texto_subtitulo": "Tú lo observas desde la oscuridad.",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "pelantaro",
+       "gesto": "piensa",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Eres Pelantaro, jefe militar mapuche.",
+    "texto_subtitulo": "Eres Pelantaro, jefe militar mapuche.",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "pelantaro",
+       "gesto": "quieto",
+       "cara": "decidido",
+       "lleva": "lanza"
+      }
+     ],
+     "objetos": [
+      "fogata"
+     ],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Diciembre de mil quinientos noventa y ocho. Es la guerra de Arauco.",
+    "texto_subtitulo": "Diciembre de 1598. Es la guerra de Arauco.",
+    "hechos": [
+     "h1"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "guerreros",
+       "gesto": "quieto",
+       "cara": "serio",
+       "lleva": "lanza"
+      }
+     ],
+     "objetos": [
+      "ruca"
+     ],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "El gobernador Óñez de Loyola va camino a Angol.",
+    "texto_subtitulo": "El gobernador Óñez de Loyola va camino a Angol.",
+    "hechos": [
+     "h1"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "acercar",
+     "ruta": [
+      "Angol"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Esta noche acampó en Curalaba, junto al río Lumaco.",
+    "texto_subtitulo": "Esta noche acampó en Curalaba, junto al río Lumaco.",
+    "hechos": [
+     "h2"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campamento",
+     "personajes": [
+      {
+       "quien": "gobernador",
+       "gesto": "señala",
+       "cara": "serio"
+      },
+      {
+       "quien": "soldados",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "carpa"
+     ],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "No dejó exploradores. Sus caballos pastan sueltos.",
+    "texto_subtitulo": "No dejó exploradores. Sus caballos pastan sueltos.",
+    "hechos": [
+     "h3"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "alejar",
+     "iconos": [
+      {
+       "objeto": "persona",
+       "tachado": true
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Parece fácil. Pero tú tienes unos trescientos guerreros.",
+    "texto_subtitulo": "Parece fácil. Pero tú tienes unos 300 guerreros.",
+    "hechos": [
+     "h4"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "pelantaro",
+       "gesto": "señala",
+       "cara": "preocupado"
+      },
+      {
+       "quien": "guerreros",
+       "gesto": "quieto",
+       "cara": "serio",
+       "lleva": "lanza"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Si atacas ahora, los sorprendes medio dormidos.",
+    "texto_subtitulo": "Si atacas ahora, los sorprendes medio dormidos.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campamento",
+     "personajes": [
+      {
+       "quien": "soldados",
+       "gesto": "abatido",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [
+      "carpa"
+     ],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Pero si algo falla, no tienes a quién más llamar.",
+    "texto_subtitulo": "Pero si algo falla, no tienes a quién más llamar.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "pelantaro",
+       "gesto": "piensa",
+       "cara": "preocupado"
+      },
+      {
+       "quien": "anciano",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Si esperas ayuda, serás más fuerte.",
+    "texto_subtitulo": "Si esperas ayuda, serás más fuerte.",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "guerreros",
+       "gesto": "celebra",
+       "cara": "decidido",
+       "lleva": "lanza"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Pero mañana ellos podrían estar a salvo en Angol.",
+    "texto_subtitulo": "Pero mañana ellos podrían estar a salvo en Angol.",
+    "hechos": [
+     "h1"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "izquierda",
+     "ruta": [
+      "Angol"
+     ]
+    }
+   }
+  ],
+  "cierre_votacion": [
+   "¿Qué habrías hecho tú?",
+   "A: atacar al amanecer.",
+   "B: esperar más guerreros.",
+   "Deja tu letra y dime por qué."
+  ]
+ },
+ "parte_2_real": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió atacar al amanecer. Pelantaro también.",
+   "pocos_votos": "Con {{votos_total}} votos, esto fue lo que hizo Pelantaro.",
+   "empate": "Empate. Entonces manda lo que hizo Pelantaro."
+  },
+  "escenas": [
+   {
+    "texto_voz": "Pelantaro divide a su gente en tres grupos.",
+    "texto_subtitulo": "Pelantaro divide a su gente en tres grupos.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "pelantaro",
+       "gesto": "señala",
+       "cara": "decidido"
+      },
+      {
+       "quien": "guerreros",
+       "gesto": "quieto",
+       "cara": "serio",
+       "lleva": "lanza"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Y espera un momento exacto: el amanecer.",
+    "texto_subtitulo": "Y espera un momento exacto: el amanecer.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "pelantaro",
+       "gesto": "piensa",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "derecha",
+     "iconos": [
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Los centinelas ya se retiraron a descansar.",
+    "texto_subtitulo": "Los centinelas ya se retiraron a descansar.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campamento",
+     "personajes": [
+      {
+       "quien": "soldados",
+       "gesto": "abatido",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "carpa"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Entonces los tres grupos atacan a la vez.",
+    "texto_subtitulo": "Entonces los tres grupos atacan a la vez.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "guerreros",
+       "gesto": "camina",
+       "cara": "enojado",
+       "lleva": "lanza"
+      }
+     ],
+     "objetos": [],
+     "clima": "polvo",
+     "tono": "tension",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Los españoles despiertan con el ataque encima.",
+    "texto_subtitulo": "Los españoles despiertan con el ataque encima.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campamento",
+     "personajes": [
+      {
+       "quien": "soldados",
+       "gesto": "tiembla",
+       "cara": "asustado"
+      }
+     ],
+     "objetos": [
+      "fogata"
+     ],
+     "clima": "humo",
+     "tono": "tension",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "El gobernador de Chile muere esa mañana.",
+    "texto_subtitulo": "El gobernador de Chile muere esa mañana.",
+    "hechos": [
+     "h6"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "humo",
+     "tono": "gris",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Y la noticia corre por todo el territorio.",
+    "texto_subtitulo": "Y la noticia corre por todo el territorio.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "guerreros",
+       "gesto": "celebra",
+       "cara": "decidido",
+       "lleva": "lanza"
+      }
+     ],
+     "objetos": [
+      "ruca"
+     ],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Empieza un gran levantamiento mapuche.",
+    "texto_subtitulo": "Empieza un gran levantamiento mapuche.",
+    "hechos": [
+     "h7"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "guerreros",
+       "gesto": "camina",
+       "cara": "decidido",
+       "lleva": "lanza"
+      }
+     ],
+     "objetos": [],
+     "clima": "humo",
+     "tono": "tension",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Los españoles pierden sus ciudades al sur del Biobío.",
+    "texto_subtitulo": "Los españoles pierden sus ciudades al sur del Biobío.",
+    "hechos": [
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "soldados",
+       "gesto": "abatido",
+       "cara": "triste"
+      }
+     ],
+     "objetos": [
+      "fuerte_quemado"
+     ],
+     "clima": "humo",
+     "tono": "gris",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Ese río se convierte en una frontera de guerra.",
+    "texto_subtitulo": "Ese río se convierte en una frontera de guerra.",
+    "hechos": [
+     "h8",
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha",
+     "ruta": [
+      "Río Biobío"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Después, otro gobernador la llena de fuertes.",
+    "texto_subtitulo": "Después, otro gobernador la llena de fuertes.",
+    "hechos": [
+     "h9"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campamento",
+     "personajes": [
+      {
+       "quien": "soldados",
+       "gesto": "trabaja",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Aún se discute cuántos eran: ¿cincuenta o más de cien?",
+    "texto_subtitulo": "Aún se discute cuántos eran: ¿cincuenta o más de cien?",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "pelantaro",
+       "gesto": "quieto",
+       "cara": "serio",
+       "lleva": "lanza"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "izquierda"
+    }
+   }
+  ]
+ },
+ "parte_2_alternativa": {
+  "aperturas": {
+   "porcentaje": "El {{pct}} eligió esperar más guerreros."
+  },
+  "escenas": [
+   {
+    "texto_voz": "En la realidad no ocurrió esto, pero si hubieran elegido B…",
+    "texto_subtitulo": "En la realidad no ocurrió esto, pero si hubieran elegido B…",
+    "hechos": [],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "pelantaro",
+       "gesto": "piensa",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "fogata"
+     ],
+     "clima": "despejado",
+     "tono": "noche",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Pelantaro habría mandado a buscar más gente.",
+    "texto_subtitulo": "Pelantaro habría mandado a buscar más gente.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "guerreros",
+       "gesto": "camina",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "ruca"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Con más guerreros, el ataque podría ser más seguro.",
+    "texto_subtitulo": "Con más guerreros, el ataque podría ser más seguro.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "guerreros",
+       "gesto": "celebra",
+       "cara": "decidido",
+       "lleva": "lanza"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Pero reunirlos habría tomado tiempo.",
+    "texto_subtitulo": "Pero reunirlos habría tomado tiempo.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "pelantaro",
+       "gesto": "piensa",
+       "cara": "preocupado"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "izquierda",
+     "iconos": [
+      {
+       "objeto": "reloj",
+       "tachado": false
+      }
+     ]
+    }
+   },
+   {
+    "texto_voz": "Al salir el sol, la columna habría levantado el campamento.",
+    "texto_subtitulo": "Al salir el sol, la columna habría levantado el campamento.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "campamento",
+     "personajes": [
+      {
+       "quien": "gobernador",
+       "gesto": "señala",
+       "cara": "serio"
+      },
+      {
+       "quien": "soldados",
+       "gesto": "camina",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Y quizás habría llegado sin problemas a Angol.",
+    "texto_subtitulo": "Y quizás habría llegado sin problemas a Angol.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "mapa",
+     "personajes": [],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "neutro",
+     "camara": "derecha",
+     "ruta": [
+      "Angol"
+     ]
+    }
+   },
+   {
+    "texto_voz": "Dentro de un fuerte, la sorpresa ya no serviría.",
+    "texto_subtitulo": "Dentro de un fuerte, la sorpresa ya no serviría.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "soldados",
+       "gesto": "quieto",
+       "cara": "decidido"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "despejado",
+     "tono": "gris",
+     "camara": "alejar"
+    }
+   },
+   {
+    "texto_voz": "Quizás el gobernador habría seguido con vida.",
+    "texto_subtitulo": "Quizás el gobernador habría seguido con vida.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "gobernador",
+       "gesto": "camina",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "caballo"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "izquierda"
+    }
+   },
+   {
+    "texto_voz": "Y las ciudades del sur podrían haber durado más.",
+    "texto_subtitulo": "Y las ciudades del sur podrían haber durado más.",
+    "hechos": [],
+    "hipotetica": true,
+    "dibujo": {
+     "lugar": "campamento",
+     "personajes": [
+      {
+       "quien": "soldados",
+       "gesto": "quieto",
+       "cara": "serio"
+      }
+     ],
+     "objetos": [
+      "carpa"
+     ],
+     "clima": "despejado",
+     "tono": "calido",
+     "camara": "acercar"
+    }
+   },
+   {
+    "texto_voz": "Pero Pelantaro atacó esa misma mañana.",
+    "texto_subtitulo": "Pero Pelantaro atacó esa misma mañana.",
+    "hechos": [
+     "h5"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "bosque",
+     "personajes": [
+      {
+       "quien": "pelantaro",
+       "gesto": "señala",
+       "cara": "decidido"
+      },
+      {
+       "quien": "guerreros",
+       "gesto": "camina",
+       "cara": "decidido",
+       "lleva": "lanza"
+      }
+     ],
+     "objetos": [],
+     "clima": "despejado",
+     "tono": "tension",
+     "camara": "derecha"
+    }
+   },
+   {
+    "texto_voz": "Y Curalaba cambió la guerra de Arauco.",
+    "texto_subtitulo": "Y Curalaba cambió la guerra de Arauco.",
+    "hechos": [
+     "h7",
+     "h8"
+    ],
+    "hipotetica": false,
+    "dibujo": {
+     "lugar": "campo",
+     "personajes": [
+      {
+       "quien": "guerreros",
+       "gesto": "quieto",
+       "cara": "decidido",
+       "lleva": "lanza"
+      }
+     ],
+     "objetos": [
+      "fuerte_quemado"
+     ],
+     "clima": "humo",
+     "tono": "tension",
+     "camara": "alejar"
+    }
+   }
+  ]
+ },
+ "seo_y_copy": {
+  "palabra_clave": "guerra de Arauco",
+  "titulo_parte_1": "Curalaba: la noche clave de la guerra de Arauco",
+  "titulo_parte_2": "Pelantaro y el amanecer de Curalaba",
+  "tiktok": {
+   "descripcion": "Diciembre de 1598. En plena guerra de Arauco, Pelantaro encuentra al gobernador de Chile acampado y sin exploradores.",
+   "hashtags": [
+    "#historia",
+    "#chile",
+    "#mapuche",
+    "#curalaba"
+   ]
+  },
+  "reels": {
+   "descripcion": "La guerra de Arauco llega a una noche decisiva junto al río Lumaco. Pelantaro tiene unos 300 guerreros y pocas horas para decidir.",
+   "hashtags": [
+    "#historiadechile",
+    "#mapuche",
+    "#pelantaro"
+   ]
+  },
+  "shorts": {
+   "descripcion": "Curalaba, 1598: un episodio de la guerra de Arauco contado desde el lado mapuche, con lo que Pelantaro podía ver esa noche.",
+   "hashtags": [
+    "#Historia",
+    "#Chile",
+    "#Mapuche",
+    "#Shorts"
+   ]
+  }
+ }
+}
