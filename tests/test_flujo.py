@@ -256,7 +256,7 @@ def test_atender_aplica_los_botones_sin_escribir_ni_publicar(s):
 
 def test_el_guion_avisa_cuando_se_leen_los_botones(s):
     flujo.preparar(s)
-    assert any("por la mañana y después de las 19:00" in t for t in s.bot.textos)
+    assert any("queda guardado" in t for t in s.bot.textos)
 
 
 def test_aprobar_por_escrito_vale_si_hay_un_solo_guion(s):

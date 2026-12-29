@@ -97,7 +97,7 @@ def _mandar_a_revisar(s, id_, version):
     t += ["", "FUENTES"] + [f"{f['id']}. {f['nombre']}: {f['url']}" for f in ficha["fuentes"]]
     s.bot.enviar("\n".join(t))
     s.bot.enviar(f"¿Apruebas «{ficha['titulo']}»?\nPara pedir cambios en el texto o en un dibujo, responde a este mensaje y di "
-                 f"el número de la escena.\nNo respondo al instante: leo los botones por la mañana y después de las 19:00.\nID: {id_} · v{version}",
+                 f"el número de la escena.\nPulsa el botón una vez. Parecerá que no pasa nada, pero queda guardado: te confirmo en unas horas.\nID: {id_} · v{version}",
                  [("Aprobar", f"ok:{id_}:{version}"), ("Descartar", f"no:{id_}:{version}")])
 
 

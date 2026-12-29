@@ -26,10 +26,15 @@ jobs:
           ref: ${{ github.ref_name }}  # los datos más recientes, no los de cuando se puso en cola
       - id: turno
         run: python3 -m clqs.turno publicar | tee -a "$GITHUB_OUTPUT"
-      - if: steps.turno.outputs.toca == 'si' || github.event_name == 'workflow_dispatch'
-        uses: ./.github/actions/preparar-equipo
+      - uses: ./.github/actions/preparar-equipo
         with:
-          voz: si
+          voz: ${{ (steps.turno.outputs.toca == 'si' || github.event_name == 'workflow_dispatch') && 'si' || 'no' }}
+      - if: steps.turno.outputs.toca != 'si' && github.event_name != 'workflow_dispatch'  # aprovecha el intento para leer Telegram
+        run: python -m clqs atender
+        env:
+          CLQS_GIT: "1"
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       - if: steps.turno.outputs.toca == 'si' || github.event_name == 'workflow_dispatch'
         run: python -m clqs publicar
         env:
