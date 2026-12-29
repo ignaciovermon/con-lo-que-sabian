@@ -112,7 +112,7 @@
       "huella": "4f328a9a3482"
     },
     "curalaba-1598": {
-      "estado": "aprobado",
+      "estado": "parte_1_publicada",
       "version": 1,
       "creado": "2026-12-29T21:13:54+00:00",
       "piezas": [
@@ -123,7 +123,7 @@
             "youtube": "piRIDadylgI",
             "instagram": "18085202351557106"
           },
-          "telegram": false,
+          "telegram": true,
           "intentos": 1,
           "duracion": 43.3
         }
@@ -194,7 +194,6 @@
     "2026-12-29T21:02:28+00:00"
   ],
   "cola": [
-    "curalaba-1598",
     "copa-2015",
     "iquique-1907",
     "gong-2010",
