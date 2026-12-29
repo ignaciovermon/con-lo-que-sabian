@@ -9,11 +9,11 @@ permissions:
 jobs:
   voz:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        nombre: [hombre-energico, hombre-epico, mujer-energica]
+        nombre: [hombre-cercano, hombre-profundo, ryan, mujer-cercana]
     steps:
       - uses: actions/checkout@v6
         with:
@@ -23,7 +23,7 @@ jobs:
           python-version: "3.13"
       - run: |
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q qwen-tts==0.1.1 soundfile
+          pip install -q qwen-tts==0.1.1 soundfile faster-whisper
           free -m; nproc
           python herramientas/voces.py ${{ matrix.nombre }}
       - env:
