@@ -2,7 +2,7 @@
   "telegram_offset": 201542212,
   "episodios": {
     "yelcho-1916": {
-      "estado": "parte_1_publicada",
+      "estado": "terminado",
       "version": 1,
       "creado": "2026-12-28T19:38:59+00:00",
       "piezas": [
@@ -29,7 +29,7 @@
             "youtube": "AbqNPnvyVkc",
             "instagram": "18668683957058018"
           },
-          "telegram": false,
+          "telegram": true,
           "duracion": 33.4
         }
       ]
