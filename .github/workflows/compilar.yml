@@ -14,12 +14,14 @@ concurrency:
 jobs:
   compilar:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v6
         with:
           ref: ${{ github.ref_name }}  # los datos más recientes, no los de cuando se puso en cola
       - uses: ./.github/actions/preparar-equipo
+        with:
+          voz: si
       - run: python -m clqs compilar
         env:
           CLQS_GIT: "1"

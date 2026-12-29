@@ -19,7 +19,7 @@ jobs:
   publicar:
     if: vars.ACTIVO == 'si' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v6
         with:
@@ -28,6 +28,8 @@ jobs:
         run: python3 -m clqs.turno publicar | tee -a "$GITHUB_OUTPUT"
       - if: steps.turno.outputs.toca == 'si' || github.event_name == 'workflow_dispatch'
         uses: ./.github/actions/preparar-equipo
+        with:
+          voz: si
       - if: steps.turno.outputs.toca == 'si' || github.event_name == 'workflow_dispatch'
         run: python -m clqs publicar
         env:

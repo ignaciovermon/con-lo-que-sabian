@@ -1,5 +1,9 @@
 name: Preparar equipo
 description: Python, FFmpeg, dependencias y modelos en caché
+inputs:
+  voz:
+    description: si, cuando la tarea narra videos
+    default: "no"
 runs:
   using: composite
   steps:
@@ -23,3 +27,14 @@ runs:
         pip install -q -r requirements.txt
         git config user.name "clqs-bot"
         git config user.email "clqs-bot@users.noreply.github.com"
+    - if: inputs.voz == 'si' && hashFiles('marca/voz.wav') != ''
+      uses: actions/cache@v5
+      with:
+        path: modelos-voz
+        key: voz-qwen3-0.6b-v1
+    - if: inputs.voz == 'si' && hashFiles('marca/voz.wav') != ''
+      shell: bash
+      run: |
+        # Si esto falla, el video se narra con la voz de reserva
+        pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q -r requirements-voz.txt || true
+        echo "HF_HOME=$PWD/modelos-voz" >> "$GITHUB_ENV"
