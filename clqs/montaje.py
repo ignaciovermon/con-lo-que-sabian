@@ -41,17 +41,20 @@ def tramos(ep, ficha, pieza):
 
     if parte != "parte_1":
         sello = re.sub(r"^\d{1,2}:\d\d · ", "", sello)
-        frase, pct, votos = ep[parte]["aperturas"][pieza["apertura"]], pieza.get("pct"), pieza["votos"]
+        pocos = pieza["apertura"] == "mayoria"  # misma frase que con porcentaje, sin la cifra
+        frase, pct, votos = ep[parte]["aperturas"]["porcentaje" if pocos else pieza["apertura"]], pieza.get("pct"), pieza["votos"]
+        if pocos:
+            frase = frase.replace("El {{pct}}", "La votación")
         total, pcts = votos["A"] + votos["B"], None
         hablada = frase
         if pct is not None:
             gana = max(votos, key=votos.get)
             pcts = {gana: pct, "AB".replace(gana, ""): 100 - pct}
             hablada = frase.replace("{{pct}}", num2words(pct, lang="es") + " por ciento")
-        hablada = hablada.replace("{{votos_total}}", num2words(total, lang="es") if total > 1 else "pocos")
+        hablada = hablada.replace("Con {{votos_total}} votos", "Sin votos" if not total else f"Con {num2words(total, lang='es')} votos")
         empate = pieza["apertura"] == "empate"
-        activa = "AB" if empate else (max(pcts, key=pcts.get) if pcts else real)
-        titulo = "ASÍ VOTARON" if pcts else "EMPATE" if empate and futuro else f"PRIMERO, LA OPCIÓN {real}" if futuro else "LO QUE PASÓ DE VERDAD"
+        activa = "AB" if empate else (max(votos, key=votos.get) if pcts or pocos else real)
+        titulo = "ASÍ VOTARON" if pcts or pocos else "EMPATE" if empate and futuro else f"PRIMERO, LA OPCIÓN {real}" if futuro else "LO QUE PASÓ DE VERDAD"
         agregar(hablada, None, {"tipo": "tarjeta", "pregunta": False, "titulo": titulo, "activa": activa, "pcts": pcts,
                                 "pie": ficha["dibujo"]["titulo"] + " · PARTE 2"})
 

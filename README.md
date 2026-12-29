@@ -105,7 +105,9 @@ El campo `dibujo` fija lo que puede aparecer en pantalla, para que nada quede fu
 | Una red rechaza el video | Publica en las demás y te avisa | Corregir la clave y lanzar **Publicar** el mismo día |
 | Una red no confirma, o la máquina se corta a mitad de subida | Lo marca `dudoso` y no lo repite, para no duplicarlo | Mirar la red y subirlo a mano si falta |
 | No se pueden leer comentarios en ninguna red | No publica la parte 2: no inventa el resultado | Corregir la clave y lanzar **Publicar** |
-| Menos de 10 votos, o empate | Cuenta lo que pasó de verdad | Nada |
+| Menos de 10 votos | Gana igual la opción más votada, sin decir el porcentaje | Nada |
+| Empate, o ningún voto | Cuenta lo que pasó de verdad | Nada |
+| TikTok (Buffer) falla, o falta `BUFFER_API_KEY` | Te manda el archivo por Telegram | Subirlo a mano |
 | No hay guion aprobado | No publica y te lo recuerda | Aprobar uno |
 
 Los registros quedan 3 días en cada ejecución de la pestaña **Actions** (archivo `registro.log`), sin claves.

@@ -1,9 +1,11 @@
 from clqs import __main__ as m
 from clqs import telegram
-from clqs.redes import instagram, youtube
+from clqs.redes import instagram, tiktok, youtube
 
 
 def test_una_clave_caida_no_tapa_las_demas(monkeypatch, capsys):
+    monkeypatch.delenv("BUFFER_API_KEY", raising=False)
+    monkeypatch.setattr(m.flujo, "votos_abiertos", lambda s: ["yelcho, instagram: 3"])
     monkeypatch.setattr(telegram, "enviar", lambda *a, **k: None)
     monkeypatch.setattr(instagram, "comprobar", lambda: "cuenta")
 
@@ -12,4 +14,13 @@ def test_una_clave_caida_no_tapa_las_demas(monkeypatch, capsys):
     monkeypatch.setattr(youtube, "comprobar", caido)
     assert m.comprobar() == 1
     salida = capsys.readouterr().out
-    assert "FALLA  YouTube" in salida and "BIEN   Telegram" in salida and "BIEN   Instagram" in salida and "Gemini" not in salida
+    assert "FALLA  YouTube" in salida and "BIEN   Telegram" in salida and "BIEN   Instagram" in salida and "SALTA  TikTok" in salida and "yelcho, instagram: 3" in salida
+
+
+def test_tiktok_se_comprueba_si_esta_la_clave(monkeypatch, capsys):
+    monkeypatch.setenv("BUFFER_API_KEY", "x")
+    monkeypatch.setattr(telegram, "enviar", lambda *a, **k: None)
+    monkeypatch.setattr(m.flujo, "votos_abiertos", lambda s: [])
+    for red in (youtube, instagram, tiktok):
+        monkeypatch.setattr(red, "comprobar", lambda: "cuenta")
+    assert m.comprobar() == 0 and "BIEN   TikTok" in capsys.readouterr().out

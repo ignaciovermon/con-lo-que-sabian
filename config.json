@@ -2,11 +2,10 @@
   "programa": "¿Y si...? Chile",
   "reserva_aprobados": 3,
   "horas_votacion": 18,
-  "minimo_votos": 10,
   "voz": "em_alex",
   "velocidad_voz": 0.98,
   "ritmo_molde": 1.15,
   "modelo_whisper": "small",
-  "redes": ["youtube", "instagram"],
+  "redes": ["youtube", "instagram", "tiktok"],
   "api_instagram": "v25.0"
 }

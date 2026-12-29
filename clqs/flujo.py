@@ -18,7 +18,7 @@ from typing import Any, Callable
 from . import animacion, datos, montaje, telegram, turno
 from .datos import CONFIG, ahora, horas_desde
 from .red import ErrorRed, limpiar
-from .redes import PublicacionDudosa, instagram, youtube
+from .redes import PublicacionDudosa, instagram, tiktok, youtube
 from .votos import contar, elegir_rama
 
 log = logging.getLogger("clqs")
@@ -65,8 +65,8 @@ class Servicios:
 
     def __post_init__(self):
         if self.redes is None:
-            todas = {"youtube": youtube, "instagram": instagram}
-            self.redes = {r: todas[r] for r in CONFIG["redes"]}
+            todas = {"youtube": youtube, "instagram": instagram, "tiktok": tiktok}
+            self.redes = {r: todas[r] for r in CONFIG["redes"] if r != "tiktok" or os.environ.get("BUFFER_API_KEY")}
 
 
 def _guardar(s, estado, mensaje):
@@ -282,19 +282,40 @@ def _publicada(pieza):
     return any(v != "en_curso" for v in pieza["ids"].values())
 
 
+def _entregada(red, p):
+    """TikTok ya se resolvió con el archivo por Telegram: publicarlo ahora podría duplicarlo."""
+    return red == "tiktok" and p["telegram"]
+
+
 def _incompleta(s, e):
     """Pieza que quedó a medias: se reintenta el mismo día, o siempre si no salió en ninguna red."""
     if not e["piezas"] or e["estado"] == "descartado":
         return None
     p = e["piezas"][-1]
-    faltan = [r for r in s.redes if p["ids"].get(r) in (None, "en_curso")] or not p["telegram"]
+    faltan = [r for r in s.redes if p["ids"].get(r) in (None, "en_curso") and not _entregada(r, p)] or not p["telegram"]
     return p if faltan and (not _publicada(p) or horas_desde(p["fecha"]) < CONFIG["horas_votacion"]) else None
+
+
+def votos_abiertos(s):
+    """Lo que se lee ahora mismo en cada red, sin publicar nada."""
+    r = []
+    for id_, e in datos.leer_estado()["episodios"].items():
+        if e["estado"] != "parte_1_publicada":
+            continue
+        for red, v in e["piezas"][0]["ids"].items():
+            leer = getattr(s.redes.get(red), "comentarios", None)
+            if v in SIN_ID or not leer:
+                continue
+            c = leer(v)
+            total, votos = getattr(s.redes[red], "total_comentarios", None), contar(c)
+            r.append(f"{id_}, {red}: {len(c)} comentarios leídos{f' de {total(v)}' if total else ''}, A {votos['A']}, B {votos['B']}")
+    return r
 
 
 def _votos(s, e):
     p, comentarios, fallos, leidas = e["piezas"][0], [], [], 0
     for red, id_ in p["ids"].items():
-        if id_ in SIN_ID or red not in s.redes:
+        if id_ in SIN_ID or not getattr(s.redes.get(red), "comentarios", None):
             continue
         try:
             comentarios += s.redes[red].comentarios(id_)
@@ -358,9 +379,9 @@ def _publicar_pieza(s, estado, id_, p):
         p["fecha"] = ahora()
     resultado = []
     for red, modulo in s.redes.items():
-        if red in p["ids"]:
+        if red in p["ids"] or _entregada(red, p):
             continue
-        c = copia(ep, ficha, p, red, enlace)
+        c = copia(ep, ficha, p, red, enlace if red != "tiktok" else None)
         p["ids"][red] = "en_curso"
         _guardar(s, estado, f"{id_} {p['parte']}: subiendo a {red}")
         try:
@@ -377,10 +398,12 @@ def _publicar_pieza(s, estado, id_, p):
         e["estado"] = "parte_1_publicada" if p["parte"] == "parte_1" else "terminado"
         if id_ in estado.get("cola", []):
             estado["cola"].remove(id_)
+        if p["ids"].get("tiktok", "dudoso") not in SIN_ID:
+            p["telegram"] = True  # ya salió en TikTok: no hace falta mandar el archivo
         if not p["telegram"]:
             c = copia(ep, ficha, p, "tiktok", None)
             try:
-                s.bot.enviar_video(video, "Video para TikTok. Activa la etiqueta de contenido generado por IA.")
+                s.bot.enviar_video(video, "Video para subir a mano a TikTok, si no salió. Activa la etiqueta de contenido generado por IA.")
                 s.bot.enviar(f"{c['titulo']}\n\n{c['descripcion']}")
                 p["telegram"] = True
             except ErrorRed as err:
@@ -399,7 +422,7 @@ def semanal(s):
     piezas = [(id_, p) for id_, e in estado["episodios"].items() for p in e["piezas"] if horas_desde(p["fecha"]) < 28 * 24]
     for red, modulo in s.redes.items():
         ids = {p["ids"][red]: (id_, p) for id_, p in piezas if p["ids"].get(red, "dudoso") not in SIN_ID}
-        if not ids:
+        if not ids or not getattr(modulo, "metricas", None):
             continue
         lineas += ["", red.upper()]
         try:

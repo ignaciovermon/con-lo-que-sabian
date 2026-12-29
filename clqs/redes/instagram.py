@@ -54,6 +54,11 @@ def comentarios(media_id):
         params = {**params, "after": despues}
 
 
+def total_comentarios(media_id):
+    """Los que Instagram dice que hay, con las respuestas: sirve para saber si está ocultando alguno."""
+    return pedir("GET", f"{API}/{media_id}", headers=_cab(), params={"fields": "comments_count"}).json().get("comments_count", 0)
+
+
 def metricas(ids, desde, hasta):
     r = {}
     for i in ids:

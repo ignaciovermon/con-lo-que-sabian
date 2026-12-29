@@ -57,8 +57,8 @@ La historia debe valer la pena aunque nadie comente.
 ## 4. `parte_2_real`: lo que ocurrió (30 a 60 segundos)
 
 - `aperturas` tiene tres versiones de la primera frase, y el sistema elige una:
-  - `porcentaje`: con el marcador `{{pct}}`, cuando gana la opción real.
-  - `pocos_votos`: con el marcador `{{votos_total}}`, cuando hay menos de 10 votos. No dice quién ganó.
+  - `porcentaje`: con el marcador `{{pct}}`, cuando gana la opción real. Empieza con «El {{pct}}»: con menos de 10 votos se dice «La votación».
+  - `pocos_votos`: con el marcador `{{votos_total}}`, cuando no votó nadie. Empieza con «Con {{votos_total}} votos».
   - `empate`: sin marcadores.
 - Después cuenta qué pasó, las consecuencias y un dato que la parte 1 no reveló.
 - Termina con el hecho más fuerte o con la duda que sigue abierta. Sin moraleja.
@@ -76,7 +76,7 @@ La historia debe valer la pena aunque nadie comente.
 
 - `aperturas` tiene tres versiones de la primera frase, y el sistema elige una:
   - `porcentaje`: con el marcador `{{pct}}`, cuando gana la opción {{REAL}}.
-  - `pocos_votos`: con el marcador `{{votos_total}}`, cuando hay menos de 10 votos. Dice que se empieza por la opción {{REAL}}.
+  - `pocos_votos`: con el marcador `{{votos_total}}`, cuando no votó nadie. Empieza con «Con {{votos_total}} votos» y dice que se empieza por la opción {{REAL}}.
   - `empate`: sin marcadores. Dice que se empieza por la opción {{REAL}}.
 - La escena 1 empieza así: «Esto es un escenario, no una predicción.»
 - Cuenta qué podría pasar, a quién le toca y qué costo tiene, apoyado en los hechos. Lleva `"hipotetica": true` toda escena que no cite un hecho.

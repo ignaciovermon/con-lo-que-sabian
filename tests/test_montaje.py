@@ -22,10 +22,16 @@ def test_parte_2_dice_el_porcentaje_en_palabras_y_lo_escribe_en_cifras(ep, ficha
     assert t[0]["visual"]["pcts"] == {"B": 64, "A": 36}
 
 
-@pytest.mark.parametrize("votos,frase", [({"A": 0, "B": 1}, "Con pocos votos,"), ({"A": 4, "B": 3}, "Con siete votos,")])
-def test_pocos_votos(ep, ficha, votos, frase):
-    t = montaje.tramos(ep, ficha, {"parte": "parte_2_real", "apertura": "pocos_votos", "pct": None, "votos": votos})
-    assert t[0]["voz"].startswith(frase) and t[0]["visual"]["pcts"] is None
+def test_sin_votos_lo_dice(ep, ficha):
+    t = montaje.tramos(ep, ficha, {"parte": "parte_2_real", "apertura": "pocos_votos", "pct": None, "votos": {"A": 0, "B": 0}})
+    assert t[0]["voz"] == "Sin votos, esto fue lo que hizo Pardo." and t[0]["visual"]["pcts"] is None
+
+
+def test_con_pocos_votos_nombra_al_ganador_sin_porcentaje(ep, ficha):
+    t = montaje.tramos(ep, ficha, {"parte": "parte_2_alternativa", "apertura": "mayoria", "pct": None, "votos": {"A": 1, "B": 2}})
+    assert t[0]["voz"] == "La votación eligió esperar un barco mejor."
+    v = t[0]["visual"]
+    assert (v["titulo"], v["activa"], v["pcts"]) == ("ASÍ VOTARON", "B", None)
 
 
 def test_solo_lo_imaginado_lleva_el_sello_hipotetico(ep, ficha):

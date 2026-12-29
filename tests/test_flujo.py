@@ -398,3 +398,58 @@ def test_sin_guion_escrito_se_salta_y_avisa(s):
     flujo.preparar(s)
     assert list(datos.leer_estado()["episodios"]) == [ID]
     assert "Claude" in s.bot.textos[-1]
+
+
+class TikTok(Red):
+    comentarios = metricas = None  # Buffer solo publica
+
+
+@pytest.fixture
+def tt(s):
+    s.redes["tiktok"] = TikTok("tiktok")
+    return s.redes["tiktok"]
+
+
+def test_con_tiktok_automatico_no_manda_el_archivo(s, tt):
+    aprobar_uno(s)
+    flujo.publicar(s)
+    assert len(tt.subidos) == 1 and not s.bot.videos
+    envejecer(24)
+    flujo.publicar(s)
+    assert len(tt.subidos) == 2 and datos.leer_estado()["episodios"][ID]["estado"] == "terminado"
+
+
+@pytest.mark.parametrize("fallo", [ErrorRed("clave vencida", 401), PublicacionDudosa("sin respuesta")])
+def test_si_tiktok_falla_llega_el_archivo_y_no_se_duplica_despues(s, tt, fallo):
+    aprobar_uno(s)
+    tt.fallo = fallo
+    flujo.publicar(s)
+    assert len(s.bot.videos) == 1 and str(fallo) in s.bot.textos[-1]
+    tt.fallo = None
+    flujo.publicar(s)  # el archivo ya se entregó: pudo subirse a mano
+    assert not tt.subidos and len(s.redes["youtube"].subidos) == 1
+
+
+def test_el_semanal_no_pide_datos_a_una_red_que_no_los_da(s, tt):
+    aprobar_uno(s)
+    flujo.publicar(s)
+    for r in ("youtube", "instagram"):
+        s.redes[r].metricas = lambda ids, a, b: {}
+    flujo.semanal(s)
+    assert "TIKTOK" not in s.bot.textos[-1]
+
+
+def test_tiktok_solo_se_usa_si_esta_la_clave(monkeypatch):
+    monkeypatch.setenv("BUFFER_API_KEY", "")
+    assert list(flujo.Servicios().redes) == ["youtube", "instagram"]
+    monkeypatch.setenv("BUFFER_API_KEY", "x")
+    assert list(flujo.Servicios().redes) == ["youtube", "instagram", "tiktok"]
+
+
+def test_votos_abiertos_muestra_lo_leido_en_cada_red(s):
+    aprobar_uno(s)
+    flujo.publicar(s)
+    s.redes["youtube"].votos, s.redes["instagram"].votos = ["A"], ["B", "b", "hola"]
+    s.redes["instagram"].total_comentarios = lambda id_: 5
+    assert flujo.votos_abiertos(s) == [f"{ID}, youtube: 1 comentarios leídos, A 1, B 0",
+                                       f"{ID}, instagram: 3 comentarios leídos de 5, A 0, B 2"]

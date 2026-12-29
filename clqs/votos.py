@@ -6,7 +6,7 @@ import re
 import unicodedata
 from collections import Counter
 
-MINIMO = 10
+MINIMO = 10  # con menos votos gana igual el más votado, pero no se dice el porcentaje: «el 100 %» de una persona engaña
 LETRA = r"[\"'«(\[*]*([ab])[\"'»)\]*]*"
 # «A» sola, repetida o seguida de puntuación, símbolo o motivo: «A», «AAA», «B!!», «b porque...», «A) ...»
 SOLA = re.compile(rf"^\W*{LETRA}\1*(?=\s*$|\s*[^\w\s]|\s+(?:porque|pq|xq|por|sin duda|siempre|obvio|claro|definitivamente|100)\b)")
@@ -35,10 +35,12 @@ def elegir_rama(votos, opcion_real):
     """Devuelve (parte, apertura, porcentaje de la opción que se cuenta o None)."""
     a, b = votos["A"], votos["B"]
     total = a + b
-    if total < MINIMO:
+    if not total:
         return "parte_2_real", "pocos_votos", None
     if a == b:
         return "parte_2_real", "empate", 50
     ganadora = "A" if a > b else "B"
-    pct = round(100 * max(a, b) / total)
-    return ("parte_2_real" if ganadora == opcion_real else "parte_2_alternativa"), "porcentaje", pct
+    parte = "parte_2_real" if ganadora == opcion_real else "parte_2_alternativa"
+    if total < MINIMO:
+        return parte, "mayoria", None
+    return parte, "porcentaje", round(100 * max(a, b) / total)

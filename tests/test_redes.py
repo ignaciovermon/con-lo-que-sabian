@@ -3,7 +3,7 @@ import json
 import pytest
 
 from clqs.red import ErrorRed
-from clqs.redes import PublicacionDudosa, instagram, youtube
+from clqs.redes import PublicacionDudosa, instagram, tiktok, youtube
 
 
 class R:
@@ -111,3 +111,85 @@ def test_instagram_dice_de_quien_es_la_clave_cuando_no_llega_a_la_cuenta(monkeyp
     guiado(monkeypatch, instagram, ErrorRed("no existe", 400), R({"name": "Mi página"}))
     with pytest.raises(ErrorRed, match="Mi página.*sin Instagram"):
         instagram.comprobar()
+
+
+# ---------- TikTok, por medio de Buffer ----------
+
+def g(**data):
+    return R({"data": data})
+
+
+CUENTA = g(account={"organizations": [{"id": "org"}]})
+CANALES = g(channels=[{"id": "ig", "name": "otra", "displayName": None, "service": "instagram"},
+                      {"id": "tt", "name": "ysichile", "displayName": "¿Y si?", "service": "tiktok"}])
+ARCHIVO = R({"id": "vid", "status": "ready"}, 201)
+CREADO = g(createPost={"__typename": "PostActionSuccess", "post": {"id": "p1"}})
+
+
+def estado_post(estado, error=None):
+    return g(post={"status": estado, "error": error and {"message": error}})
+
+
+@pytest.fixture
+def buffer(monkeypatch):
+    monkeypatch.setenv("BUFFER_API_KEY", "SECRETA")
+    monkeypatch.setattr(tiktok.time, "sleep", lambda s: None)
+    return lambda *r: guiado(monkeypatch, tiktok, *r)
+
+
+def test_tiktok_sube_el_archivo_y_espera_la_confirmacion(buffer, video):
+    l = buffer(CUENTA, CANALES, ARCHIVO, CREADO, estado_post("sending"), estado_post("sent"))
+    assert tiktok.subir(video, "Título", "texto", []) == "p1"
+    archivo, crear = l[2][2], l[3][2]
+    assert archivo["data"] == b"123456" and archivo["headers"]["Upload-Length"] == "6"
+    e = crear["json"]["variables"]["input"]
+    assert e["channelId"] == "tt" and e["assets"] == [{"video": {"id": "vid"}}] and e["text"] == "Título\n\ntexto"
+    assert e["mode"] == "shareNow" and e["schedulingType"] == "automatic" and e["metadata"]["tiktok"]["isAiGenerated"] is True
+    assert crear["intentos"] == 1  # crear no se repite, para no duplicar
+
+
+def test_tiktok_espera_a_que_el_archivo_este_listo(buffer, video):
+    l = buffer(CUENTA, CANALES, R({"id": "vid", "status": "processing"}, 201),
+               g(assets={"edges": [{"node": {"id": "vid", "status": "ready"}}]}), CREADO, estado_post("sent"))
+    assert tiktok.subir(video, "t", "d", []) == "p1" and len(l) == 6
+
+
+def test_tiktok_rechazo_claro_se_puede_reintentar(buffer, video):
+    buffer(CUENTA, CANALES, ARCHIVO, g(createPost={"__typename": "InvalidInputError", "message": "texto largo"}))
+    with pytest.raises(ErrorRed, match="texto largo"):
+        tiktok.subir(video, "t", "d", [])
+    buffer(CUENTA, CANALES, ARCHIVO, CREADO, estado_post("error", "cuenta desconectada"))
+    with pytest.raises(ErrorRed, match="cuenta desconectada"):
+        tiktok.subir(video, "t", "d", [])
+
+
+@pytest.mark.parametrize("final", [[ErrorRed("corte")], [ErrorRed("caído", 502)], [CREADO] + [estado_post("sending")] * 60, [CREADO, ErrorRed("corte")]])
+def test_tiktok_sin_confirmacion_queda_dudoso(buffer, video, final):
+    buffer(CUENTA, CANALES, ARCHIVO, *final)
+    with pytest.raises(PublicacionDudosa):
+        tiktok.subir(video, "t", "d", [])
+
+
+def test_tiktok_no_publica_en_una_cuenta_ajena(buffer, video):
+    ajena = {"id": "z", "name": "otra", "displayName": "Otra", "service": "tiktok"}
+    for canales in ([ajena], []):
+        l = buffer(CUENTA, g(channels=canales))
+        with pytest.raises(ErrorRed, match="ysichile"):
+            tiktok.subir(video, "t", "d", [])
+        assert len(l) == 2
+
+
+def test_tiktok_error_de_la_consulta(buffer):
+    buffer(R({"errors": [{"message": "clave vencida"}]}))
+    with pytest.raises(ErrorRed, match="clave vencida"):
+        tiktok.comprobar()
+
+
+def test_tiktok_comprobar_dice_la_cuenta(buffer):
+    buffer(CUENTA, CANALES)
+    assert tiktok.comprobar() == "cuenta @ysichile, por Buffer"
+
+
+def test_instagram_cuenta_los_comentarios_que_dice_tener(monkeypatch):
+    guiado(monkeypatch, instagram, R({"comments_count": 7}))
+    assert instagram.total_comentarios("m") == 7
