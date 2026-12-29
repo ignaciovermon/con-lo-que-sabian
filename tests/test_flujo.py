@@ -47,23 +47,28 @@ class Bot:
 
 @pytest.fixture
 def s(proyecto, ep):
-    def escribir(ficha, correccion=None, anterior=None):
-        s.guiones.append((ficha["id"], correccion))
-        return {**json.loads(json.dumps(ep)), "id": ficha["id"]}
+    for i in datos.fichas():  # guiones ya escritos por Claude
+        datos.guardar(f"datos/episodios/{i}.json", {**ep, "id": i})
 
     def renderizar(ep, ficha, pieza, salida):
         s.renders.append(dict(pieza))
         return 40.0
     s = flujo.Servicios(
-        bot=Bot(), redes={"youtube": Red("youtube"), "instagram": Red("instagram")}, escribir=escribir, renderizar=renderizar,
+        bot=Bot(), redes={"youtube": Red("youtube"), "instagram": Red("instagram")}, renderizar=renderizar,
         hoja=lambda ep, ficha, salida: salida, persistir=lambda m: None)
-    s.guiones, s.renders = [], []
+    s.renders = []
     return s
 
 
 def aprobar_uno(s):
     flujo.preparar(s)
     s.bot.cola = [{"accion": "aprobar", "id": ID, "version": 1}]
+
+
+def reescribir(id_=ID):
+    ep = datos.episodio(id_)
+    ep["parte_1"]["escenas"][0]["texto_voz"] += " Hoy."
+    datos.guardar(f"datos/episodios/{id_}.json", ep)
 
 
 def envejecer(horas):
@@ -73,7 +78,7 @@ def envejecer(horas):
     datos.guardar_estado(e)
 
 
-def test_preparar_escribe_guiones_y_los_manda_a_revisar(s):
+def test_preparar_manda_a_revisar_los_guiones_escritos(s):
     flujo.preparar(s)
     e = datos.leer_estado()["episodios"]
     assert e[ID]["estado"] == "en_revision" and datos.episodio(ID)
@@ -107,7 +112,8 @@ def test_aprobar_una_version_vieja_no_vale(s):
     flujo.preparar(s)
     s.bot.cola = [{"accion": "corregir", "id": ID, "texto": "más corto"}]
     flujo.preparar(s)
-    assert (ID, "más corto") in s.guiones
+    reescribir()
+    flujo.preparar(s)
     s.bot.cola = [{"accion": "aprobar", "id": ID, "version": 1}]
     flujo.publicar(s)
     assert not s.redes["youtube"].subidos
@@ -205,14 +211,6 @@ def test_descartar(s):
     assert datos.leer_estado()["episodios"][ID]["estado"] == "descartado"
 
 
-def test_un_fallo_del_guion_se_avisa_y_no_detiene_el_resto(s):
-    def malo(*a, **k):
-        raise flujo.GuionInvalido("7 errores")
-    s.escribir = malo
-    flujo.preparar(s)
-    assert "7 errores" in "\n".join(s.bot.textos) and not datos.leer_estado()["episodios"]
-
-
 def test_copia_para_cada_red(ep, ficha):
     c = flujo.copia(ep, ficha, {"parte": "parte_2_alternativa"}, "instagram", None)
     assert "hipotétic" in c["descripcion"] and "IA" in c["descripcion"] and c["titulo"] == ep["seo_y_copy"]["titulo_parte_2"]
@@ -228,12 +226,6 @@ def test_semanal_resume_los_tres_indicadores(s):
     flujo.semanal(s)
     t = s.bot.textos[-1]
     assert "900" in t and "25" in t and "68" in t and "sin permiso" in t
-
-
-def test_un_guion_guardado_se_aprovecha_sin_volver_a_pedirlo(s, ep):
-    datos.guardar(f"datos/episodios/{ID}.json", ep)
-    flujo.preparar(s)
-    assert ID not in [g[0] for g in s.guiones] and datos.leer_estado()["episodios"][ID]["estado"] == "en_revision"
 
 
 def test_la_revision_trae_la_hoja_de_dibujos_y_numera_las_escenas(s, ep):
@@ -256,10 +248,10 @@ def test_la_copia_declara_los_dibujos(ep, ficha):
 
 def test_atender_aplica_los_botones_sin_escribir_ni_publicar(s):
     aprobar_uno(s)
-    escritos = len(s.guiones)
+    antes = datos.leer_estado()["episodios"].keys()
     flujo.atender(s)
     assert datos.leer_estado()["episodios"][ID]["estado"] == "aprobado"
-    assert len(s.guiones) == escritos and not s.redes["youtube"].subidos
+    assert datos.leer_estado()["episodios"].keys() == antes and not s.redes["youtube"].subidos
 
 
 def test_el_guion_avisa_cuando_se_leen_los_botones(s):
@@ -348,7 +340,7 @@ def test_tema_ya_publicado_no_se_repite(s):
 def test_idea_se_guarda_sin_escribir_ningun_guion(s):
     assert "fuentes" in pedir(s, {"accion": "idea", "texto": "Terremoto de Valdivia"})
     e = datos.leer_estado()
-    assert e["ideas"][0]["texto"] == "Terremoto de Valdivia" and not s.guiones
+    assert e["ideas"][0]["texto"] == "Terremoto de Valdivia"
     assert "Terremoto de Valdivia" in pedir(s, {"accion": "temas"})
 
 
@@ -357,3 +349,52 @@ def test_descartar_un_tema_lo_saca_de_la_cola(s):
     flujo.preparar(s)
     pedir(s, {"accion": "descartar", "id": ID, "version": 1})
     assert datos.leer_estado()["cola"] == []
+
+
+def test_un_cambio_pedido_frena_el_guion_hasta_que_claude_lo_reescribe(s):
+    aprobar_uno(s)
+    flujo.atender(s)
+    assert "Claude" in pedir(s, {"accion": "corregir", "id": ID, "texto": "más corto"})
+    e = datos.leer_estado()["episodios"][ID]
+    assert e["estado"] == "por_corregir" and e["cambios"] == ["más corto"]
+    flujo.preparar(s)
+    flujo.publicar(s)
+    assert not s.redes["youtube"].subidos
+    reescribir()
+    flujo.preparar(s)
+    e = datos.leer_estado()["episodios"][ID]
+    assert (e["estado"], e["version"]) == ("en_revision", 2) and not e.get("cambios")
+    assert f"ID: {ID} · v2" in "\n".join(s.bot.textos)
+
+
+def test_un_guion_reescrito_vuelve_a_revision_una_sola_vez(s):
+    flujo.preparar(s)
+    reescribir()
+    flujo.preparar(s)
+    flujo.preparar(s)
+    assert datos.leer_estado()["episodios"][ID]["version"] == 2
+
+
+def test_un_guion_ya_publicado_no_vuelve_a_revision(s):
+    aprobar_uno(s)
+    flujo.publicar(s)
+    reescribir()
+    flujo.preparar(s)
+    assert datos.leer_estado()["episodios"][ID]["estado"] == "parte_1_publicada"
+
+
+def test_aprobado_y_luego_reescrito_no_sale_sin_revisar(s):
+    aprobar_uno(s)
+    flujo.atender(s)
+    reescribir()
+    flujo.publicar(s)
+    assert not s.redes["youtube"].subidos
+
+
+def test_sin_guion_escrito_se_salta_y_avisa(s):
+    for f in list(datos.fichas()):
+        if f != ID:
+            (datos.RAIZ / f"datos/episodios/{f}.json").unlink()
+    flujo.preparar(s)
+    assert list(datos.leer_estado()["episodios"]) == [ID]
+    assert "Claude" in s.bot.textos[-1]

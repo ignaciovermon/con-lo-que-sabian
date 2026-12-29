@@ -388,16 +388,15 @@
     ],
     "hipotetica": false,
     "dibujo": {
-     "lugar": "mapa",
+     "lugar": "mar",
      "personajes": [],
-     "objetos": [],
+     "objetos": [
+      "nao"
+     ],
      "clima": "despejado",
-     "tono": "neutro",
-     "camara": "alejar",
-     "ruta": [
-      "El estrecho",
-      "Guam"
-     ]
+     "tono": "gris",
+     "camara": "derecha",
+     "cartel": "TRES MESES"
     }
    },
    {

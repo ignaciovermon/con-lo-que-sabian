@@ -1,22 +1,15 @@
 from clqs import __main__ as m
-from clqs import guion, red, telegram
+from clqs import telegram
 from clqs.redes import instagram, youtube
 
 
-def test_gemini_va_al_final_y_su_caida_no_tapa_lo_demas(monkeypatch, capsys):
-    monkeypatch.setenv("GEMINI_API_KEY", "x")
+def test_una_clave_caida_no_tapa_las_demas(monkeypatch, capsys):
     monkeypatch.setattr(telegram, "enviar", lambda *a, **k: None)
-    monkeypatch.setattr(youtube, "comprobar", lambda: "canal")
     monkeypatch.setattr(instagram, "comprobar", lambda: "cuenta")
-    visto = {}
 
-    def caido(metodo, url, intentos=4, timeout=60, espera=3, **kw):
-        visto.update(salida=capsys.readouterr().out, maximo=intentos * (timeout + 120))
-        raise red.ErrorRed("503 alta demanda")
-
-    monkeypatch.setattr(guion, "pedir", caido)
+    def caido():
+        raise RuntimeError("503")
+    monkeypatch.setattr(youtube, "comprobar", caido)
     assert m.comprobar() == 1
-    for nombre in ("Telegram", "YouTube", "Instagram"):
-        assert f"BIEN   {nombre}" in visto["salida"]
-    assert visto["maximo"] <= 480  # cabe en los 10 minutos de la tarea
-    assert "FALLA  Gemini" in capsys.readouterr().out
+    salida = capsys.readouterr().out
+    assert "FALLA  YouTube" in salida and "BIEN   Telegram" in salida and "BIEN   Instagram" in salida and "Gemini" not in salida

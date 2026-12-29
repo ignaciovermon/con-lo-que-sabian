@@ -1,7 +1,5 @@
 {
   "programa": "¿Y si...? Chile",
-  "modelo_guion": "gemini-3.8-flash",
-  "intentos_guion": 3,
   "reserva_aprobados": 3,
   "horas_votacion": 18,
   "minimo_votos": 10,

@@ -11,14 +11,10 @@ from .votos import elegir_rama
 
 def comprobar():
     """Prueba cada clave sin publicar nada."""
-    from . import guion, redes  # noqa: F401
     from .redes import instagram, youtube
     pruebas = {
         "Telegram": lambda: telegram.enviar("Prueba de conexión correcta.") or "mensaje enviado",
-        "YouTube": youtube.comprobar, "Instagram": instagram.comprobar,
-        # Al final y con menos espera: con alta demanda tarda, y no debe retrasar las otras.
-        "Gemini": lambda: "responde " + guion.llamar_gemini(
-            'Devuelve exactamente este JSON: {"ok": true}', intentos=2, timeout=90).strip()[:40]}
+        "YouTube": youtube.comprobar, "Instagram": instagram.comprobar}
     bien = True
     for nombre, prueba in pruebas.items():
         try:

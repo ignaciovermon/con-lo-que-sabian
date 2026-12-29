@@ -210,7 +210,6 @@
      "camara": "acercar",
      "ruta": [
       "Mendoza",
-      "Los Patos",
       "Santiago"
      ]
     }
@@ -315,8 +314,7 @@
      "camara": "alejar",
      "ruta": [
       "Mendoza",
-      "Uspallata",
-      "Santiago"
+      "Los Patos"
      ]
     }
    },
@@ -658,7 +656,6 @@
      "camara": "derecha",
      "ruta": [
       "Mendoza",
-      "Uspallata",
       "Santiago"
      ]
     }

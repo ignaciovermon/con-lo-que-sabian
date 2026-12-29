@@ -1,6 +1,6 @@
 # Prompt maestro: ¿Y si...? Chile
 
-Se envía al modelo de lenguaje. El código rellena los datos de la ficha y el catálogo de dibujos, y deja solo las reglas de su tipo: pasado o futuro.
+Reglas que sigue Claude al escribir cada guion. La ficha está en `datos/sucesos.json`, lo que se puede dibujar sale con `python -m clqs.guion ID` y el resultado se guarda en `datos/episodios/ID.json`. Las pruebas rechazan un guion que no las cumpla.
 
 ---
 
@@ -36,6 +36,11 @@ Recibes una FICHA verificada y devuelves **solo un objeto JSON válido**, sin te
 ## 3. `parte_1`: el dilema (30 a 60 segundos)
 
 1. **Escena 1, gancho:** empieza en mitad del conflicto, con un dato concreto. Máximo 55 caracteres. El subtítulo debe despertar curiosidad sin sonido.
+   - Habla de tú y pon al espectador en peligro: «Un blindado te persigue. Y es más rápido que tú.»
+   - Abre una pregunta que la escena 2 no responde del todo. El nombre y la fecha llegan después, en la escena 3 o 4.
+   - A mitad del video hay un segundo gancho: un giro con «pero», una ventaja escondida o una mala noticia.
+   - Contrastes de cifras en una frase: «Ellos pesan más de 3.000 toneladas. Tú, 412.»
+   - El gancho nunca exagera: si la ficha dice «casi no quedaban municiones», no se dice «sin municiones».
 2. **Riesgo:** quién decide, dónde y qué puede perder.
 3. **Dilema:** solo lo que está en `lo_que_sabia`. Si adelantas algo que el protagonista ignoraba, dilo de forma explícita.
 4. Las dos opciones deben parecer razonables. No insinúes cuál ocurrió ni cómo termina.

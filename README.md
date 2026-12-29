@@ -6,7 +6,7 @@ Genera, publica y continúa videos verticales de dibujos animados sobre la histo
 
 | Tarea | Cuándo | Qué hace |
 |---|---|---|
-| Preparar | por la mañana, desde las 8:00 | Lee tus respuestas de Telegram, escribe guiones con Gemini hasta tener 3 en reserva, los valida, dibuja una hoja con todas las escenas y te los manda a revisar |
+| Preparar | por la mañana, desde las 8:00 | Lee tus respuestas de Telegram, toma los guiones que Claude dejó escritos en `datos/episodios/` hasta tener 3 en reserva, dibuja una hoja con todas las escenas y te los manda a revisar |
 | Publicar | noche, desde las 19:00 | Día 1: publica la parte 1 aprobada. Día 2: cuenta votos, elige la rama y publica la parte 2 |
 | Semanal | Domingo 11:17 | Te manda tiempo medio visto, porcentaje visto y seguidores por video, con la mediana de la semana |
 | Compilar | A mano, con 4 sagas terminadas o más | Une hasta 8 sagas en un video horizontal con capítulos y lo sube a YouTube en privado, para que lo revises |
@@ -22,7 +22,7 @@ Nada se publica sin que pulses **Aprobar** en Telegram.
 El bot lee los mensajes cuando corre una tarea, no al instante. Telegram los guarda 24 horas.
 
 - Botones **Aprobar** y **Descartar** de cada guion.
-- Responder al mensaje del guion con texto: pide una nueva versión con ese cambio. Sirve también para los dibujos: «en la escena 7 muestra el mapa».
+- Responder al mensaje del guion con texto: anota el cambio y frena ese guion hasta que Claude lo corrija. Sirve también para los dibujos: «en la escena 7 muestra el mapa».
 - `/tiktok 12 8`: suma 12 votos A y 8 votos B vistos en TikTok.
 - `/temas`: historias verificadas que quedan e ideas guardadas.
 - `/tema Rancagua`: esa historia pasa a ser la siguiente. Si no está escrita, el guion llega por la mañana.
@@ -98,8 +98,8 @@ El campo `dibujo` fija lo que puede aparecer en pantalla, para que nada quede fu
 
 | Fallo | Qué hace el sistema | Qué haces tú |
 |---|---|---|
-| Cuota de Gemini o YouTube agotada | Reintenta con esperas crecientes y respeta la que pide el servicio | Nada; lo intenta mañana y te avisa |
-| Gemini inventa un dato, una cifra o cambia el formato | El validador lo rechaza y se lo devuelve corregido, hasta 3 veces | Leer los hechos antes de aprobar: el validador comprueba que cada escena cite la ficha, no que la interprete bien |
+| Cuota de YouTube agotada | Reintenta con esperas crecientes y respeta la que pide el servicio | Nada; lo intenta mañana y te avisa |
+| Un guion tiene una cifra sin fuente o mal formato | Las pruebas lo rechazan antes de llegar a Telegram | Leer los hechos antes de aprobar: el validador comprueba que cada escena cite la ficha, no que la interprete bien |
 | Subtítulo desfasado | Cada frase se sincroniza por separado, así que un error no se arrastra. Si no reconoce la voz, estima los tiempos | Nada |
 | Video con imagen y audio de distinta duración | No se publica y te avisa | Lanzar **Publicar** otra vez |
 | Una red rechaza el video | Publica en las demás y te avisa | Corregir la clave y lanzar **Publicar** el mismo día |
