@@ -5,7 +5,7 @@
   "horas_votacion": 15,
   "voz": "em_alex",
   "velocidad_voz": 0.98,
-  "ritmo_molde": 1.05,
+  "ritmo_molde": 1.0,
   "modelo_whisper": "small",
   "redes": ["youtube", "instagram", "tiktok"],
   "api_instagram": "v25.0"
