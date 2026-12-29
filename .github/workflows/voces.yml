@@ -13,19 +13,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        nombre: [hombre-cercano, hombre-profundo, ryan, mujer-cercana]
+        nombre: [actual, hombre-calido, hombre-documental, hombre-conversador]
     steps:
       - uses: actions/checkout@v6
         with:
           ref: ${{ github.ref_name }}
-      - uses: actions/setup-python@v6
+      - uses: ./.github/actions/preparar-equipo
         with:
-          python-version: "3.13"
+          voz: si
       - run: |
-          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q qwen-tts==0.1.1 soundfile faster-whisper
-          free -m; nproc
-          python herramientas/voces.py ${{ matrix.nombre }}
+          pip install -q soundfile torchmetrics librosa requests
+          python -m herramientas.voces ${{ matrix.nombre }}
       - if: always()  # un fallo al final no debe perder el audio
         env:
           GH_TOKEN: ${{ github.token }}

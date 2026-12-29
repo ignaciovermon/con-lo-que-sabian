@@ -1,4 +1,4 @@
-"""Diseña una voz nueva con Qwen3-TTS (Apache 2.0) y narra una muestra con ella. Uso: python herramientas/voces.py NOMBRE
+"""Diseña una voz nueva con Qwen3-TTS (Apache 2.0) y narra una muestra con ella. Uso: python -m herramientas.voces NOMBRE
 
 La referencia se crea una vez a partir de una descripción: no copia la voz de ninguna persona.
 """
@@ -13,16 +13,19 @@ import soundfile as sf
 import torch
 from qwen_tts import Qwen3TTSModel
 
-ESTILO = (" Native speaker with a neutral Latin American Spanish accent. Energetic and engaging storyteller of true history: quick pace, "
-          "playful suspense, clear emphasis on key words, confident and lively, never shouting. Clear diction, studio quality.")
+from clqs import voz
+
+ESTILO = (" Native Latin American Spanish speaker, soft neutral accent. Speaks like a real person telling a gripping true story to one friend: "
+          "relaxed, unhurried, spontaneous intonation that rises and falls, small natural breaths and pauses, a hint of a smile. "
+          "Close microphone, intimate and magnetic. Not an announcer, not an advertisement, not robotic, never shouting.")
 VOCES = {
-    "hombre-cercano": "Adult man, 32 years old, low-pitched natural chest voice, warm and friendly." + ESTILO,
-    "hombre-profundo": "Adult man, 45 years old, deep baritone with a low pitch, slightly raspy, adventurous." + ESTILO,
-    "ryan": "Energetic and engaging storyteller, quick pace, suspense, strong emphasis on key words, natural low pitch, not shouting.",
-    "mujer-cercana": "Adult woman, 30 years old, medium-low natural pitch, warm and witty." + ESTILO,
+    "hombre-calido": "Attractive man, 35 years old, warm rich baritone, low chest resonance, slightly husky." + ESTILO,
+    "hombre-documental": "Attractive man, 42 years old, deep velvety voice, calm confidence, cinematic." + ESTILO,
+    "hombre-conversador": "Attractive man, 30 years old, natural medium-low voice, friendly and curious, like a podcast host." + ESTILO,
 }
-TONO = {"mujer-cercana": (165, 245)}  # Hz: fuera de ese rango suena a grito o a otra edad
-REFERENCIA = "Son cinco mil soldados contra un puñado de valientes, y solo queda una salida. ¿Te atreverías a cruzar?"
+TONO = {}  # Hz por voz; fuera del rango suena a grito o a otra edad
+REFERENCIA = ("Mira, esta historia casi nadie la cuenta. Era de noche, hacía frío, y un hombre tenía que decidir solo. "
+              "¿Tú qué habrías hecho? Piénsalo bien... porque lo que pasó después lo cambió todo.")
 
 
 def tono(a, hz):
@@ -37,23 +40,32 @@ def tono(a, hz):
     return float(np.median(r)) if r else 0
 
 
+def calidad(a, hz):
+    """Naturalidad estimada por NISQA, de 1 a 5. Orienta la elección; la última palabra es del oído."""
+    from torchmetrics.functional.audio.nisqa import non_intrusive_speech_quality_assessment as nisqa
+    return float(nisqa(torch.from_numpy(np.ascontiguousarray(a, "float32")), hz)[0])
+
+
+def variacion(a, hz):
+    """Cuánto sube y baja el tono, en semitonos: una voz plana suena a robot."""
+    v = [f for i in range(0, len(a) - hz // 2, hz // 2) if (f := tono(a[i:i + hz // 2], hz))]
+    return float(np.std(12 * np.log2(np.array(v) / np.median(v)))) if len(v) > 3 else 0
+
+
 def disenar(nombre):
-    ryan = nombre == "ryan"
-    m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-" + ("CustomVoice" if ryan else "VoiceDesign"), device_map="cpu", dtype=torch.bfloat16)
-    abajo, arriba = TONO.get(nombre, (95, 185))
+    """Cuatro intentos: se queda con el más natural entre los que tienen un tono grave de hombre."""
+    m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", device_map="cpu", dtype=torch.bfloat16)
+    abajo, arriba = TONO.get(nombre, (80, 150))
     mejor = None
     for semilla in range(1, 5):
         torch.manual_seed(semilla)
         t = time.time()
-        comun = {"text": REFERENCIA, "language": "Spanish", "instruct": VOCES[nombre]}
-        a, hz = m.generate_custom_voice(speaker="Ryan", **comun) if ryan else m.generate_voice_design(**comun)
-        f = tono(a[0], hz)
-        print(f"diseño {semilla}: {f:.0f} Hz, {len(a[0]) / hz:.1f} s de audio en {time.time() - t:.0f} s", flush=True)
-        lejos = max(0, abajo - f, f - arriba)
-        if mejor is None or lejos < mejor[0]:
-            mejor = (lejos, a[0], hz)
-        if not lejos:
-            break
+        a, hz = m.generate_voice_design(text=REFERENCIA, language="Spanish", instruct=VOCES[nombre])
+        f, q = tono(a[0], hz), calidad(a[0], hz)
+        print(f"diseño {semilla}: {f:.0f} Hz, calidad {q:.2f}, {len(a[0]) / hz:.1f} s de audio en {time.time() - t:.0f} s", flush=True)
+        nota = q - max(0, abajo - f, f - arriba) / 10
+        if mejor is None or nota > mejor[0]:
+            mejor = (nota, a[0], hz)
     return mejor[1:]
 
 
@@ -66,25 +78,22 @@ def oir(ruta):
 
 
 def main(nombre):
-    salida = Path("salida")
+    """La muestra pasa por el mismo código que narra los videos. Con «actual» mide la voz que ya se usa."""
+    salida, marca = Path("salida"), Path("marca")
     salida.mkdir(exist_ok=True)
-    ref, hz = disenar(nombre)
-    sf.write(salida / f"ref-{nombre}.wav", ref, hz)
-    gc.collect()
+    if nombre != "actual":
+        ref, hz = disenar(nombre)
+        sf.write(salida / f"ref-{nombre}.wav", ref, hz)
+        sf.write(marca / "voz.wav", ref, hz)
+        (marca / "voz.txt").write_text(REFERENCIA, encoding="utf-8")
+        gc.collect()
     ep = json.loads(Path("datos/episodios/rancagua-1814.json").read_text(encoding="utf-8"))
     textos = [e["texto_voz"] for e in ep["parte_1"]["escenas"]] + ep["parte_1"]["cierre_votacion"]
     t = time.time()
-    m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-0.6B-Base", device_map="cpu", dtype=torch.float32)
-    molde = m.create_voice_clone_prompt(ref_audio=(ref, hz), ref_text=REFERENCIA)
-    print(f"carga: {time.time() - t:.0f} s", flush=True)
-    t, trozos = time.time(), []
-    for x in textos:
-        s, hz = m.generate_voice_clone(text=x, language="Spanish", voice_clone_prompt=molde)
-        print(f"{len(s[0]) / hz:5.1f} s  {x}", flush=True)
-        trozos += [s[0], np.zeros(int(.12 * hz), "float32")]
-    audio = np.concatenate(trozos)
+    audio, hz, _ = voz._unir([voz._con_molde(x) for x in textos], voz.PAUSA_MOLDE)
     sf.write(salida / f"voz-{nombre}.wav", audio, hz)
-    print(f"narración: {len(audio) / hz:.1f} s de audio en {time.time() - t:.0f} s, {tono(audio, hz):.0f} Hz")
+    print(f"RESULTADO {nombre}: {len(audio) / hz:.1f} s de audio en {time.time() - t:.0f} s, {tono(audio, hz):.0f} Hz, "
+          f"variación {variacion(audio, hz):.1f}, calidad {calidad(audio, hz):.2f}")
     print("se entiende:", oir(salida / f"voz-{nombre}.wav"))
 
 
