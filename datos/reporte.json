@@ -1,0 +1,28 @@
+{
+  "2026-12-30": {
+    "youtube": {
+      "seguidores": 1,
+      "vistas": 2808,
+      "likes": 38,
+      "compartidos": null
+    },
+    "instagram": {
+      "seguidores": 4,
+      "vistas": 1955,
+      "likes": 51,
+      "compartidos": 2
+    },
+    "tiktok": {
+      "seguidores": null,
+      "vistas": null,
+      "likes": null,
+      "compartidos": null
+    },
+    "facebook": {
+      "seguidores": 2,
+      "vistas": null,
+      "likes": null,
+      "compartidos": null
+    }
+  }
+}
