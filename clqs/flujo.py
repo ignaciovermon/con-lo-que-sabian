@@ -25,7 +25,8 @@ from .votos import contar, elegir_rama
 log = logging.getLogger("clqs")
 SEO = {"youtube": "shorts", "instagram": "reels", "tiktok": "tiktok", "facebook": "reels"}
 SIN_ID = ("en_curso", "dudoso")
-POR_BUFFER = ("tiktok", "facebook")  # si fallan, sincronizar() las pone al día
+POR_BUFFER = ("tiktok", "facebook")
+AL_DIA = ("instagram",) + POR_BUFFER  # si fallan, sincronizar() las pone al día
 MAX_FALLOS = 3  # después de tantos intentos se entrega el archivo
 AVISO_IA = "Guion y voz hechos con ayuda de IA. Los dibujos animados son una recreación, no imágenes reales."
 
@@ -306,8 +307,8 @@ def _publicada(pieza):
 
 
 def _entregada(red, p):
-    """De un TikTok o Facebook pendiente se ocupa sincronizar(), sin gastar el turno de un video nuevo."""
-    return red in POR_BUFFER and p["telegram"]
+    """De lo pendiente fuera de YouTube se ocupa sincronizar(), sin gastar el turno de un video nuevo."""
+    return red in AL_DIA and p["telegram"]
 
 
 def _incompleta(s, e):
@@ -360,7 +361,7 @@ def publicar(s):
     try:
         sincronizar(s)
     except Exception as e:  # lo pendiente de TikTok nunca frena el video de hoy
-        s.bot.enviar(f"No pude poner TikTok y Facebook al día: {limpiar(repr(e))[:300]}")
+        s.bot.enviar(f"No pude poner las redes al día: {limpiar(repr(e))[:300]}")
     if not _publicar(s):
         return
     turno.anotar("publicar")
@@ -397,6 +398,12 @@ def _nueva(e, pieza):
     return e["piezas"][-1]
 
 
+def _enlace(e, p, red):
+    """La parte 1 en YouTube, para acompañar la parte 2."""
+    yt = e["piezas"][0]["ids"].get("youtube")
+    return f"https://youtu.be/{yt}" if yt and yt not in SIN_ID and p["parte"] != "parte_1" and red not in POR_BUFFER else None
+
+
 def _subir(s, estado, id_, p, red, video, c):
     """Sube el video a una red, guarda cómo quedó y devuelve la línea para el resumen."""
     p["ids"][red] = "en_curso"
@@ -410,19 +417,20 @@ def _subir(s, estado, id_, p, red, video, c):
     except (ErrorRed, KeyError, ValueError) as err:
         del p["ids"][red]
         r = f"{red}: falló, {limpiar(repr(err))[:300]}. "
-        if red in POR_BUFFER:
+        if red in AL_DIA:
             p[f"fallos_{red}"] = p.get(f"fallos_{red}", 0) + 1
             r += "No lo subas a mano: lo reintento solo." if p[f"fallos_{red}"] < MAX_FALLOS else "Ya no insisto: súbelo a mano."
         else:
             r += "Para reintentar hoy, vuelve a lanzar la tarea Publicar."
+    log.warning("%s %s, %s", id_, p["parte"], r)
     _guardar(s, estado, f"{id_} {p['parte']}: {red} {'listo' if red in p['ids'] else 'falló'}")
     return r
 
 
 def sincronizar(s, maximo=None):
-    """Sube a TikTok y Facebook, en orden, lo que ya salió en las otras redes y falta ahí. Devuelve False si algo no salió."""
+    """Sube a Instagram, TikTok y Facebook, en orden, lo que ya salió en otra red y falta ahí. Devuelve False si algo no salió."""
     estado, fichas = datos.leer_estado(), datos.fichas()
-    redes, caidas = [r for r in POR_BUFFER if r in s.redes], set()
+    redes, caidas = [r for r in AL_DIA if r in s.redes], set()
 
     def pendientes(p):
         return [r for r in redes if r not in p["ids"] and r not in caidas and p.get(f"fallos_{r}", 0) < MAX_FALLOS]
@@ -436,7 +444,7 @@ def sincronizar(s, maximo=None):
         if not video.exists():
             s.renderizar(ep, ficha, p, video)
         for red in pendientes(p):
-            resultado.append(_subir(s, estado, id_, p, red, video, copia(ep, ficha, p, red, None)))
+            resultado.append(_subir(s, estado, id_, p, red, video, copia(ep, ficha, p, red, _enlace(estado["episodios"][id_], p, red))))
             if p["ids"].get(red, "dudoso") in SIN_ID:
                 caidas.add(red)  # con esa red no se insiste en esta tarea
                 entregar |= p.get(f"fallos_{red}", 0) >= MAX_FALLOS
@@ -457,15 +465,13 @@ def _publicar_pieza(s, estado, id_, p):
     p["intentos"] = p.get("intentos", 0) + 1
     video = datos.RAIZ / "salida" / f"{id_}-{p['parte']}.mp4"
     p["duracion"] = round(s.renderizar(ep, ficha, p, video), 1)
-    yt = e["piezas"][0]["ids"].get("youtube")
-    enlace = f"https://youtu.be/{yt}" if yt and yt not in SIN_ID and p["parte"] != "parte_1" else None
     if not _publicada(p):
         p["fecha"] = ahora()
     resultado = []
     for red, modulo in s.redes.items():
         if red in p["ids"] or _entregada(red, p):
             continue
-        resultado.append(_subir(s, estado, id_, p, red, video, copia(ep, ficha, p, red, enlace if red not in POR_BUFFER else None)))
+        resultado.append(_subir(s, estado, id_, p, red, video, copia(ep, ficha, p, red, _enlace(e, p, red))))
     if _publicada(p):
         e["estado"] = "parte_1_publicada" if p["parte"] == "parte_1" else "terminado"
         if id_ in estado.get("cola", []):

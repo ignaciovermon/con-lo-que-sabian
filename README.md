@@ -108,7 +108,7 @@ El campo `dibujo` fija lo que puede aparecer en pantalla, para que nada quede fu
 | No se pueden leer comentarios en ninguna red | No publica la parte 2: no inventa el resultado | Corregir la clave y lanzar **Publicar** |
 | Menos de 10 votos | Gana igual la opción más votada, sin decir el porcentaje | Nada |
 | Empate, o ningún voto | Cuenta lo que pasó de verdad | Nada |
-| TikTok o Facebook (Buffer) falla | Lo reintenta en las dos publicaciones siguientes; si no sale, te manda el archivo por Telegram | Nada, salvo que llegue el archivo. Para reintentar ya: tarea «Sincronizar redes» |
+| Instagram, TikTok o Facebook falla | Lo reintenta en las dos publicaciones siguientes; si no sale, te manda el archivo por Telegram | Nada, salvo que llegue el archivo. Para reintentar ya: tarea «Sincronizar redes» |
 | Falta `BUFFER_API_KEY` | Te manda el archivo por Telegram | Subirlo a mano |
 | No hay guion aprobado | No publica y te lo recuerda | Aprobar uno |
 

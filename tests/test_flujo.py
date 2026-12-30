@@ -503,6 +503,19 @@ def test_si_facebook_falla_el_video_sale_en_las_demas_y_se_reintenta(s, tt):
     assert len(fb.subidos) == 1 and len(tt.subidos) == 1
 
 
+def test_si_instagram_falla_se_pone_al_dia_sin_gastar_el_turno_y_queda_en_el_registro(s, caplog):
+    aprobar_uno(s)
+    ig = s.redes["instagram"]
+    ig.fallo = ErrorRed("video rechazado", 400)
+    flujo.publicar(s)
+    assert "video rechazado" in caplog.text and "lo reintento solo" in s.bot.textos[-1]
+    ig.fallo = None
+    envejecer(24)
+    flujo.publicar(s)
+    piezas = datos.leer_estado()["episodios"][ID]["piezas"]
+    assert [p["ids"]["instagram"] for p in piezas] == ["instagram1", "instagram2"]
+
+
 def test_ponerse_al_dia_se_detiene_si_tiktok_falla(s):
     tt = publicadas_sin_tiktok(s)
     tt.fallo = ErrorRed("clave vencida", 401)
@@ -567,7 +580,7 @@ def test_una_red_que_sigue_caida_no_detiene_las_demas_historias(s):
     s.redes["instagram"].fallo = ErrorRed("token vencido", 401)
     for _ in range(3):
         flujo.publicar(s)
-    assert len(s.redes["youtube"].subidos) == 2  # un reintento, y sigue con la próxima
+    assert len(s.redes["youtube"].subidos) == 3  # los reintentos no gastan turnos
 
 
 @pytest.fixture
