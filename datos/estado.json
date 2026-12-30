@@ -131,7 +131,7 @@
       "huella": "1d62246f1866"
     },
     "copa-2015": {
-      "estado": "aprobado",
+      "estado": "parte_1_publicada",
       "version": 1,
       "creado": "2026-12-29T21:14:02+00:00",
       "piezas": [
@@ -142,7 +142,7 @@
             "youtube": "A1Feo5gnJls",
             "instagram": "18139006507664464"
           },
-          "telegram": false,
+          "telegram": true,
           "intentos": 1,
           "duracion": 43.0
         }
@@ -207,7 +207,6 @@
     "2026-12-29T19:49:44-03:00"
   ],
   "cola": [
-    "copa-2015",
     "iquique-1907",
     "gong-2010",
     "quilapan-1860",
