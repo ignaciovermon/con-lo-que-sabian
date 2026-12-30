@@ -101,6 +101,38 @@ def test_instagram_rechazo_claro_al_publicar_se_puede_reintentar(monkeypatch, vi
         instagram.subir(video, "", "t", [])
 
 
+RECHAZO = ErrorRed('POST rupload: 400 {"debug_info":{"type":"ProcessingFailedError"}}', 400)
+
+
+def test_instagram_publica_si_termina_de_procesar_despues_del_rechazo(monkeypatch, video):
+    guiado(monkeypatch, instagram, R({"id": "c", "uri": "u"}), RECHAZO, R({"status_code": "IN_PROGRESS"}), R({"status_code": "FINISHED"}), R({"id": "m"}))
+    assert instagram.subir(video, "", "t", []) == "m"
+
+
+def test_instagram_busca_el_video_en_una_direccion_si_rechaza_la_subida(monkeypatch, video):
+    monkeypatch.setenv("BUFFER_API_KEY", "x")
+    monkeypatch.setattr(modulo_buffer, "direccion", lambda v: "https://buffer/v.mp4")
+    l = guiado(monkeypatch, instagram, R({"id": "c", "uri": "u"}), RECHAZO, R({"status_code": "ERROR"}),
+               R({"id": "c2"}), R({"status_code": "FINISHED"}), R({"id": "m"}))
+    assert instagram.subir(video, "", "texto", []) == "m"
+    assert l[3][2]["data"] == {"media_type": "REELS", "caption": "texto", "video_url": "https://buffer/v.mp4"}
+    assert l[-1][2]["data"] == {"creation_id": "c2"}
+
+
+def test_instagram_sin_otra_via_informa_el_rechazo(monkeypatch, video):
+    monkeypatch.delenv("BUFFER_API_KEY", raising=False)
+    guiado(monkeypatch, instagram, R({"id": "c", "uri": "u"}), RECHAZO, R({"status_code": "ERROR"}))
+    with pytest.raises(ErrorRed, match="ProcessingFailedError"):
+        instagram.subir(video, "", "t", [])
+
+
+def test_instagram_otros_errores_de_subida_no_cambian_de_via(monkeypatch, video):
+    l = guiado(monkeypatch, instagram, R({"id": "c", "uri": "u"}), ErrorRed("clave vencida", 401))
+    with pytest.raises(ErrorRed, match="vencida"):
+        instagram.subir(video, "", "t", [])
+    assert len(l) == 2
+
+
 def test_instagram_dice_de_quien_es_la_clave_cuando_no_llega_a_la_cuenta(monkeypatch):
     guiado(monkeypatch, instagram, ErrorRed("no existe", 400), R({"name": "Mi página", "instagram_business_account": {"username": "mia"}}))
     with pytest.raises(ErrorRed, match="Mi página.*@mia.*INSTAGRAM_USER_ID"):
@@ -177,6 +209,11 @@ def test_tiktok_no_publica_en_una_cuenta_ajena(buffer, video):
         with pytest.raises(ErrorRed, match="ysichile"):
             tiktok.subir(video, "t", "d", [])
         assert len(l) == 2
+
+
+def test_buffer_da_la_direccion_del_archivo_subido(buffer, video):
+    buffer(CUENTA, ARCHIVO, g(assets={"edges": [{"node": {"source": "https://buffer/v.mp4"}}]}))
+    assert modulo_buffer.direccion(video) == "https://buffer/v.mp4"
 
 
 def test_tiktok_error_de_la_consulta(buffer):

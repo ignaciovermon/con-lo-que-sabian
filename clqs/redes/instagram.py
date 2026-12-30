@@ -1,12 +1,14 @@
 """Instagram Graph API con Facebook Login. Sube el archivo directamente, sin dirección pública."""
+import logging
 import os
 import time
 
-from . import PublicacionDudosa
+from . import PublicacionDudosa, buffer
 from ..datos import CONFIG
 from ..red import ErrorRed, pedir
 
 VER = CONFIG["api_instagram"]
+log = logging.getLogger("clqs")
 API = f"https://graph.facebook.com/{VER}"
 
 
@@ -18,23 +20,49 @@ def _usuario():
     return os.environ["INSTAGRAM_USER_ID"]
 
 
-def subir(video, titulo, descripcion, etiquetas):
-    contenido = open(video, "rb").read()
-    c = pedir("POST", f"{API}/{_usuario()}/media", headers=_cab(), params={"upload_type": "resumable"},
-              data={"media_type": "REELS", "caption": descripcion[:2200]}).json()
-    pedir("POST", c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{VER}/{c['id']}", timeout=600, data=contenido,
-          headers={**_cab(), "offset": "0", "file_size": str(len(contenido))})
-    for n in range(40):
-        e = pedir("GET", f"{API}/{c['id']}", headers=_cab(), params={"fields": "status_code,status"}).json()
+def _crear(params=None, **datos):
+    return pedir("POST", f"{API}/{_usuario()}/media", headers=_cab(), params=params, data={"media_type": "REELS", **datos}).json()
+
+
+def _esperar(id_, veces=40):
+    for n in range(veces):
+        e = pedir("GET", f"{API}/{id_}", headers=_cab(), params={"fields": "status_code,status"}).json()
         if e.get("status_code") == "FINISHED":
-            break
+            return
         if e.get("status_code") in ("ERROR", "EXPIRED"):
             raise ErrorRed(f"Instagram no pudo procesar el video: {e.get('status')}")
         time.sleep(min(5 + n, 20))
-    else:
-        raise ErrorRed("Instagram tardó demasiado en procesar el video")
+    raise ErrorRed("Instagram tardó demasiado en procesar el video")
+
+
+def _preparar(video, texto):
+    """Entrega el video y espera a que Instagram lo procese. Devuelve lo que hay que publicar."""
+    contenido = open(video, "rb").read()
+    c = _crear({"upload_type": "resumable"}, caption=texto)
     try:
-        return pedir("POST", f"{API}/{_usuario()}/media_publish", intentos=1, headers=_cab(), data={"creation_id": c["id"]}).json()["id"]
+        pedir("POST", c.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{VER}/{c['id']}", timeout=600, data=contenido,
+              headers={**_cab(), "offset": "0", "file_size": str(len(contenido))})
+    except ErrorRed as rechazo:
+        if "ProcessingFailedError" not in str(rechazo):
+            raise
+        # Meta a veces se rinde con videos buenos: puede terminar después, o ir a buscarlo a una dirección
+        log.warning("Instagram rechazó la subida directa: %s", rechazo)
+        try:
+            _esperar(c["id"], 12)
+            return c["id"]
+        except ErrorRed as e:
+            log.warning("Tampoco terminó de procesarla: %s", e)
+        if not os.environ.get("BUFFER_API_KEY"):
+            raise
+        c = _crear(caption=texto, video_url=buffer.direccion(video))
+    _esperar(c["id"])
+    return c["id"]
+
+
+def subir(video, titulo, descripcion, etiquetas):
+    id_ = _preparar(video, descripcion[:2200])
+    try:
+        return pedir("POST", f"{API}/{_usuario()}/media_publish", intentos=1, headers=_cab(), data={"creation_id": id_}).json()["id"]
     except ErrorRed as e:
         if e.codigo and e.codigo < 500:
             raise

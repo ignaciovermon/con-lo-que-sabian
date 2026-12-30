@@ -61,6 +61,16 @@ def _numeros(ids):
     return r
 
 
+def direccion(video):
+    """Deja el archivo en Buffer y devuelve su dirección, para redes que prefieren ir a buscarlo."""
+    org = _consulta("query { account { organizations { id } } }")["account"]["organizations"][0]["id"]
+    nodos = _consulta("query U($o: OrganizationId!, $i: [AssetId!]!) { assets(input: {organizationId: $o, ids: $i}) { edges { node { source } } } }",
+                      {"o": org, "i": [_archivo(org, video)]})["assets"]["edges"]
+    if not nodos or not nodos[0]["node"].get("source"):
+        raise ErrorRed("Buffer no dio la dirección del video")
+    return nodos[0]["node"]["source"]
+
+
 class Red:
     def __init__(self, servicio, nombre, cuenta, metadatos):
         self.servicio, self.nombre, self.metadatos = servicio, nombre, metadatos
