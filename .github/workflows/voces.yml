@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        nombre: [suspenso-intimo, suspenso-calido, suspenso-cercano]
+        nombre: [intriga-joven, intriga-narrador, intriga-amigo]
     steps:
       - uses: actions/checkout@v6
         with:

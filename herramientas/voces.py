@@ -15,30 +15,40 @@ from qwen_tts import Qwen3TTSModel
 
 from clqs import voz
 
-ESTILO = (" Native Latin American Spanish speaker, soft neutral accent. He narrates an interactive suspense story in second person, close to the microphone, "
-          "almost in a hushed tone, as if what he tells were happening right now to the listener. Slow and restrained, short sentences, long dramatic pauses, "
-          "quiet tension that grows, pitch that falls at the end of each sentence. Intimate, warm, human and believable. "
-          "Not an announcer, not an advertisement, not theatrical, not robotic, never shouting.")
+ESTILO = (" Native Latin American Spanish speaker, soft neutral accent. He tells an interactive suspense story in second person, close to the microphone, "
+          "as if it were happening right now to the listener. Very expressive and wide intonation: the pitch rises with intrigue on key words and questions, "
+          "then drops on the revelation. Unhurried, short sentences, dramatic pauses, tension that grows. Human, warm and believable, bright and clear tone. "
+          "Not deep, not monotone, not an announcer, not an advertisement, not robotic, never shouting.")
 VOCES = {  # las tres siguen el estilo del video de referencia de Ignacio, sin usar su audio: son voces inventadas
-    "suspenso-intimo": "Man, 33 years old, natural medium-low voice, soft and slightly breathy." + ESTILO,
-    "suspenso-calido": "Man, 40 years old, warm low voice, a little husky, calm." + ESTILO,
-    "suspenso-cercano": "Man, 28 years old, clear natural voice, medium pitch, calm and attentive." + ESTILO,
+    "intriga-joven": "Man, 26 years old, tenor, medium-high pitch, lively and intrigued." + ESTILO,
+    "intriga-narrador": "Man, 32 years old, clear baritenor voice, medium pitch, captivating storyteller." + ESTILO,
+    "intriga-amigo": "Man, 30 years old, light natural voice, medium pitch, like a friend telling you a secret he can barely keep." + ESTILO,
 }
-TONO = {n: (100, 150) for n in VOCES}  # Hz; fuera del rango suena a grito o a otra edad
+TONO = {n: (115, 155) for n in VOCES}  # Hz; el narrador de referencia mide 135
 REFERENCIA = ("Es de noche. Estás solo... y alguien golpea la puerta. No abras todavía. Escucha. Quedan tres minutos para decidir. "
               "Si te equivocas, nadie va a venir a buscarte. ¿Qué haces?")
 
 
+def tonos(a, hz):
+    """Altura de la voz en cada instante, en Hz, solo donde se mantiene firme."""
+    n, r = int(.05 * hz), []
+    v, abajo, arriba = np.hanning(n), int(hz / 350), int(hz / 65)
+    peso = np.fft.irfft(abs(np.fft.rfft(v, 2 * n)) ** 2)[:n // 2]
+    for i in range(0, len(a) - n, n // 5):
+        x = a[i:i + n] * v
+        if (x ** 2).mean() < 1e-4:
+            r.append(0)
+            continue
+        c = np.fft.irfft(abs(np.fft.rfft(x, 2 * n)) ** 2)[:n // 2] / peso
+        k = abajo + c[abajo:arriba].argmax()
+        # el primer pico casi igual de alto: así no se confunde con la octava de abajo
+        k = next((j for j in range(abajo + 1, k) if c[j] > .9 * c[k] and c[j - 1] <= c[j] >= c[j + 1]), k)
+        r.append(hz / k if c[k] > .6 * c[0] else 0)
+    return np.array([r[i] for i in range(1, len(r) - 1) if min(r[i - 1:i + 2]) > 0 and max(r[i - 1:i + 2]) < 1.12 * min(r[i - 1:i + 2])] or [1.0])
+
+
 def tono(a, hz):
-    """Altura mediana de la voz, en Hz."""
-    n, r = int(.04 * hz), []
-    for i in range(0, len(a) - n, n // 2):
-        x = a[i:i + n] * np.hanning(n)
-        if (x ** 2).mean() > 1e-4:
-            c = np.fft.irfft(abs(np.fft.rfft(x, 2 * n)) ** 2)
-            k = int(hz / 400) + c[int(hz / 400):int(hz / 70)].argmax()
-            r += [hz / k] if c[k] > .45 * c[0] else []
-    return float(np.median(r)) if r else 0
+    return float(np.median(tonos(a, hz)))
 
 
 def calidad(a, hz):
@@ -48,23 +58,23 @@ def calidad(a, hz):
 
 
 def variacion(a, hz):
-    """Cuánto sube y baja el tono, en semitonos: una voz plana suena a robot."""
-    v = [f for i in range(0, len(a) - hz // 2, hz // 2) if (f := tono(a[i:i + hz // 2], hz))]
-    return float(np.std(12 * np.log2(np.array(v) / np.median(v)))) if len(v) > 3 else 0
+    """Recorrido del tono, en semitonos: una voz plana suena a robot. El narrador de referencia recorre 11."""
+    bajo, alto = np.percentile(tonos(a, hz), [10, 90])
+    return float(12 * np.log2(alto / bajo))
 
 
 def disenar(nombre):
-    """Cuatro intentos: se queda con el más natural entre los que tienen un tono grave de hombre."""
+    """Cinco intentos: se queda con el más natural y expresivo entre los que tienen el tono buscado."""
     m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", device_map="cpu", dtype=torch.bfloat16)
     abajo, arriba = TONO.get(nombre, (80, 150))
     mejor = None
-    for semilla in range(1, 5):
+    for semilla in range(1, 6):
         torch.manual_seed(semilla)
         t = time.time()
         a, hz = m.generate_voice_design(text=REFERENCIA, language="Spanish", instruct=VOCES[nombre])
-        f, q = tono(a[0], hz), calidad(a[0], hz)
-        print(f"diseño {semilla}: {f:.0f} Hz, calidad {q:.2f}, {len(a[0]) / hz:.1f} s de audio en {time.time() - t:.0f} s", flush=True)
-        nota = q - max(0, abajo - f, f - arriba) / 10
+        f, q, v = tono(a[0], hz), calidad(a[0], hz), variacion(a[0], hz)
+        print(f"diseño {semilla}: {f:.0f} Hz, recorrido {v:.1f}, calidad {q:.2f}, {len(a[0]) / hz:.1f} s de audio en {time.time() - t:.0f} s", flush=True)
+        nota = q + min(v, 11) / 5 - max(0, abajo - f, f - arriba) / 10
         if mejor is None or nota > mejor[0]:
             mejor = (nota, a[0], hz)
     return mejor[1:]
