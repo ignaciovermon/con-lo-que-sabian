@@ -48,13 +48,16 @@ def _archivo(org, video):
 
 
 def _numeros(ids):
-    campos = " ".join(f"p{n}: post(input: {{id: $i{n}}}) {{ metrics {{ type value }} }}" for n in range(len(ids)))
+    campos = " ".join(f"p{n}: post(input: {{id: $i{n}}}) {{ metricsUpdatedAt metrics {{ type value }} }}" for n in range(len(ids)))
     d = _consulta(f"query N({', '.join(f'$i{n}: PostId!' for n in range(len(ids)))}) {{ {campos} }}", {f"i{n}": i for n, i in enumerate(ids)})
     r = {}
     for n, i in enumerate(ids):
-        m = {x["type"]: int(x["value"]) for x in (d[f"p{n}"] or {}).get("metrics") or []}
-        if m:
-            r[i] = {"vistas": m.get("views", m.get("impressions")), "likes": m.get("reactions", m.get("likes")), "compartidos": m.get("shares")}
+        p = d[f"p{n}"] or {}
+        m = {x["type"]: int(x["value"]) for x in p.get("metrics") or []}
+        log.info("Buffer, %s, actualizado %s: %s", i, p.get("metricsUpdatedAt"), m)
+        vistas = m.get("views", m.get("impressions"))
+        if vistas:  # antes de la primera lectura Buffer da todo en cero, y un cero así no es un dato
+            r[i] = {"vistas": vistas, "likes": m.get("reactions", m.get("likes")), "compartidos": m.get("shares")}
     return r
 
 

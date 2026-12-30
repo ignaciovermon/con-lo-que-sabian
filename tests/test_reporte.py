@@ -53,6 +53,12 @@ def test_reporte_compara_con_el_dia_anterior(publicado):
     assert len(datos.leer("datos/reporte.json")) == 2
 
 
+def test_el_singular_y_los_ceros_de_verdad(publicado):
+    publicado.redes = {"youtube": Medida(1, {"y1": {"vistas": 1, "likes": 0, "compartidos": 1}})}
+    flujo.reporte(publicado)
+    assert "YOUTUBE · 1 suscriptor\n" in publicado.bot.textos[-1] and "1 vista, 0 likes, 1 compartido" in publicado.bot.textos[-1]
+
+
 def test_youtube_suma_los_compartidos_de_analytics(monkeypatch):
     guiado(monkeypatch, youtube, R({"items": [{"id": "a", "statistics": {"viewCount": "9", "likeCount": "2"}},
                                               {"id": "b", "statistics": {"viewCount": "1"}}]}), R({"rows": [["a", 9, 4]]}))
@@ -70,7 +76,7 @@ def test_instagram_un_video_borrado_no_tapa_los_demas(monkeypatch):
 
 def test_buffer_lee_varios_videos_en_una_peticion(buffer):  # noqa: F811
     m = [{"type": "views", "value": 30.0}, {"type": "reactions", "value": 4.0}, {"type": "shares", "value": 0.0}]
-    l = buffer(g(p0={"metrics": m}, p1={"metrics": None}))
+    l = buffer(g(p0={"metrics": m}, p1={"metrics": [{"type": "views", "value": 0}]}))
     assert tiktok.numeros(["a", "b"]) == {"a": {"vistas": 30, "likes": 4, "compartidos": 0}}
     assert len(l) == 1 and l[0][2]["json"]["variables"] == {"i0": "a", "i1": "b"} and json.dumps(l[0][2]["json"])
 

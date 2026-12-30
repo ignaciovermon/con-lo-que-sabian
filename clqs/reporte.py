@@ -11,6 +11,7 @@ from .red import limpiar
 log = logging.getLogger("clqs")
 DIAS = 30  # Buffer deja de actualizar los números a los 30 días
 CAMPOS = ("vistas", "likes", "compartidos")
+UNO = {"vistas": "vista", "likes": "like", "compartidos": "compartido", "suscriptores": "suscriptor", "seguidores": "seguidor"}
 NOMBRES = {"youtube": "YOUTUBE", "instagram": "INSTAGRAM", "tiktok": "TIKTOK", "facebook": "FACEBOOK"}
 MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
 
@@ -18,7 +19,7 @@ MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre no
 def _cuenta(n, campo):
     if n is None:
         return f"{campo} sin dato"
-    return f"{n} {campo[:-1] if n == 1 else campo}"
+    return f"{n} {UNO[campo] if n == 1 else campo}"
 
 
 def _seguidores(red, n, antes):
