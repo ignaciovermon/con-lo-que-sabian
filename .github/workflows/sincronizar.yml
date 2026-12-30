@@ -1,0 +1,46 @@
+name: Sincronizar TikTok
+on:
+  workflow_dispatch:
+    inputs:
+      maximo:
+        description: Cuántos videos subir (vacío = todos los que faltan)
+        default: ""
+
+permissions:
+  contents: write
+  actions: read  # para usar los mismos archivos que ya se publicaron
+
+concurrency:
+  group: datos
+  cancel-in-progress: false
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: ./.github/actions/preparar-equipo
+        with:
+          voz: si
+      - name: Traer los videos ya publicados
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p salida
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" \
+            -q '.artifacts[] | select(.expired | not) | select(.name | startswith("publicar-")) | [.workflow_run.id, .name] | @tsv' |
+          while read -r tarea nombre; do
+            gh run download "$tarea" -n "$nombre" -D "traidos/$tarea" < /dev/null || true
+          done
+          find traidos -name '*.mp4' -exec cp -n {} salida/ \; || true
+          ls -l salida
+      - run: python -m clqs sincronizar $MAXIMO
+        env:
+          MAXIMO: ${{ inputs.maximo }}
+          CLQS_GIT: "1"
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}

@@ -56,6 +56,7 @@ def main():
     for o in ("preparar", "atender", "publicar", "semanal", "compilar", "comprobar", "foto"):
         sub.add_parser(o)
     sub.add_parser("dibujos").add_argument("id")
+    sub.add_parser("sincronizar").add_argument("maximo", nargs="?", type=int)
     r = sub.add_parser("render")
     r.add_argument("id")
     r.add_argument("parte", choices=["parte_1", "parte_2_real", "parte_2_alternativa", "saga"])
@@ -76,6 +77,8 @@ def main():
     if x.orden == "render":
         return render(x.id, x.parte, *(x.votos + [0, 0])[:2])
     try:
+        if x.orden == "sincronizar":
+            return 0 if flujo.sincronizar(flujo.Servicios(), x.maximo) else 1
         getattr(flujo, x.orden)(flujo.Servicios())
         return 0
     except Exception as e:

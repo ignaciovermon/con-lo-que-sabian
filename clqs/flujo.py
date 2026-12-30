@@ -25,6 +25,7 @@ from .votos import contar, elegir_rama
 log = logging.getLogger("clqs")
 SEO = {"youtube": "shorts", "instagram": "reels", "tiktok": "tiktok"}
 SIN_ID = ("en_curso", "dudoso")
+FALLOS_TIKTOK = 3  # después de tantos intentos se entrega el archivo
 AVISO_IA = "Guion y voz hechos con ayuda de IA. Los dibujos animados son una recreación, no imágenes reales."
 
 
@@ -304,7 +305,7 @@ def _publicada(pieza):
 
 
 def _entregada(red, p):
-    """TikTok ya se resolvió con el archivo por Telegram: publicarlo ahora podría duplicarlo."""
+    """De un TikTok pendiente se ocupa sincronizar(), sin gastar el turno de un video nuevo."""
     return red == "tiktok" and p["telegram"]
 
 
@@ -355,6 +356,10 @@ def _votos(s, e):
 
 def publicar(s):
     """Publica un solo video: primero lo que quedó a medias, luego la votación más antigua que ya cerró y, si no hay, otra historia."""
+    try:
+        sincronizar(s)
+    except Exception as e:  # lo pendiente de TikTok nunca frena el video de hoy
+        s.bot.enviar(f"No pude poner TikTok al día: {limpiar(repr(e))[:300]}")
     if not _publicar(s):
         return
     turno.anotar("publicar")
@@ -391,6 +396,51 @@ def _nueva(e, pieza):
     return e["piezas"][-1]
 
 
+def _subir(s, estado, id_, p, red, video, c):
+    """Sube el video a una red, guarda cómo quedó y devuelve la línea para el resumen."""
+    p["ids"][red] = "en_curso"
+    _guardar(s, estado, f"{id_} {p['parte']}: subiendo a {red}")
+    try:
+        p["ids"][red] = s.redes[red].subir(video, c["titulo"], c["descripcion"], c["etiquetas"])
+        r = f"{red}: publicado"
+    except PublicacionDudosa as err:
+        p["ids"][red] = "dudoso"
+        r = f"{red}: {err}. No lo repito para no duplicarlo: revísalo y, si falta, súbelo a mano."
+    except (ErrorRed, KeyError, ValueError) as err:
+        del p["ids"][red]
+        r = f"{red}: falló, {limpiar(repr(err))[:300]}. "
+        if red == "tiktok":
+            p["fallos_tiktok"] = p.get("fallos_tiktok", 0) + 1
+            r += "No lo subas a mano: lo reintento solo." if p["fallos_tiktok"] < FALLOS_TIKTOK else "Ya no insisto: súbelo a mano."
+        else:
+            r += "Para reintentar hoy, vuelve a lanzar la tarea Publicar."
+    _guardar(s, estado, f"{id_} {p['parte']}: {red} {'listo' if red in p['ids'] else 'falló'}")
+    return r
+
+
+def sincronizar(s, maximo=None):
+    """Sube a TikTok, en orden, lo que ya salió en las otras redes y falta ahí. Devuelve False si algo no salió."""
+    if "tiktok" not in s.redes:
+        return True
+    estado, fichas = datos.leer_estado(), datos.fichas()
+    faltan = sorted(((p["fecha"], id_, p) for id_, e in estado["episodios"].items() for p in e["piezas"]
+                     if _publicada(p) and "tiktok" not in p["ids"] and p.get("fallos_tiktok", 0) < FALLOS_TIKTOK), key=lambda x: x[0])
+    for _, id_, p in faltan[:maximo]:
+        ep, ficha = datos.episodio(id_), fichas[id_]
+        video = datos.RAIZ / "salida" / f"{id_}-{p['parte']}.mp4"
+        if not video.exists():
+            s.renderizar(ep, ficha, p, video)
+        c = copia(ep, ficha, p, "tiktok", None)
+        r = _subir(s, estado, id_, p, "tiktok", video, c)
+        s.bot.enviar(f"{ficha['titulo']}, {p['parte'].replace('_', ' ')}\n{r}")
+        if p["ids"].get("tiktok", "dudoso") in SIN_ID:
+            if p.get("fallos_tiktok", 0) >= FALLOS_TIKTOK:
+                s.bot.enviar_video(video, "Video para subir a mano a TikTok. Activa la etiqueta de contenido generado por IA.")
+                s.bot.enviar(f"{c['titulo']}\n\n{c['descripcion']}")
+            return False
+    return True
+
+
 def _publicar_pieza(s, estado, id_, p):
     e, ep, ficha = estado["episodios"][id_], datos.episodio(id_), datos.fichas()[id_]
     for red, v in p["ids"].items():
@@ -408,25 +458,15 @@ def _publicar_pieza(s, estado, id_, p):
     for red, modulo in s.redes.items():
         if red in p["ids"] or _entregada(red, p):
             continue
-        c = copia(ep, ficha, p, red, enlace if red != "tiktok" else None)
-        p["ids"][red] = "en_curso"
-        _guardar(s, estado, f"{id_} {p['parte']}: subiendo a {red}")
-        try:
-            p["ids"][red] = modulo.subir(video, c["titulo"], c["descripcion"], c["etiquetas"])
-            resultado.append(f"{red}: publicado")
-        except PublicacionDudosa as err:
-            p["ids"][red] = "dudoso"
-            resultado.append(f"{red}: {err}. No lo repito para no duplicarlo: revísalo y, si falta, súbelo a mano.")
-        except (ErrorRed, KeyError, ValueError) as err:
-            del p["ids"][red]
-            resultado.append(f"{red}: falló, {limpiar(repr(err))[:300]}. Para reintentar hoy, vuelve a lanzar la tarea Publicar.")
-        _guardar(s, estado, f"{id_} {p['parte']}: {red} {'listo' if red in p['ids'] else 'falló'}")
+        resultado.append(_subir(s, estado, id_, p, red, video, copia(ep, ficha, p, red, enlace if red != "tiktok" else None)))
     if _publicada(p):
         e["estado"] = "parte_1_publicada" if p["parte"] == "parte_1" else "terminado"
         if id_ in estado.get("cola", []):
             estado["cola"].remove(id_)
         if p["ids"].get("tiktok", "dudoso") not in SIN_ID:
             p["telegram"] = True  # ya salió en TikTok: no hace falta mandar el archivo
+        if p.get("fallos_tiktok"):
+            p["telegram"] = True  # sincronizar() lo reintenta: mandar el archivo ahora invitaría a duplicarlo
         if not p["telegram"]:
             c = copia(ep, ficha, p, "tiktok", None)
             try:

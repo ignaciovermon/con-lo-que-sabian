@@ -421,15 +421,73 @@ def test_con_tiktok_automatico_no_manda_el_archivo(s, tt):
     assert len(tt.subidos) == 2 and datos.leer_estado()["episodios"][ID]["estado"] == "terminado"
 
 
-@pytest.mark.parametrize("fallo", [ErrorRed("clave vencida", 401), PublicacionDudosa("sin respuesta")])
-def test_si_tiktok_falla_llega_el_archivo_y_no_se_duplica_despues(s, tt, fallo):
+def test_si_no_se_sabe_si_salio_en_tiktok_llega_el_archivo_y_no_se_repite(s, tt):
     aprobar_uno(s)
-    tt.fallo = fallo
+    tt.fallo = PublicacionDudosa("sin respuesta")
     flujo.publicar(s)
-    assert len(s.bot.videos) == 1 and str(fallo) in s.bot.textos[-1]
+    assert len(s.bot.videos) == 1 and "sin respuesta" in s.bot.textos[-1]
+    tt.fallo = None
+    flujo.publicar(s)
+    assert not tt.subidos
+
+
+def test_si_tiktok_falla_se_reintenta_solo_en_la_siguiente_publicacion(s, tt):
+    aprobar_uno(s)
+    tt.fallo = ErrorRed("clave vencida", 401)
+    flujo.publicar(s)
+    assert not s.bot.videos and "lo reintento solo" in s.bot.textos[-1]
+    tt.fallo = None
+    flujo.publicar(s)
+    assert len(tt.subidos) == 1 and len(s.redes["youtube"].subidos) == 1
+    assert datos.leer_estado()["episodios"][ID]["piezas"][0]["ids"]["tiktok"] == "tiktok1"
+
+
+def test_al_tercer_fallo_de_tiktok_manda_el_archivo_y_deja_de_insistir(s, tt):
+    aprobar_uno(s)
+    tt.fallo = ErrorRed("clave vencida", 401)
+    for _ in range(3):
+        flujo.publicar(s)
+    assert len(s.bot.videos) == 1
     tt.fallo = None
     flujo.publicar(s)  # el archivo ya se entregó: pudo subirse a mano
-    assert not tt.subidos and len(s.redes["youtube"].subidos) == 1
+    assert not tt.subidos
+
+
+def publicadas_sin_tiktok(s):
+    """Las dos partes salieron antes de conectar TikTok, con el archivo por Telegram."""
+    aprobar_uno(s)
+    flujo.publicar(s)
+    envejecer(24)
+    flujo.publicar(s)
+    s.renders.clear()
+    s.redes["tiktok"] = TikTok("tiktok")
+    return s.redes["tiktok"]
+
+
+def test_ponerse_al_dia_sube_a_tiktok_lo_que_falta_en_orden_y_nada_mas(s):
+    tt = publicadas_sin_tiktok(s)
+    flujo.sincronizar(s)
+    seo = datos.episodio(ID)["seo_y_copy"]
+    assert [t for t, _ in tt.subidos] == [seo["titulo_parte_1"], seo["titulo_parte_2"]]
+    assert len(s.redes["youtube"].subidos) == len(s.redes["instagram"].subidos) == 2
+    flujo.sincronizar(s)
+    assert len(tt.subidos) == 2
+
+
+def test_ponerse_al_dia_respeta_el_maximo_y_usa_el_archivo_ya_publicado(s):
+    tt = publicadas_sin_tiktok(s)
+    (datos.RAIZ / "salida").mkdir(exist_ok=True)
+    (datos.RAIZ / f"salida/{ID}-parte_1.mp4").write_bytes(b"x")
+    flujo.sincronizar(s, 1)
+    assert len(tt.subidos) == 1 and not s.renders
+
+
+def test_ponerse_al_dia_se_detiene_si_tiktok_falla(s):
+    tt = publicadas_sin_tiktok(s)
+    tt.fallo = ErrorRed("clave vencida", 401)
+    assert flujo.sincronizar(s) is False
+    piezas = datos.leer_estado()["episodios"][ID]["piezas"]
+    assert [p.get("fallos_tiktok") for p in piezas] == [1, None]
 
 
 def test_el_semanal_no_pide_datos_a_una_red_que_no_los_da(s, tt):
