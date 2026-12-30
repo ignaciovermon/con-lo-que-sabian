@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        nombre: [actual, hombre-calido, hombre-documental, hombre-conversador]
+        nombre: [suspenso-intimo, suspenso-calido, suspenso-cercano]
     steps:
       - uses: actions/checkout@v6
         with:

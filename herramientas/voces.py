@@ -15,17 +15,18 @@ from qwen_tts import Qwen3TTSModel
 
 from clqs import voz
 
-ESTILO = (" Native Latin American Spanish speaker, soft neutral accent. Speaks like a real person telling a gripping true story to one friend: "
-          "relaxed, unhurried, spontaneous intonation that rises and falls, small natural breaths and pauses, a hint of a smile. "
-          "Close microphone, intimate and magnetic. Not an announcer, not an advertisement, not robotic, never shouting.")
-VOCES = {
-    "hombre-calido": "Attractive man, 35 years old, warm rich baritone, low chest resonance, slightly husky." + ESTILO,
-    "hombre-documental": "Attractive man, 42 years old, deep velvety voice, calm confidence, cinematic." + ESTILO,
-    "hombre-conversador": "Attractive man, 30 years old, natural medium-low voice, friendly and curious, like a podcast host." + ESTILO,
+ESTILO = (" Native Latin American Spanish speaker, soft neutral accent. He narrates an interactive suspense story in second person, close to the microphone, "
+          "almost in a hushed tone, as if what he tells were happening right now to the listener. Slow and restrained, short sentences, long dramatic pauses, "
+          "quiet tension that grows, pitch that falls at the end of each sentence. Intimate, warm, human and believable. "
+          "Not an announcer, not an advertisement, not theatrical, not robotic, never shouting.")
+VOCES = {  # las tres siguen el estilo del video de referencia de Ignacio, sin usar su audio: son voces inventadas
+    "suspenso-intimo": "Man, 33 years old, natural medium-low voice, soft and slightly breathy." + ESTILO,
+    "suspenso-calido": "Man, 40 years old, warm low voice, a little husky, calm." + ESTILO,
+    "suspenso-cercano": "Man, 28 years old, clear natural voice, medium pitch, calm and attentive." + ESTILO,
 }
-TONO = {}  # Hz por voz; fuera del rango suena a grito o a otra edad
-REFERENCIA = ("Mira, esta historia casi nadie la cuenta. Era de noche, hacía frío, y un hombre tenía que decidir solo. "
-              "¿Tú qué habrías hecho? Piénsalo bien... porque lo que pasó después lo cambió todo.")
+TONO = {n: (100, 150) for n in VOCES}  # Hz; fuera del rango suena a grito o a otra edad
+REFERENCIA = ("Es de noche. Estás solo... y alguien golpea la puerta. No abras todavía. Escucha. Quedan tres minutos para decidir. "
+              "Si te equivocas, nadie va a venir a buscarte. ¿Qué haces?")
 
 
 def tono(a, hz):
