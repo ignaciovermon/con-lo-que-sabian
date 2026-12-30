@@ -1,6 +1,4 @@
-"""Piezas básicas del dibujo animado: figuras con contorno grueso, degradados y texto."""
-import math
-import random
+"""Rótulos sobre la imagen 3D: letras finas y gruesas, cajas y movimiento."""
 from functools import lru_cache
 
 import numpy as np
@@ -9,8 +7,7 @@ import skia
 from . import datos
 
 W, H = 1080, 1920
-LINEA = 0xFF17130F
-AMARILLO, BLANCO, ROJO, NARANJO, AZUL = 0xFFD23F, 0xFFFFFF, 0xC8302B, 0xE08A1E, 0x2F7FA8
+NARANJO, ROJO, AZUL, BLANCO, NOCHE = 0xE8762B, 0xE0483A, 0x3F8FE0, 0xFFFFFF, 0x0A0B10
 
 
 def lienzo(w=W, h=H):
@@ -25,7 +22,7 @@ def pixeles(superficie, destino=None):
 
 
 def rgb(h, a=255):
-    return skia.Color(h >> 16 & 255, h >> 8 & 255, h & 255, a)
+    return skia.Color(h >> 16 & 255, h >> 8 & 255, h & 255, max(0, min(255, int(a))))
 
 
 def mezcla(a, b, k):
@@ -40,155 +37,66 @@ def claro(c, k=.2):
     return mezcla(c, 0xFFFFFF, k)
 
 
-def camino(puntos, cerrado=True, curvo=False):
-    p = skia.Path()
-    if curvo and cerrado:
-        m = [((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) for a, b in zip(puntos, puntos[1:] + puntos[:1])]
-        p.moveTo(*m[-1])
-        for q, n in zip(puntos, m):
-            p.quadTo(*q, *n)
-    elif curvo:
-        p.moveTo(*puntos[0])
-        for a, b in zip(puntos[1:-1], puntos[2:]):
-            f = (b if b is puntos[-1] else ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2))
-            p.quadTo(*a, *f)
-    else:
-        p.moveTo(*puntos[0])
-        for q in puntos[1:]:
-            p.lineTo(*q)
-    if cerrado:
-        p.close()
-    return p
-
-
-def relleno(c, p, color, a=255):
-    c.drawPath(p, skia.Paint(AntiAlias=True, Color=rgb(color, a)))
-
-
-def trazo(c, p, ancho=8, color=LINEA, a=255):
-    c.drawPath(p, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=ancho, StrokeCap=skia.Paint.kRound_Cap,
-                             StrokeJoin=skia.Paint.kRound_Join, Color=skia.Color(color >> 16 & 255, color >> 8 & 255, color & 255, a)))
-
-
-def forma(c, p, color, ancho=8, sombra=None):
-    """Relleno, sombra recortada a la forma y contorno."""
-    relleno(c, p, color)
-    if sombra:
-        c.save()
-        c.clipPath(p, skia.ClipOp.kIntersect, True)
-        relleno(c, sombra, oscuro(color, .3))
-        c.restore()
-    if ancho:
-        trazo(c, p, ancho)
-
-
-def poli(c, puntos, color, ancho=8, curvo=False, sombra=None):
-    forma(c, camino(puntos, curvo=curvo), color, ancho, sombra)
-
-
-def circulo(x, y, r, ry=None):
-    p = skia.Path()
-    p.addOval(skia.Rect.MakeLTRB(x - r, y - (ry or r), x + r, y + (ry or r)))
-    return p
-
-
-def caja(x, y, w, h, r=0):
-    p = skia.Path()
-    p.addRoundRect(skia.Rect.MakeXYWH(x, y, w, h), r, r)
-    return p
-
-
-def linea(c, puntos, ancho=6, color=LINEA, curvo=False, a=255):
-    trazo(c, camino(puntos, False, curvo), ancho, color, a)
-
-
-def degradado(c, arriba, abajo, y0=0, y1=H, x0=-600, x1=W + 600):
-    s = skia.GradientShader.MakeLinear([skia.Point(0, y0), skia.Point(0, y1)], [rgb(arriba), rgb(abajo)])
-    c.drawRect(skia.Rect.MakeLTRB(x0, y0, x1, y1), skia.Paint(Shader=s))
-
-
-def resplandor(c, x, y, r, color, a=160):
-    s = skia.GradientShader.MakeRadial(skia.Point(x, y), r, [rgb(color, a), rgb(color, 0)])
-    c.drawCircle(x, y, r, skia.Paint(Shader=s, AntiAlias=True))
-
-
-def elipse(c, x, y, r, color, ancho=8, ry=None, sombra=None):
-    forma(c, circulo(x, y, r, ry), color, ancho, sombra)
-
-
-def bloque(c, x, y, w, h, color, ancho=8, r=0, sombra=None):
-    forma(c, caja(x, y, w, h, r), color, ancho, sombra)
+def caja(c, x, y, w, h, r, color, a=255, borde=0):
+    """Rectángulo redondo, lleno o solo el borde."""
+    p = skia.Paint(AntiAlias=True, Color=rgb(color, a))
+    if borde:
+        p.setStyle(skia.Paint.kStroke_Style)
+        p.setStrokeWidth(borde)
+    c.drawRoundRect(skia.Rect.MakeXYWH(x, y, w, h), r, r, p)
 
 
 class en:
-    """Bloque `with` que mueve, gira y escala el lápiz, y lo devuelve a su lugar al salir."""
+    """Bloque `with` que mueve y escala el lápiz, y lo devuelve a su lugar al salir."""
 
-    def __init__(self, c, x=0., y=0., s=1., giro=0., sx=None):
-        self.c, self.a = c, (x, y, s, giro, sx)
+    def __init__(self, c, x=0., y=0., s=1.):
+        self.c, self.a = c, (x, y, s)
 
     def __enter__(self):
-        x, y, s, giro, sx = self.a
+        x, y, s = self.a
         self.c.save()
         self.c.translate(x, y)
-        self.c.rotate(giro)
-        self.c.scale(s if sx is None else sx, s)
+        self.c.scale(s, s)
 
     def __exit__(self, *_):
         self.c.restore()
 
-
-# ---------- Movimiento ----------
 
 def suave(k):
     k = max(0., min(1., k))
     return k * k * (3 - 2 * k)
 
 
-def salto(k):
-    """Entrada con rebote, de 0 a 1."""
-    k = max(0., min(1., k))
-    return 1 + 2.7 * (k - 1) ** 3 + 1.7 * (k - 1) ** 2 if k > 0 else 0.
+@lru_cache(2)
+def _letra(fina):
+    return skia.Typeface.MakeFromFile(str(datos.RAIZ / f"fuentes/Inter_{'300Light' if fina else '800ExtraBold'}.ttf"))
 
 
-# ---------- Texto ----------
-
-@lru_cache(1)
-def _letra():
-    return skia.Typeface.MakeFromFile(str(datos.RAIZ / "fuentes/LilitaOne-Regular.ttf"))
-
-
-def fuente(tam):
-    return skia.Font(_letra(), tam)
+def fuente(tam, fina=False, cursiva=False):
+    f = skia.Font(_letra(fina), tam)
+    f.setSubpixel(True)
+    if cursiva:
+        f.setSkewX(-.2)
+    return f
 
 
-def ancho_texto(s, tam):
-    return fuente(tam).measureText(s)
+def ancho_texto(s, tam, fina=False):
+    return fuente(tam, fina).measureText(s)
 
 
-def texto(c, s, x, y, tam, color=0xFFFFFF, borde=14, giro=0., escala=1.):
-    f = fuente(tam)
+def texto(c, s, x, y, tam, color=BLANCO, fina=False, a=255, cursiva=False, sombra=True, aire=0.):
+    """Texto centrado en (x, y) con una sombra difusa que lo separa del fondo. `aire` separa las letras."""
+    f = fuente(tam, fina, cursiva)
+    letras = [(s, 0.)]
     w = f.measureText(s)
-    c.save()
-    c.translate(x, y)
-    c.rotate(giro)
-    c.scale(escala, escala)
-    if borde:
-        p = skia.Paint(AntiAlias=True, Color=LINEA, Style=skia.Paint.kStrokeAndFill_Style, StrokeWidth=borde, StrokeJoin=skia.Paint.kRound_Join)
-        c.drawString(s, -w / 2, tam * .35 + 5, f, p)
-    c.drawString(s, -w / 2, tam * .35, f, skia.Paint(AntiAlias=True, Color=rgb(color)))
-    c.restore()
+    if aire:
+        letras, w = [], 0.
+        for q in s:
+            letras.append((q, w))
+            w += f.measureText(q) + aire
+        w -= aire
+    for pinta, dy in (((skia.Paint(AntiAlias=True, Color=rgb(0, a * .75), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, tam * .11 + 2)), 3),) if sombra else ()) + \
+            ((skia.Paint(AntiAlias=True, Color=rgb(color, a)), 0),):
+        for q, dx in letras:
+            c.drawString(q, x - w / 2 + dx, y + tam * .36 + dy, f, pinta)
     return w
-
-
-def etiqueta(c, s, x, y, tam, color=0xC8302B, giro=-3., escala=1.):
-    w = fuente(tam).measureText(s)
-    c.save()
-    c.translate(x, y)
-    c.rotate(giro)
-    c.scale(escala, escala)
-    relleno(c, caja(-w / 2 - 34, -tam * .68 + 10, w + 68, tam * 1.36, 12), 0x000000, 110)
-    forma(c, caja(-w / 2 - 34, -tam * .68, w + 68, tam * 1.36, 12), color, 7)
-    c.drawString(s, -w / 2, tam * .35, fuente(tam), skia.Paint(AntiAlias=True, Color=rgb(0xFFFFFF)))
-    c.restore()
-
-

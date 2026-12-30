@@ -11,7 +11,7 @@ def catalogo(ficha):
     capas = {n: OBJETOS[n].capa for n in d["objetos"]}
     r = ["Lugares, con lo que admite cada uno:"]
     for n in d["lugares"]:
-        cabe = (["personajes"] if LUGARES[n].suelo else []) + [o for o in capas if admite(n, o)]
+        cabe = (["personajes"] if LUGARES[n].suelo is not None else []) + [o for o in capas if admite(n, o)]
         r.append(f"- {n}: {', '.join(cabe) or 'solo iconos o cartel'}")
     if d.get("puntos"):
         r.append(f"- mapa: sin personajes ni objetos, con `ruta` entre {', '.join(d['puntos'])}")

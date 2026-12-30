@@ -36,7 +36,7 @@ El bot lee los mensajes cuando corre una tarea, no al instante. Telegram los gua
 clqs/            código (flujo.py une todo; cada archivo hace una sola cosa)
 prompts/         prompt maestro
 datos/           base de datos en JSON
-fuentes/         Lilita One (licencia OFL)
+fuentes/         Inter (licencia OFL)
 musica/          pistas libres opcionales; vacía, se usa un fondo generado
 tests/           pruebas automáticas
 .github/workflows/  tareas programadas
@@ -116,4 +116,4 @@ Los registros quedan 3 días en cada ejecución de la pestaña **Actions** (arch
 
 ## Licencias
 
-Los dibujos se generan con el código de este repositorio. El mapa usa costas de Natural Earth (dominio público) y las letras son Lilita One (OFL). Las pistas que pongas en `musica/` deben permitir uso comercial.
+Los dibujos se generan con el código de este repositorio. El mapa usa costas de Natural Earth (dominio público) y las letras son Inter (OFL). Las pistas que pongas en `musica/` deben permitir uso comercial.

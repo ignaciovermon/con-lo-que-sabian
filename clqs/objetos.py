@@ -1,743 +1,792 @@
-"""Barcos, animales, máquinas y objetos. Todos se dibujan con la base centrada en (0, 0)."""
+"""Objetos 3D. Van apoyados en y = 0 y centrados en x, z; los de mano tienen el agarre en el origen."""
 import math
-import random
+from functools import lru_cache
 from typing import Callable, NamedTuple
 
-from .dibujo import LINEA, ancho_texto, bloque, caja, camino, circulo, claro, elipse, en, forma, linea, oscuro, poli, relleno, resplandor, texto, trazo
+import numpy as np
+
+from .dibujo import claro, oscuro
+from .formas import BARNIZ, HOJA, LADRILLO, LUZ, MADERA, MATE, METAL, MURO, NIEVE, TELA, TIERRA, Malla, curva, escalar, girar, mover, ruido
+
+S, C = math.sin, math.cos
+FUEGO = (1., .42, .12)
 
 
 class Objeto(NamedTuple):
-    dibujar: Callable
-    ancho: int
-    capa: str  # agua: flota; suelo: detrás de los personajes; icono: solo en viñetas; mano: también se puede llevar
+    malla: Callable          # sin argumentos; los barcos aceptan `nombre`
+    ancho: float             # metros
+    alto: float
+    capa: str                # agua, suelo, mano o icono
+    mueve: Callable | None = None   # t -> matriz
+    luces: tuple = ()        # ((x, y, z), color, alcance)
+    fuego: tuple = ()        # ((x, y, z), tamaño)
+    humo: tuple = ()         # ((x, y, z), tamaño)
+    giro: float = 0.         # grados, para mostrar su mejor lado
 
 
-OBJETOS = {}
+OBJETOS: dict[str, Objeto] = {}
 
 
-def objeto(nombre, ancho, capa):
-    def registrar(f):
-        OBJETOS[nombre] = Objeto(f, ancho, capa)
-        return f
-    return registrar
+def objeto(nombre, capa, **k):
+    def f(g):
+        g = lru_cache(4)(g)
+        a, b = g().limites()
+        OBJETOS[nombre] = Objeto(g, float(b[0] - a[0]), float(b[1]), capa, **k)
+        return g
+    return f
+
+
+def _mecer(t):
+    return mover(0, .10 * S(t * .9), 0) @ girar(z=1.8 * S(t * .8), x=1.2 * S(t * .6 + 1))
 
 
 # ---------- Barcos ----------
 
-def _mecer(c, t, f=1.):
-    return en(c, 0, 7 * math.sin(t * 1.5), 1, 1.8 * f * math.sin(t * 1.1))
+def _casco(m, largo, manga, alto, tinte, franja=None, popa=.0, mat=MATE):
+    """Casco a lo largo de x, con la proa a la derecha. Baja un metro bajo el agua."""
+    n, k = 26, 7
+    x = np.linspace(-1, 1, n)
+    ancho = manga / 2 * np.where(x > 0, np.sqrt(np.maximum(0, 1 - np.abs(x) ** 3.2)), np.sqrt(np.maximum(0, 1 - .45 * np.abs(x) ** 3)))
+    cubierta = alto * (1 + .28 * np.maximum(0, x) ** 2 + popa * np.maximum(0, -x - .35))
+    p, col = [], []
+    v = np.linspace(0, 1, k)
+    for lado in (-1, 1):
+        q = np.zeros((n, k, 3))
+        for j, w in enumerate(v):
+            q[:, j, 0] = x * largo / 2 * (1 - .10 * (1 - w) * (x > 0))
+            q[:, j, 1] = -1 + (cubierta + 1) * w
+            q[:, j, 2] = lado * ancho * (.45 + .55 * w ** .6)
+        p.append(q)
+    for q in p:
+        for j in range(k - 1):
+            tinte_j = franja if franja is not None and j == k - 2 else tinte
+            a, b, c, d = q[:-1, j], q[1:, j], q[1:, j + 1], q[:-1, j + 1]
+            _caras(m, a, b, c, d, tinte_j, mat)
+    a, b = p
+    _caras(m, a[:-1, -1], a[1:, -1], b[1:, -1], b[:-1, -1], 0x8A6A48, MADERA)
+    _caras(m, a[:1, :-1].reshape(-1, 3), a[:1, 1:].reshape(-1, 3), b[:1, 1:].reshape(-1, 3), b[:1, :-1].reshape(-1, 3), oscuro(tinte, .1), mat)
+    for q in p:
+        m.camino([tuple(z) for z in q[::3, -1]] + [tuple(q[-1, -1])], .05, oscuro(tinte, .3))
+    return lambda u: alto * (1 + .28 * max(0, u) ** 2 + popa * max(0, -u - .35))
 
 
-def _humo(c, x, y, t, tam=1.):
-    for i in range(9):
-        k = (t * .32 + i / 9) % 1
-        relleno(c, circulo(x - 250 * k * tam + 10 * math.sin(i * 3 + t), y - 210 * k * tam, (26 + 62 * k) * tam), 0x3A3A40, int(150 * (1 - k)))
+def _caras(m, a, b, c, d, tinte, mat):
+    p = np.stack([a, b, c, d], 1).reshape(-1, 3)
+    n = np.repeat(np.cross(b - a, d - a) + 1e-9, 4, 0)
+    i = np.arange(len(a))[:, None] * 4
+    m._poner(p, n, np.hstack([i, i + 1, i + 2, i, i + 2, i + 3]), tinte, mat, 0.)
 
 
-def _mastil(c, x, base, alto, verga=0):
-    linea(c, [(x, base), (x, base - alto)], 15)
-    linea(c, [(x, base), (x, base - alto)], 6, 0x8A5A33)
-    if verga:
-        linea(c, [(x - verga, base - alto * .82), (x + verga, base - alto * .82)], 8)
-
-
-def _vela(c, x, y, ancho, alto, viento, color=0xF1E8D2, cruz=False):
-    b = 26 + 8 * viento
-    poli(c, [(x - ancho / 2, y), (x + ancho / 2, y), (x + ancho / 2 + b, y + alto / 2), (x + ancho / 2 + 6, y + alto), (x - ancho / 2 + 6, y + alto), (x - ancho / 2 + b, y + alto / 2)], color, 8, False,
-         camino([(x - ancho, y), (x - ancho * .28, y), (x - ancho * .2 + b, y + alto / 2), (x - ancho * .28, y + alto), (x - ancho, y + alto)]))
-    if cruz:
-        linea(c, [(x + b * .7, y + alto * .18), (x + b * .7, y + alto * .82)], 17, 0xB5352C)
-        linea(c, [(x + b * .7 - alto * .26, y + alto * .5), (x + b * .7 + alto * .26, y + alto * .5)], 17, 0xB5352C)
-
-
-@objeto("vapor", 830, "agua")
-def vapor(c, t, nombre="", bandera="bandera_chile"):
-    """Barco pequeño a vapor, con una chimenea y dos palos."""
-    with _mecer(c, t):
-        _humo(c, 20, -330, t)
-        for xm, hm in ((-190, 300), (190, 340)):
-            _mastil(c, xm, -90, hm, 60)
-        for a, b in (((-190, -370), (-370, -110)), ((-190, -370), (190, -410)), ((190, -410), (395, -130)), ((-190, -300), (-90, -95)), ((190, -330), (90, -95))):
-            linea(c, [a, b], 3)
-        forma(c, caja(-125, -170, 260, 90, 6), 0xE8DFC9, 8, caja(-130, -110, 270, 40))
-        bloque(c, 40, -245, 110, 85, 0xC99A5B, 8, 6)
-        for xv in (62, 100):
-            bloque(c, xv, -228, 28, 34, 0xF7E39A, 5, 3)
-        poli(c, [(-34, -170), (-28, -330), (34, -330), (30, -170)], 0xD8A72C, 8, sombra=caja(-40, -340, 28, 180))
-        relleno(c, caja(-28, -330, 62, 34), 0x15151A)
-        for i in range(4):
-            elipse(c, -92 + i * 38, -118, 11, 0x24344F, 5)
-        poli(c, [(-400, -130), (-380, -95), (330, -90), (420, -140), (365, 60), (-340, 60)], 0x23262E, 9, sombra=caja(-410, 5, 850, 80))
-        linea(c, [(-384, -78), (392, -78)], 8, 0xE9E2D0)
-        if nombre:
-            texto(c, nombre, 215, -22, min(46, 46 * 250 / max(1, ancho_texto(nombre, 46))), 0xE9E2D0, borde=0)
-        if bandera:
-            linea(c, [(-388, -130), (-405, -215)], 6)
-            with en(c, -405, -215, .55, 0, -.55):
-                pano(c, t)
-
-
-@objeto("nao", 760, "agua")
-def nao(c, t, nombre="", bandera=None):
-    """Nao del siglo XVI, con tres palos y velas cuadras."""
-    v = math.sin(t * 1.3)
-    with _mecer(c, t):
-        for x, h in ((-235, 330), (0, 520), (215, 390)):
-            _mastil(c, x, -100, h)
-        linea(c, [(300, -150), (430, -290)], 13)
-        _vela(c, 0, -580, 170, 120, v)
-        _vela(c, 0, -440, 280, 230, v, cruz=True)
-        _vela(c, 215, -440, 190, 190, v)
-        poli(c, [(-235, -420), (-130, -190), (-300, -170)], 0xF1E8D2, 8)
-        for i, (x, y) in enumerate(((0, -620), (215, -490), (-235, -430))):
-            o = 8 * math.sin(t * 7 + i)
-            poli(c, [(x, y), (x + 70, y + 12 + o), (x, y + 24)], 0xB5352C, 5)
-        poli(c, [(-370, -240), (-200, -240), (-190, -120), (210, -120), (235, -210), (350, -210), (300, 60), (-290, 60)], 0x7A5233, 9,
-             sombra=caja(-390, -10, 800, 90))
-        for y in (-85, -40):
-            linea(c, [(-335, y), (320, y)], 6, 0x54391F)
-        for x in (-330, -285, -240):
-            bloque(c, x, -205, 26, 32, 0xF7E39A, 5)
-        for x in range(-150, 200, 85):
-            bloque(c, x, -78, 34, 30, 0x2A1C14, 5)
-
-
-@objeto("goleta", 760, "agua")
-def goleta(c, t, nombre="", bandera="bandera_chile"):
-    """Goleta de madera con velas y chimenea, como las de 1879."""
-    v = math.sin(t * 1.4)
-    with _mecer(c, t):
-        _humo(c, -10, -290, t, .8)
-        for x, h in ((-150, 430), (150, 470)):
-            _mastil(c, x, -90, h, 70)
-        linea(c, [(330, -110), (450, -175)], 12)
-        poli(c, [(-140, -480), (-60 + 12 * v, -330), (-50, -150), (-300, -150)], 0xEFE6CF, 8, sombra=camino([(-320, -160), (-150, -480), (-190, -150)]))
-        poli(c, [(160, -520), (240 + 12 * v, -330), (250, -150), (60, -150)], 0xEFE6CF, 8, sombra=camino([(40, -150), (150, -520), (110, -150)]))
-        poli(c, [(170, -500), (430, -170), (290, -150)], 0xEFE6CF, 7)
-        poli(c, [(-30, -120), (-26, -290), (16, -290), (20, -120)], 0x33363D, 8)
-        poli(c, [(-350, -140), (-330, -105), (300, -100), (390, -140), (320, 60), (-290, 60)], 0x26282F, 9, sombra=caja(-360, 5, 780, 80))
-        linea(c, [(-338, -84), (352, -84)], 16, 0xE9E2D0)
-        for x in range(-230, 260, 90):
-            bloque(c, x, -92, 26, 22, 0x17130F, 4)
-        if bandera:
-            linea(c, [(-340, -140), (-370, -250)], 6)
-            with en(c, -370, -250, .6, 0, -.6):
-                pano(c, t)
-
-
-@objeto("blindado", 940, "agua")
-def blindado(c, t, nombre="", bandera=None):
-    """Fragata blindada de casco alto y oscuro."""
-    with _mecer(c, t, .5):
-        _humo(c, 10, -390, t, 1.2)
-        for x, h in ((-270, 420), (-30, 480), (230, 430)):
-            _mastil(c, x, -130, h, 90)
-        for a, b in (((-270, -540), (-450, -150)), ((-270, -540), (-30, -600)), ((-30, -600), (230, -550)), ((230, -550), (460, -160))):
-            linea(c, [a, b], 3)
-        poli(c, [(-20, -170), (-14, -390), (56, -390), (62, -170)], 0x2B2D34, 8, sombra=caja(-30, -400, 30, 240))
-        bloque(c, -200, -205, 130, 60, 0x5B5F68, 8, 6)
-        poli(c, [(-450, -175), (-430, -140), (420, -140), (470, -175), (450, -40), (500, 30), (400, 70), (-400, 70)], 0x34373F, 10,
-             sombra=caja(-460, 0, 980, 90))
-        linea(c, [(-436, -100), (446, -100)], 8, 0x9A2E28)
-        for x in range(-330, 360, 95):
-            bloque(c, x, -78, 38, 34, 0x17130F, 5)
-            linea(c, [(x + 19, -62), (x + 19, -46)], 13, 0x6B6F78)
-
-
-@objeto("carguero", 930, "agua")
-def carguero(c, t, nombre="", bandera=None):
-    """Barco de carga de los años treinta."""
-    with _mecer(c, t, .5):
-        _humo(c, -20, -430, t, 1.1)
-        for x in (-300, 280):
-            _mastil(c, x, -130, 330)
-            linea(c, [(x, -380), (x + 120, -200)], 9)
-        bloque(c, -150, -250, 290, 115, 0xE8DFC9, 8, 4, caja(-160, -180, 310, 50))
-        bloque(c, -100, -325, 190, 80, 0xF1ECDF, 8, 4)
-        for i in range(5):
-            bloque(c, -84 + i * 36, -305, 22, 30, 0x35506A, 4)
-        poli(c, [(-52, -325), (-46, -440), (32, -440), (38, -325)], 0x2B2D34, 8)
-        relleno(c, caja(-47, -415, 80, 32), 0xB5352C)
-        poli(c, [(-450, -190), (-420, -135), (380, -135), (470, -200), (410, 70), (-400, 70)], 0x2B3038, 10, sombra=caja(-460, 0, 960, 90))
-        relleno(c, camino([(-406, 32), (418, 32), (410, 66), (-400, 66)]), 0x8C2F2B)
-        for i in range(9):
-            elipse(c, -300 + i * 72, -70, 12, 0xF7E39A, 5)
-        r = random.Random(7)
-        for i in range(17):  # gente en cubierta
-            x = -395 + i * 47
-            if -165 < x < 150:
-                continue
-            bloque(c, x - 11, -168, 22, 36, r.choice((0x7A6A55, 0x4A5B70, 0x7C3F46, 0x5E6B4E)), 4, 6)
-            elipse(c, x, -180, 11, r.choice((0xE2A77C, 0xD89B72, 0xEDBB95)), 4)
-        if nombre:
-            texto(c, nombre, 290, -98, min(42, 42 * 230 / max(1, ancho_texto(nombre, 42))), 0xE9E2D0, borde=0)
-
-
-# ---------- Banderas ----------
-
-def _onda(t, y0, i0=0, i1=4):
-    return [(i * 60, y0 + 5 * math.sin(t * 6 + i) * i / 2) for i in range(i0, i1)]
-
-
-def pano(c, t):
-    """Bandera de Chile, 180 por 120, con el asta en x = 0."""
-    poli(c, _onda(t, 0) + _onda(t, 60)[::-1], 0xF5F1E8, 0)
-    poli(c, _onda(t, 60) + _onda(t, 120)[::-1], 0xC8302B, 0)
-    poli(c, _onda(t, 0)[:2] + _onda(t, 60)[:2][::-1], 0x21468B, 0)
-    e = [(30 + (20 if k % 2 == 0 else 8) * math.sin(k * math.pi / 5), 31 - (20 if k % 2 == 0 else 8) * math.cos(k * math.pi / 5)) for k in range(10)]
-    relleno(c, camino(e), 0xFFFFFF)
-    trazo(c, camino(_onda(t, 0) + _onda(t, 120)[::-1]), 8)
-
-
-@objeto("bandera_chile", 260, "suelo")
-def bandera_chile(c, t, **_):
-    linea(c, [(-110, 0), (-110, -560)], 18)
-    linea(c, [(-110, -4), (-110, -556)], 8, 0xB08A5A)
-    with en(c, -106, -550, 1.25):
-        pano(c, t)
-
-
-# ---------- Animales ----------
-
-@objeto("caballo", 520, "suelo")
-def caballo(c, t, color=0x7A4A2C, **_):
-    b = 4 * math.sin(t * 2.2)
-    for x, d in ((-150, 0), (-105, 10), (110, 5), (155, -4)):
-        poli(c, [(x - 24, -210), (x + 24, -210), (x + 15 + d, -30), (x - 13 + d, -30)], oscuro(color, .25 if d else 0), 8)
-        poli(c, [(x - 18 + d, -34), (x + 20 + d, -34), (x + 24 + d, 0), (x - 20 + d, 0)], 0x17130F, 6)
-    poli(c, [(-190, -330), (-245, -260), (-235 + b * 3, -110), (-205, -190)], 0x2A1C14, 8, True)
-    poli(c, [(-215, -300), (-120, -365), (60, -345), (190, -370), (205, -250), (120, -180), (-150, -180), (-215, -220)], color, 9, True,
-         caja(-260, -225, 520, 70))
-    poli(c, [(110, -330), (170, -460 + b), (215, -545 + b), (262, -555 + b), (335, -455 + b), (305, -418 + b), (245, -455 + b), (215, -300)], color, 9, True)
-    poli(c, [(204, -538 + b), (212, -590 + b), (240, -545 + b)], color, 7)
-    poli(c, [(120, -350), (150, -470 + b), (205, -560 + b), (190, -470 + b), (160, -350)], 0x2A1C14, 7, True)
-    elipse(c, 256, -500 + b, 8, 0x17130F, 0)
-    poli(c, [(-70, -362), (55, -352), (60, -265), (-70, -265)], 0xB5352C, 7)
-    poli(c, [(-60, -372), (0, -350), (55, -372), (40, -318), (-45, -318)], 0x54391F, 7)
-
-
-@objeto("mula", 460, "suelo")
-def mula(c, t, **_):
-    b = 4 * math.sin(t * 2.4)
-    for x, d in ((-125, 0), (-85, 8), (85, 4), (125, -4)):
-        poli(c, [(x - 20, -180), (x + 20, -180), (x + 13 + d, 0), (x - 12 + d, 0)], oscuro(0x6E5C4A, .25 if d else 0), 8)
-    poli(c, [(-180, -250), (-100, -305), (60, -295), (160, -310), (175, -220), (100, -155), (-125, -155), (-180, -190)], 0x6E5C4A, 9, True, caja(-220, -190, 440, 60))
-    poli(c, [(95, -280), (150, -385 + b), (190, -440 + b), (232, -440 + b), (285, -355 + b), (258, -325 + b), (205, -360 + b), (180, -250)], 0x6E5C4A, 9, True)
-    for x in (184, 212):
-        poli(c, [(x, -430 + b), (x - 14, -520 + b), (x + 22, -440 + b)], 0x6E5C4A, 7)
-    elipse(c, 226, -392 + b, 7, 0x17130F, 0)
-    for x in (-110, 0):
-        bloque(c, x, -330, 100, 130, 0xB9A581, 8, 16, caja(x, -240, 100, 60))
-        linea(c, [(x + 50, -330), (x + 50, -200)], 7, 0x6E4F33)
-
-
-@objeto("llama", 330, "suelo")
-def llama(c, t, **_):
-    b = 4 * math.sin(t * 2)
-    for x in (-85, -50, 55, 90):
-        poli(c, [(x - 15, -170), (x + 15, -170), (x + 10, 0), (x - 10, 0)], 0xCDB48C, 7)
-    poli(c, [(-140, -240), (-60, -290), (60, -275), (125, -280), (125, -170), (50, -135), (-100, -140), (-145, -180)], 0xE3CFA9, 9, True)
-    poli(c, [(70, -250), (92, -420 + b), (100, -470 + b), (150, -470 + b), (190, -430 + b), (180, -405 + b), (140, -405 + b), (125, -230)], 0xE3CFA9, 9, True)
-    for x in (104, 130):
-        poli(c, [(x, -462 + b), (x + 2, -515 + b), (x + 20, -466 + b)], 0xE3CFA9, 6)
-    elipse(c, 144, -440 + b, 7, 0x17130F, 0)
-    bloque(c, -75, -305, 120, 80, 0xA8452F, 8, 14)
-    linea(c, [(-75, -265), (45, -265)], 9, 0xE9C45A)
-
-
-# ---------- Guerra y campamento ----------
-
-@objeto("canon", 420, "suelo")
-def canon(c, t, **_):
-    poli(c, [(-200, -20), (-60, -130), (60, -130), (40, -80), (-170, 0)], 0x6E4F33, 8)
-    with en(c, 0, -140, 1, -9):
-        poli(c, [(-120, -44), (215, -28), (215, 24), (-120, 40)], 0x4A4E57, 9, sombra=caja(-130, 8, 360, 40))
-        for x in (-80, 60, 190):
-            bloque(c, x, -44, 22, 86, 0x5E636D, 7, 5)
-        elipse(c, -132, -2, 18, 0x4A4E57, 7)
-    elipse(c, 0, -78, 78, 0x8A5F3B, 9)
-    elipse(c, 0, -78, 54, 0x3A2A1E, 6)
-    for k in range(4):
-        a = k * math.pi / 4
-        linea(c, [(-66 * math.cos(a), -78 - 66 * math.sin(a)), (66 * math.cos(a), -78 + 66 * math.sin(a))], 12, 0x8A5F3B)
-    elipse(c, 0, -78, 16, 0x4A4E57, 6)
-
-
-@objeto("barricada", 760, "suelo")
-def barricada(c, t, **_):
-    r = random.Random(4)
-    for fila in range(3):
-        for i in range(8 - fila):
-            x = -350 + fila * 44 + i * 88
-            bloque(c, x, -72 * (fila + 1), 92, 74, r.choice((0xA9825A, 0x9C7650, 0xB58E64)), 8, 10, caja(x, -72 * (fila + 1) + 48, 92, 30))
-    for x, g in ((-180, -34), (130, 28)):
-        with en(c, x, -170, 1, g):
-            bloque(c, -14, -150, 28, 260, 0x6E4F33, 8, 4)
-
-
-@objeto("fogata", 260, "suelo")
-def fogata(c, t, **_):
-    resplandor(c, 0, -110, 330, 0xFFB347, 120)
-    for g in (-24, 24):
-        with en(c, 0, -20, 1, g):
-            bloque(c, -115, -16, 230, 34, 0x6E4F33, 8, 12)
-    for k, (color, s) in enumerate(((0xE0532A, 1), (0xF79A2E, .7), (0xFFE27A, .4))):
-        o = 16 * math.sin(t * 9 + k)
-        poli(c, [(-80 * s, -40), (-86 * s, -120 * s - 20), (-24 * s + o, -170 * s - 20), (o * 1.4, -290 * s - 10), (34 * s, -170 * s - 10), (84 * s, -110 * s - 20), (76 * s, -36)], color, 7 if k == 0 else 0, True)
-
-
-@objeto("carpa", 460, "suelo")
-def carpa(c, t, **_):
-    poli(c, [(-220, 0), (-20, -310), (60, -310), (230, 0)], 0xD8CBA8, 9, sombra=camino([(60, -320), (250, 10), (90, 10), (20, -310)]))
-    poli(c, [(-90, 0), (-20, -300), (40, 0)], 0x4A4036, 8)
-    linea(c, [(-20, -305), (-20, -345)], 10)
-    linea(c, [(-220, -8), (-250, 6)], 6)
-
-
-@objeto("explosion", 620, "suelo")
-def explosion(c, t, **_):
-    k = .86 + .14 * math.sin(t * 13)
-    resplandor(c, 0, -240, 460, 0xFFB347, 170)
-    for color, r, n in ((0xE0532A, 300, 13), (0xF79A2E, 215, 11), (0xFFE27A, 130, 9)):
-        pts = []
-        for i in range(n * 2):
-            a, q = math.pi * i / n + t * .3, r * k * (1 if i % 2 == 0 else .62)
-            pts.append((q * math.cos(a), -240 + q * .8 * math.sin(a)))
-        poli(c, pts, color, 9 if r == 300 else 0)
-
-
-@objeto("fuerte_quemado", 720, "suelo")
-def fuerte_quemado(c, t, **_):
-    r = random.Random(3)
-    for i in range(3):
-        k = (t * .18 + i / 3) % 1
-        relleno(c, circulo(-120 + 180 * i + 40 * k, -200 - 330 * k, 40 + 90 * k), 0x4A4A50, int(120 * (1 - k)))
-    for i in range(15):
-        x, h = -345 + i * 48, r.choice((90, 150, 210, 260, 60))
-        poli(c, [(x, 0), (x, -h), (x + 12, -h - 26), (x + 26, -h + 8), (x + 42, -h - 14), (x + 42, 0)], r.choice((0x3A2C24, 0x4A372A, 0x2E241E)), 8)
-    linea(c, [(-340, -70), (330, -58)], 16, 0x54391F)
-    for x in (-210, 40, 250):
-        relleno(c, circulo(x, -12, 34, 12), 0xE0632A, 190)
-
-
-@objeto("ruca", 560, "suelo")
-def ruca(c, t, **_):
-    poli(c, [(-270, 0), (-230, -190), (-60, -360), (70, -360), (235, -190), (275, 0)], 0xB08F55, 9, True, camino([(60, -400), (300, 20), (80, 20), (10, -380)]))
-    r = random.Random(2)
-    for _ in range(26):
-        x, y = r.uniform(-190, 190), r.uniform(-270, -40)
-        linea(c, [(x, y), (x + 10, y + 44)], 5, 0x7C6236)
-    poli(c, [(-60, 0), (-60, -130), (0, -165), (60, -130), (60, 0)], 0x2A1F18, 8)
-
-
-# ---------- Cosas ----------
-
-@objeto("cajas", 330, "suelo")
-def cajas(c, t, **_):
-    for x, y, s in ((-155, 0, 150), (5, 0, 150), (-78, -150, 140)):
-        bloque(c, x, y - s, s, s, 0xA9825A, 8, 4, caja(x + s * .72, y - s, s * .3, s))
-        linea(c, [(x + 8, y - 8), (x + s - 8, y - s + 8)], 9, 0x7A5638)
-        linea(c, [(x + 6, y - s + 26), (x + s - 6, y - s + 26)], 5, 0x7A5638)
-
-
-@objeto("barriles", 330, "suelo")
-def barriles(c, t, **_):
-    for x in (-88, 88):
-        poli(c, [(x - 60, 0), (x - 78, -100), (x - 60, -200), (x + 60, -200), (x + 78, -100), (x + 60, 0)], 0x8A5F3B, 9, True, caja(x + 26, -210, 70, 220))
-        elipse(c, x, -190, 54, 0x6E4A2C, 7, 14)
-        for y in (-150, -50):
-            linea(c, [(x - 70, y), (x, y + 10), (x + 70, y)], 12, 0x3A3D45, True)
-
-
-@objeto("botes_refugio", 660, "suelo")
-def botes_refugio(c, t, **_):
-    """Refugio bajo botes dados vuelta."""
-    poli(c, [(-330, 0), (-300, -110), (-160, -190), (160, -190), (300, -110), (330, 0)], 0x8B6A46, 9, True)
-    for k in (-70, -110, -150):
-        linea(c, [(-290 - k * .9, k), (290 + k * .9, k)], 5)
-    bloque(c, -300, -40, 600, 60, 0x5C6168, 8, 10)
-    for i in range(6):
-        elipse(c, -250 + i * 100, 6, 38, 0x747A82, 6, 26)
-
-
-@objeto("tempano", 400, "agua")
-def tempano(c, t, semilla=5, **_):
-    r, n = random.Random(semilla), 7
-    pts = [(-200, 30)] + [(-200 + 400 * (i + .5) / n, -100 - r.random() * 190 * math.sin(math.pi * (i + .5) / n)) for i in range(n)] + [(200, 30)]
-    with en(c, 0, 5 * math.sin(t * .9 + semilla)):
-        k = r.randrange(2, 5)
-        poli(c, pts, 0xDCEBF1, 8, sombra=camino([pts[k], (pts[k][0] + 26, 0), (pts[k][0] - 30, 60), (260, 60), (260, -300)]))
-        linea(c, [pts[k], (pts[k][0] + 22, -40)], 5, 0x7FA3B5)
-
-
-@objeto("bulldozer", 540, "suelo")
-def bulldozer(c, t, **_):
-    with en(c, 2 * math.sin(t * 22)):
-        poli(c, [(-150, -110), (-150, -210), (-20, -230), (-20, -350), (130, -350), (140, -110)], 0xE0A526, 9, sombra=caja(-160, -150, 320, 50))
-        bloque(c, 0, -325, 105, 90, 0xA9C4CF, 8, 6)
-        bloque(c, -118, -290, 22, 90, 0x3A3D45, 7)
-        bloque(c, -190, -120, 350, 120, 0x33363D, 9, 58)
-        for i in range(4):
-            elipse(c, -132 + i * 78, -60, 34, 0x6B6F78, 7)
-        linea(c, [(-120, -90), (-225, -100)], 22)
-        linea(c, [(-120, -90), (-225, -100)], 10, 0xE0A526)
-        poli(c, [(-225, -190), (-262, -100), (-240, 4), (-205, 4), (-215, -100), (-195, -190)], 0x8F949D, 9, True)
-
-
-@objeto("perforadora", 420, "suelo")
-def perforadora(c, t, **_):
-    """Torre de perforación montada en camión."""
-    for i in range(3):
-        k = (t * .6 + i / 3) % 1
-        relleno(c, circulo(95 + 40 * k, -20 - 90 * k, 26 + 46 * k), 0xC9B79C, int(150 * (1 - k)))
-    poli(c, [(60, -30), (78, -640), (132, -640), (150, -30)], 0xE4E0D4, 9)
-    for k in range(6):
-        y = -60 - k * 98
-        linea(c, [(68 + k * 2, y), (142 - k * 2, y - 80)], 7)
-        linea(c, [(142 - k * 2, y), (68 + k * 2, y - 80)], 7)
-    y = -500 + 120 * ((t * .35) % 1)
-    bloque(c, 70, y, 70, 60, 0xC8432B, 8, 6)
-    linea(c, [(105, y + 60), (105, 0)], 15)
-    linea(c, [(105, y + 60), (105, 0)], 6, 0x9AA0A8)
-    bloque(c, -200, -140, 240, 80, 0xC8432B, 9, 8)
-    bloque(c, -200, -230, 100, 110, 0xF1ECDF, 9, 10)
-    bloque(c, -184, -212, 60, 52, 0xA9C4CF, 6, 4)
-    for x in (-150, -10):
-        elipse(c, x, -42, 42, 0x26282F, 9)
-        elipse(c, x, -42, 16, 0x9AA0A8, 5)
-
-
-@objeto("capsula", 200, "suelo")
-def capsula(c, t, **_):
-    linea(c, [(0, -560), (0, -1100)], 9)
-    poli(c, [(-70, -470), (0, -560), (70, -470)], 0xC8302B, 9)
-    bloque(c, -80, -470, 160, 440, 0xF1ECDF, 9, 10)
-    relleno(c, caja(-76, -466, 152, 70), 0x21468B)
-    relleno(c, caja(-76, -106, 152, 70), 0xC8302B)
-    for x in (-46, 0, 46):
-        linea(c, [(x, -390), (x, -112)], 9, 0x5E636D)
-    for y in (-440, -60):
+def _ventanas(m, xs, y, z, r=.10, brillo=2.2):
+    for x in xs:
         for s in (-1, 1):
-            elipse(c, s * 86, y, 15, 0x33363D, 6)
-    poli(c, [(-70, -30), (70, -30), (40, 0), (-40, 0)], 0x5E636D, 8)
-
-
-@objeto("camion_aljibe", 640, "suelo")
-def camion_aljibe(c, t, **_):
-    bloque(c, -300, -270, 410, 190, 0x4F8FB5, 9, 90, caja(-310, -140, 440, 70))
-    texto(c, "AGUA", -95, -182, 90, 0xFFFFFF, 10)
-    poli(c, [(130, -70), (130, -260), (230, -260), (290, -170), (300, -70)], 0xF1ECDF, 9)
-    poli(c, [(158, -236), (222, -236), (262, -168), (158, -168)], 0xA9C4CF, 7)
-    bloque(c, -300, -84, 600, 34, 0x33363D, 8)
-    for x in (-215, -115, 215):
-        elipse(c, x, -44, 44, 0x26282F, 9)
-        elipse(c, x, -44, 17, 0x9AA0A8, 5)
-
-
-@objeto("desaladora", 700, "suelo")
-def desaladora(c, t, **_):
-    """Planta que quita la sal al agua de mar."""
-    bloque(c, -340, -230, 330, 230, 0xD9DEE0, 9, 4, caja(-90, -240, 90, 250))
-    for x in (-300, -210, -120):
-        bloque(c, x, -180, 56, 60, 0xA9C4CF, 6)
-    for x in (70, 180, 290):
-        bloque(c, x - 48, -290, 96, 290, 0x5E9CBF, 9, 26, caja(x + 14, -300, 60, 310))
-        linea(c, [(x - 46, -200), (x + 46, -200)], 6)
-    linea(c, [(-10, -60), (330, -60)], 24)
-    linea(c, [(-10, -60), (330, -60)], 12, 0x9AA0A8)
-
-
-@objeto("banca", 420, "suelo")
-def banca(c, t, **_):
-    for y in (-230, -185):
-        bloque(c, -200, y, 400, 32, 0x9C6B42, 8, 6)
-    bloque(c, -205, -125, 410, 34, 0x9C6B42, 8, 6)
-    for x in (-160, 150):
-        linea(c, [(x, -230), (x, 0)], 18)
-        linea(c, [(x, -230), (x, -4)], 7, 0x6B6F78)
-
-
-@objeto("columpio", 440, "suelo")
-def columpio(c, t, **_):
-    for x in (-190, 190):
-        linea(c, [(x - 26, 0), (x, -440), (x + 26, 0)], 18)
-        linea(c, [(x - 26, 0), (x, -440), (x + 26, 0)], 8, 0xD9A441)
-    linea(c, [(-200, -440), (200, -440)], 22)
-    linea(c, [(-196, -440), (196, -440)], 10, 0xD9A441)
-    for x, f in ((-80, 0), (80, 1.2)):
-        with en(c, x, -432, 1, 11 * math.sin(t * 1.8 + f)):
-            linea(c, [(-34, 0), (-34, 310)], 6)
-            linea(c, [(34, 0), (34, 310)], 6)
-            bloque(c, -50, 304, 100, 22, 0xB5352C, 7, 5)
-
-
-@objeto("tronco", 520, "suelo")
-def tronco(c, t, **_):
-    poli(c, [(-250, -20), (-240, -110), (220, -130), (250, -80), (230, -10)], 0x7A5638, 9, True)
-    elipse(c, 228, -72, 32, 0xC9A06C, 8, 56)
-    elipse(c, 228, -72, 14, 0x9C7650, 4, 26)
-    linea(c, [(-60, -118), (-100, -190)], 24)
-    linea(c, [(-60, -118), (-98, -186)], 11, 0x7A5638)
-
-
-# ---------- Para la mano y para viñetas ----------
-
-@objeto("carta", 130, "mano")
-def carta(c, t, **_):
-    with en(c, 0, 0, 1, -8):
-        poli(c, [(-58, -105), (58, -105), (58, 40), (-58, 40)], 0xF4ECD8, 6)
-        for y in (-78, -56, -34, -12):
-            linea(c, [(-38, y), (38, y)], 4, 0x6B6257)
-        elipse(c, 26, 16, 13, 0xC8302B, 4)
-
-
-@objeto("espada", 90, "mano")
-def espada(c, t, **_):
-    poli(c, [(-10, -30), (-9, -300), (0, -335), (9, -300), (10, -30)], 0xD5DBE1, 6)
-    bloque(c, -42, -34, 84, 16, 0xE9B949, 6, 6)
-    bloque(c, -9, -20, 18, 56, 0x54391F, 6, 5)
-
-
-@objeto("lanza", 70, "mano")
-def lanza(c, t, **_):
-    linea(c, [(0, 330), (0, -430)], 19)
-    linea(c, [(0, 328), (0, -428)], 9, 0x9C7650)
-    poli(c, [(-24, -420), (0, -520), (24, -420), (0, -395)], 0xC3CAD1, 7)
-    linea(c, [(-10, -380), (12, -372)], 9, 0xB5352C)
-
-
-@objeto("pala", 100, "mano")
-def pala(c, t, **_):
-    linea(c, [(0, -180), (0, 230)], 21)
-    linea(c, [(0, -178), (0, 228)], 10, 0xB08A5A)
-    poli(c, [(-46, 210), (46, 210), (42, 310), (0, 345), (-42, 310)], 0x9AA0A8, 8)
-
-
-@objeto("catalejo", 220, "mano")
-def catalejo(c, t, **_):
-    with en(c, 0, 0, 1, -24):
-        bloque(c, -100, -22, 80, 44, 0x6E4F33, 7, 6)
-        bloque(c, -26, -28, 74, 56, 0xE9B949, 7, 6)
-        bloque(c, 42, -34, 70, 68, 0x6E4F33, 7, 6)
-
-
-@objeto("farol", 110, "mano")
-def farol(c, t, **_):
-    resplandor(c, 0, 90, 190 + 8 * math.sin(t * 8), 0xFFD98A, 150)
-    trazo(c, circulo(0, 22, 26), 6)
-    bloque(c, -42, 44, 84, 96, 0xFFE9A8, 7, 8)
-    bloque(c, -50, 34, 100, 18, 0x4A4E57, 6, 5)
-    bloque(c, -50, 134, 100, 20, 0x4A4E57, 6, 5)
-
-
-@objeto("telefono", 130, "mano")
-def telefono(c, t, **_):
-    """Auricular antiguo."""
-    with en(c, 0, 0, 1, -34):
-        bloque(c, -52, -14, 104, 28, 0x26282F, 6, 12)
-        for x in (-56, 24):
-            bloque(c, x, -10, 34, 46, 0x26282F, 6, 10)
-
-
-@objeto("vaso", 80, "mano")
-def vaso(c, t, **_):
-    poli(c, [(-36, -90), (36, -90), (28, 20), (-28, 20)], 0xE4F1F5, 6)
-    poli(c, [(-31, -40), (31, -40), (26, 14), (-26, 14)], 0x4FA3CC, 0)
-
-
-@objeto("radio", 180, "icono")
-def radio(c, t, **_):
-    linea(c, [(58, -120), (84, -200)], 9)
-    bloque(c, -90, -125, 180, 125, 0x7A5638, 9, 12)
-    elipse(c, -38, -62, 34, 0xD9C79C, 7)
-    for y in (-88, -58):
-        linea(c, [(22, y), (66, y)], 8)
-
-
-@objeto("estufa", 160, "icono")
-def estufa(c, t, **_):
-    linea(c, [(28, -130), (28, -205)], 24)
-    bloque(c, -70, -135, 140, 120, 0x3A3D45, 9, 12)
-    bloque(c, -42, -95, 84, 56, 0xF08A2C, 7, 6)
-    poli(c, [(-22, -42), (0, -88 + 6 * math.sin(t * 9)), (22, -42)], 0xFFD23F, 4)
-    linea(c, [(-80, -5), (80, -5)], 11)
-
-
-@objeto("reloj", 200, "icono")
-def reloj(c, t, **_):
-    elipse(c, 0, -100, 98, 0xF1ECDF, 13)
-    for k in range(12):
-        a = k * math.pi / 6
-        linea(c, [(78 * math.sin(a), -100 - 78 * math.cos(a)), (88 * math.sin(a), -100 - 88 * math.cos(a))], 6)
-    for largo, v, ancho in ((44, .16, 13), (68, 1.9, 8)):
-        linea(c, [(0, -100), (largo * math.sin(t * v), -100 - largo * math.cos(t * v))], ancho)
-
-
-@objeto("gota", 150, "icono")
-def gota(c, t, **_):
-    poli(c, [(0, -215), (70, -90), (52, -18), (0, 0), (-52, -18), (-70, -90)], 0x4FA3CC, 9, True)
-    linea(c, [(-36, -84), (-28, -46)], 10, 0xE4F1F5)
-
-
-@objeto("pan", 210, "icono")
-def pan(c, t, **_):
-    poli(c, [(-105, -20), (-100, -90), (-40, -125), (50, -125), (105, -85), (105, -20), (0, 0)], 0xD49A4E, 9, True)
-    for x in (-50, 0, 50):
-        linea(c, [(x - 14, -98), (x + 10, -58)], 9, 0x9C6B2E)
-
-
-@objeto("oro", 230, "icono")
-def oro(c, t, **_):
-    for x, y in ((-75, 0), (0, 0), (75, 0), (-38, -46), (38, -46), (0, -92)):
-        elipse(c, x, y - 28, 40, 0xE9B949, 8, 28)
-        elipse(c, x, y - 32, 24, 0xF6D97E, 4, 15)
-
-
-@objeto("municion", 220, "icono")
-def municion(c, t, **_):
-    for x, y in ((-68, -40), (0, -40), (68, -40), (-34, -98), (34, -98), (0, -156)):
-        elipse(c, x, y, 38, 0x3A3D45, 8)
-        relleno(c, circulo(x - 12, y - 13, 8), 0x9AA0A8)
-
-
-@objeto("telegrama", 240, "icono")
-def telegrama(c, t, **_):
-    bloque(c, -115, -165, 230, 165, 0xE8D9A8, 9, 5)
-    texto(c, "TELEGRAMA", 0, -132, 36, 0x4A4036, 0)
-    for y in (-96, -66, -36):
-        linea(c, [(-86, y), (86 if y != -36 else 20, y)], 7, 0x6B6257)
-
-
-@objeto("persona", 150, "icono")
-def silueta(c, t, **_):
-    poli(c, [(-70, 0), (-66, -78), (-30, -108), (30, -108), (66, -78), (70, 0)], 0x5E8C7A, 9, True)
-    elipse(c, 0, -150, 44, 0xE2A77C, 9)
-
-
-@objeto("cuna", 260, "icono")
-def cuna(c, t, **_):
-    with en(c, 0, 0, 1, 4 * math.sin(t * 2.4)):
-        poli(c, [(-125, -120), (-95, -30), (95, -30), (125, -120)], 0xC9A06C, 9)
-        poli(c, [(-128, -120), (-120, -205), (-30, -190), (0, -120)], 0xF1ECDF, 8, True)
-        linea(c, [(-110, -14), (0, 0), (110, -14)], 15, curvo=True)
-
-
-@objeto("casa", 250, "icono")
-def casa(c, t, **_):
-    bloque(c, -95, -120, 190, 120, 0xD9A441, 9)
-    poli(c, [(-125, -112), (0, -215), (125, -112)], 0x8C3B2E, 9)
-    bloque(c, -24, -78, 48, 78, 0x54391F, 7)
-
-
-@objeto("sonda", 150, "icono")
-def sonda(c, t, **_):
-    """Broca de perforación."""
-    bloque(c, -20, -230, 40, 110, 0x9AA0A8, 8)
-    poli(c, [(-52, -130), (52, -130), (62, -50), (0, 0), (-62, -50)], 0x5E636D, 9)
-    for x in (-34, 0, 34):
-        elipse(c, x, -62, 13, 0xE9B949, 5)
-
-
-@objeto("mapa_ruta", 260, "icono")
-def mapa_ruta(c, t, **_):
-    poli(c, [(-125, -170), (-42, -190), (42, -170), (125, -190), (125, -10), (42, 10), (-42, -10), (-125, 10)], 0xE8D9A8, 9)
-    for x in (-42, 42):
-        linea(c, [(x, -182), (x, 0)], 4, 0xB9A581)
-    for a, b in (((-92, -40), (-62, -74)), ((-40, -88), (-6, -92)), ((18, -98), (50, -120))):
-        linea(c, [a, b], 9, 0xC8302B)
-    linea(c, [(68, -152), (96, -124)], 11, 0xC8302B)
-    linea(c, [(96, -152), (68, -124)], 11, 0xC8302B)
-
-
-@objeto("gong", 300, "suelo")
-def gong(c, t, **_):
-    """Gong de emergencia colgado de un marco, vibrando."""
-    for x in (-130, 130):
-        linea(c, [(x, 0), (x, -470)], 26)
-        linea(c, [(x, -4), (x, -466)], 13, 0x8A5A33)
-    linea(c, [(-160, -470), (160, -470)], 26)
-    linea(c, [(-154, -470), (154, -470)], 13, 0x8A5A33)
-    with en(c, 0, -470, 1, 7 * math.sin(t * 8)):
-        for x in (-50, 50):
-            linea(c, [(x, 0), (x, 120)], 6)
-        elipse(c, 0, 200, 105, 0xD9A441, 9)
-        elipse(c, 0, 200, 72, 0xE9C45A, 5)
-        elipse(c, 0, 200, 26, 0xB9842E, 5)
-
-
-@objeto("arco", 900, "suelo")
-def arco(c, t, **_):
-    """Arco de fútbol visto de frente."""
-    for i in range(1, 15):
-        linea(c, [(-430 + i * 57, -400), (-430 + i * 57, 0)], 3, 0xDCE4E4)
-    for i in range(1, 8):
-        linea(c, [(-430, -i * 50), (430, -i * 50)], 3, 0xDCE4E4)
-    for puntos in ([(-435, 0), (-435, -410)], [(435, 0), (435, -410)], [(-435, -410), (435, -410)]):
-        linea(c, puntos, 28)
-        linea(c, puntos, 16, 0xF5F5F0)
-
-
-@objeto("pelota", 130, "suelo")
-def pelota(c, t, **_):
-    elipse(c, 0, -62, 60, 0xF5F5F0, 8)
-    with en(c, 0, -62, 1, 6 * math.sin(t)):
-        pts = [(24 * math.sin(k * math.tau / 5), -24 * math.cos(k * math.tau / 5)) for k in range(5)]
-        for x, y in pts:
-            linea(c, [(x, y), (x * 2.3, y * 2.3)], 5)
-        poli(c, pts, 0x23262E, 4)
-
-
-@objeto("sacos", 380, "suelo")
-def sacos(c, t, **_):
-    """Sacos de salitre."""
-    for x, y in ((-120, 0), (0, 0), (120, 0), (-60, -105), (60, -105), (0, -210)):
-        poli(c, [(x - 62, y), (x - 66, y - 60), (x - 44, y - 112), (x + 44, y - 112), (x + 66, y - 60), (x + 62, y)], 0xD8C49A, 8, True)
-        linea(c, [(x - 24, y - 92), (x + 24, y - 92)], 7, 0x8A6F48)
-
-
-@objeto("ficha", 190, "icono")
-def ficha(c, t, **_):
-    """Ficha con que se pagaba en las salitreras."""
-    elipse(c, 0, -95, 92, 0xB98A4A, 10)
-    elipse(c, 0, -95, 66, 0xD2A565, 6)
-    elipse(c, 0, -95, 20, 0x5A4632, 7)
-
-
-@objeto("jeringa", 200, "icono")
-def jeringa(c, t, **_):
-    with en(c, 0, -100, 1, 42):
-        linea(c, [(0, 70), (0, 118)], 7)
-        bloque(c, -30, -60, 60, 130, 0xEAF4F4, 8, 8)
-        relleno(c, caja(-23, -4, 46, 66), 0x4FA3CC)
-        linea(c, [(0, -60), (0, -108)], 14)
-        linea(c, [(-34, -110), (34, -110)], 14)
-        linea(c, [(-46, -60), (46, -60)], 12)
-
-
-@objeto("corona", 220, "icono")
-def corona(c, t, **_):
-    poli(c, [(-100, 0), (-112, -140), (-52, -76), (0, -170), (52, -76), (112, -140), (100, 0)], 0xE9B949, 9)
-    linea(c, [(-96, -24), (96, -24)], 9, 0xB9842E)
-    for x, y in ((-112, -146), (0, -176), (112, -146)):
-        elipse(c, x, y, 13, 0xC8302B, 6)
-
-
-@objeto("volcan", 300, "icono")
-def volcan(c, t, **_):
-    for x, y, r in ((-20, -215, 40), (34, -240, 46), (0, -285, 52)):
-        elipse(c, x, y + 4 * math.sin(t * 2 + x), r, 0x8A8580, 7)
-    poli(c, [(-150, 0), (-42, -170), (42, -170), (150, 0)], 0x6B5B52, 9)
-    poli(c, [(-42, -170), (42, -170), (24, -110), (4, -138), (-20, -100)], 0xE0632A, 6)
-
-
-@objeto("lanchas", 860, "agua")
-def lanchas(c, t, **_):
-    """Dos botes de pesca que chocan entre sí."""
-    k = math.sin(t * 3.2)
-    for x, lado, color in ((-225, 1, 0xC8432B), (225, -1, 0x2F78A8)):
-        with en(c, x + lado * 16 * k, 10 * math.sin(t * 2 + lado), 1, lado * (5 * k - 3)):
-            linea(c, [(0, -90), (0, -300)], 10)
-            bloque(c, -50, -190, 120, 110, 0xF1ECDF, 8, 6)
-            bloque(c, -30, -170, 60, 44, 0x4C6274, 6, 4)
-            poli(c, [(-205, -110), (205, -110), (150, 50), (-150, 50)], color, 9, sombra=caja(-210, 5, 420, 60))
-            linea(c, [(-190, -82), (190, -82)], 10, 0xF1ECDF)
+            m.bola(x, y, s * z, r, r, .03, 0xFFC46B, LUZ, brillo=brillo, n=8)
+
+
+def _mastil(m, x, y, alto, r=.07):
+    m.tubo((x, y - .5, 0), (x, y + alto, 0), r, r * .5, 0x4A3322, MADERA)
+
+
+def _vela(m, x, y, ancho, alto, tinte=0xD8CBAA, cruz=False):
+    """Vela cuadra inflada por el viento, hacia la proa."""
+    n = 9
+    u, v = np.meshgrid(np.linspace(-1, 1, n), np.linspace(0, 1, n))
+    panza = (1 - u ** 2) * np.sin(math.pi * np.clip(v, .02, 1)) ** .7
+    p = np.stack([x + .12 + panza * ancho * .28, y + v * alto, u * ancho / 2 * (1.08 - .16 * v)], -1)
+    q = lambda a, b: p[a:a + n - 1, b:b + n - 1].reshape(-1, 3)
+    _caras(m, q(0, 0), q(0, 1), q(1, 1), q(1, 0), tinte, TELA)
+    m.tubo((x + .08, y + alto, -ancho / 2), (x + .08, y + alto, ancho / 2), .05, tinte=0x4A3322, mat=MADERA)
+    if cruz:
+        for a, b in (((y + alto * .22, 0), (y + alto * .8, 0)), ((y + alto * .55, -ancho * .25), (y + alto * .55, ancho * .25))):
+            m.capsula((x + .16 + ancho * .28, *a), (x + .16 + ancho * .28, *b), .09, tinte=0x9A2A22, mat=TELA)
+
+
+def _jarcia(m, x, y, alto, manga):
+    for s in (-1, 1):
+        for dx in (-.7, 0, .7):
+            m.tubo((x + dx, y, s * manga / 2), (x, y + alto * .85, 0), .014, tinte=0x1C1510, n=4)
+
+
+def _bandera(m, x, y, z=0., e=1., real=False):
+    """Bandera de Chile ondeando hacia -x."""
+    k = 12
+    for i in range(k):
+        a, b = i / k, (i + 1) / k
+        f = lambda w: (x - w * 1.8 * e, z + .10 * e * S(w * 9))
+        (xa, za), (xb, zb) = f(a), f(b)
+        for y0, y1, tinte in ((0, .6, 0xC8202B), (.6, 1.2, 0x1F3F8C if a < .33 else 0xF2F0EA)):
+            _caras(m, *[np.array([q]) for q in ((xa, y + y0 * e, za), (xb, y + y0 * e, zb), (xb, y + y1 * e, zb), (xa, y + y1 * e, za))], tinte, TELA)
+    for s in (-1, 1):
+        pts = [(.17 * e * r * C(math.pi / 2 + j * math.pi / 5), .17 * e * r * S(math.pi / 2 + j * math.pi / 5)) for j, r in enumerate([1, .4] * 5)]
+        for j in range(0, 10, 2):
+            m.placa([(0, 0), pts[j - 1], pts[j], pts[(j + 1) % 10]], .01, 0xFFFFFF, TELA, mover(x - .3 * e, y + .9 * e, z + .03 * e + s * .05 * e + .08 * e))
+
+
+@objeto("vapor", "agua", mueve=_mecer, humo=(((-.6, 5.6, 0), 1.6),), giro=-24)
+def vapor(nombre=""):
+    m = Malla()
+    _casco(m, 11, 2.9, 1.5, 0x23262C, 0xB8AE98)
+    m.caja(-.6, 1.5, 0, 4.4, 1.1, 1.9, 0xC9BFA6, MADERA).caja(-.6, 2.6, 0, 4.8, .10, 2.2, 0x4A3322, MADERA)
+    m.caja(1.2, 2.7, 0, 1.3, 1.0, 1.6, 0x7A5232, MADERA).caja(1.2, 3.7, 0, 1.6, .08, 1.9, 0x2B2320, MADERA)
+    m.tubo((-.6, 2.6, 0), (-.6, 5.4, 0), .38, .36, 0xB08A32).tubo((-.6, 4.9, 0), (-.6, 5.45, 0), .39, .39, 0x15161A)
+    _ventanas(m, (-2.2, -1.3, .1), 2.1, .96, .13)
+    _ventanas(m, (.95, 1.45), 3.25, .81, .14)
+    _mastil(m, 3.3, 1.6, 4.4)
+    _mastil(m, -3.9, 1.5, 3.8)
+    _jarcia(m, 3.3, 1.6, 4.4, 2.2)
+    m.capsula((3.3, 5.7, 0), (3.3, 5.9, 0), .10, tinte=0xFFD890, brillo=5.)
+    _bandera(m, -5.2, 2.6, 0, .75)
+    m.tubo((-5.2, 1.3, 0), (-5.2, 3.6, 0), .035, tinte=0x4A3322)
+    return m
+
+
+@objeto("nao", "agua", mueve=_mecer, giro=-26)
+def nao(nombre=""):
+    m = Malla()
+    _casco(m, 10, 3.3, 1.7, 0x5E3D24, 0x8A5C34, popa=1.5, mat=MADERA)
+    m.caja(-3.9, 1.9, 0, 2.0, 1.5, 2.5, 0x6E482A, MADERA).caja(3.3, 1.9, 0, 1.4, .8, 2.0, 0x6E482A, MADERA)
+    _ventanas(m, (-4.3, -3.5), 2.7, 1.27, .13)
+    for x, a, w in ((2.6, 5.2, 3.0), (-.3, 6.6, 3.8), (-3.4, 4.6, 2.6)):
+        _mastil(m, x, 1.8, a, .10)
+        _vela(m, x, 3.4 if x > -3 else 4.2, w, a * .42, cruz=x == -.3)
+        if x > -3:
+            _vela(m, x, 3.5 + a * .46, w * .66, a * .24)
+        _jarcia(m, x, 1.8, a, 2.8)
+    m.tubo((4.6, 2.4, 0), (6.6, 3.5, 0), .07, .04, 0x4A3322, MADERA)
+    m.bola(-4.9, 4.2, 0, .16, .22, .16, 0xFFC46B, brillo=5.)
+    return m
+
+
+@objeto("goleta", "agua", mueve=_mecer, giro=-24)
+def goleta(nombre=""):
+    m = Malla()
+    _casco(m, 11, 2.8, 1.4, 0x2B2A2C, 0xD8D0BC, mat=MADERA)
+    m.caja(-2.4, 1.4, 0, 2.6, .8, 1.6, 0x8A6240, MADERA)
+    _ventanas(m, (-3.1, -1.8), 1.85, .82, .1)
+    for x, a in ((2.4, 6.4), (-1.6, 6.8)):
+        _mastil(m, x, 1.5, a, .09)
+        for s in (0, 1):
+            m.placa([(x - .12, 2.3), (x - 3.1, 2.1), (x - 2.3, 5.2), (x - .12, 6.9)], .05, 0xD8CBAA, TELA, girar(y=6) @ mover(0, 0, -.1)) if not s else None
+        _jarcia(m, x, 1.4, a, 2.4)
+    m.placa([(6.6, 2.3), (2.7, 6.8), (2.8, 2.3)], .04, 0xCFC09C, TELA)
+    m.tubo((4.9, 1.8, 0), (7, 2.6, 0), .07, .04, 0x4A3322, MADERA)
+    m.tubo((.5, 1.4, 0), (.5, 3.3, 0), .24, .22, 0x1C1D22)
+    _bandera(m, -5.2, 2.4, 0, .75)
+    m.tubo((-5.2, 1.3, 0), (-5.2, 3.4, 0), .035, tinte=0x4A3322)
+    return m
+
+
+@objeto("blindado", "agua", mueve=_mecer, humo=(((.1, 6.0, 0), 2.2),), giro=-24)
+def blindado(nombre=""):
+    m = Malla()
+    _casco(m, 14, 3.6, 2.0, 0x2A2C31, 0x3A3D44, mat=METAL)
+    m.caja(-.5, 2, 0, 5.4, 1.3, 2.8, 0x4A4D52, METAL).caja(1.7, 3.3, 0, 1.3, 1.0, 2.0, 0x8C8A7E, METAL)
+    m.tubo((.1, 3.2, 0), (.1, 6.0, 0), .55, .52, 0x8C7A4A)
+    m.tubo((.1, 5.3, 0), (.1, 6.05, 0), .56, .56, 0x15161A)
+    for x in (-2.3, -.6, 1.1):
+        for s in (-1, 1):
+            m.tubo((x, 2.7, s * 1.2), (x + .2, 2.7, s * 2.5), .19, .15, 0x15161A, METAL)
+    m.torno(4.0, 2.2, 0, [(0, 0), (.9, 0), (.85, .7), (0, .8)], 0x4A4D52, METAL)
+    m.tubo((4.3, 2.7, 0), (6.6, 2.85, 0), .16, .11, 0x15161A, METAL)
+    _ventanas(m, (1.4, 2.0), 3.9, 1.01, .13)
+    _mastil(m, 3.0, 2, 5.6)
+    _mastil(m, -4.0, 2, 5.2)
+    _jarcia(m, 3.0, 2, 5.6, 3)
+    _jarcia(m, -4.0, 2, 5.2, 3)
+    return m
+
+
+@objeto("carguero", "agua", mueve=_mecer, humo=(((-.6, 7.0, 0), 2.),), giro=-24)
+def carguero(nombre=""):
+    m = Malla()
+    _casco(m, 16, 3.8, 2.3, 0x1E2024, 0x6E2A22)
+    m.caja(-.8, 2.3, 0, 4.2, 1.7, 2.9, 0xD6CFBE).caja(-.4, 4.0, 0, 2.4, 1.1, 2.4, 0xD6CFBE)
+    m.tubo((-.8, 4.6, 0), (-.8, 7.1, 0), .55, .55, 0x1E2024).tubo((-.8, 5.7, 0), (-.8, 6.3, 0), .56, .56, 0xA83428)
+    _ventanas(m, (-2.4, -1.6, -.8, 0, .8), 3.2, 1.46, .14)
+    _ventanas(m, (-1.1, -.4, .3), 4.6, 1.21, .14)
+    for x in (4.2, -5.2):
+        _mastil(m, x, 2.4, 5, .10)
+        m.tubo((x, 3.3, 0), (x + 1.9, 6.0, 0), .06, tinte=0x4A3322).tubo((x, 3.3, 0), (x - 1.9, 6.0, 0), .06, tinte=0x4A3322)
+        m.caja(x, 2.3, 0, 2.2, .3, 1.8, 0x5E5648, MADERA)
+    return m
+
+
+@objeto("tempano", "agua", mueve=lambda t: mover(0, .06 * S(t * .7), 0), giro=20)
+def tempano():
+    m = Malla()
+    for x, z, w, h, d, g in ((-.9, 0, 2.6, 3.6, 2.2, 14), (1.1, .3, 2.2, 2.3, 2, -22), (.2, -.8, 2, 4.6, 1.7, 40), (2.3, 0, 1.6, 1.2, 1.4, 8)):
+        m.placa([(-w / 2, -1), (w / 2, -1), (w * .36, h * .55), (w * .12, h), (-w * .2, h * .82), (-w * .42, h * .4)], d, 0xBFE0EC, NIEVE, mover(x, 0, z) @ girar(y=g))
+    return m
+
+
+@objeto("lanchas", "agua", mueve=lambda t: mover(0, .13 * S(t * 1.6), 0) @ girar(z=3.5 * S(t * 1.5)), giro=-14)
+def lanchas():
+    m = Malla()
+    for x, z, g, tinte in ((-1.9, .4, 10, 0xB23A2B), (1.9, -.5, 168, 0x2E6E8C)):
+        b = Malla()
+        _casco(b, 4.2, 1.5, .7, tinte, 0xE9E2D0, mat=MADERA)
+        b.caja(-.7, .6, 0, 1.1, .95, .9, 0xE9E2D0, MADERA)
+        m.sumar(b, mover(x, 0, z) @ girar(y=g, z=5 if x < 0 else -6))
+    return m
+
+
+# ---------- Objetos grandes de tierra ----------
+
+@objeto("bandera_chile", "suelo", mueve=lambda t: girar(y=7 * S(t * 1.3)))
+def bandera_chile():
+    m = Malla()
+    _bandera(m, .9, 2.0, 0, 1.)
+    return m.tubo((.92, 0, 0), (.92, 3.4, 0), .035, .028, 0xB8A070, MADERA).bola(.92, 3.42, 0, .06, tinte=0xE9B949, mat=METAL)
+
+
+def _cuadrupedo(pelo, crin, largo=1.45, alto=1.05, cuello=.75, orejas=.12, cabeza=.52, grosor=.30, cola=True):
+    """Animal de perfil, mirando a la derecha."""
+    m, a = Malla(), alto
+    m.bola(0, a + .12, 0, largo * .52, .33, grosor, pelo, TELA)
+    m.bola(largo * .32, a + .16, 0, .34, .36, grosor * .95, pelo, TELA).bola(-largo * .34, a + .17, 0, .36, .35, grosor, pelo, TELA)
+    for x in (-largo * .40, largo * .36):
+        for s in (-1, 1):
+            d = .07 * s
+            m.capsula((x, a - .02, s * .16), (x + d, a * .48, s * .16), .11, .062, pelo, TELA)
+            m.capsula((x + d, a * .48, s * .16), (x + d * .4, .10, s * .16), .062, .048, oscuro(pelo, .25), TELA)
+            m.torno(x + d * .4, 0, s * .16, [(0, 0), (.08, 0), (.055, .11), (0, .11)], 0x15110E, BARNIZ)
+    base, punta = (largo * .42, a + .28, 0), (largo * .42 + cuello * .48, a + .28 + cuello * .82, 0)
+    m.capsula(base, punta, .21, .125, pelo, TELA)
+    hocico = (punta[0] + cabeza * .80, punta[1] - cabeza * .42, 0)
+    m.capsula((punta[0] + .02, punta[1] + .03, 0), hocico, .135, .080, pelo, TELA)
+    m.bola(*hocico, .092, .085, .08, oscuro(pelo, .35), TELA)
+    for s in (-1, 1):
+        m.tubo((punta[0] - .03, punta[1] + .10, s * .07), (punta[0] - .05, punta[1] + .12 + orejas, s * .09), .035, .006, pelo, TELA)
+        m.bola(punta[0] + cabeza * .30, punta[1] - .06, s * .105, .024, tinte=0x0B0908, mat=BARNIZ, n=8)
+    if crin is not None:
+        for i in range(7):
+            k = i / 6
+            m.bola(base[0] + (punta[0] - base[0]) * k - .10, base[1] + (punta[1] - base[1]) * k + .12, 0, .085, .12, .045, crin, HOJA, n=10)
+    if cola:
+        m.capsula((-largo * .56, a + .30, 0), (-largo * .72, a - .38, 0), .055, .085, crin if crin is not None else pelo, HOJA)
+    return m
+
+
+@objeto("caballo", "suelo", mueve=lambda t: mover(0, .012 * S(t * 1.8), 0) @ girar(z=.7 * S(t * 1.1)), giro=-28)
+def caballo():
+    m = _cuadrupedo(0x6E4226, 0x1E140E)
+    m.bola(-.05, 1.38, 0, .30, .14, .31, 0x3A2418, BARNIZ).bola(.02, 1.20, 0, .32, .34, .315, 0x8C2F2B, TELA)
+    return m.camino([(1.2, 1.80, .1), (.7, 1.72, .14), (.1, 1.52, .1)], .014, 0x1E140E)
+
+
+@objeto("mula", "suelo", mueve=lambda t: girar(z=.6 * S(t)), giro=-28)
+def mula():
+    m = _cuadrupedo(0x5A4A3C, 0x2A221C, 1.3, .92, .62, .24, .5)
+    for s in (-1, 1):
+        m.caja(-.02, .72, s * .40, .62, .52, .26, 0x9A7B50, TELA)
+    m.caja(-.02, 1.28, 0, .66, .24, .56, 0x7A5638, MADERA)
+    return m.camino([(-.02, .72, .55), (-.02, 1.5, .28), (-.02, 1.5, -.28), (-.02, .72, -.55)], .016, 0x2A221C)
+
+
+@objeto("llama", "suelo", mueve=lambda t: girar(z=.6 * S(t * .9)), giro=-28)
+def llama():
+    m = _cuadrupedo(0xD9C6A0, None, 1.0, .82, .95, .15, .30, .30, cola=False)
+    m.bola(0, .98, 0, .56, .34, .33, 0xE6D6B4, HOJA).bola(-.56, 1.1, 0, .12, tinte=0xE6D6B4, mat=HOJA)
+    return m.bola(.0, 1.18, 0, .30, .16, .33, 0xA8452F, TELA)
+
+
+@objeto("canon", "suelo", giro=-32)
+def canon():
+    m = Malla()
+    m.tubo((-.55, .78, 0), (1.05, .98, 0), .19, .13, 0x3A2F22, METAL).torno(1.05, .98, 0, [(.10, -.03), (.165, -.02), (.165, .05), (.09, .05)], 0x3A2F22, METAL, giro=(0, 0, -83))
+    m.bola(-.60, .775, 0, .17, tinte=0x3A2F22, mat=METAL)
+    for s in (-1, 1):
+        m.torno(0, .55, s * .42, [(.40, -.045), (.55, -.045), (.55, .045), (.40, .045), (.40, -.045)], 0x5A3A22, MADERA, giro=(90, 0, 0), n=26)
+        for i in range(5):
+            a = math.pi * i / 5
+            m.tubo((-.46 * C(a), .55 - .46 * S(a), s * .42), (.46 * C(a), .55 + .46 * S(a), s * .42), .032, tinte=0x5A3A22, mat=MADERA, n=6)
+        m.bola(0, .55, s * .45, .10, tinte=0x2A221C, mat=METAL)
+        m.capsula((.15, .66, s * .20), (-1.5, .10, s * .09), .085, .06, 0x5A3A22, MADERA)
+    return m
+
+
+@objeto("barricada", "suelo", luces=(((.4, .9, .5), FUEGO, 1.6),), fuego=(((.5, .75, .1), .35),), humo=(((.5, 1.2, 0), .8),))
+def barricada():
+    m = Malla()
+    for i, (x, y, g) in enumerate(((-1.1, .0, 12), (-.2, 0, -9), (.8, 0, 6), (1.4, 0, -20), (-.7, .55, -6), (.3, .55, 14), (1.0, .55, -12))):
+        m.caja(x, y, .1 * (i % 3) - .1, .85, .55, .6, 0x7A5638, MADERA, (0, g, 0))
+    for x, g in ((-1.3, 52), (-.4, -48), (1.2, 46), (.6, -56)):
+        m.capsula((x - .9 * C(math.radians(g)), .1, .42), (x + .9 * C(math.radians(g)), .1 + 1.5 * abs(S(math.radians(g))), .30), .07, tinte=0x4A3322, mat=MADERA)
+    for x in (-1.5, -.9, 1.7):
+        m.bola(x, .18, .55, .34, .19, .24, 0xA08A62, TELA)
+    return m
+
+
+@objeto("fogata", "suelo", luces=(((0, .6, .3), FUEGO, 2.6),), fuego=(((0, .22, 0), .55),), humo=(((0, 1.4, 0), .5),))
+def fogata():
+    m = Malla()
+    for i in range(9):
+        a = i * 2 * math.pi / 9
+        m.bola(.52 * C(a), .07, .52 * S(a), .13, .10, .12, 0x4A4540, TIERRA, n=10)
+    for i in range(6):
+        a = i * math.pi / 3
+        m.capsula((.42 * C(a), .06, .42 * S(a)), (-.06 * C(a), .42, -.06 * S(a)), .055, tinte=0x2A1C12, mat=MADERA)
+    return m.bola(0, .10, 0, .26, .09, .26, 0xFF5A18, brillo=2.5)
+
+
+@objeto("carpa", "suelo", luces=(((0, .8, .9), FUEGO, .9),))
+def carpa():
+    m = Malla()
+    m.prisma([(-1.25, 0), (1.25, 0), (0, 1.75)], 0, 0, -.3, 2.2, 0xB8A680, TELA)
+    m.placa([(-.36, 0), (.36, 0), (0, 1.22)], .04, 0xFF9A48, LUZ, mover(0, 0, .82), .75)
+    for s in (-1, 1):
+        m.tubo((s * 1.3, .85, .75), (s * 1.9, 0, 1.1), .012, tinte=0x2A221C, n=4)
+    return m.tubo((0, 0, .84), (0, 1.95, .84), .035, tinte=0x4A3322, mat=MADERA)
+
+
+@objeto("explosion", "suelo", mueve=lambda t: escalar(1 + .05 * S(t * 9)), luces=(((0, 1.2, .8), FUEGO, 5.),), fuego=(((0, .6, 0), 1.6), ((.6, .3, .2), .9)), humo=(((0, 2.4, 0), 2.2),))
+def explosion():
+    m = Malla()
+    for i in range(13):
+        a, r = i * 2.4, .25 + .09 * (i % 7)
+        m.caja(r * 2.2 * C(a), .1 + .28 * (i % 6), r * 1.4 * S(a), .16, .1, .13, 0x2A221C, TIERRA, (i * 40, i * 70, 0))
+    return m.bola(0, .12, 0, .7, .14, .5, 0xFF7A28, brillo=2.)
+
+
+@objeto("fuerte_quemado", "suelo", luces=(((0, 1.0, 1.0), FUEGO, 3.6),), fuego=(((-.8, .9, .3), .8), ((.9, 1.2, .1), .7)), humo=(((0, 2.6, 0), 1.8),))
+def fuerte_quemado():
+    m = Malla()
+    for i in range(17):
+        x = -2 + i * .25
+        a = 1.7 + .5 * S(i * 2.3) - (.9 if 6 < i < 10 else 0)
+        m.tubo((x, 0, .05 * S(i)), (x + .05 * S(i * 3), a, 0), .125, .11, 0x2A1E16, MADERA).tubo((x + .05 * S(i * 3), a, 0), (x + .05 * S(i * 3), a + .24, 0), .11, .01, 0x1A120D, MADERA)
+    m.caja(-1.5, 0, -1.1, 1.3, 2.9, 1.3, 0x33241A, MADERA).torno(-1.5, 2.9, -1.1, [(1.15, 0), (0, .9)], 0x1E1510, MADERA, n=4, giro=(0, 45, 0))
+    return m.capsula((-1.2, .1, .8), (1.0, .35, .6), .11, tinte=0x1A120D, mat=MADERA)
+
+
+@objeto("ruca", "suelo", luces=(((0, .8, 1.9), FUEGO, 1.1),), humo=(((.2, 2.5, 0), .5),), giro=-12)
+def ruca():
+    m = Malla()
+    m.torno(0, 0, 0, curva([(1.75, 0), (1.78, .5), (1.62, 1.1), (1.15, 1.8), (.5, 2.3), (0, 2.42)]), 0x8A6E3E, HOJA, fondo=.86, n=30)
+    for y, r in ((.5, 1.80), (1.1, 1.65), (1.75, 1.22)):
+        m.torno(0, y, 0, [(r - .03, -.04), (r + .02, 0), (r - .03, .04)], 0x5A4526, MADERA, fondo=.86, n=30)
+    m.caja(0, 0, 1.44, .82, 1.25, .16, 0x1A100A, MADERA).caja(0, 0, 1.51, .66, 1.12, .06, 0xFF8A3A, LUZ, brillo=.5)
+    return m.capsula((-.75, 2.22, 0), (.75, 2.22, 0), .10, tinte=0x5A4526, mat=MADERA)
+
+
+@objeto("cajas", "suelo", giro=-14)
+def cajas():
+    m = Malla()
+    for x, y, z, w, g in ((-.42, 0, 0, .72, 8), (.42, 0, -.05, .66, -10), (-.02, .72, 0, .58, 20)):
+        b = Malla().caja(0, 0, 0, w, w, w, 0x8A6236, MADERA)
+        for s in (-1, 1):
+            for q in (0, w - .09):
+                b.caja(0, q, s * w / 2, w + .02, .09, .04, 0x5E4022, MADERA)
+            b.caja(s * (w / 2 - .04), 0, w / 2, .08, w, .045, 0x5E4022, MADERA)
+        m.sumar(b, mover(x, y, z) @ girar(y=g))
+    return m
+
+
+@objeto("barriles", "suelo")
+def barriles():
+    m = Malla()
+    for x, y, z, giro in ((-.42, 0, 0, (0, 0, 0)), (.40, 0, -.1, (0, 0, 0)), (.05, .30, .62, (0, 25, 90))):
+        b = Malla().torno(0, 0, 0, curva([(.26, 0), (.32, .25), (.335, .43), (.32, .61), (.26, .86)]), 0x7A4E2A, MADERA)
+        b.torno(0, .83, 0, [(.27, 0), (0, 0)], 0x5E3C20, MADERA)
+        for q, r in ((.14, .305), (.30, .332), (.56, .332), (.72, .305)):
+            b.torno(0, q, 0, [(r - .01, -.025), (r + .008, -.02), (r + .008, .02), (r - .01, .025)], 0x3A3A3E, METAL)
+        m.sumar(b, mover(x + (.45 if y else 0), y, z) @ girar(*giro))
+    return m
+
+
+@objeto("botes_refugio", "suelo", luces=(((0, .4, 1.0), FUEGO, .9),), humo=(((1.0, 1.6, 0), .5),))
+def botes_refugio():
+    m = Malla()
+    for i in range(10):
+        m.bola(-2.1 + i * .46, .22, .7 + .05 * S(i), .30, .24, .28, 0x5A5A5C, TIERRA, n=10)
+    for z in (-.35, .45):
+        m.torno(0, .42, z, curva([(.02, -2.2), (.30, -1.7), (.48, -.8), (.52, 0), (.48, .8), (.30, 1.7), (.02, 2.2)]), 0xC9BFA6, MADERA, giro=(0, 0, 90), fondo=.95)
+        m.capsula((-2.2, .92, z), (2.2, .92, z), .035, tinte=0x4A3322, mat=MADERA)
+    m.caja(0, .0, .98, .55, .60, .04, 0xFF9A48, LUZ, brillo=.7)
+    return m.tubo((1.0, .7, 0), (1.0, 1.5, 0), .07, tinte=0x2A2A2E, mat=METAL)
+
+
+def _rueda(m, x, z, r=.42, ancho=.30):
+    m.torno(x, r, z, [(0, -ancho / 2), (r * .55, -ancho / 2), (r * .6, -ancho * .4), (r * .95, -ancho / 2), (r, -ancho * .3), (r, ancho * .3), (r * .95, ancho / 2), (r * .6, ancho * .4), (r * .55, ancho / 2), (0, ancho / 2)], 0x1A1A1C, MATE, giro=(90, 0, 0))
+    m.torno(x, r, z, [(0, -ancho * .55), (r * .5, -ancho * .5), (r * .5, ancho * .5), (0, ancho * .55)], 0x8A8A88, METAL, giro=(90, 0, 0))
+
+
+@objeto("bulldozer", "suelo", mueve=lambda t: mover(0, .008 * S(t * 26), 0), giro=-30, humo=(((-.2, 2.7, 0), .4),))
+def bulldozer():
+    m, am = Malla(), 0xD99A1E
+    for s in (-1, 1):
+        m.prisma([(-1.25, .15), (-1.05, 0), (.95, 0), (1.15, .15), (1.15, .62), (.95, .78), (-1.05, .78), (-1.25, .62)], 0, 0, s * .72, .42, 0x24221F, METAL)
+        for i in range(5):
+            m.torno(-.95 + i * .46, .30, s * .95, [(0, -.03), (.2, -.03), (.2, .03), (0, .03)], 0x55524A, METAL, giro=(90, 0, 0))
+        m.capsula((.2, .55, s * 1.0), (1.6, .35, s * 1.0), .08, tinte=am, mat=BARNIZ)
+    m.caja(.45, .62, 0, 1.35, .82, .92, am, BARNIZ).caja(-.55, .62, 0, .95, 1.6, 1.12, am, BARNIZ)
+    m.caja(-.55, 1.40, 0, .80, .62, 1.16, 0x16242E, BARNIZ).caja(-.55, 2.2, 0, 1.15, .10, 1.3, 0x3A3630, METAL)
+    m.prisma([(1.62, 0), (1.80, 0), (1.70, .5), (1.86, 1.05), (1.70, 1.05), (1.56, .5)], 0, 0, 0, 2.5, 0x8A8478, METAL)
+    m.tubo((.65, 1.4, .2), (.65, 2.1, .2), .06, tinte=0x24221F, mat=METAL)
+    return m.bola(.0, 2.38, 0, .10, tinte=0xFF9A28, brillo=4.)
+
+
+@objeto("perforadora", "suelo", luces=(((.3, 3.5, 1.2), (1., .85, .6), 1.6),), giro=-20)
+def perforadora():
+    m, b = Malla(), 0xC9C4B4
+    m.caja(-.5, .55, 0, 3.6, .30, 1.2, 0x3A3C42, METAL).caja(-1.75, .8, 0, 1.0, 1.35, 1.25, 0xC8432B, BARNIZ).caja(-2.0, 1.45, 0, .56, .5, 1.28, 0x16242E, BARNIZ)
+    for x in (-1.7, -.2, .7):
+        for s in (-1, 1):
+            _rueda(m, x, s * .62, .38, .26)
+    h = 5.2
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            m.tubo((.8 + sx * .36, .8, sz * .36), (.8 + sx * .22, h, sz * .22), .045, tinte=b, mat=METAL)
+    for i in range(7):
+        y0, y1 = .8 + i * .63, .8 + (i + 1) * .63
+        w0, w1 = .36 - .02 * i, .36 - .02 * (i + 1)
+        for s in (-1, 1):
+            m.tubo((.8 - w0, y0, s * w0), (.8 + w1, y1, s * w1), .024, tinte=b, mat=METAL, n=5)
+            m.tubo((.8 + s * w0, y0, -w0), (.8 + s * w1, y1, w1), .024, tinte=b, mat=METAL, n=5)
+    m.tubo((.8, 0, 0), (.8, h, 0), .065, tinte=0x6A6A6E, mat=METAL).bola(.8, h + .1, 0, .12, tinte=0xFFE0A0, brillo=6.)
+    return m.torno(.8, 0, 0, [(.55, 0), (.4, .18), (0, .2)], 0x7A5A3E, TIERRA)
+
+
+@objeto("capsula", "suelo", mueve=lambda t: mover(0, .25 + .05 * S(t), 0), luces=(((0, 1.4, .6), (1., .85, .6), .8),))
+def capsula():
+    m = Malla()
+    m.torno(0, 0, 0, [(0, 0), (.12, .02), (.30, .30), (.30, .36)], 0xC8302B, METAL).torno(0, .36, 0, [(.31, 0), (.31, .12), (.28, .12)], 0xE9E5DA, METAL)
+    m.torno(0, 1.95, 0, [(.31, 0), (.31, .12), (.30, .16), (.12, .5), (0, .52)], 0x2C4A9C, METAL).torno(0, .48, 0, [(.30, 0), (.30, .55)], 0xE9E5DA, METAL)
+    for i in range(12):
+        a = i * math.pi / 6
+        m.tubo((.295 * C(a), 1.0, .295 * S(a)), (.295 * C(a), 1.98, .295 * S(a)), .014, tinte=0xBFC4C8, mat=METAL, n=5)
+    for y in (1.25, 1.6):
+        m.torno(0, y, 0, [(.295, -.018), (.315, 0), (.295, .018)], 0xBFC4C8, METAL)
+    m.tubo((0, 2.45, 0), (0, 6, 0), .022, tinte=0x55585E, mat=METAL)
+    return m.bola(0, 1.88, .1, .06, tinte=0xFFE8B0, brillo=5.)
+
+
+@objeto("camion_aljibe", "suelo", giro=-26, luces=(((2.6, .9, 0), (1., .8, .5), .6),))
+def camion_aljibe():
+    m = Malla()
+    m.caja(-.2, .55, 0, 4.2, .22, 1.2, 0x2A2C32, METAL)
+    m.torno(-.75, 1.42, 0, curva([(0, -1.5), (.55, -1.45), (.68, -1.2), (.68, 1.2), (.55, 1.45), (0, 1.5)]), 0x3A7CA8, BARNIZ, giro=(0, 0, 90), fondo=1.0)
+    for x in (-1.6, -.1):
+        m.torno(x, 1.42, 0, [(.69, -.04), (.70, 0), (.69, .04)], 0xD9DDE0, METAL, giro=(0, 0, 90))
+    m.caja(1.45, .6, 0, 1.15, 1.55, 1.45, 0xE6E2D6, BARNIZ).caja(1.70, 1.42, 0, .68, .55, 1.48, 0x16242E, BARNIZ)
+    for x in (-1.7, -.9, 1.4):
+        for s in (-1, 1):
+            _rueda(m, x, s * .66)
+    for s in (-1, 1):
+        m.bola(2.03, .95, s * .5, .04, .1, .1, 0xFFE8B0, brillo=5.)
+    return m
+
+
+@objeto("desaladora", "suelo", luces=(((0, 2, 1.8), (1., .8, .5), 1.6),))
+def desaladora():
+    m = Malla()
+    m.caja(-1.1, 0, -.5, 2.6, 1.7, 1.8, 0xB8C0C4, MURO).caja(-1.1, 1.7, -.5, 2.8, .12, 2.0, 0x3A7CA8, METAL)
+    for i in range(4):
+        m.caja(-2.0 + i * .6, .85, .42, .36, .42, .05, 0xFFC46B, LUZ, brillo=1.3)
+    for x in (1.0, 2.3):
+        m.torno(x, 0, -.5, [(.58, 0), (.58, 1.9), (.5, 2.05), (0, 2.2)], 0xD9DDE0, METAL)
+    for i in range(4):
+        m.capsula((-2.3, .28 + .23 * i, .85), (2.7, .28 + .23 * i, .85), .085, tinte=0x3A7CA8, mat=METAL)
+    for x in (-1.6, .3, 2.0):
+        m.caja(x, 0, .85, .12, 1.2, .26, 0x3A3C42, METAL)
+    return m
+
+
+@objeto("banca", "suelo")
+def banca():
+    m = Malla()
+    for i in range(3):
+        m.caja(0, .44, -.16 + .16 * i, 1.8, .05, .13, 0x7A4E2A, BARNIZ).caja(0, .60 + .15 * i, -.27 - .03 * i, 1.8, .12, .045, 0x7A4E2A, BARNIZ, (-10, 0, 0))
+    for s in (-1, 1):
+        m.camino([(s * .75, 0, .2), (s * .75, .43, .18), (s * .75, .43, -.22), (s * .75, 1.0, -.36)], .028, 0x1E2024, METAL).camino([(s * .75, .43, -.2), (s * .75, 0, -.3)], .028, 0x1E2024, METAL)
+    return m
+
+
+@objeto("columpio", "suelo")
+def columpio():
+    m = Malla()
+    for s in (-1, 1):
+        for q in (-1, 1):
+            m.capsula((s * 1.15, 2.05, 0), (s * 1.35, 0, q * .7), .045, tinte=0xA83428, mat=METAL)
+    m.capsula((-1.2, 2.05, 0), (1.2, 2.05, 0), .045, tinte=0xA83428, mat=METAL)
+    for x, d in ((-.5, .28), (.5, -.12)):
+        for s in (-1, 1):
+            m.tubo((x + s * .2, 2.05, 0), (x + s * .2, .5, d), .012, tinte=0x8A8A88, mat=METAL, n=5)
+        m.caja(x, .46, d, .5, .045, .2, 0x3A2A1E, MADERA)
+    return m
+
+
+@objeto("tronco", "suelo", giro=-14)
+def tronco():
+    m = Malla()
+    m.capsula((-1.4, .30, 0), (1.4, .34, 0), .30, .26, 0x4A3524, MADERA).tubo((1.4, .34, 0), (1.62, .34, 0), .27, .27, 0xB08A5A, MADERA)
+    m.capsula((-.4, .5, 0), (-.7, 1.05, .2), .08, .03, 0x4A3524, MADERA).capsula((.6, .5, 0), (.9, .9, -.1), .07, .03, 0x4A3524, MADERA)
+    for i in range(5):
+        m.bola(-1.1 + i * .5, .54, .08, .2, .06, .14, 0x4E6636, HOJA, n=10)
+    return m
+
+
+@objeto("gong", "suelo", mueve=lambda t: girar(x=2.5 * S(t * 7)))
+def gong():
+    m = Malla()
+    for s in (-1, 1):
+        m.caja(s * .75, 0, 0, .12, 2.1, .12, 0x5A3A22, MADERA).caja(s * .75, 0, 0, .16, .10, .8, 0x5A3A22, MADERA)
+        m.tubo((s * .28, 1.98, 0), (s * .28, 1.62, 0), .012, tinte=0x1E140E, n=5)
+    m.caja(0, 2.0, 0, 1.9, .14, .16, 0x5A3A22, MADERA)
+    return m.torno(0, 1.18, 0, [(0, .10), (.12, .10), (.18, .04), (.45, .03), (.50, -.03), (.48, -.05), (0, -.03)], 0xC89A3C, METAL, giro=(90, 0, 0), n=36)
+
+
+@objeto("arco", "suelo")
+def arco():
+    m, b = Malla(), 0xF4F4F0
+    for s in (-1, 1):
+        m.capsula((s * 2.2, 0, 0), (s * 2.2, 1.9, 0), .055, tinte=b).capsula((s * 2.2, 1.9, 0), (s * 2.2, 0, -1.1), .025, tinte=b)
+    m.capsula((-2.2, 1.9, 0), (2.2, 1.9, 0), .055, tinte=b)
+    for i in range(23):
+        m.tubo((-2.2 + i * .2, 1.88, -.02), (-2.2 + i * .2, .0, -1.08), .007, tinte=0xC8CCD0, n=3)
+    for i in range(10):
+        k = i / 9
+        m.tubo((-2.2, 1.88 - 1.88 * k, -.02 - 1.06 * k), (2.2, 1.88 - 1.88 * k, -.02 - 1.06 * k), .007, tinte=0xC8CCD0, n=3)
+    return m
+
+
+@objeto("pelota", "suelo", mueve=lambda t: mover(0, .14, 0) @ girar(x=t * 30, z=t * 14) @ mover(0, -.14, 0))
+def pelota():
+    m = Malla().bola(0, .14, 0, .14, tinte=0xF4F4F0, mat=BARNIZ, n=24)
+    f = (1 + 5 ** .5) / 2
+    for a in (-1, 1):
+        for b in (-f, f):
+            for p in ((0, a, b), (a, b, 0), (b, 0, a)):
+                q = np.array(p) / math.hypot(1, f)
+                m.bola(q[0] * .117, .14 + q[1] * .117, q[2] * .117, .043, tinte=0x15161A, mat=BARNIZ, n=8)
+    return m
+
+
+@objeto("sacos", "suelo", giro=-10)
+def sacos():
+    m = Malla()
+    for i, (x, y, z) in enumerate(((-.62, .19, 0), (.10, .19, .05), (.80, .19, -.05), (-.28, .52, 0), (.46, .52, 0), (.08, .84, .02))):
+        m.bola(x, y, z, .42, .20, .29, claro(0xA08A62, .04 * (i % 3)), TELA, (0, 9 * S(i * 3), 3 * S(i))).bola(x + .42, y + .02, z, .06, .07, .05, 0x7A6844, TELA)
+    return m
+
+
+# ---------- Objetos de mano ----------
+
+@objeto("carta", "mano")
+def carta():
+    m = Malla().caja(0, 0, .05, .21, .28, .006, 0xE9DDBB, TELA, (-24, 0, 4))
+    for i in range(6):
+        m.caja(0, .045 + i * .035, .0545 - .0155 * i, .15 - .03 * (i % 3), .008, .003, 0x4A3A2A, giro=(-24, 0, 4), bisel=.001)
+    return m
+
+
+@objeto("espada", "mano")
+def espada():
+    m = Malla().placa([(-.02, .06), (.02, .06), (.016, .82), (0, .90), (-.016, .82)], .010, 0xD9DDE0, METAL)
+    return m.tubo((0, -.08, 0), (0, .05, 0), .016, tinte=0x3A2418).caja(0, .045, 0, .20, .024, .035, 0xC89A3C, METAL).bola(0, -.10, 0, .028, tinte=0xC89A3C, mat=METAL)
+
+
+@objeto("lanza", "mano")
+def lanza():
+    m = Malla().tubo((0, -.95, 0), (0, 1.65, 0), .017, .014, 0x6E4A2A, MADERA)
+    return m.placa([(-.04, 1.68), (0, 1.62), (.04, 1.68), (0, 1.96)], .014, 0xBFC4C8, METAL).capsula((0, 1.55, 0), (0, 1.63, 0), .026, tinte=0xA8322A, mat=HOJA)
+
+
+@objeto("pala", "mano")
+def pala():
+    m = Malla().tubo((0, -.45, 0), (0, .62, 0), .018, tinte=0x8A6236, mat=MADERA)
+    return m.placa([(-.12, -.45), (.12, -.45), (.12, -.70), (0, -.84), (-.12, -.70)], .016, 0x6A6E74, METAL).tubo((-.06, .62, 0), (.06, .62, 0), .018, tinte=0x8A6236)
+
+
+@objeto("catalejo", "mano")
+def catalejo():
+    m = Malla()
+    for a, b, r in ((-.06, .08, .026), (.08, .21, .032), (.21, .36, .039)):
+        m.tubo((0, .05, a), (0, .05, b), r, tinte=0x7A4E2A if r == .032 else 0xC89A3C, mat=METAL)
+    return m
+
+
+@objeto("farol", "mano", luces=(((0, -.12, .1), FUEGO, 1.3),))
+def farol():
+    m = Malla().torno(0, -.28, 0, [(0, 0), (.075, 0), (.075, .03), (.06, .04)], 0x2A2A2E, METAL).bola(0, -.15, 0, .038, .062, .038, 0xFFB050, brillo=7.)
+    m.torno(0, -.05, 0, [(.075, 0), (.05, .035), (.02, .05), (0, .05)], 0x2A2A2E, METAL)
+    for i in range(4):
+        a = i * math.pi / 2 + .78
+        m.tubo((.065 * C(a), -.26, .065 * S(a)), (.065 * C(a), -.05, .065 * S(a)), .006, tinte=0x2A2A2E, mat=METAL, n=5)
+    return m.camino([(-.05, -.02, 0), (-.03, .03, 0), (.03, .03, 0), (.05, -.02, 0)], .005, 0x2A2A2E, METAL)
+
+
+@objeto("telefono", "mano")
+def telefono():
+    m = Malla().capsula((0, -.09, .02), (0, .10, .02), .017, tinte=0x15161A, mat=BARNIZ)
+    for y in (-.10, .11):
+        m.torno(0, y, .02, [(0, .055), (.036, .05), (.040, .02), (.02, 0), (0, 0)], 0x15161A, BARNIZ, giro=(90, 0, 0))
+    return m
+
+
+@objeto("vaso", "mano")
+def vaso():
+    return Malla().torno(0, -.04, .02, [(0, 0), (.034, 0), (.042, .13), (.038, .13), (.037, .10)], 0xBFD8E0, BARNIZ).torno(0, .055, .02, [(.037, 0), (0, 0)], 0x5AA8D0, BARNIZ)
+
+
+# ---------- Objetos para primeros planos: miden entre 20 y 40 cm ----------
+
+@objeto("radio", "icono")
+def radio():
+    m = Malla().caja(0, 0, 0, .42, .27, .16, 0x6E3F1E, BARNIZ, bisel=.03).bola(-.09, .135, .078, .082, .082, .012, 0xC9B07A, TELA)
+    for i in range(5):
+        m.caja(-.09, .075 + i * .028, .088, .14, .007, .006, 0x3A2418)
+    m.caja(.11, .16, .08, .13, .055, .012, 0xFFC46B, LUZ, brillo=1.6)
+    for x in (.07, .15):
+        m.torno(x, .08, .08, [(.024, 0), (.024, .02), (0, .024)], 0xE9DDBB, BARNIZ, giro=(90, 0, 0))
+    return m
+
+
+@objeto("estufa", "icono", luces=(((0, .12, .25), FUEGO, .5),))
+def estufa():
+    m = Malla().torno(0, .06, 0, [(0, 0), (.13, 0), (.14, .02), (.13, .30), (.15, .32), (.10, .36), (0, .37)], 0x2A2A2E, METAL)
+    m.caja(0, .12, .125, .12, .10, .02, 0xFF7A28, LUZ, brillo=2.).tubo((0, .40, 0), (0, .60, 0), .04, tinte=0x2A2A2E, mat=METAL)
+    for i in range(3):
+        m.capsula((.1 * C(i * 2.1 + .5), .08, .1 * S(i * 2.1 + .5)), (.13 * C(i * 2.1 + .5), 0, .13 * S(i * 2.1 + .5)), .012, tinte=0x2A2A2E, mat=METAL)
+    return m
+
+
+@objeto("reloj", "icono")
+def reloj():
+    m = Malla().torno(0, .19, 0, [(0, -.03), (.17, -.03), (.185, 0), (.18, .035), (.155, .04)], 0xB08A3C, METAL, giro=(90, 0, 0), n=36)
+    m.torno(0, .19, .026, [(.157, 0), (0, .0)], 0xF1E8D2, MATE, giro=(90, 0, 0), n=36)
+    for i in range(12):
+        a = i * math.pi / 6
+        m.capsula((.125 * S(a), .19 + .125 * C(a), .030), (.142 * S(a), .19 + .142 * C(a), .030), .005, tinte=0x15110E, n=6)
+    m.capsula((0, .19, .034), (-.055, .26, .034), .007, tinte=0x15110E).capsula((0, .19, .036), (.03, .305, .036), .005, tinte=0x15110E)
+    m.bola(0, .395, 0, .028, tinte=0xB08A3C, mat=METAL)
+    for s in (-1, 1):
+        m.capsula((s * .10, .04, 0), (s * .14, 0, 0), .014, tinte=0xB08A3C, mat=METAL)
+    return m
+
+
+@objeto("gota", "icono", mueve=lambda t: mover(0, .05 + .012 * S(t * 2), 0))
+def gota():
+    return Malla().torno(0, 0, 0, curva([(0, 0), (.075, .02), (.105, .09), (.085, .17), (.035, .26), (0, .33)]), 0x3FA0D8, METAL, n=28)
+
+
+@objeto("pan", "icono")
+def pan():
+    m = Malla()
+    for x, z, g in ((-.10, 0, 12), (.12, .05, -16)):  # marraquetas
+        b = Malla()
+        for s in (-1, 1):
+            for q in (-1, 1):
+                b.bola(s * .055, .055, q * .040, .072, .058, .052, 0xC88A3E, TIERRA)
+        m.sumar(b, mover(x, 0, z) @ girar(y=g))
+    return m
+
+
+@objeto("oro", "icono", luces=(((0, .3, .3), (1., .7, .2), .3),))
+def oro():
+    m = Malla()
+    for i, (x, y) in enumerate(((-.15, 0), (0, 0), (.15, 0), (-.075, .085), (.075, .085), (0, .17))):
+        m.prisma([(-.068, 0), (.068, 0), (.050, .08), (-.050, .08)], x, y, 0, .26, 0xE9A820, METAL, (0, 4 * S(i * 5), 0))
+    return m
+
+
+@objeto("municion", "icono")
+def municion():
+    m = Malla()
+    for i in range(5):
+        x = -.16 + i * .08
+        m.torno(x, 0, .02 * S(i * 4), [(0, 0), (.030, 0), (.030, .012), (.026, .018), (.026, .17), (.020, .19)], 0xC89A3C, METAL)
+        m.torno(x, .19, .02 * S(i * 4), curva([(.020, 0), (.019, .04), (.010, .09), (0, .11)]), 0x8A4A2A, METAL)
+    return m
+
+
+@objeto("telegrama", "icono")
+def telegrama():
+    m = Malla().caja(0, .0, 0, .36, .26, .008, 0xE0CC94, TELA, (-14, 0, 0)).caja(0, .195, -.04, .30, .035, .006, 0x2A3A5A, giro=(-14, 0, 0), bisel=.002)
+    for i in range(4):
+        m.caja(-.02 * (i % 2), .035 + i * .037, -.002 - .009 * i, .28 - .05 * (i % 2), .012, .004, 0x3A2A1E, giro=(-14, 0, 0), bisel=.001)
+    return m
+
+
+@objeto("persona", "icono")
+def figurita():
+    """Ficha con forma de persona, para contar gente."""
+    m = Malla().torno(0, 0, 0, curva([(.095, 0), (.10, .02), (.062, .06), (.052, .13), (.07, .20), (.035, .245), (.03, .26)]), 0xC8863C, BARNIZ)
+    return m.bola(0, .31, 0, .062, tinte=0xC8863C, mat=BARNIZ)
+
+
+@objeto("cuna", "icono", mueve=lambda t: girar(z=5 * S(t * 2)))
+def cuna():
+    m = Malla()
+    for s in (-1, 1):
+        m.camino([(s * .17, .05, -.10), (s * .17, .015, -.05), (s * .17, 0, 0), (s * .17, .015, .05), (s * .17, .05, .10)], .012, 0x8A5A32, BARNIZ).caja(s * .18, .06, 0, .02, .20, .18, 0x8A5A32, BARNIZ)
+        for i in range(8):
+            m.tubo((-.155 + i * .044, .08, s * .08), (-.155 + i * .044, .22, s * .08), .006, tinte=0x8A5A32, mat=BARNIZ, n=6)
+        m.capsula((-.18, .22, s * .08), (.18, .22, s * .08), .010, tinte=0x8A5A32, mat=BARNIZ)
+    return m.caja(0, .07, 0, .35, .05, .16, 0xE9E2D0, TELA).bola(.10, .14, 0, .05, .03, .06, 0xF4F0E4, TELA).bola(-.03, .125, 0, .13, .03, .075, 0xD98A9A, TELA)
+
+
+@objeto("casa", "icono", luces=(((0, .1, .25), (1., .7, .35), .4),))
+def casa():
+    m = Malla().caja(0, 0, 0, .30, .19, .22, 0xD8C8A0, MURO).prisma([(-.20, 0), (.20, 0), (0, .14)], 0, .19, 0, .27, 0x9A3B2A, MADERA)
+    m.caja(0, 0, .11, .065, .12, .012, 0x4A2C18, MADERA).caja(.10, .22, -.03, .04, .14, .04, 0x8A5A42, LADRILLO)
+    for s in (-1, 1):
+        m.caja(s * .092, .075, .11, .055, .055, .010, 0xFFC46B, LUZ, brillo=1.8)
+    return m
+
+
+@objeto("sonda", "icono")
+def sonda():
+    m = Malla().tubo((0, .16, 0), (0, .42, 0), .045, tinte=0x8A8E94, mat=METAL).torno(0, 0, 0, [(0, 0), (.055, .03), (.075, .10), (.06, .17), (.03, .18)], 0x55585E, METAL)
+    for i in range(9):
+        m.bola(.06 * C(i * .7), .045 + .012 * (i % 3), .06 * S(i * .7), .016, tinte=0xE9A820, mat=METAL, n=8)
+    return m
+
+
+@objeto("mapa_ruta", "icono")
+def mapa_ruta():
+    m = Malla().caja(0, 0, 0, .42, .30, .008, 0xD9C48C, TELA, (-20, 0, 0))
+    f = lambda x, y: (x, y * C(math.radians(20)), -y * S(math.radians(20)) + .010)
+    m.camino([f(-.14, .07), f(-.05, .15), f(.04, .11), f(.13, .22)], .006, 0xB23A2B)
+    return m.bola(*f(-.14, .07), .013, tinte=0x15110E).bola(*f(.13, .22), .015, tinte=0xB23A2B)
+
+
+@objeto("ficha", "icono")
+def ficha():
+    m = Malla()
+    for x, z, g in ((-.10, 0, 20), (.12, .04, -14), (0, -.06, 0)):
+        b = Malla().torno(0, .115, 0, [(0, -.012), (.115, -.012), (.115, .012), (.095, .012), (.095, .006), (0, .006)], 0xB0703A, METAL, giro=(82, 0, 0), n=30)
+        b.torno(0, .117, .014, [(.040, -.004), (.040, .004), (.026, .004), (.026, -.004)], 0x6E3F1E, METAL, giro=(82, 0, 0))
+        m.sumar(b, mover(x, 0, z) @ girar(y=g))
+    return m
+
+
+@objeto("jeringa", "icono")
+def jeringa():
+    m = Malla()
+    m.tubo((0, .11, 0), (0, .30, 0), .032, tinte=0xD8E6EA, mat=BARNIZ).tubo((0, .115, 0), (0, .21, 0), .033, tinte=0x4FB0A0, mat=BARNIZ).tubo((0, .07, 0), (0, .11, 0), .012, .024, 0xD8E6EA)
+    m.tubo((0, 0, 0), (0, .07, 0), .003, .005, 0xBFC4C8, METAL).tubo((0, .30, 0), (0, .41, 0), .010, tinte=0xE9E5DA).torno(0, .41, 0, [(0, 0), (.032, 0), (.032, .012), (0, .012)], 0xE9E5DA)
+    m.caja(0, .295, 0, .12, .012, .04, 0xE9E5DA)
+    return Malla().sumar(m, mover(.10, .02, 0) @ girar(z=32))
+
+
+@objeto("corona", "icono")
+def corona():
+    m = Malla().torno(0, 0, 0, [(.135, 0), (.145, 0), (.145, .055), (.135, .055)], 0xE9A820, METAL, n=36).torno(0, .01, 0, curva([(.13, 0), (.125, .08), (.06, .13), (0, .135)]), 0x7A1E2A, TELA)
+    for i in range(8):
+        a = i * math.pi / 4
+        x, z = .14 * C(a), .14 * S(a)
+        m.tubo((x, .05, z), (x * 1.08, .15, z * 1.08), .030, .006, 0xE9A820, METAL).bola(x * 1.08, .165, z * 1.08, .015, tinte=0xE9A820, mat=METAL)
+        m.bola(x * 1.04, .028, z * 1.04, .013, tinte=(0xB8202B, 0x2C6AA8)[i % 2], mat=BARNIZ)
+    return m
+
+
+@objeto("volcan", "icono", luces=(((0, .4, .1), FUEGO, .5),), humo=(((0, .42, 0), .22),))
+def volcan():
+    m = Malla()
+    m.torno(0, 0, 0, curva([(.26, 0), (.18, .08), (.10, .21), (.055, .30)]), 0x4A4038, TIERRA, n=30).torno(0, .225, 0, curva([(.094, 0), (.075, .035), (.058, .078)]), 0xE6ECEE, NIEVE)
+    m.torno(0, .295, 0, [(.050, 0), (0, -.01)], 0xFF5A18, brillo=4.)
+    for g in (15, 100, 160):
+        a = math.radians(g)
+        m.camino([(.055 * C(a), .30, .055 * S(a)), (.095 * C(a), .22, .095 * S(a)), (.15 * C(a + .15), .125, .15 * S(a + .15))], .009, 0xFF5A18, brillo=3.)
+    return m
