@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        nombre: [actual, hombre-calido, hombre-documental, hombre-conversador]
+        nombre: [intriga-joven, intriga-narrador, intriga-amigo]
     steps:
       - uses: actions/checkout@v6
         with:

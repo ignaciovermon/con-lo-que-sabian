@@ -48,7 +48,7 @@ def test_los_planos_suman_exactamente_la_duracion_del_audio():
     for d in [2.349, 3.017, 1.111, 3.999] * 5:
         tiempos.append((t, d - .28, d))
         t += d
-    assert sum(montaje.fotogramas(tiempos)) == round(t * 30)
+    assert sum(montaje.fotogramas(tiempos)) == round(t * animacion.FPS)
 
 
 def test_armar_junta_la_votacion_en_un_solo_plano(ep, ficha):

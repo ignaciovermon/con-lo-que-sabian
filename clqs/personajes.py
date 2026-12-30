@@ -1,11 +1,12 @@
-"""Personajes recortables: cuerpo, trajes por época, gestos y caras."""
+"""Muñecos 3D de formas lisas: cuerpo, trajes por época, gestos y caras."""
 import math
 import random
 from dataclasses import dataclass, fields, replace
+from functools import lru_cache
 
-import skia
-
-from .dibujo import LINEA, camino, caja, circulo, claro, en, forma, linea, oscuro, poli, relleno, trazo
+from .dibujo import claro, oscuro
+from .formas import BARNIZ, HOJA, MATE, METAL, TELA, Malla, curva, escalar, girar, mover
+from .motor import Nodo
 
 
 @dataclass(frozen=True)
@@ -113,306 +114,349 @@ def grupo(elenco):
     return r
 
 
-# ---------- Gestos: (hombro izq., codo izq., hombro der., codo der.) en grados desde la vertical ----------
+# ---------- Gestos ----------
+# Cada brazo: (separar del cuerpo, levantar al frente, doblar el codo, llevar la mano al centro), en grados.
+# Después, la inclinación del cuerpo y la de la cabeza.
 
+_S = math.sin
 GESTOS = {
-    "quieto": lambda t: (12, 8, 12, 8),
-    "habla": lambda t: (14, 12, 34 + 6 * math.sin(t * 5), 62 + 10 * math.sin(t * 7)),
-    "señala": lambda t: (12, 10, 78 + 3 * math.sin(t * 4), 6),
-    "piensa": lambda t: (22, -88, 28, 132 + 3 * math.sin(t * 2)),
-    "saluda": lambda t: (12, 8, 128, 26 + 16 * math.sin(t * 9)),
-    "celebra": lambda t: (158 + 6 * math.sin(t * 8), 8, 158 + 6 * math.sin(t * 8 + 1), 8),
-    "sostiene": lambda t: (14, 10, 30, 78 + 3 * math.sin(t * 2.2)),
-    "tiembla": lambda t: (24, -76 + 2 * math.sin(t * 40), 24, -76 + 2 * math.sin(t * 40 + 1)),
-    "trabaja": lambda t: (30 + 22 * math.sin(t * 5), 40, 38 + 22 * math.sin(t * 5), 46),
-    "camina": lambda t: (12 + 20 * math.sin(t * 7), 14, 12 - 20 * math.sin(t * 7), 14),
-    "abatido": lambda t: (6, 4, 6, 4),
+    "quieto": lambda t: ((9, 4, 12, 0), (9, 4, 12, 0), 0, 0),
+    "habla": lambda t: ((11, 8, 24, 10), (16, 26 + 7 * _S(t * 3), 72 + 14 * _S(t * 4.3), 12), 1, 2 * _S(t * 3)),
+    "señala": lambda t: ((9, 4, 14, 0), (56, 34 + 2 * _S(t * 2), 6, 0), 0, 0),
+    "piensa": lambda t: ((13, 18, 88, 62), (10, 38, 122 + 2 * _S(t * 1.6), 26), 2, 7),
+    "saluda": lambda t: ((9, 4, 12, 0), (128, 8, 34 + 18 * _S(t * 7), 0), 0, 0),
+    "celebra": lambda t: ((150 + 7 * _S(t * 7), 8, 16, 0), (150 + 7 * _S(t * 7 + 1), 8, 16, 0), -2, -8),
+    "sostiene": lambda t: ((11, 26, 66, 34), (11, 26, 66 + 2 * _S(t * 2), 34), 2, 9),
+    "tiembla": lambda t: ((8, 30 + 1.5 * _S(t * 38), 112, 62), (8, 30 + 1.5 * _S(t * 38 + 1), 112, 62), 6, 8 + _S(t * 34)),
+    "trabaja": lambda t: ((10, 42 + 24 * _S(t * 4), 44, 26), (10, 48 + 24 * _S(t * 4), 40, 22), 14 + 7 * _S(t * 4), 6),
+    "camina": lambda t: ((8, 26 * _S(t * 6), 24, 0), (8, -26 * _S(t * 6), 24, 0), 4, 0),
+    "abatido": lambda t: ((5, 7, 10, 8), (5, 7, 10, 8), 7, 13),
 }
 CARAS = {  # giro de cejas, altura de cejas, curva de la boca, apertura de ojos
-    "serio": (0, 0, 0, 1), "preocupado": (-12, 0, -8, 1), "decidido": (13, 8, 3, .82), "feliz": (-3, -8, 17, 1),
-    "asustado": (-14, -18, -10, 1.22), "triste": (-15, 2, -14, .94), "enojado": (20, 12, -9, .78),
+    "serio": (0, 0, 0, 1), "preocupado": (-16, .004, -.4, 1.05), "decidido": (14, -.006, .1, .8), "feliz": (-4, .010, .9, .9),
+    "asustado": (-20, .022, -.25, 1.45), "triste": (-22, .0, -.7, .75), "enojado": (24, -.010, -.5, .75),
 }
 
-
-def _brazo(c, lado, hombro, codo, p, objeto):
-    corta = p.corte == "manta"
-    manga = p.piel if corta or p.corte == "cuero" else (p.camisa if p.corte in ("peto", "vestido") else p.abrigo)
-    with en(c, lado * 98, -700, 1, -hombro * lado, lado):
-        with en(c, 0, 150, 1, -codo):
-            if objeto:
-                with en(c, 0, 178, 1, 0, lado):
-                    objeto(c)
-            forma(c, circulo(0, 172, 33, 36), p.piel, 8)
-            linea(c, [(-10, 186), (-8, 203)], 4)
-            linea(c, [(6, 188), (8, 204)], 4)
-            forma(c, caja(-27, -24, 54, 172, 24), manga, 8, caja(-30, -30, 24, 190))
-            if not corta and p.corte != "cuero":
-                if p.corte in ("casaca", "levita"):
-                    forma(c, caja(-29, 104, 58, 40, 8), p.detalle, 6)
-                else:
-                    linea(c, [(-25, 120), (25, 120)], 5)
-        forma(c, caja(-31, -26, 62, 200, 30), manga, 8, caja(-34, -30, 26, 210))
-        if p.corte == "peto":
-            forma(c, circulo(0, -4, 46, 40), p.abrigo, 8)
-        elif p.corte == "casaca":
-            forma(c, circulo(0, -20, 44, 20), 0xE9B949, 6)
-            for x in (-26, -9, 9, 26):
-                linea(c, [(x, -8), (x * 1.1, 14)], 6, 0xE9B949)
+ALTO = 1.76
+NEGRO = 0x0B0908
 
 
-def _torso(c, p):
-    largo = {"levita": -330, "jubon": -420, "peto": -430, "tunica": -250, "manta": -330, "cuero": -360, "vestido": -120, "bata": -230}.get(p.corte, -405)
-    ancho = {"vestido": 175, "tunica": 132, "manta": 178}.get(p.corte, 118)
-    sombra = camino([(-190, -760), (-62, -750), (-48, 0), (-190, 0)])
-    if p.corte == "casaca":
-        for s in (-1, 1):
-            poli(c, [(s * 20, -470), (s * 116, -480), (s * 128, -230), (s * 78, -235)], oscuro(p.abrigo, .15), 8)
-    if p.corte == "manta":
-        poli(c, [(-92, -742), (92, -742), (178, -600), (186, largo + 30), (0, largo + 95), (-186, largo + 30), (-178, -600)], p.abrigo, 9, sombra=sombra)
-        for y in (-560, -470):
-            n = [(-172 + 43 * i, y + (18 if i % 2 else -10) + 20) for i in range(9)]
-            linea(c, n, 11, p.detalle)
-        linea(c, [(-46, -745), (0, -705), (46, -745)], 9, oscuro(p.abrigo, .4), True)
-        return
-    base = p.camisa if p.corte in ("chaleco", "bata") else p.abrigo
-    if p.corte == "chaleco":
-        base = p.abrigo
-    poli(c, [(-112, -718), (-60, -745), (60, -745), (112, -718), (106, -560), (ancho, largo), (-ancho, largo), (-106, -560)], base, 9, sombra=sombra)
+# ---------- Cuerpo ----------
+
+def _torso(p):
+    m = Malla()
+    largo = {"levita": .52, "casaca": .60, "bata": .40, "tunica": .50, "vestido": .05, "jubon": .74, "cuero": .60, "manta": .74}.get(p.corte, .76)
+    vuelo = {"levita": .225, "bata": .23, "tunica": .25, "vestido": .33, "cuero": .23, "casaca": .21}.get(p.corte, .185)
+    mat = METAL if p.corte == "peto" else BARNIZ if p.corte == "cuero" else TELA
+    cuerpo = p.camisa if p.corte == "bata" else p.detalle if p.corte == "chaleco" else p.abrigo
+    if p.corte == "bata":
+        cuerpo = p.abrigo
+    perfil = [(0, largo), (vuelo, largo), (vuelo * .97, largo + .04), (.176, .92), (.186, 1.10), (.202, 1.25), (.185, 1.345), (.10, 1.41), (.06, 1.44), (0, 1.445)]
+    if largo > .7:
+        perfil = [(0, .72), (.165, .73), (.183, .80), (.176, .92), (.186, 1.10), (.202, 1.25), (.185, 1.345), (.10, 1.41), (.06, 1.44), (0, 1.445)]
+    m.torno(0, 0, 0, curva(perfil[1:-1]), cuerpo, mat, fondo=.70, n=22)
+    m.capsula((0, 1.38, 0), (0, 1.48, .005), .062, tinte=p.piel)
+    cinto = lambda y, r, c, alto=.022, ma=BARNIZ: m.torno(0, y, 0, [(r - .01, -alto), (r, -alto * .8), (r, alto * .8), (r - .01, alto)], c, ma, fondo=.705, n=22)
+    frente = lambda x, y, r=.0125, c=0xE9B949, ma=METAL: m.bola(x, y, _borde(y) * .70 * math.sqrt(max(.05, 1 - (x / _borde(y)) ** 2)), r, tinte=c, mat=ma, n=8)
+
+    def pechera(c, ancho=.066, abajo=1.06):
+        m.bola(0, (1.40 + abajo) / 2, .058, ancho, (1.42 - abajo) / 2, .092, c, TELA)
     if p.corte in ("chaqueta", "levita", "bata"):
-        cuello = p.abrigo
-        if p.corte == "bata":
-            for s in (-1, 1):
-                poli(c, [(s * 60, -745), (s * 112, -718), (s * 106, -560), (s * ancho, largo), (s * 26, largo), (s * 30, -600)], p.abrigo, 7)
+        pechera(p.camisa, abajo=1.18 if p.corte == "levita" else 1.10)
+        for s in (-1, 1):  # solapas
+            m.caja(s * .062, 1.17, .128, .038, .21, .02, oscuro(cuerpo, .25) if p.corte != "bata" else 0xDAD8D0, TELA, (-9, s * 16, s * 13))
+        if p.corte != "levita":
+            m.caja(0, 1.13, .146, .034, .21, .014, p.detalle, TELA, (-8, 0, 0))
+            for y in (1.06, .97):
+                frente(0, y, .010, NEGRO, MATE)
         else:
-            poli(c, [(-46, -745), (46, -745), (0, -590)], p.camisa, 6)
-            poli(c, [(-10, -720), (10, -720), (15, -640), (0, -612), (-15, -640)], 0x1A1D26 if p.corte == "levita" else p.detalle, 5)
+            for y in (1.14, 1.05, .96, .87):
+                for x in (-.055, .055):
+                    frente(x, y, c=p.detalle)
+    if p.corte == "casaca":
+        pechera(p.camisa, .05, 1.26)
         for s in (-1, 1):
-            poli(c, [(s * 46, -748), (s * 80, -738), (s * 74, -650), (s * (24 if p.corte == "bata" else 2), -580)], claro(cuello, .1), 6)
-        if p.corte == "levita":
-            linea(c, [(0, -585), (0, largo + 6)], 6)
-            for yb in (-540, -470, -400):
-                for s in (-1, 1):
-                    forma(c, circulo(s * 38, yb, 10), p.detalle, 4)
-        elif p.corte == "chaqueta":
-            linea(c, [(0, -585), (0, largo + 6)], 6)
-            for yb in (-545, -480):
-                forma(c, circulo(18, yb, 8), 0x2B211A, 3)
-            linea(c, [(40, -600), (84, -604)], 5)
-    elif p.corte == "casaca":
-        poli(c, [(-52, -745), (52, -745), (62, -600), (40, largo), (-40, largo), (-62, -600)], p.detalle, 7)
-        poli(c, [(-34, -745), (34, -745), (20, -690), (-20, -690)], p.camisa, 5)
-        for yb in (-660, -605, -550, -495):
+            for y in (1.24, 1.15, 1.06, .97):
+                frente(s * .06, y)
+            m.torno(s * .205, 1.335, 0, [(0, .035), (.06, .02), (.075, -.01), (.065, -.03)], p.detalle, TELA)
+        m.capsula((-.15, 1.33, .10), (.13, .90, .125), .017, tinte=0xE9E2D0, mat=BARNIZ)
+        m.capsula((.15, 1.33, .10), (-.13, .90, .125), .017, tinte=0xE9E2D0, mat=BARNIZ)
+        cinto(.90, .182, 0xE9E2D0)
+    if p.corte in ("camisa", "sueter", "marinera"):
+        cinto(.80, .189, p.detalle if p.corte == "camisa" else oscuro(p.abrigo, .3), .026)
+        if p.corte == "camisa":
             for s in (-1, 1):
-                forma(c, circulo(s * 36, yb, 8), 0xE9B949, 3)
-        poli(c, [(-100, -735), (-66, -745), (112, -440), (84, -430)], 0xF1ECDF, 6)
-        forma(c, caja(-118, largo - 24, 236, 34, 6), 0xF1ECDF, 6)
-    elif p.corte == "peto":
-        poli(c, [(-84, -735), (84, -735), (100, -600), (70, -470), (0, -440), (-70, -470), (-100, -600)], claro(p.abrigo, .12), 8)
-        linea(c, [(0, -730), (0, -445)], 6)
-        linea(c, [(-66, -690), (-78, -600), (-56, -500)], 5, claro(p.abrigo, .6), True)
-        forma(c, caja(-116, -446, 232, 32, 6), p.detalle, 6)
-    elif p.corte == "jubon":
-        for x in (-60, -20, 20, 60):
-            linea(c, [(x, -735), (x * 1.1, largo + 12)], 5, p.detalle)
-        poli(c, [(-70, -765), (-35, -735), (0, -765), (35, -735), (70, -765), (62, -718), (-62, -718)], 0xF1ECDF, 6)
-        forma(c, caja(-116, -452, 232, 28, 6), p.detalle, 6)
-        poli(c, [(-122, -424), (122, -424), (140, -330), (-140, -330)], oscuro(p.abrigo, .1), 8)
-    elif p.corte in ("tunica", "cuero"):
-        poli(c, [(-40, -748), (40, -748), (0, -668)], p.piel, 6)
-        forma(c, caja(-118, -470, 236, 30, 6), p.detalle, 6)
-        if p.corte == "cuero":
-            for y in (-640, -580, -520, -410):
-                linea(c, [(-100, y), (0, y + 12), (100, y)], 5, oscuro(p.abrigo, .4), True)
-        elif p.piel == 0xC68A5C:
-            for i in range(6):
-                forma(c, caja(-108 + i * 37, largo - 52, 30, 30), p.detalle if i % 2 else oscuro(p.abrigo, .4), 4)
-    elif p.corte == "marinera":
-        poli(c, [(-88, -748), (88, -748), (60, -660), (0, -600), (-60, -660)], p.detalle, 7)
-        poli(c, [(-34, -748), (34, -748), (0, -668)], p.piel, 5)
-        poli(c, [(-14, -618), (14, -618), (26, -520), (0, -500), (-26, -520)], 0x17181F, 5)
-    elif p.corte == "vestido":
-        poli(c, [(-60, -748), (-20, -748), (0, -700), (20, -748), (60, -748), (34, -676), (0, -664), (-34, -676)], p.camisa, 6)
-        forma(c, caja(-112, -520, 224, 30, 6), p.detalle, 6)
-        for x in (-80, -30, 30, 80):
-            linea(c, [(x, -486), (x * 1.6, largo + 14)], 4, oscuro(p.abrigo, .35))
-    elif p.corte == "chaleco":
+                m.caja(s * .045, 1.36, .085, .07, .05, .03, claro(p.abrigo, .22), TELA, (-28, s * 22, s * 20))
+            for y in (1.27, 1.17, 1.07, .97):
+                frente(0, y, .008, oscuro(p.abrigo, .4), MATE)
+        if p.corte == "marinera":
+            m.torno(0, 1.30, 0, [(.205, -.02), (.21, 0), (.15, .075), (.08, .11)], p.detalle, TELA, fondo=.74, n=22)
+            m.caja(0, 1.14, .137, .05, .14, .02, NEGRO, TELA, (-8, 0, 0))
+    if p.corte == "sueter":
+        for y in (.95, 1.08, 1.2):
+            cinto(y, _borde(y) + .005, claro(p.abrigo, .08), .012, TELA)
+    if p.corte == "chaleco":
+        for y in (.88, 1.06):
+            cinto(y, _borde(y) + .008, 0xD9DDE0, .020, METAL)
         for s in (-1, 1):
-            poli(c, [(s * 40, -745), (s * 100, -725), (s * 104, -560), (s * 114, largo), (s * 10, largo), (s * 10, -600)], p.detalle, 7)
-            linea(c, [(s * 66, -728), (s * 66, largo + 10)], 15, 0xEDEFE6)
-        linea(c, [(-108, -505), (108, -505)], 17, 0xEDEFE6)
-    elif p.corte == "camisa":
-        poli(c, [(-52, -748), (-10, -748), (0, -700), (10, -748), (52, -748), (32, -680), (0, -694), (-32, -680)], claro(p.abrigo, .15), 6)
-        linea(c, [(0, -690), (0, largo + 6)], 5, oscuro(p.abrigo, .4))
-        forma(c, caja(-118, largo - 20, 236, 26, 4), p.detalle, 6)
-    else:  # suéter
-        linea(c, [(-40, -745), (0, -724), (40, -745)], 10, oscuro(p.abrigo, .4), True)
-        for yb in (-660, -590, -520, -450):
-            linea(c, [(-104, yb), (0, yb + 12), (104, yb)], 4, oscuro(p.abrigo, .35), True)
+            m.capsula((s * .10, .9, .125), (s * .10, 1.32, .115), .016, tinte=0xD9DDE0, mat=METAL)
+        m.caja(0, .78, .124, .012, .56, .02, oscuro(p.detalle, .5), MATE, (-1, 0, 0))
+    if p.corte == "jubon":
+        m.torno(0, 1.405, 0, [(.06, -.02), (.135, -.018), (.14, 0), (.13, .02), (.06, .03)], 0xF1ECDF, TELA, n=22)
+        for s in (-1, 1):
+            m.bola(s * .10, .70, 0, .115, .13, .115, claro(p.abrigo, .06), TELA)
+        for y in (1.30, 1.21, 1.12, 1.03, .94):
+            frente(0, y, c=p.detalle)
+        cinto(.84, .184, p.detalle, .014, METAL)
+    if p.corte == "tunica":
+        cinto(.88, .190, p.detalle, .024)
+        cinto(largo + .05, vuelo, p.detalle, .018, TELA)
+    if p.corte == "cuero":
+        cinto(.88, .190, p.detalle, .03)
+        for y in (1.28, 1.19, 1.10, 1.01):
+            m.capsula((-.04, y + .02, .128), (.04, y - .02, .13), .006, tinte=p.detalle, n=6)
+    if p.corte == "peto":
+        cinto(.82, .192, p.detalle, .03)
+        m.torno(0, 0, 0, curva([(.18, .80), (.225, .70), (.235, .66)]), p.abrigo, METAL, fondo=.8, n=22)
+        m.capsula((0, .84, .128), (0, 1.33, .118), .012, tinte=claro(p.abrigo, .1), mat=METAL)
+        m.torno(0, 1.40, 0, [(.06, -.02), (.11, -.015), (.115, .01), (.06, .035)], 0xF1ECDF, TELA)
+    if p.corte == "manta":
+        m.torno(0, 0, 0, curva([(.385, .70), (.375, .74), (.33, .95), (.275, 1.16), (.225, 1.30), (.12, 1.40), (.065, 1.435)]), p.abrigo, TELA, fondo=.62, n=24)
+        for y, r in ((.78, .372), (.84, .358), (1.02, .316), (1.08, .299)):
+            m.torno(0, y, 0, [(r - .003, -.014), (r + .004, -.010), (r + .002, .010), (r - .008, .014)], p.detalle, TELA, fondo=.63, n=24)
+    if p.corte == "vestido":
+        m.torno(0, 1.36, 0, [(.13, -.03), (.14, -.01), (.07, .045)], p.camisa, TELA, fondo=.8)
+        cinto(.93, .180, p.detalle, .03, TELA)
+        m.placa([(-.09, .92), (.09, .92), (.15, .30), (-.15, .30)], .016, claro(p.camisa, .05), TELA, mover(0, .11, .015) @ girar(x=-7.5))
+    if p.bufanda is not None:
+        m.torno(0, 1.405, 0, curva([(.07, -.045), (.118, -.03), (.125, .0), (.105, .03), (.07, .04)]), p.bufanda, TELA)
+        m.capsula((.05, 1.39, .10), (.07, 1.15, .15), .032, .036, p.bufanda, TELA)
+    return m
 
 
-def _gorro(c, p):
-    g, k = p.gorro, p.color_gorro
-    if g in ("gorra_marina", "quepis"):
-        if g == "gorra_marina":
-            poli(c, [(-150, -1000), (-110, -1062), (0, -1082), (110, -1062), (150, -1000), (112, -968), (-112, -968)], k, 8, True)
-        else:
-            poli(c, [(-112, -960), (-96, -1078), (96, -1078), (112, -960)], k, 8)
-            forma(c, circulo(0, -1078, 98, 20), claro(k, .12), 7)
-        poli(c, [(-117, -985), (117, -985), (120, -935), (-120, -935)], oscuro(k, .4), 7)
-        linea(c, [(-112, -944), (112, -944)], 6, 0xE9B949)
-        poli(c, [(-112, -937), (112, -937), (84, -906), (0, -896), (-84, -906)], 0x0C0D12, 7)
-        forma(c, circulo(0, -985, 24), 0xE9B949, 5)
-        linea(c, [(0, -998), (0, -973)], 5)
-    elif g == "gorra_marinero":
-        forma(c, circulo(0, -1016, 150, 46), 0xF1ECDF, 8)
-        poli(c, [(-118, -1000), (118, -1000), (122, -932), (-122, -932)], k, 7)
-        poli(c, [(110, -940), (134, -936), (150, -850), (126, -856)], k, 5)
+def _borde(y):
+    """Radio del torso a una altura."""
+    for (r0, y0), (r1, y1) in zip(_BORDE, _BORDE[1:]):
+        if y <= y1:
+            return r0 + (r1 - r0) * max(0, (y - y0) / (y1 - y0))
+    return .16
+
+
+_BORDE = ((.183, .80), (.176, .92), (.186, 1.10), (.202, 1.25), (.185, 1.345))
+
+
+def _pierna(p):
+    """Cuelga de la cadera, que está en el origen."""
+    m = Malla()
+    bota = p.corte in ("casaca", "levita", "peto", "jubon", "chaleco")
+    if p.corte != "vestido":
+        m.capsula((0, 0, 0), (0, -.66, 0), .088, .066, p.pantalon, TELA)
+    m.capsula((0, -.42 if bota else -.66, 0), (0, -.70, 0), .078 if bota else .055, .062, p.calzado, BARNIZ)
+    m.bola(0, -.725, .035, .065, .055, .118, p.calzado, BARNIZ)
+    return m
+
+
+def _brazo_alto(p):
+    m = Malla()
+    piel = p.corte in ("manta", "cuero")
+    c = p.piel if piel else p.camisa if p.corte in ("peto",) else p.abrigo
+    m.capsula((0, 0, 0), (0, -.27, 0), .066 if p.corte != "peto" else .085, .054, c, MATE if piel else TELA)
+    if p.corte == "peto":
+        m.bola(0, .01, 0, .09, .075, .09, p.abrigo, METAL)
+    return m
+
+
+def _brazo_bajo(p):
+    m = Malla()
+    piel = p.corte in ("manta", "cuero")
+    c = p.piel if piel else p.camisa if p.corte in ("peto", "vestido") else p.abrigo
+    m.capsula((0, 0, 0), (0, -.20, 0), .054, .043, c, MATE if piel else TELA)
+    if not piel:
+        m.torno(0, -.205, 0, [(.03, -.025), (.05, -.022), (.052, .018), (.03, .022)], p.detalle if p.corte in ("casaca", "levita") else oscuro(c, .2), TELA)
+    m.bola(0, -.262, .004, .040, .052, .034, p.piel)
+    m.capsula((0, -.245, .025), (0, -.275, .046), .014, tinte=p.piel, n=8)
+    return m
+
+
+# ---------- Cabeza: el origen es la base del cuello, a 1.45 m ----------
+
+RX, RY, RZ, CY = .152, .182, .155, .170
+
+
+def _cara_z(x, y):
+    """Profundidad de la cara en un punto, para pegar los rasgos a la superficie."""
+    return RZ * math.sqrt(max(.02, 1 - (x / RX) ** 2 - ((y - CY) / RY) ** 2))
+
+
+def _gorro(m, p):
+    c, y = p.color_gorro, CY + .088
+    copa = lambda alto, r=.163, mat=TELA, tinte=c, base=y: m.torno(0, base, -.004, curva([(r, 0), (r * 1.01, alto * .35), (r * .86, alto * .78), (r * .45, alto * .98), (0, alto)]), tinte, mat, n=20)
+    cinta = lambda tinte, alto=.018, r=.167, mat=TELA, base=y: m.torno(0, base, -.004, [(r - .01, -alto), (r, -alto), (r, alto), (r - .01, alto)], tinte, mat, n=20)
+    ala = lambda r, tinte=c, mat=TELA, base=y, cae=.0: m.torno(0, base, -.004, curva([(.15, .012), (r * .8, .008 - cae * .4), (r, -cae), (r * .98, -.012 - cae), (.15, -.006)]), tinte, mat, n=22)
+    visera = lambda tinte, mat=BARNIZ, base=y: m.bola(0, base - .012, .115, .115, .016, .10, tinte, mat, (14, 0, 0))
+    g = p.gorro
+    if g == "boina":
+        m.bola(.02, y + .045, -.01, .195, .062, .185, c, TELA, (0, 0, -9))
+        cinta(oscuro(c, .3), .016)
     elif g == "lana":
-        poli(c, [(-126, -930), (-118, -1030), (0, -1082), (118, -1030), (126, -930)], k, 8, True)
-        forma(c, caja(-128, -962, 256, 48, 20), claro(k, .15), 8)
-    elif g == "boina":
-        poli(c, [(-122, -940), (-160, -1010), (-60, -1072), (90, -1060), (146, -990), (122, -936)], k, 8, True)
-        forma(c, caja(-120, -962, 240, 30, 12), oscuro(k, .3), 7)
-    elif g == "casco_hierro":
-        poli(c, [(-122, -940), (-112, -1040), (0, -1104), (112, -1040), (122, -940)], k, 8, True)
-        linea(c, [(0, -1078), (0, -960)], 8)
-        poli(c, [(-168, -930), (-120, -968), (120, -968), (168, -930), (0, -950)], claro(k, .12), 8)
-        linea(c, [(-80, -1010), (-60, -1040)], 6, 0xF7FAFC)
+        copa(.155)
+        cinta(claro(c, .1), .032, .172)
+        m.bola(0, y + .165, 0, .036, tinte=claro(c, .2), mat=HOJA)
+    elif g == "casco_hierro":  # morrión español
+        copa(.17, mat=METAL)
+        m.torno(0, y, 0, curva([(.15, .02), (.22, -.012), (.262, .035)]), c, METAL, fondo=1.12)
+        m.bola(0, y + .13, 0, .016, .10, .155, c, METAL)
     elif g == "cintillo":
-        poli(c, [(-122, -972), (0, -958), (122, -972), (124, -934), (0, -920), (-124, -934)], k, 7)
-        for x in (-80, -40, 0, 40, 80):
-            linea(c, [(x - 9, -944), (x, -956), (x + 9, -944)], 4, claro(k, .7) if k != 0xE9E2D0 else 0xB5352C)
+        cinta(c, .020, .164, base=y - .008)
+    elif g == "fedora":
+        copa(.145)
+        ala(.235, cae=.004)
+        cinta(NEGRO, .02, .168, base=y + .03)
     elif g == "bicornio":
-        poli(c, [(-206, -948), (-150, -1030), (0, -1108), (150, -1030), (206, -948), (0, -972)], k, 9, True)
-        linea(c, [(-180, -962), (-120, -1022), (0, -1076), (120, -1022), (180, -962)], 7, 0xE9B949, True)
-        forma(c, circulo(62, -1010, 20), 0xB5352C, 5)
-    elif g == "morrion":
-        poli(c, [(-114, -950), (-122, -1120), (122, -1120), (114, -950)], k, 9)
-        linea(c, [(-116, -1104), (116, -1104)], 9, 0xE9E2D0)
-        forma(c, circulo(0, -1036, 30), 0xE9B949, 6)
-        poli(c, [(-10, -1118), (10, -1118), (14, -1176), (-14, -1176)], p.detalle, 6)
-        poli(c, [(-114, -950), (114, -950), (86, -912), (0, -902), (-86, -912)], 0x0C0D12, 7)
-    elif g in ("sombrero_paja", "fedora"):
-        ancho = 218 if g == "sombrero_paja" else 176
-        poli(c, [(-108, -960), (-96, -1080), (-30, -1096), (0, -1078), (30, -1096), (96, -1080), (108, -960)], k, 8, True)
-        forma(c, caja(-110, -988, 220, 34, 6), oscuro(k, .45), 6)
-        poli(c, [(-ancho, -952), (-110, -980), (110, -980), (ancho, -952), (90, -924), (-90, -924)], k, 8, True)
+        m.bola(0, y + .075, 0, .285, .135, .075, c, TELA, desde=-40)
+        copa(.13)
+        m.bola(.07, y + .10, .072, .03, tinte=p.detalle, mat=TELA)
+    elif g == "morrion":  # chacó de los soldados de la Independencia
+        m.torno(0, y - .01, -.004, [(.158, 0), (.150, .13), (.172, .235), (.165, .245), (0, .245)], c, BARNIZ, n=20)
+        cinta(0xE9B949, .012, .160, METAL)
+        visera(c)
+        m.bola(0, y + .12, .150, .034, .042, .014, 0xE9B949, METAL)
+        m.capsula((0, y + .24, .13), (0, y + .33, .12), .022, .028, p.detalle, HOJA)
+    elif g == "sombrero_paja":
+        copa(.125, mat=HOJA)
+        ala(.255, mat=HOJA, cae=-.004)
+        cinta(p.detalle, .02, .168, base=y + .025)
+    elif g == "quepis":
+        m.torno(0, y - .005, -.004, [(.160, 0), (.152, .105), (.145, .118), (0, .112)], c, TELA, n=20)
+        cinta(p.detalle, .016, .163)
+        visera(NEGRO)
+    elif g == "gorra_marinero":
+        m.torno(0, y, -.004, curva([(.155, 0), (.158, .04), (.205, .075), (.19, .098), (0, .102)]), 0xE9E5DA, TELA, n=20)
+        cinta(c, .024, .162)
+    elif g == "gorra_marina":
+        m.torno(0, y, -.004, curva([(.155, 0), (.160, .045), (.205, .085), (.185, .11), (0, .112)]), c, TELA, n=20)
+        cinta(NEGRO, .022, .164)
+        visera(NEGRO)
+        m.bola(0, y + .035, .168, .026, .026, .012, 0xE9B949, METAL)
     elif g == "bombin":
-        poli(c, [(-112, -950), (-112, -1060), (0, -1116), (112, -1060), (112, -950)], k, 8, True)
-        poli(c, [(-158, -962), (0, -978), (158, -962), (120, -926), (-120, -926)], k, 8, True)
+        copa(.155)
+        ala(.225, cae=-.012)
+        cinta(NEGRO, .016, .167, base=y + .022)
     elif g == "jockey":
-        poli(c, [(-128, -938), (-138, -1010), (-40, -1066), (90, -1050), (134, -980), (126, -938)], k, 8, True)
-        poli(c, [(-70, -950), (124, -950), (150, -912), (-30, -912)], oscuro(k, .25), 7, True)
+        copa(.105)
+        visera(c, TELA)
     elif g in ("casco", "casco_lampara"):
-        poli(c, [(-128, -946), (-120, -1050), (0, -1108), (120, -1050), (128, -946)], k, 8, True)
-        linea(c, [(-34, -1088), (-40, -966)], 6, oscuro(k, .3))
-        linea(c, [(34, -1088), (40, -966)], 6, oscuro(k, .3))
-        forma(c, caja(-146, -966, 292, 32, 14), claro(k, .15), 8)
+        copa(.15, .175, BARNIZ)
+        ala(.212, mat=BARNIZ, cae=.006)
+        m.bola(0, y + .085, 0, .022, .085, .16, claro(c, .15), BARNIZ)
         if g == "casco_lampara":
-            forma(c, circulo(0, -1016, 32), 0x3A3D45, 7)
-            forma(c, circulo(0, -1016, 19), 0xFFF6C8, 5)
+            m.tubo((0, y + .06, .165), (0, y + .055, .205), .034, tinte=0x22242A, mat=METAL)
+            m.bola(0, y + .055, .206, .028, .028, .010, 0xFFF1C8, brillo=5.)
 
 
-def _cara(c, p, cara, habla, parpadeo, mira):
-    giro, sube, boca, abre = CARAS[cara]
+def _cabeza(p, cara):
+    m = Malla()
+    m.bola(0, CY, 0, RX, RY, RZ, p.piel, n=28)
+    m.bola(0, CY - .03, RZ - .004, .020, .026, .022, claro(p.piel, .05), n=12)
     for s in (-1, 1):
-        x = s * 42
-        if parpadeo:
-            linea(c, [(x - 24, -872), (x, -864), (x + 24, -872)], 7, curvo=True)
-        else:
-            forma(c, circulo(x, -875, 26, 25 * abre), 0xFFFDF6, 6)
-            relleno(c, circulo(x + 9 * mira, -874, 11), 0x17130F)
-            relleno(c, circulo(x + 9 * mira + 4, -879, 4), 0xFFFFFF)
-            if abre < .9:
-                linea(c, [(x - s * 27, -890), (x + s * 26, -897)], 7)
-        linea(c, [(x - s * 24, -918 + sube + giro), (x + s * 27, -920 + sube - giro * .6)], 12, p.pelo | 0xFF000000)
-        linea(c, [(x - 14, -842), (x + 14, -841)], 3, oscuro(p.piel, .45))
-    linea(c, [(2, -872), (15, -836), (-4, -830)], 6)
-    if p.arrugas:
-        linea(c, [(-46, -948), (0, -953), (46, -948)], 4, oscuro(p.piel, .5), True)
-        for s in (-1, 1):
-            linea(c, [(s * 34, -826), (s * 48, -806)], 4, oscuro(p.piel, .5))
-    if p.barba == "sombra":
-        relleno(c, circulo(0, -795, 74, 42), p.pelo, 60)
-    if habla > .12:
-        alto = 6 + 24 * habla
-        b = circulo(0, -796, 25 + 5 * habla, alto)
-        forma(c, b, 0x5A1D1D, 6)
-        c.save()
-        c.clipPath(b, skia.ClipOp.kIntersect, True)
-        relleno(c, caja(-30, -800 - alto, 60, alto * .75), 0xFFFDF6)
-        relleno(c, circulo(0, -796 + alto, 20, alto * .6), 0xC4574F)
-        c.restore()
+        m.bola(s * (RX - .002), CY - .012, -.008, .018, .034, .024, p.piel, n=10)
+    if p.peinado != "calvo":
+        m.bola(0, CY + .012, -.018, RX + .012, RY + .010, RZ + .010, p.pelo, HOJA, (-26, 0, 0), desde=8, n=34)
+        m.bola(0, CY + .01, -.055, RX + .008, RY * .86, RZ * .80, p.pelo, HOJA, n=22)
+        if p.peinado == "raya":
+            m.bola(-.05, CY + .150, .055, .10, .042, .075, p.pelo, HOJA, (0, 0, 16))
+        if p.peinado == "largo":
+            m.torno(0, 0, -.050, curva([(.10, -.10), (.150, -.07), (.158, .05), (.158, .17), (.13, .24)]), p.pelo, HOJA, fondo=.62)
+        if p.peinado == "moño":
+            m.bola(0, CY + .17, -.085, .066, tinte=p.pelo, mat=HOJA)
     else:
-        linea(c, [(-30, -799 - boca * .5), (0, -799 + boca), (30, -799 - boca * .5)], 7, curvo=True)
-    if p.barba == "bigote":
-        poli(c, [(0, -824), (26, -826), (52, -806), (30, -806), (0, -812), (-30, -806), (-52, -806), (-26, -826)], p.pelo, 5, True)
-
-
-def _cabeza(c, p, cara, habla, parpadeo, mira):
-    if p.peinado == "largo":
-        poli(c, [(-128, -900), (0, -1030), (128, -900), (126, -730), (-126, -730)], p.pelo, 8, True)
-    elif p.peinado == "moño" and not p.gorro:
-        forma(c, circulo(0, -1062, 52), p.pelo, 8)
-    for s in (-1, 1):
-        forma(c, circulo(s * 113, -866, 20, 27), p.piel, 7)
-    cabeza = camino([(-112, -960), (0, -1024), (112, -960), (126, -860), (78, -752), (0, -730), (-78, -752), (-126, -860)], curvo=True)
+        m.bola(0, CY - .02, -.045, RX + .008, .055, RZ * .84, p.pelo, HOJA)
+    if p.gorro:  # algo echado hacia atrás, para que se vea la cara
+        g = Malla()
+        _gorro(g, p)
+        m.sumar(g, mover(0, CY, 0) @ girar(x=-7) @ mover(0, -CY, 0))
+    pelo = p.pelo if p.pelo != p.piel else oscuro(p.pelo)
     if p.barba == "barba":
-        relleno(c, cabeza, p.piel)
-        c.save()
-        c.clipPath(cabeza, skia.ClipOp.kIntersect, True)
-        relleno(c, camino([(-130, -850), (-84, -838), (-52, -822), (0, -830), (52, -822), (84, -838), (130, -850), (130, -700), (-130, -700)]), p.pelo)
-        relleno(c, circulo(0, -797, 36, 20), oscuro(p.piel, .15))
-        c.restore()
-        trazo(c, cabeza, 9)
-    else:
-        forma(c, cabeza, p.piel, 9, camino([(-140, -1030), (-88, -1030), (-70, -730), (-140, -730)], curvo=True))
-    if p.peinado != "calvo" and p.gorro in ("", "cintillo"):
-        dx = 34 if p.peinado == "raya" else 0
-        poli(c, [(-122, -880), (-126, -985), (-50, -1046), (60, -1040), (126, -980), (120, -880), (98, -925), (30 + dx, -950),
-                 (-20 + dx, -968), (-70, -935), (-100, -915)], p.pelo, 8, True)
-    else:
+        m.bola(0, CY - .118, .040, .112, .088, .118, pelo, HOJA)
         for s in (-1, 1):
-            poli(c, [(s * 119, -925), (s * 96, -925), (s * 102, -855), (s * 121, -855)], p.pelo, 6)
-    _cara(c, p, cara, habla, parpadeo, mira)
-    _gorro(c, p)
+            m.capsula((s * .128, CY + .0, .055), (s * .085, CY - .10, .098), .030, .034, pelo, HOJA)
+    if p.barba in ("bigote", "barba"):
+        for s in (-1, 1):
+            m.capsula((s * .006, CY - .064, RZ - .006), (s * .056, CY - .076, RZ - .028), .016, .009, pelo, HOJA)
+    if p.barba == "sombra":
+        m.bola(0, CY - .083, .012, .125, .088, .134, oscuro(p.piel, .38))
+    giro, alto, _, _ = CARAS[cara]
+    for s in (-1, 1):
+        y = CY + .063 + alto
+        d, z = .026 * math.tan(math.radians(giro)), _cara_z(.056, y)
+        m.capsula((s * .034, y - d, z + .006), (s * .080, y + d, _cara_z(.080, y) + .004), .0074, .0060, oscuro(pelo, .2), n=10)
+        if p.arrugas:
+            m.capsula((s * .045, CY + .000, _cara_z(.045, CY)), (s * .078, CY - .006, _cara_z(.078, CY)), .0035, tinte=oscuro(p.piel, .3), n=6)
+    return m
 
 
-def persona(c, p, x, y, escala, t, gesto="quieto", cara="serio", mira=0., habla=0., fase=0., lleva=None):
-    """Dibuja a alguien de pie en (x, y). Mide unas 1050 unidades de alto por `escala`. `lleva` es una función que dibuja en la mano."""
-    hi, ci, hd, cd = GESTOS[gesto](t + fase)
-    if lleva and gesto == "quieto":
-        hd, cd = 30, 70
-    escala *= p.talla
-    resp, anda = math.sin(t * 2.1 + fase), math.sin(t * 7 + fase) if gesto == "camina" else 0
-    ladeo = {"trabaja": 5 + 3 * math.sin((t + fase) * 5), "abatido": 1.5}.get(gesto, 0)
-    relleno(c, circulo(x, y + 4, 190 * escala, 26 * escala), 0x000000, 70)
-    with en(c, x, y, escala, ladeo + .5 * math.sin(t * 1.3 + fase)):
-        desnudas = p.corte == "vestido" or p.pantalon == p.piel
-        for s in (-1, 1):
-            with en(c, 0, -430 - 12 * abs(anda), 1, 13 * anda * s):
-                with en(c, 0, 430):
-                    if desnudas:
-                        poli(c, [(s * 26, -430), (s * 82, -430), (s * 72, -28), (s * 32, -28)], p.piel, 8)
-                    else:
-                        poli(c, [(s * 12, -430), (s * 92, -430), (s * 80, -28), (s * 22, -28)], p.pantalon, 8,
-                             sombra=caja(12 if s > 0 else -92, -440, 24, 430))
-                    alto = -150 if p.corte in ("casaca", "peto") else -34
-                    poli(c, [(s * 18, alto), (s * 84, alto), (s * 84, -20), (s * 112, 2), (s * 16, 2)], p.calzado, 7)
-        with en(c, 0, resp * 4 + (14 if gesto == "abatido" else 0)):
-            forma(c, caja(-34, -790, 68, 90), oscuro(p.piel, .12), 8)
-            brazos = [(hi, lambda: _brazo(c, -1, hi + 1.5 * resp, ci, p, None)), (hd, lambda: _brazo(c, 1, hd - 1.5 * resp, cd, p, lleva))]
-            for a, f in brazos:
-                if a > 70:
-                    f()
-            _torso(c, p)
-            if p.bufanda is not None:
-                poli(c, [(-72, -770), (72, -770), (80, -712), (-80, -712)], p.bufanda, 7, True)
-                poli(c, [(18, -725), (66, -725), (72, -590), (26, -585)], p.bufanda, 7)
-            for a, f in brazos:
-                if a <= 70:
-                    f()
-            cabeceo = 1.6 * math.sin(t * 1.7 + fase) + (2.2 * math.sin(t * 9) if habla > .2 else 0) + (7 if gesto == "abatido" else 0)
-            with en(c, 0, -780, 1, cabeceo):
-                with en(c, 0, 780):
-                    _cabeza(c, p, cara, habla, (t + fase) % 3.4 < .13, mira)
+def _ojos(cara):
+    m = Malla()
+    a = CARAS[cara][3]
+    for s in (-1, 1):
+        z = _cara_z(.053, CY + .022)
+        m.bola(s * .053, 0, z + .001, .0125, .0195 * a, .007, NEGRO, BARNIZ, (0, s * 16, 0), n=18)
+        m.bola(s * .053 + .004, .007 * a, z + .0068, .0036, tinte=0xFFFFFF, brillo=.35, n=6)
+    return m
+
+
+def _boca(cara):
+    """Un trazo que se curva con el ánimo. Al hablar se abre."""
+    m, c = Malla(), CARAS[cara][2]
+    pts = []
+    for i in range(9):
+        x = (i / 4 - 1) * .032
+        pts.append((x, c * .017 * ((x / .032) ** 2 - .5), _cara_z(x, CY - .096) + .003))
+    for a, b in zip(pts, pts[1:]):
+        m.capsula(a, b, .0052, tinte=0x3A1512, n=8)
+    return m
+
+
+_BOCA_ABIERTA = Malla().bola(0, 0, RZ * .80 + .006, .021, .020, .012, 0x260B0A, n=12)
+
+
+@lru_cache(64)
+def _partes(p, cara):
+    return _torso(p), _pierna(p), _brazo_alto(p), _brazo_bajo(p), _cabeza(p, cara), _ojos(cara), _boca(cara)
+
+
+def persona(p, sitio, t, gesto="quieto", cara="serio", mira=0., habla=0., fase=0., lleva=None, paso=0.):
+    """Piezas para dibujar a alguien de pie en `sitio` (matriz). `mira` gira la cabeza en grados y `lleva` es una malla para la mano."""
+    torso, pierna, alto, bajo, cabeza, ojos, boca = _partes(p, cara)
+    izq, der, inclina, agacha = GESTOS[gesto](t + fase)
+    largo = p.corte in ("levita", "bata", "tunica", "vestido", "casaca")  # con ropa larga, las piernas no pueden atravesarla
+    inclina *= .35 if largo else 1
+    if lleva is not None and gesto in ("quieto", "camina", "abatido"):
+        der = (14, 26, 68, 4)
+    aire = _S((t + fase) * 1.7)
+    anda = (13 if largo else 26) * _S((t + fase) * 6) if gesto == "camina" else 0
+    raiz = sitio @ escalar(p.talla) @ mover(0, .012 * abs(_S((t + fase) * 6)) if anda else 0, 0)
+    tronco = raiz @ mover(0, .76, 0) @ girar(x=inclina, y=3 * _S(t * .7 + fase)) @ mover(0, -.76, 0) @ escalar(1, 1 + .004 * aire, 1 + .012 * aire)
+    r = [Nodo(torso, tronco, True)]
+    for s in (-1, 1):
+        r.append(Nodo(pierna, raiz @ mover(s * .092, .78, 0) @ girar(x=s * anda), True))
+    ancho = .196
+    for s, (sep, frente, codo, centro) in ((-1, izq), (1, der)):
+        hombro = tronco @ mover(s * ancho, 1.302, 0) @ girar(z=s * sep) @ girar(x=-frente)
+        ante = hombro @ mover(0, -.27, 0) @ girar(y=-s * centro) @ girar(x=-codo)
+        r += [Nodo(alto, hombro, True), Nodo(bajo, ante, True)]
+        if s == 1 and lleva is not None:
+            mano = (ante @ mover(0, -.27, .01))[:3, 3]
+            giro = sitio.copy()
+            giro[:3, 3] = mano
+            r.append(Nodo(lleva, giro))
+    c = tronco @ mover(0, 1.45, 0) @ girar(y=mira, x=agacha + 1.2 * aire)
+    guiño = .1 if (t + fase * 1.3) % 3.7 < .13 else 1.
+    r += [Nodo(cabeza, c, True), Nodo(ojos, c @ mover(0, CY + .022, 0) @ escalar(1, guiño, 1), True)]
+    r.append(Nodo(_BOCA_ABIERTA, c @ mover(0, CY - .096, .024) @ escalar(1, .25 + habla, 1)) if habla > .12 else Nodo(boca, c @ mover(0, CY - .096, 0)))
+    return r
+
+
+def altura(p):
+    """Hasta dónde llega, con sombrero."""
+    return (ALTO + (.30 if p.gorro == "morrion" else .08 if p.gorro and p.gorro != "cintillo" else .02)) * p.talla
