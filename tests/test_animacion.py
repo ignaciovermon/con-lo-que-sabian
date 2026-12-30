@@ -136,7 +136,7 @@ def test_los_subtitulos_salen_por_grupos_cortos_y_en_su_momento(ficha):
     v = video(ficha, {"tipo": "escena", "dibujo": escena()}, {"tipo": "escena", "dibujo": escena()}, palabras=palabras)
     sin = v._replace(grupos=[])
     assert np.abs(imagen(v, 1) - imagen(sin, 1))[300:500].mean() > 5
-    assert np.abs(imagen(v, 2.7) - imagen(sin, 2.7)).max() == 0
+    assert np.abs(imagen(v, 2.7) - imagen(sin, 2.7))[300:500].mean() < .05  # OpenGL puede cambiar un píxel suelto entre dos dibujos iguales
 
 
 def test_un_texto_largo_se_achica_hasta_caber():

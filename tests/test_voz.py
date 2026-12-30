@@ -46,6 +46,13 @@ def test_una_frase_que_se_alarga_o_se_corta_se_repite(molde, monkeypatch):
     assert voz.narrar([frase])[2][0][1] == pytest.approx(1.8, abs=.05) and vistos == [0, 1, 2]
 
 
+def test_la_pregunta_final_se_dice_rapido_y_vale_a_la_primera(molde, monkeypatch):
+    vistos = []
+    monkeypatch.setattr(voz, "decir_molde", lambda t, n: (vistos.append(n), (tono(.85), HZ))[1])
+    voz.narrar(["¿Qué habrías hecho tú?"])
+    assert vistos == [0]
+
+
 def test_si_la_voz_nueva_falla_todo_el_video_usa_la_de_siempre(molde, kokoro, monkeypatch):
     def decir(t, n):
         if t == "dos":

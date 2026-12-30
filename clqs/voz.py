@@ -78,7 +78,7 @@ def _con_molde(texto):
     """A veces este modelo repite o corta una frase: se nota en lo que dura, y se vuelve a pedir."""
     for n in range(INTENTOS):
         s, hz = decir_molde(texto, n)
-        if .035 <= len(s) / hz / (len(texto) + 6) <= .13:
+        if .027 <= len(s) / hz / (len(texto) + 6) <= .13:
             return _acelerar(s, hz), hz
         log.warning("Voz: %.1f s para %r, la repito", len(s) / hz, texto)
     raise RuntimeError(f"La voz nueva no dice bien: {texto!r}")
