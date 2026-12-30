@@ -1,4 +1,4 @@
-name: Sincronizar TikTok
+name: Sincronizar redes
 on:
   workflow_dispatch:
     inputs:

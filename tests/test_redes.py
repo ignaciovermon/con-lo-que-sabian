@@ -3,7 +3,7 @@ import json
 import pytest
 
 from clqs.red import ErrorRed
-from clqs.redes import PublicacionDudosa, instagram, tiktok, youtube
+from clqs.redes import PublicacionDudosa, buffer as modulo_buffer, facebook, instagram, tiktok, youtube
 
 
 class R:
@@ -133,8 +133,8 @@ def estado_post(estado, error=None):
 @pytest.fixture
 def buffer(monkeypatch):
     monkeypatch.setenv("BUFFER_API_KEY", "SECRETA")
-    monkeypatch.setattr(tiktok.time, "sleep", lambda s: None)
-    return lambda *r: guiado(monkeypatch, tiktok, *r)
+    monkeypatch.setattr(modulo_buffer.time, "sleep", lambda s: None)
+    return lambda *r: guiado(monkeypatch, modulo_buffer, *r)
 
 
 def test_tiktok_sube_el_archivo_y_espera_la_confirmacion(buffer, video):
@@ -187,7 +187,20 @@ def test_tiktok_error_de_la_consulta(buffer):
 
 def test_tiktok_comprobar_dice_la_cuenta(buffer):
     buffer(CUENTA, CANALES)
-    assert tiktok.comprobar() == "cuenta @ysichile, por Buffer"
+    assert tiktok.comprobar() == "cuenta ysichile, por Buffer"
+
+
+def test_facebook_publica_un_reel_solo_en_la_pagina_del_canal(buffer, video):
+    pagina = {"id": "fb", "name": "¿Y si? Chile", "displayName": None, "service": "facebook"}
+    otra = {"id": "z", "name": "Otro negocio", "displayName": "Otro negocio", "service": "facebook"}
+    l = buffer(CUENTA, g(channels=[otra, pagina]), ARCHIVO, CREADO, estado_post("sent"))
+    assert facebook.subir(video, "Título", "texto", []) == "p1"
+    e = l[3][2]["json"]["variables"]["input"]
+    assert e["channelId"] == "fb" and e["metadata"] == {"facebook": {"type": "reel"}}
+    l = buffer(CUENTA, g(channels=[otra]))
+    with pytest.raises(ErrorRed, match="Facebook"):
+        facebook.subir(video, "t", "d", [])
+    assert len(l) == 2
 
 
 def test_instagram_cuenta_los_comentarios_que_dice_tener(monkeypatch):

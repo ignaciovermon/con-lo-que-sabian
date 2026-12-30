@@ -18,14 +18,15 @@ from typing import Any, Callable
 from . import animacion, datos, montaje, telegram, turno
 from .datos import CONFIG, ahora, horas_desde
 from .red import ErrorRed, limpiar
-from .redes import PublicacionDudosa, instagram, tiktok, youtube
+from .redes import PublicacionDudosa, facebook, instagram, tiktok, youtube
 from .validar import validar
 from .votos import contar, elegir_rama
 
 log = logging.getLogger("clqs")
-SEO = {"youtube": "shorts", "instagram": "reels", "tiktok": "tiktok"}
+SEO = {"youtube": "shorts", "instagram": "reels", "tiktok": "tiktok", "facebook": "reels"}
 SIN_ID = ("en_curso", "dudoso")
-FALLOS_TIKTOK = 3  # después de tantos intentos se entrega el archivo
+POR_BUFFER = ("tiktok", "facebook")  # si fallan, sincronizar() las pone al día
+MAX_FALLOS = 3  # después de tantos intentos se entrega el archivo
 AVISO_IA = "Guion y voz hechos con ayuda de IA. Los dibujos animados son una recreación, no imágenes reales."
 
 
@@ -67,8 +68,8 @@ class Servicios:
 
     def __post_init__(self):
         if self.redes is None:
-            todas = {"youtube": youtube, "instagram": instagram, "tiktok": tiktok}
-            self.redes = {r: todas[r] for r in CONFIG["redes"] if r != "tiktok" or os.environ.get("BUFFER_API_KEY")}
+            todas = {"youtube": youtube, "instagram": instagram, "tiktok": tiktok, "facebook": facebook}
+            self.redes = {r: todas[r] for r in CONFIG["redes"] if r not in POR_BUFFER or os.environ.get("BUFFER_API_KEY")}
 
 
 def _guardar(s, estado, mensaje):
@@ -305,8 +306,8 @@ def _publicada(pieza):
 
 
 def _entregada(red, p):
-    """De un TikTok pendiente se ocupa sincronizar(), sin gastar el turno de un video nuevo."""
-    return red == "tiktok" and p["telegram"]
+    """De un TikTok o Facebook pendiente se ocupa sincronizar(), sin gastar el turno de un video nuevo."""
+    return red in POR_BUFFER and p["telegram"]
 
 
 def _incompleta(s, e):
@@ -359,7 +360,7 @@ def publicar(s):
     try:
         sincronizar(s)
     except Exception as e:  # lo pendiente de TikTok nunca frena el video de hoy
-        s.bot.enviar(f"No pude poner TikTok al día: {limpiar(repr(e))[:300]}")
+        s.bot.enviar(f"No pude poner TikTok y Facebook al día: {limpiar(repr(e))[:300]}")
     if not _publicar(s):
         return
     turno.anotar("publicar")
@@ -409,9 +410,9 @@ def _subir(s, estado, id_, p, red, video, c):
     except (ErrorRed, KeyError, ValueError) as err:
         del p["ids"][red]
         r = f"{red}: falló, {limpiar(repr(err))[:300]}. "
-        if red == "tiktok":
-            p["fallos_tiktok"] = p.get("fallos_tiktok", 0) + 1
-            r += "No lo subas a mano: lo reintento solo." if p["fallos_tiktok"] < FALLOS_TIKTOK else "Ya no insisto: súbelo a mano."
+        if red in POR_BUFFER:
+            p[f"fallos_{red}"] = p.get(f"fallos_{red}", 0) + 1
+            r += "No lo subas a mano: lo reintento solo." if p[f"fallos_{red}"] < MAX_FALLOS else "Ya no insisto: súbelo a mano."
         else:
             r += "Para reintentar hoy, vuelve a lanzar la tarea Publicar."
     _guardar(s, estado, f"{id_} {p['parte']}: {red} {'listo' if red in p['ids'] else 'falló'}")
@@ -419,26 +420,32 @@ def _subir(s, estado, id_, p, red, video, c):
 
 
 def sincronizar(s, maximo=None):
-    """Sube a TikTok, en orden, lo que ya salió en las otras redes y falta ahí. Devuelve False si algo no salió."""
-    if "tiktok" not in s.redes:
-        return True
+    """Sube a TikTok y Facebook, en orden, lo que ya salió en las otras redes y falta ahí. Devuelve False si algo no salió."""
     estado, fichas = datos.leer_estado(), datos.fichas()
+    redes, caidas = [r for r in POR_BUFFER if r in s.redes], set()
+
+    def pendientes(p):
+        return [r for r in redes if r not in p["ids"] and r not in caidas and p.get(f"fallos_{r}", 0) < MAX_FALLOS]
     faltan = sorted(((p["fecha"], id_, p) for id_, e in estado["episodios"].items() for p in e["piezas"]
-                     if _publicada(p) and "tiktok" not in p["ids"] and p.get("fallos_tiktok", 0) < FALLOS_TIKTOK), key=lambda x: x[0])
+                     if _publicada(p) and pendientes(p)), key=lambda x: x[0])
     for _, id_, p in faltan[:maximo]:
+        if not pendientes(p):
+            continue
         ep, ficha = datos.episodio(id_), fichas[id_]
-        video = datos.RAIZ / "salida" / f"{id_}-{p['parte']}.mp4"
+        video, resultado, entregar = datos.RAIZ / "salida" / f"{id_}-{p['parte']}.mp4", [], False
         if not video.exists():
             s.renderizar(ep, ficha, p, video)
-        c = copia(ep, ficha, p, "tiktok", None)
-        r = _subir(s, estado, id_, p, "tiktok", video, c)
-        s.bot.enviar(f"{ficha['titulo']}, {p['parte'].replace('_', ' ')}\n{r}")
-        if p["ids"].get("tiktok", "dudoso") in SIN_ID:
-            if p.get("fallos_tiktok", 0) >= FALLOS_TIKTOK:
-                s.bot.enviar_video(video, "Video para subir a mano a TikTok. Activa la etiqueta de contenido generado por IA.")
-                s.bot.enviar(f"{c['titulo']}\n\n{c['descripcion']}")
-            return False
-    return True
+        for red in pendientes(p):
+            resultado.append(_subir(s, estado, id_, p, red, video, copia(ep, ficha, p, red, None)))
+            if p["ids"].get(red, "dudoso") in SIN_ID:
+                caidas.add(red)  # con esa red no se insiste en esta tarea
+                entregar |= p.get(f"fallos_{red}", 0) >= MAX_FALLOS
+        s.bot.enviar(f"{ficha['titulo']}, {p['parte'].replace('_', ' ')}\n" + "\n".join(resultado))
+        if entregar:
+            c = copia(ep, ficha, p, "tiktok", None)
+            s.bot.enviar_video(video, "Video para subir a mano donde faltó. Activa la etiqueta de contenido generado por IA.")
+            s.bot.enviar(f"{c['titulo']}\n\n{c['descripcion']}")
+    return not caidas
 
 
 def _publicar_pieza(s, estado, id_, p):
@@ -458,7 +465,7 @@ def _publicar_pieza(s, estado, id_, p):
     for red, modulo in s.redes.items():
         if red in p["ids"] or _entregada(red, p):
             continue
-        resultado.append(_subir(s, estado, id_, p, red, video, copia(ep, ficha, p, red, enlace if red != "tiktok" else None)))
+        resultado.append(_subir(s, estado, id_, p, red, video, copia(ep, ficha, p, red, enlace if red not in POR_BUFFER else None)))
     if _publicada(p):
         e["estado"] = "parte_1_publicada" if p["parte"] == "parte_1" else "terminado"
         if id_ in estado.get("cola", []):

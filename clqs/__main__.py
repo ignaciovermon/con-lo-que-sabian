@@ -11,15 +11,15 @@ from .votos import elegir_rama
 
 def comprobar():
     """Prueba cada clave sin publicar nada."""
-    from .redes import instagram, tiktok, youtube
+    from .redes import facebook, instagram, tiktok, youtube
     pruebas = {
         "Telegram": lambda: telegram.enviar("Prueba de conexión correcta.") or "mensaje enviado",
         "YouTube": youtube.comprobar, "Instagram": instagram.comprobar,
         "Votos abiertos": lambda: "; ".join(flujo.votos_abiertos(flujo.Servicios())) or "ninguna votación abierta"}
     if os.environ.get("BUFFER_API_KEY"):
-        pruebas["TikTok"] = tiktok.comprobar
+        pruebas |= {"TikTok": tiktok.comprobar, "Facebook": facebook.comprobar}
     else:
-        print("SALTA  TikTok: falta el secreto BUFFER_API_KEY, el video llega por Telegram", flush=True)
+        print("SALTA  TikTok y Facebook: falta el secreto BUFFER_API_KEY, el video llega por Telegram", flush=True)
     bien = True
     for nombre, prueba in pruebas.items():
         try:

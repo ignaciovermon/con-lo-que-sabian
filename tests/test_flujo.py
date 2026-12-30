@@ -482,6 +482,27 @@ def test_ponerse_al_dia_respeta_el_maximo_y_usa_el_archivo_ya_publicado(s):
     assert len(tt.subidos) == 1 and not s.renders
 
 
+def test_ponerse_al_dia_tambien_sube_a_facebook_aunque_tiktok_falle(s):
+    tt = publicadas_sin_tiktok(s)
+    fb = s.redes["facebook"] = TikTok("facebook")
+    tt.fallo = ErrorRed("clave vencida", 401)
+    assert flujo.sincronizar(s) is False
+    piezas = datos.leer_estado()["episodios"][ID]["piezas"]
+    assert [p["ids"]["facebook"] for p in piezas] == ["facebook1", "facebook2"] and len(s.renders) == 2
+    assert [p.get("fallos_tiktok") for p in piezas] == [1, None]
+
+
+def test_si_facebook_falla_el_video_sale_en_las_demas_y_se_reintenta(s, tt):
+    fb = s.redes["facebook"] = TikTok("facebook")
+    aprobar_uno(s)
+    fb.fallo = ErrorRed("caído", 503)
+    flujo.publicar(s)
+    assert len(tt.subidos) == 1 and not s.bot.videos and "lo reintento solo" in s.bot.textos[-1]
+    fb.fallo = None
+    flujo.publicar(s)
+    assert len(fb.subidos) == 1 and len(tt.subidos) == 1
+
+
 def test_ponerse_al_dia_se_detiene_si_tiktok_falla(s):
     tt = publicadas_sin_tiktok(s)
     tt.fallo = ErrorRed("clave vencida", 401)
@@ -503,7 +524,7 @@ def test_tiktok_solo_se_usa_si_esta_la_clave(monkeypatch):
     monkeypatch.setenv("BUFFER_API_KEY", "")
     assert list(flujo.Servicios().redes) == ["youtube", "instagram"]
     monkeypatch.setenv("BUFFER_API_KEY", "x")
-    assert list(flujo.Servicios().redes) == ["youtube", "instagram", "tiktok"]
+    assert list(flujo.Servicios().redes) == ["youtube", "instagram", "tiktok", "facebook"]
 
 
 def test_votos_abiertos_muestra_lo_leido_en_cada_red(s):

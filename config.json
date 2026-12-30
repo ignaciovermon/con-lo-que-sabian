@@ -7,6 +7,6 @@
   "velocidad_voz": 0.98,
   "ritmo_molde": 1.0,
   "modelo_whisper": "small",
-  "redes": ["youtube", "instagram", "tiktok"],
+  "redes": ["youtube", "instagram", "tiktok", "facebook"],
   "api_instagram": "v25.0"
 }
