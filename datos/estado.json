@@ -172,6 +172,21 @@
           "telegram": true,
           "intentos": 1,
           "duracion": 43.0
+        },
+        {
+          "parte": "parte_2_real",
+          "apertura": "ganadora",
+          "votos": {
+            "A": 1,
+            "B": 0
+          },
+          "fecha": "2026-12-30T20:11:30+00:00",
+          "ids": {
+            "youtube": "en_curso"
+          },
+          "telegram": false,
+          "intentos": 1,
+          "duracion": 39.8
         }
       ],
       "huella": "bf79ffe7cb15"
