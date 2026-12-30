@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 
 from . import datos
 
-PREPARAR_DESDE = 8  # hora de Chile
+DESDE = {"preparar": 8, "reporte": 9}  # hora de Chile, una vez al día
 PUBLICAR = (12, 16, 20)  # un video desde cada una de estas horas
 SEPARACION = timedelta(minutes=90)  # si varios intentos llegan juntos, los videos no salen pegados
 
@@ -42,8 +42,8 @@ def hay_trabajo(estado, momento):
 
 def toca(tarea, momento):
     estado = datos.leer_estado()
-    if tarea == "preparar":
-        return _hora(momento) >= PREPARAR_DESDE and estado.get("hechas", {}).get(tarea) != dia(momento)
+    if tarea in DESDE:
+        return _hora(momento) >= DESDE[tarea] and estado.get("hechas", {}).get(tarea) != dia(momento)
     hechas = _publicaciones(estado, momento)
     return (len(hechas) < sum(h <= _hora(momento) for h in PUBLICAR)
             and all(momento - f >= SEPARACION for f in hechas) and hay_trabajo(estado, momento))

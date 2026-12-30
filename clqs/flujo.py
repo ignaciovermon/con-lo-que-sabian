@@ -15,7 +15,7 @@ from datetime import date, timedelta
 from statistics import median
 from typing import Any, Callable
 
-from . import animacion, datos, montaje, telegram, turno
+from . import animacion, datos, montaje, reporte as diario, telegram, turno
 from .datos import CONFIG, ahora, horas_desde
 from .red import ErrorRed, limpiar
 from .redes import PublicacionDudosa, facebook, instagram, tiktok, youtube
@@ -528,6 +528,11 @@ def semanal(s):
     datos.guardar("datos/metricas.json", historial)
     s.persistir(f"Métricas {hoy}")
     s.bot.enviar("\n".join(lineas))
+
+
+def reporte(s):
+    """Reporte diario de seguidores, likes y compartidos."""
+    diario.reporte(s, SIN_ID)
 
 
 # ---------- YouTube largo ----------

@@ -1,11 +1,14 @@
 """YouTube Data API v3 y YouTube Analytics API. Ambas gratuitas."""
+import logging
 import os
 import re
+from datetime import date
 from functools import lru_cache
 
 from . import PublicacionDudosa
 from ..red import ErrorRed, pedir
 
+log = logging.getLogger("clqs")
 API = "https://www.googleapis.com/youtube/v3"
 LIMITE = 4500
 
@@ -70,6 +73,33 @@ def metricas(ids, desde, hasta):
         "ids": "channel==MINE", "startDate": desde, "endDate": hasta, "dimensions": "video", "filters": "video==" + ",".join(ids),
         "metrics": "views,averageViewDuration,averageViewPercentage,subscribersGained"}).json()
     return {f[0]: dict(zip(("vistas", "segundos", "porcentaje", "seguidores"), f[1:])) for f in d.get("rows", [])}
+
+
+def seguidores():
+    """YouTube redondea a 3 cifras a partir de 1.000 suscriptores."""
+    d = pedir("GET", f"{API}/channels", headers=_cab(), params={"part": "statistics", "mine": "true"}).json()
+    return int(d["items"][0]["statistics"]["subscriberCount"])
+
+
+def numeros(ids):
+    r = {}
+    for n in range(0, len(ids), 50):
+        d = pedir("GET", f"{API}/videos", headers=_cab(), params={"part": "statistics", "id": ",".join(ids[n:n + 50])}).json()
+        for v in d.get("items", []):
+            e = v["statistics"]
+            r[v["id"]] = {"vistas": int(e.get("viewCount", 0)), "likes": int(e["likeCount"]) if "likeCount" in e else None, "compartidos": None}
+    # Los compartidos solo están en Analytics, que tarda 2 o 3 días
+    try:
+        d = pedir("GET", "https://youtubeanalytics.googleapis.com/v2/reports", headers=_cab(), params={
+            "ids": "channel==MINE", "startDate": "2026-12-01", "endDate": date.today().isoformat(), "dimensions": "video",
+            "filters": "video==" + ",".join(ids), "metrics": "views,shares"}).json()
+    except ErrorRed as e:
+        log.warning("YouTube, compartidos: %s", e)
+        d = {}
+    for video, _, compartidos in d.get("rows") or []:
+        if video in r:
+            r[video]["compartidos"] = compartidos
+    return r
 
 
 def comprobar():

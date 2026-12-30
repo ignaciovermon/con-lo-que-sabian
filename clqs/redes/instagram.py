@@ -68,6 +68,30 @@ def metricas(ids, desde, hasta):
     return r
 
 
+def seguidores():
+    return pedir("GET", f"{API}/{_usuario()}", headers=_cab(), params={"fields": "followers_count"}).json()["followers_count"]
+
+
+def seguidores_pagina():
+    """De la página de Facebook del canal: la clave guardada es de esa página."""
+    return pedir("GET", f"{API}/me", headers=_cab(), params={"fields": "followers_count"}).json()["followers_count"]
+
+
+def numeros(ids):
+    r, fallo = {}, None
+    for i in ids:
+        try:
+            d = pedir("GET", f"{API}/{i}/insights", headers=_cab(), params={"metric": "views,likes,shares"}).json()
+        except ErrorRed as e:  # un video borrado no tapa los demás
+            fallo = e
+            continue
+        v = {m["name"]: m["values"][0]["value"] for m in d.get("data", [])}
+        r[i] = {"vistas": v.get("views"), "likes": v.get("likes"), "compartidos": v.get("shares")}
+    if fallo and not r:
+        raise fallo
+    return r
+
+
 def comprobar():
     try:
         d = pedir("GET", f"{API}/{_usuario()}", headers=_cab(), params={"fields": "username"}).json()
