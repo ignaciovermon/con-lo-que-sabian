@@ -4,13 +4,16 @@ Buffer recibe el archivo, crea la publicación y la envía en segundo plano, as�
 No permite leer comentarios: los votos de TikTok se anotan con /tiktok, y los de Facebook no se cuentan.
 """
 import base64
+import logging
 import os
 import time
 
-from . import PublicacionDudosa
+from . import PublicacionDudosa, instagram
 from ..red import ErrorRed, pedir
 
 API, SUBIDAS = "https://api.buffer.com", "https://uploads.buffer.com/uploads"
+LOTE = 25  # Buffer admite 30 consultas con nombre por petición
+log = logging.getLogger("clqs")
 
 
 def _cab():
@@ -42,6 +45,17 @@ def _archivo(org, video):
                           {"o": org, "i": [a["id"]]})["assets"]["edges"]
         a = nodos[0]["node"] if nodos else a
     raise ErrorRed("Buffer no pudo procesar el video")
+
+
+def _numeros(ids):
+    campos = " ".join(f"p{n}: post(input: {{id: $i{n}}}) {{ metrics {{ type value }} }}" for n in range(len(ids)))
+    d = _consulta(f"query N({', '.join(f'$i{n}: PostId!' for n in range(len(ids)))}) {{ {campos} }}", {f"i{n}": i for n, i in enumerate(ids)})
+    r = {}
+    for n, i in enumerate(ids):
+        m = {x["type"]: int(x["value"]) for x in (d[f"p{n}"] or {}).get("metrics") or []}
+        if m:
+            r[i] = {"vistas": m.get("views", m.get("impressions")), "likes": m.get("reactions", m.get("likes")), "compartidos": m.get("shares")}
+    return r
 
 
 class Red:
@@ -89,6 +103,30 @@ class Red:
         if p["status"] == "error":
             raise ErrorRed(f"{self.nombre} rechazó el video: {(p.get('error') or {}).get('message', 'sin detalle')}")
         raise PublicacionDudosa(f"Buffer recibió el video, pero todavía no confirma que saliera en {self.nombre}")
+
+    def seguidores(self):
+        """Buffer no los entrega. Los de Facebook se piden a Meta con la clave de Instagram, que es de la misma página."""
+        return instagram.seguidores_pagina() if self.servicio == "facebook" else None
+
+    def numeros(self, ids):
+        """Buffer actualiza una vez al día: un video nuevo tarda hasta 24 horas en tener números."""
+        r, fallos = {}, []
+        for n in range(0, len(ids), LOTE):
+            lote = ids[n:n + LOTE]
+            try:
+                r |= _numeros(lote)
+            except ErrorRed:
+                if len(ids) == 1:
+                    raise
+                for i in lote:  # una publicación borrada no tapa las demás
+                    try:
+                        r |= _numeros([i])
+                    except ErrorRed as e:
+                        log.warning("Buffer, %s: %s", i, e)
+                        fallos.append(e)
+        if len(fallos) == len(ids):
+            raise fallos[0]
+        return r
 
     def comprobar(self):
         self._canal()

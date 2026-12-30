@@ -27,6 +27,22 @@ jobs:
       - uses: ./.github/actions/preparar-equipo
         with:
           voz: ${{ (steps.turno.outputs.toca == 'si' || github.event_name == 'workflow_dispatch') && 'si' || 'no' }}
+      - id: reporte
+        run: python3 -m clqs.turno reporte | tee -a "$GITHUB_OUTPUT"
+      - if: steps.reporte.outputs.toca == 'si'
+        continue-on-error: true  # el reporte nunca frena un video
+        timeout-minutes: 5
+        run: python -m clqs reporte
+        env:
+          CLQS_GIT: "1"
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
       - if: steps.turno.outputs.toca != 'si' && github.event_name != 'workflow_dispatch'  # aprovecha el intento para leer Telegram
         run: python -m clqs atender
         env:

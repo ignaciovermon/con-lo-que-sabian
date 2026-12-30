@@ -1,10 +1,10 @@
-"""Órdenes: python -m clqs preparar | publicar | semanal | compilar | comprobar | dibujos ID | render ID PARTE [A B] (PARTE puede ser saga)"""
+"""Órdenes: python -m clqs preparar | publicar | semanal | reporte | compilar | comprobar | dibujos ID | render ID PARTE [A B] (PARTE puede ser saga)"""
 import argparse
 import logging
 import os
 import sys
 
-from . import animacion, datos, flujo, montaje, telegram
+from . import animacion, datos, flujo, montaje, reporte, telegram
 from .red import limpiar
 from .votos import elegir_rama
 
@@ -15,7 +15,8 @@ def comprobar():
     pruebas = {
         "Telegram": lambda: telegram.enviar("Prueba de conexión correcta.") or "mensaje enviado",
         "YouTube": youtube.comprobar, "Instagram": instagram.comprobar,
-        "Votos abiertos": lambda: "; ".join(flujo.votos_abiertos(flujo.Servicios())) or "ninguna votación abierta"}
+        "Votos abiertos": lambda: "; ".join(flujo.votos_abiertos(flujo.Servicios())) or "ninguna votación abierta",
+        "Reporte diario": lambda: "\n" + "\n\n".join(reporte.armar(flujo.Servicios(), flujo.SIN_ID, {})[0])}
     if os.environ.get("BUFFER_API_KEY"):
         pruebas |= {"TikTok": tiktok.comprobar, "Facebook": facebook.comprobar}
     else:
@@ -53,7 +54,7 @@ def render(id_, parte, a, b):
 def main():
     p = argparse.ArgumentParser(prog="clqs")
     sub = p.add_subparsers(dest="orden", required=True)
-    for o in ("preparar", "atender", "publicar", "semanal", "compilar", "comprobar", "foto"):
+    for o in ("preparar", "atender", "publicar", "semanal", "reporte", "compilar", "comprobar", "foto"):
         sub.add_parser(o)
     sub.add_parser("dibujos").add_argument("id")
     sub.add_parser("sincronizar").add_argument("maximo", nargs="?", type=int)
