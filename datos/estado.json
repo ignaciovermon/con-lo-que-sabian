@@ -134,7 +134,18 @@
       "estado": "aprobado",
       "version": 1,
       "creado": "2026-12-29T21:14:02+00:00",
-      "piezas": [],
+      "piezas": [
+        {
+          "parte": "parte_1",
+          "fecha": "2026-12-30T00:38:02+00:00",
+          "ids": {
+            "youtube": "en_curso"
+          },
+          "telegram": false,
+          "intentos": 1,
+          "duracion": 43.0
+        }
+      ],
       "huella": "bf79ffe7cb15"
     },
     "iquique-1907": {
