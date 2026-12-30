@@ -356,12 +356,12 @@ def _gorro(m, p):
 
 def _cabeza(p, cara):
     m = Malla()
-    m.bola(0, CY, 0, RX, RY, RZ, p.piel, n=22)
+    m.bola(0, CY, 0, RX, RY, RZ, p.piel, n=28)
     m.bola(0, CY - .03, RZ - .004, .020, .026, .022, claro(p.piel, .05), n=12)
     for s in (-1, 1):
         m.bola(s * (RX - .002), CY - .012, -.008, .018, .034, .024, p.piel, n=10)
     if p.peinado != "calvo":
-        m.bola(0, CY + .012, -.018, RX + .012, RY + .010, RZ + .010, p.pelo, HOJA, (-26, 0, 0), desde=8, n=20)
+        m.bola(0, CY + .012, -.018, RX + .012, RY + .010, RZ + .010, p.pelo, HOJA, (-26, 0, 0), desde=8, n=34)
         m.bola(0, CY + .01, -.055, RX + .008, RY * .86, RZ * .80, p.pelo, HOJA, n=22)
         if p.peinado == "raya":
             m.bola(-.05, CY + .150, .055, .10, .042, .075, p.pelo, HOJA, (0, 0, 16))
@@ -389,7 +389,7 @@ def _cabeza(p, cara):
     for s in (-1, 1):
         y = CY + .063 + alto
         d, z = .026 * math.tan(math.radians(giro)), _cara_z(.056, y)
-        m.capsula((s * .034, y - d, z + .006), (s * .080, y + d, _cara_z(.080, y) + .004), .0072, .0058, oscuro(pelo, .2), n=8)
+        m.capsula((s * .034, y - d, z + .006), (s * .080, y + d, _cara_z(.080, y) + .004), .0074, .0060, oscuro(pelo, .2), n=10)
         if p.arrugas:
             m.capsula((s * .045, CY + .000, _cara_z(.045, CY)), (s * .078, CY - .006, _cara_z(.078, CY)), .0035, tinte=oscuro(p.piel, .3), n=6)
     return m
@@ -400,7 +400,7 @@ def _ojos(cara):
     a = CARAS[cara][3]
     for s in (-1, 1):
         z = _cara_z(.053, CY + .022)
-        m.bola(s * .053, 0, z + .001, .0125, .0195 * a, .007, NEGRO, BARNIZ, (0, s * 16, 0), n=12)
+        m.bola(s * .053, 0, z + .001, .0125, .0195 * a, .007, NEGRO, BARNIZ, (0, s * 16, 0), n=18)
         m.bola(s * .053 + .004, .007 * a, z + .0068, .0036, tinte=0xFFFFFF, brillo=.35, n=6)
     return m
 
@@ -409,10 +409,12 @@ def _boca(cara):
     """Un trazo que se curva con el ánimo. Al hablar se abre."""
     m, c = Malla(), CARAS[cara][2]
     pts = []
-    for i in range(7):
-        x = (i / 3 - 1) * .032
+    for i in range(9):
+        x = (i / 4 - 1) * .032
         pts.append((x, c * .017 * ((x / .032) ** 2 - .5), _cara_z(x, CY - .096) + .003))
-    return m.camino(pts, .0052, 0x3A1512)
+    for a, b in zip(pts, pts[1:]):
+        m.capsula(a, b, .0052, tinte=0x3A1512, n=8)
+    return m
 
 
 _BOCA_ABIERTA = Malla().bola(0, 0, RZ * .80 + .006, .021, .020, .012, 0x260B0A, n=12)
@@ -427,10 +429,12 @@ def persona(p, sitio, t, gesto="quieto", cara="serio", mira=0., habla=0., fase=0
     """Piezas para dibujar a alguien de pie en `sitio` (matriz). `mira` gira la cabeza en grados y `lleva` es una malla para la mano."""
     torso, pierna, alto, bajo, cabeza, ojos, boca = _partes(p, cara)
     izq, der, inclina, agacha = GESTOS[gesto](t + fase)
+    largo = p.corte in ("levita", "bata", "tunica", "vestido", "casaca")  # con ropa larga, las piernas no pueden atravesarla
+    inclina *= .35 if largo else 1
     if lleva is not None and gesto in ("quieto", "camina", "abatido"):
         der = (14, 26, 68, 4)
     aire = _S((t + fase) * 1.7)
-    anda = 26 * _S((t + fase) * 6) if gesto == "camina" else 0
+    anda = (13 if largo else 26) * _S((t + fase) * 6) if gesto == "camina" else 0
     raiz = sitio @ escalar(p.talla) @ mover(0, .012 * abs(_S((t + fase) * 6)) if anda else 0, 0)
     tronco = raiz @ mover(0, .76, 0) @ girar(x=inclina, y=3 * _S(t * .7 + fase)) @ mover(0, -.76, 0) @ escalar(1, 1 + .004 * aire, 1 + .012 * aire)
     r = [Nodo(torso, tronco, True)]

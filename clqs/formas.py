@@ -171,7 +171,7 @@ class Malla:
         """Tubo de puntas redondas."""
         r2 = r if r2 is None else r2
         largo = float(np.linalg.norm(np.array(b, float) - a))
-        g = np.radians(np.linspace(-90, 0, 2 if max(r, r2) < .012 else 3 if max(r, r2) < .03 else 4))
+        g = np.radians(np.linspace(-90, 0, 2 if max(r, r2) < .004 else 3 if max(r, r2) < .03 else 4))
         perfil = [(r * math.cos(x), r * math.sin(x)) for x in g] + [(r2 * math.cos(x), largo - r2 * math.sin(x)) for x in g[::-1]]
         return self.torno(0, 0, 0, perfil, tinte, mat, brillo=brillo, n=n, m=hacia(a, b) @ escalar(1, 1 / max(largo, 1e-6), 1))
 
