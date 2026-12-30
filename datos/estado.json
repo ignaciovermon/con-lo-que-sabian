@@ -156,7 +156,7 @@
       "huella": "1d62246f1866"
     },
     "copa-2015": {
-      "estado": "parte_1_publicada",
+      "estado": "terminado",
       "version": 1,
       "creado": "2026-12-29T21:14:02+00:00",
       "piezas": [
@@ -187,7 +187,7 @@
             "tiktok": "6b3565a2066df54c82b0c7c6",
             "facebook": "6b3566136fcef7f14c282eef"
           },
-          "telegram": false,
+          "telegram": true,
           "intentos": 1,
           "duracion": 39.8
         }
