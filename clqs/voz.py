@@ -16,7 +16,7 @@ from .red import pedir
 BASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 ARCHIVOS = ("kokoro-v1.0.int8.onnx", "voices-v1.0.bin")
 PAUSA = 0.28
-PAUSA_MOLDE = 0.42  # el suspenso necesita silencio entre frases
+PAUSA_MOLDE = 0.58  # el suspenso necesita silencio entre frases
 INTENTOS = 4
 SIN_PAUSAS = "silenceremove=stop_periods=-1:stop_duration=0.75:stop_silence=0.65:stop_threshold=-38dB"
 log = logging.getLogger("clqs")
