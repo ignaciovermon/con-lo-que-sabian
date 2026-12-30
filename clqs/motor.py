@@ -60,12 +60,14 @@ vec3 cielo(vec3 d){
   return c; }"""
 
 UNIF = """uniform vec3 ojo, sol, sol_dir, lampara, arriba, abajo, arribac, horizonte, niebla;
-uniform float densidad, estrellas, nubes, interior, t; uniform sampler2D ruido;"""
+uniform float densidad, estrellas, nubes, t; uniform sampler2D ruido;"""
 
 FRAG = """#version 330
+// MATERIAL, INTERIOR y PUNTOS se fijan al compilar: sin tarjeta gráfica, un `if` por píxel cuesta todas sus ramas
+const int m=MATERIAL, np=PUNTOS; const float interior=INTERIOR;
 in vec3 P; in vec3 N; in vec3 C; in vec3 L; in vec4 S; flat in vec2 E; out vec4 f;
 """ + UNIF + """
-uniform sampler2DShadow sombra; uniform int np; uniform vec3 pp[4]; uniform vec3 pc[4]; uniform float pa[4];
+uniform sampler2DShadow sombra; uniform vec3 pp[4], pc[4]; uniform float pa[4];
 """ + CIELO + """
 float rz(vec2 q){ return texture(ruido,q).r; }
 float tapa(vec3 n, vec3 l){
@@ -76,13 +78,13 @@ float tapa(vec3 n, vec3 l){
   s+=texture(sombra,vec3(q.xy+u,q.z))+texture(sombra,vec3(q.xy-u,q.z))+texture(sombra,vec3(q.xy+v*.6,q.z))+texture(sombra,vec3(q.xy-v*.6,q.z));
   return s*.25; }
 void main(){
-  int m=int(E.x+.5); vec3 n=normalize(N), v=ojo-P; float dist=length(v); v/=dist; if(dot(n,v)<0.) n=-n;
+  vec3 n=normalize(N), v=ojo-P; float dist=length(v); v/=dist; if(dot(n,v)<0.) n=-n;
   vec3 a=abs(normalize(N)), al=C; vec2 q=a.y>.6?L.xz:(a.x>.6?L.zy:L.xy); vec2 w=a.y>.6?P.xz:(a.x>.6?P.zy:P.xy);
   float r=.75, F=.04, g;
   if(m==5){ f=vec4(C*E.y,dist); f.rgb=mix(niebla,f.rgb,exp(-dist*densidad*.6)); return; }
   if(m==0){ al*=.9+.2*rz(q*1.7); }
   else if(m==1||m==9){ g=rz(vec2(q.x*.35,q.y*3.1))*.6+rz(vec2(q.x*.9,q.y*9.))*.4; al*=.45+1.05*g; r=m==9?.22:.6; if(m==9)F=.06; }
-  else if(m==2){ g=rz(w*.23)*.65+rz(w*1.3)*.35; al*=.62+.72*g; r=.9; n=normalize(n+(vec3(rz(w*2.1),rz(w*2.1+.4),rz(w*2.1+.7))-.5)*.12); }
+  else if(m==2){ g=rz(w*.23)*.65+rz(w*1.3)*.35; al*=.62+.72*g; r=.9; n=normalize(n+(texture(ruido,w*2.1).rgb-.5)*.12); }
   else if(m==3){ vec2 k=w/.42; float d=mod(floor(k.x)+floor(k.y),2.); vec2 b=abs(fract(k)-.5); al=mix(al,al*.13+.004,d)*(.6+.75*rz(w*.55)); al*=1.-.5*smoothstep(.475,.495,max(b.x,b.y)); r=.32+.3*rz(w*.9); }
   else if(m==4){ r=.34+.25*rz(q*1.9); F=.45; al*=.75+.4*rz(q*.8); }
   else if(m==6){ vec2 o=P.xz*.045; vec3 z=texture(ruido,o+t*vec2(.006,.009)).rgb+texture(ruido,o*2.7-t*vec2(.011,.007)).rgb*.6+texture(ruido,o*7.+t*.015).rgb*.25-.92;
@@ -111,7 +113,7 @@ void main(){
   f=vec4(mix(niebla,c,exp(-max(dist-2.,0.)*densidad)),dist); }"""
 
 FONDO_V = "#version 330\nin vec2 p; out vec2 u; void main(){ u=p; gl_Position=vec4(p,.99999,1); }"
-FONDO_F = "#version 330\nin vec2 u; out vec4 f; uniform mat4 inv;" + UNIF + CIELO + """
+FONDO_F = "#version 330\nin vec2 u; out vec4 f; uniform mat4 inv;" + UNIF + "\nuniform float interior;" + CIELO + """
 void main(){ vec4 a=inv*vec4(u,1,1); vec3 d=normalize(a.xyz/a.w-ojo); f=vec4(mix(cielo(d),niebla,clamp(densidad*14.*(1.-smoothstep(-.02,.22,d.y)),0.,.9)),200.); }"""
 
 SOMBRA_V = "#version 330\ninvariant gl_Position;\nuniform mat4 luz, m; in vec3 p; void main(){ vec4 w=m*vec4(p,1); gl_Position=luz*w; }"
@@ -203,7 +205,7 @@ class Motor:
         import moderngl as gl
         self.gl, self.w, self.h = gl, w, h
         self.c = c = gl.create_standalone_context(backend="egl")
-        self.p = c.program(vertex_shader=VERT, fragment_shader=FRAG)
+        self.programas = {}
         self.ps = c.program(vertex_shader=SOMBRA_V, fragment_shader=SOMBRA_F)
         self.pf = c.program(vertex_shader=FONDO_V, fragment_shader=FONDO_F)
         self.pa = c.program(vertex_shader=AIRE_V, fragment_shader=AIRE_F)
@@ -212,9 +214,9 @@ class Motor:
         self.baja, self.borra, self.fin = (c.vertex_array(c.program(vertex_shader=PANT_V, fragment_shader=s), [(cuadrado, "2f", "p")])
                                            for s in (BAJA_F, BORRA_F, FIN_F))
         n = _ruido()
-        self.ruido = c.texture((n.shape[1], n.shape[0]), 3, n.tobytes())
+        self.ruido = c.texture((n.shape[1], n.shape[0]), 4, np.dstack([n, n[..., :1]]).tobytes())  # con cuatro canales se lee mucho más rápido
         self.ruido.build_mipmaps()
-        self.ruido.filter = (gl.LINEAR_MIPMAP_LINEAR, gl.LINEAR)
+        self.ruido.filter = (gl.LINEAR_MIPMAP_NEAREST, gl.LINEAR)
         self.prof = c.depth_texture((self.SOMBRA, self.SOMBRA))
         self.prof.compare_func = "<="
         self.prof.filter = (gl.LINEAR, gl.LINEAR)
@@ -230,23 +232,38 @@ class Motor:
         self.final = {}
         self.mallas = {}
 
+    def _programa(self, material, interior, puntos):
+        clave = material, interior, puntos
+        if clave not in self.programas:
+            f = FRAG.replace("MATERIAL,", f"{material},").replace("=PUNTOS", f"={puntos}").replace("=INTERIOR", f"={int(interior)}.")
+            self.programas[clave] = self.c.program(vertex_shader=VERT, fragment_shader=f)
+        return self.programas[clave]
+
     def _malla(self, m):
+        """La malla en memoria: (figura para la profundidad, vértices, [(material, desde, cuántos)], figuras por programa)."""
         if id(m) not in self.mallas:
-            d = m.datos.copy()
-            q = d.reshape(-1, 3, 11)  # todos los triángulos miran hacia donde apunta su normal
+            q = m.datos.copy().reshape(-1, 3, 11)  # todos los triángulos miran hacia donde apunta su normal
             al_reves = (np.cross(q[:, 1, :3] - q[:, 0, :3], q[:, 2, :3] - q[:, 0, :3]) * q[:, :, 3:6].sum(1)).sum(1) < 0
             q[al_reves] = q[al_reves][:, ::-1]
-            b = self.c.buffer(d.tobytes()) if len(d) else None
-            self.mallas[id(m)] = (m, None, None) if b is None else (
-                m, self.c.vertex_array(self.p, [(b, "3f 3f 3f 2f", "p", "n", "c", "e")]),
-                self.c.vertex_array(self.ps, [(b, "3f 32x", "p")]))
+            tipo = (q[:, 2, 9] + .5).astype(int)
+            q, tipo = q[np.argsort(tipo, kind="stable")], np.sort(tipo)
+            partes = [(int(k), int(np.searchsorted(tipo, k)) * 3, int((tipo == k).sum()) * 3) for k in np.unique(tipo)]
+            b = self.c.buffer(q.tobytes()) if len(q) else None
+            self.mallas[id(m)] = m, b and self.c.vertex_array(self.ps, [(b, "3f 32x", "p")]), b, partes, {}
         return self.mallas[id(m)][1:]
+
+    def _figura(self, prog, b):
+        """Une los vértices con un programa. Los que no usan algún dato lo saltan."""
+        campos = [(x, t) for x, t in (("p", 3), ("n", 3), ("c", 3), ("e", 2))]
+        return self.c.vertex_array(prog, [(b, " ".join(f"{t}f" if x in prog else f"{t * 4}x" for x, t in campos), *(x for x, _ in campos if x in prog))])
 
     def olvidar(self):
         """Suelta las mallas de la escena anterior."""
-        for _, a, b in self.mallas.values():
-            if a:
-                a.release(), b.release()
+        with self.c:
+            for _, forma, b, _, figuras in self.mallas.values():
+                for x in (forma, *figuras.values(), b):
+                    if x:
+                        x.release()
         self.mallas = {}
 
     def _luz(self, amb, cam):
@@ -273,6 +290,10 @@ class Motor:
 
     def pintar(self, nodos, amb, cam, t=0., aire=(), salida=None):
         """Devuelve la imagen (alto, ancho, 4) en uint8. `aire` son partículas (n, 8): posición, tamaño, color y opacidad."""
+        with self.c:  # cada formato tiene su contexto: hay que activar el propio
+            return self._pintar(nodos, amb, cam, t, aire, salida)
+
+    def _pintar(self, nodos, amb, cam, t, aire, salida):
         c, gl, asp = self.c, self.gl, self.w / self.h
         vp, luz = proyeccion(cam, asp), self._luz(amb, cam)
         c.enable(gl.DEPTH_TEST)
@@ -281,40 +302,50 @@ class Motor:
         self.fsombra.clear(depth=1.)
         self._dar(self.ps, luz=luz)
         for n in nodos:
-            if v := self._malla(n.malla)[1]:
+            if v := self._malla(n.malla)[0]:
                 self._dar(self.ps, m=n.matriz)
                 (c.enable if n.cerrado else c.disable)(gl.CULL_FACE)
                 v.render()
         comun = dict(ojo=cam.ojo, sol=amb.sol, sol_dir=amb.sol_dir, lampara=amb.lampara or (0, 3, 0), arriba=amb.arriba, abajo=amb.abajo,
                      arribac=amb.cielo, horizonte=amb.horizonte, niebla=amb.niebla, densidad=float(amb.densidad), estrellas=float(amb.estrellas),
-                     nubes=float(amb.nubes), interior=float(amb.lampara is not None), t=float(t))
+                     nubes=float(amb.nubes), t=float(t))
         self.fms.use()
         self.fms.clear(*amb.niebla, 200., depth=1.)
         self.ruido.use(0)
         self.prof.use(1)
-        for prog in (self.p, self.pf):
-            self._dar(prog, **comun)
-            if "ruido" in prog:
-                prog["ruido"].value = 0
-        self.p["sombra"].value = 1
-        ps = (list(amb.puntos) + [((0, 0, 0), (0, 0, 0), .1)] * 4)[:4]
-        self.p["np"].value = min(4, len(amb.puntos))
-        self._dar(self.p, vp=vp, luz=luz, pp=[p[0] for p in ps], pc=[p[1] for p in ps], pa=[p[2] for p in ps])
+        interior, luces = amb.lampara is not None, min(4, len(amb.puntos))
+        ps = amb.puntos[:4]
+        usados = {k: self._programa(k, interior, luces) for n in nodos for k, *_ in self._malla(n.malla)[2]}
+        for prog in (*usados.values(), self.pf):
+            self._dar(prog, **comun, interior=float(interior))
+            for nombre, sitio in (("ruido", 0), ("sombra", 1)):
+                if nombre in prog:
+                    prog[nombre].value = sitio
+            if prog is not self.pf:
+                self._dar(prog, vp=vp, luz=luz)
+                for nombre, valores in zip(("pp", "pc", "pa"), zip(*ps)):
+                    if nombre in prog:  # el compilador recorta la lista a las luces que se usan
+                        u = prog[nombre]
+                        u.write(np.resize(np.asarray(valores, "f4"), (u.array_length, u.dimension)).tobytes())
         # Primero solo la profundidad: así cada punto se ilumina una vez
         self.fms.color_mask = False, False, False, False
         self._dar(self.ps, luz=vp)
         for n in nodos:
-            if v := self._malla(n.malla)[1]:
+            if v := self._malla(n.malla)[0]:
                 self._dar(self.ps, m=n.matriz)
                 (c.enable if n.cerrado else c.disable)(gl.CULL_FACE)
                 v.render()
         self.fms.color_mask = True, True, True, True
         c.depth_func = "<="
         for n in nodos:
-            if v := self._malla(n.malla)[0]:
-                self._dar(self.p, m=n.matriz)
-                (c.enable if n.cerrado else c.disable)(gl.CULL_FACE)
-                v.render()
+            _, b, partes, figuras = self._malla(n.malla)
+            (c.enable if n.cerrado else c.disable)(gl.CULL_FACE)
+            for k, desde, cuantos in partes:
+                prog = usados[k]
+                if prog not in figuras:
+                    figuras[prog] = self._figura(prog, b)
+                self._dar(prog, m=n.matriz)
+                figuras[prog].render(vertices=cuantos, first=desde)
         c.disable(gl.CULL_FACE)
         self._dar(self.pf, inv=np.linalg.inv(vp))
         c.depth_func = "<="
