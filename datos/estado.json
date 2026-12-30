@@ -116,7 +116,7 @@
       "huella": "4f328a9a3482"
     },
     "curalaba-1598": {
-      "estado": "parte_1_publicada",
+      "estado": "terminado",
       "version": 1,
       "creado": "2026-12-29T21:13:54+00:00",
       "piezas": [
@@ -146,7 +146,7 @@
             "tiktok": "6b35259c6fcef7f14c090fb6",
             "facebook": "6b35260d897ea29066928451"
           },
-          "telegram": false,
+          "telegram": true,
           "intentos": 1,
           "duracion": 34.8
         }
