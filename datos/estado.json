@@ -237,7 +237,18 @@
       "estado": "aprobado",
       "version": 1,
       "creado": "2026-12-29T21:14:11+00:00",
-      "piezas": [],
+      "piezas": [
+        {
+          "parte": "parte_1",
+          "fecha": "2026-12-31T19:36:33+00:00",
+          "ids": {
+            "youtube": "en_curso"
+          },
+          "telegram": false,
+          "intentos": 1,
+          "duracion": 48.3
+        }
+      ],
       "huella": "f52d144c55ea"
     },
     "quilapan-1860": {
