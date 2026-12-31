@@ -24,5 +24,31 @@
       "likes": null,
       "compartidos": null
     }
+  },
+  "2026-12-31": {
+    "youtube": {
+      "seguidores": 4,
+      "vistas": 4524,
+      "likes": 53,
+      "compartidos": 0
+    },
+    "instagram": {
+      "seguidores": 7,
+      "vistas": 2771,
+      "likes": 69,
+      "compartidos": 3
+    },
+    "tiktok": {
+      "seguidores": null,
+      "vistas": 1413,
+      "likes": 78,
+      "compartidos": 0
+    },
+    "facebook": {
+      "seguidores": 2,
+      "vistas": 1700,
+      "likes": 6,
+      "compartidos": 0
+    }
   }
 }
