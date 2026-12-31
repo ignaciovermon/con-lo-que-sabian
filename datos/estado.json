@@ -255,7 +255,7 @@
       "huella": "f52d144c55ea"
     },
     "quilapan-1860": {
-      "estado": "aprobado",
+      "estado": "parte_1_publicada",
       "version": 1,
       "creado": "2026-12-29T21:14:16+00:00",
       "piezas": [
@@ -268,7 +268,7 @@
             "tiktok": "6b36e6a55871fb99d5215c02",
             "facebook": "6b36e716392b2fb2d36823b9"
           },
-          "telegram": false,
+          "telegram": true,
           "intentos": 1,
           "duracion": 53.6
         }
@@ -313,7 +313,6 @@
     "2026-12-31T16:39:39-03:00"
   ],
   "cola": [
-    "quilapan-1860",
     "salitre-1915",
     "chaiten-2008",
     "quilin-1641",
