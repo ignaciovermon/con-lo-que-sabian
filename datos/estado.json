@@ -195,7 +195,7 @@
       "huella": "bf79ffe7cb15"
     },
     "iquique-1907": {
-      "estado": "aprobado",
+      "estado": "parte_1_publicada",
       "version": 1,
       "creado": "2026-12-29T21:14:07+00:00",
       "piezas": [
@@ -208,7 +208,7 @@
             "tiktok": "6b359b785871fb99d5936d2e",
             "facebook": "6b359bce066df54c82c822cf"
           },
-          "telegram": false,
+          "telegram": true,
           "intentos": 1,
           "duracion": 56.8
         }
@@ -267,7 +267,6 @@
     "2026-12-30T17:14:31-03:00"
   ],
   "cola": [
-    "iquique-1907",
     "gong-2010",
     "quilapan-1860",
     "salitre-1915",
