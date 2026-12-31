@@ -234,7 +234,7 @@
       "huella": "00a17105fc36"
     },
     "gong-2010": {
-      "estado": "aprobado",
+      "estado": "parte_1_publicada",
       "version": 1,
       "creado": "2026-12-29T21:14:11+00:00",
       "piezas": [
@@ -247,7 +247,7 @@
             "tiktok": "6b36aef8bb0f54f22d0c76a5",
             "facebook": "6b36af69e2ea5b4836780033"
           },
-          "telegram": false,
+          "telegram": true,
           "intentos": 1,
           "duracion": 48.3
         }
@@ -298,7 +298,6 @@
     "2026-12-31T12:43:42-03:00"
   ],
   "cola": [
-    "gong-2010",
     "quilapan-1860",
     "salitre-1915",
     "chaiten-2008",
