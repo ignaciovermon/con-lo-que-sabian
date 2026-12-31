@@ -211,6 +211,21 @@
           "telegram": true,
           "intentos": 1,
           "duracion": 56.8
+        },
+        {
+          "parte": "parte_2_real",
+          "apertura": "pocos_votos",
+          "votos": {
+            "A": 0,
+            "B": 0
+          },
+          "fecha": "2026-12-31T15:37:31+00:00",
+          "ids": {
+            "youtube": "en_curso"
+          },
+          "telegram": false,
+          "intentos": 1,
+          "duracion": 43.6
         }
       ],
       "huella": "00a17105fc36"
