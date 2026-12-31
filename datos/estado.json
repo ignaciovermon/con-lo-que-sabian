@@ -195,7 +195,7 @@
       "huella": "bf79ffe7cb15"
     },
     "iquique-1907": {
-      "estado": "parte_1_publicada",
+      "estado": "terminado",
       "version": 1,
       "creado": "2026-12-29T21:14:07+00:00",
       "piezas": [
@@ -226,7 +226,7 @@
             "tiktok": "6b3677a91ce30ac4b78b26fc",
             "facebook": "6b36781b5871fb99d5eee711"
           },
-          "telegram": false,
+          "telegram": true,
           "intentos": 1,
           "duracion": 43.6
         }
