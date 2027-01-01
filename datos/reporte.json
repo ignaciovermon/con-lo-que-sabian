@@ -50,5 +50,31 @@
       "likes": 6,
       "compartidos": 0
     }
+  },
+  "2027-01-01": {
+    "youtube": {
+      "seguidores": 4,
+      "vistas": 6486,
+      "likes": 68,
+      "compartidos": 1
+    },
+    "instagram": {
+      "seguidores": 7,
+      "vistas": 3227,
+      "likes": 78,
+      "compartidos": 3
+    },
+    "tiktok": {
+      "seguidores": null,
+      "vistas": 2559,
+      "likes": 115,
+      "compartidos": 0
+    },
+    "facebook": {
+      "seguidores": 12,
+      "vistas": 2377,
+      "likes": 10,
+      "compartidos": 0
+    }
   }
 }
