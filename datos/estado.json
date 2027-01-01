@@ -312,7 +312,7 @@
       "huella": "6091e1c89ae1"
     },
     "salitre-1915": {
-      "estado": "aprobado",
+      "estado": "parte_1_publicada",
       "version": 1,
       "creado": "2026-12-29T21:14:21+00:00",
       "piezas": [
@@ -325,7 +325,7 @@
             "tiktok": "6b3838f17dc5efb27380e3e3",
             "facebook": "6b383926392b2fb2d3f8a915"
           },
-          "telegram": false,
+          "telegram": true,
           "intentos": 1,
           "duracion": 51.7
         }
@@ -363,7 +363,6 @@
     "2027-01-01T16:40:28-03:00"
   ],
   "cola": [
-    "salitre-1915",
     "chaiten-2008",
     "quilin-1641",
     "vacuna-2020"
