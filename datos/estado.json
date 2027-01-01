@@ -234,7 +234,7 @@
       "huella": "00a17105fc36"
     },
     "gong-2010": {
-      "estado": "parte_1_publicada",
+      "estado": "terminado",
       "version": 1,
       "creado": "2026-12-29T21:14:11+00:00",
       "piezas": [
@@ -265,7 +265,7 @@
             "tiktok": "6b37c8b085d68a419c444bfc",
             "facebook": "6b37c922392b2fb2d3c2e290"
           },
-          "telegram": false,
+          "telegram": true,
           "intentos": 1,
           "duracion": 39.2
         }
